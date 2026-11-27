@@ -1,0 +1,628 @@
+% !TeX program = pdflatex
+% Manuscrito matematico autocontenido: DAOI
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[provide=*,spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{inner=27mm,outer=24mm,top=25mm,bottom=27mm,headheight=23pt}
+\usepackage{mathtools,amsthm}
+\usepackage{booktabs,tabularx,array,enumitem,multicol}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{cleveref}
+\usepackage{needspace}
+\definecolor{ink}{HTML}{21313A}
+\definecolor{deep}{HTML}{153F4A}
+\definecolor{teal}{HTML}{126E70}
+\definecolor{mint}{HTML}{E9F3F1}
+\definecolor{bronze}{HTML}{A57D47}
+\definecolor{papergray}{HTML}{F3F5F6}
+\definecolor{rulegray}{HTML}{DAE1E2}
+\color{ink}
+\hypersetup{colorlinks=true,linkcolor=deep,citecolor=teal,urlcolor=teal,pdftitle={DAOI: Desigualdad Algebraica bajo Independencia},pdfsubject={Desigualdades probabilisticas, momentos mixtos, independencia y convergencia en probabilidad},pdfauthor={Manuscrito de investigacion matematica}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\DAOI}{\mathrm{DAOI}}
+\newcommand{\CPI}{\mathrm{CPI}}
+\newcommand{\Int}{\mathrm{int}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\rat}{\mathrm{rat}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\numberwithin{equation}{section}
+\newtheoremstyle{daoi}{11pt}{10pt}{\normalfont}{}{\bfseries\color{deep}}{.}{0.7em}{}
+\theoremstyle{daoi}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{corollary}[theorem]{Corolario}
+\newtheorem{remark}[theorem]{Observación}
+\crefname{theorem}{teorema}{teoremas}
+\crefname{lemma}{lema}{lemas}
+\crefname{corollary}{corolario}{corolarios}
+\crefname{section}{sección}{secciones}
+\newtcolorbox{keybox}[1][]{enhanced,breakable,colback=mint!50,colframe=teal!70,boxrule=0.7pt,arc=1.5mm,left=3mm,right=3mm,top=2.2mm,bottom=2.2mm,#1}
+\newtcolorbox{notebox}[1][]{enhanced,breakable,colback=papergray,colframe=rulegray,boxrule=0.5pt,arc=1.2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,#1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt}
+\linespread{1.095}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.9em,itemsep=3pt,topsep=4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{teal}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\footnotesize\color{teal}\nouppercase{\leftmark}}
+\fancyhead[RO]{\footnotesize\color{teal}\nouppercase{\rightmark}}
+\fancyfoot[LE,RO]{\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\addto\captionsspanish{\renewcommand{\contentsname}{Contenido}\renewcommand{\refname}{Referencias y alcance bibliográfico}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[deep] (current page.north west) rectangle ([yshift=-11.5cm]current page.north east);
+  \fill[teal!47] ([xshift=-2cm,yshift=-5.8cm]current page.north east) circle[radius=7.8cm];
+  \fill[white,opacity=0.040] ([xshift=-3cm,yshift=-5.0cm]current page.north east) circle[radius=6.7cm];
+  \draw[white,opacity=.18,line width=0.9pt] ([xshift=1.6cm,yshift=-6.7cm]current page.north west) -- ([xshift=-1.5cm,yshift=-6.7cm]current page.north east);
+\end{tikzpicture}
+\vspace*{1.2cm}
+{\sffamily\bfseries\color{white!85}\large NOTA DE INVESTIGACIÓN MATEMÁTICA}\par
+\vspace{1.25cm}
+{\sffamily\bfseries\color{white}\fontsize{29}{34}\selectfont Desigualdad Algebraica\par}
+{\sffamily\bfseries\color{white}\fontsize{29}{34}\selectfont bajo Independencia}\par
+\vspace{0.40cm}
+{\sffamily\color{white!92}\fontsize{16}{22}\selectfont Una cota cerrada para sumas con momentos mixtos\par}
+{\sffamily\color{white!85}\fontsize{16}{22}\selectfont de orden cuadrático y fraccionario}\par
+\vspace{3.1cm}
+\begin{tcolorbox}[enhanced,colback=papergray,colframe=rulegray,boxrule=0.65pt,arc=1.6mm,left=4mm,right=4mm,top=4mm,bottom=3.5mm]
+{\sffamily\bfseries\color{teal}\small RESULTADO CENTRAL \quad | \quad DAOI}\par
+\vspace{0.25cm}
+{\color{deep}\large
+\[
+\begin{aligned}
+\PP(|U+V|\geq\varepsilon)\leq
+\max\Biggl\{\,&A+(1-A)\left(B+\frac{p^2B^2}{4\gamma}\right),\\[3pt]
+&\frac{B}{(1-\sqrt A)^p}\Biggr\}.
+\end{aligned}
+\]}
+{\sffamily\footnotesize\color{ink}Cota explícita bajo independencia y condiciones de admisibilidad.}
+\end{tcolorbox}
+\vspace{0.25cm}
+\vfill
+\begin{minipage}{.85\textwidth}
+{\sffamily\bfseries\color{deep}\large Manuscrito técnico autocontenido}\par
+\vspace{0.15cm}
+\color{ink}Enunciado preciso · demostraciones · variante racional · optimalidad local · análisis asintótico de cuarto orden · ejemplos reproducibles.
+\vspace{0.7cm}
+\par{\sffamily\color{teal}\textbf{13 de noviembre de 2026} \quad | \quad Edición matemática revisada}
+\end{minipage}
+\vspace*{1.2cm}
+\end{titlepage}
+
+\begin{abstract}
+Se establece una desigualdad algebraica explícita para la probabilidad de excedencia de la suma de dos variables aleatorias independientes $U,V$ cuando únicamente se conocen el segundo momento de $U$ y un momento de orden $p\in(0,1]$ de $V$. Bajo condiciones verificables sobre los momentos normalizados $A,B$, la \emph{DAOI} evita tanto la optimización en leyes de probabilidad como la resolución de la ecuación extremal implícita. Se presenta una prueba autocontenida a partir de la reducción a marginales de dos puntos, la monotonía de una variable de soporte y una mayorante parabólica con resto de Taylor controlado. Para $A\in(0,1)$ fijo, en el régimen interior, la brecha de la cota frente al supremo minimax exacto es de orden $O(B^4)$, una precisión superior al $O(B^3)$ inicialmente propuesto. Para $p=1$ se obtiene además el supremo exacto por una raíz cuadrada en el régimen admisible. Se incluye una versión enteramente racional salvo por la raíz cuadrada $\sqrt A$, un refuerzo global válido y una aplicación a convergencia en probabilidad. La originalidad bibliográfica del resultado particular queda pendiente de una revisión exhaustiva de antecedentes.
+\end{abstract}
+
+\begin{notebox}
+\textbf{Reglas de interpretación.} La palabra \emph{óptima} se refiere al supremo minimax $M(A,B,p)$ usado como referencia; \textbf{la DAOI algebraica no es exactamente óptima} para $B>0$ en general, aunque su separación del óptimo es de orden cuatro en el régimen estudiado. Los momentos se entienden como $\EE[U^2]$ y $\EE|V|^p$; \emph{no} se exige que $U$ sea centrada, ni se reemplaza indebidamente $\EE[U^2]$ por $\operatorname{Var}(U)$.
+\end{notebox}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\section{Planteamiento y notación}
+Sean $U,V$ variables aleatorias reales, independientes, y sean $\varepsilon>0$ y $p\in(0,1]$. Introducimos los momentos adimensionales
+\begin{equation}\label{eq:moments}
+A:=\frac{\EE[U^2]}{\varepsilon^2},\qquad
+B:=\frac{\EE|V|^p}{\varepsilon^p}.
+\end{equation}
+El objetivo es disponer de una expresión computable para
+\begin{equation}\label{eq:goal}
+\PP(|U+V|\geq\varepsilon),
+\end{equation}
+sin exigir varianza finita para $V$, distribuciones explícitas ni integración de colas de una suma.
+
+Por la desigualdad triangular, con $D=|U|/\varepsilon$ y $W=|V|/\varepsilon$,
+\begin{equation}\label{eq:triangular}
+\PP(|U+V|\geq\varepsilon)\leq\PP(D+W\geq1),
+\end{equation}
+y $D,W$ siguen siendo independientes, con $\EE D^2=A$ y $\EE W^p=B$. La igualdad es alcanzable eligiendo sumandos no negativos, por lo que el peor caso para el par de momentos es
+\begin{equation}\label{eq:minimax}
+M(A,B,p):=
+\sup_{\substack{D\perp\!\!\!\perp W,\ D,W\geq0\\ \EE D^2=A,\ \EE W^p=B}}
+\PP(D+W\geq1).
+\end{equation}
+Se verifica inmediatamente que $M(A,B,p)=1$ si $\sqrt A+B^{1/p}\geq1$, mediante variables deterministas $D\equiv\sqrt A$ y $W\equiv B^{1/p}$. Para el régimen interesante supondremos inicialmente
+\begin{equation}\label{eq:nontrivial}
+0<A<1,\quad 0<B<1,\qquad \sqrt A+B^{1/p}<1.
+\end{equation}
+Los casos degenerados $A=0$ o $B=0$ se tratarán en la extensión global.
+
+\section{El supremo exacto como problema bidimensional}
+
+\begin{lemma}[Reducción a marginales de dos puntos]\label{lem:two-point}
+Bajo \eqref{eq:nontrivial}, el supremo \eqref{eq:minimax} se alcanza con $D$ y $W$ independientes y cada uno apoyado en un conjunto de a lo sumo dos puntos de $[0,1]$.
+\end{lemma}
+\begin{proof}
+Podemos truncar las variables no negativas en $1$ sin modificar el evento $\{D+W\geq1\}$. Esa operación no aumenta los momentos. Si el momento cuadrático queda por debajo de $A<1$, lo restauramos mediante la transformación monótona $D\mapsto ((1-t)D^2+t)^{1/2}$, eligiendo $t\in[0,1]$; para $W$ usamos $W\mapsto((1-s)W^p+s)^{1/p}$. Ambas transformaciones preservan la independencia y no disminuyen la probabilidad del evento. Así basta optimizar entre leyes de probabilidad sobre el compacto $[0,1]$ con los momentos exactamente prescritos.
+
+El conjunto de tales leyes es convexo y compacto en la topología débil. Como $\{(d,w):d+w\geq1\}$ es cerrado, su probabilidad bajo la ley producto es semicontinua superiormente; por tanto existe un máximo. Si fijamos la ley de $W$, el funcional objetivo es lineal en la ley de $D$. El conjunto de maximizadoras para esa ley de $W$ es una cara compacta
+y convexa: es cerrado por semicontinuidad superior, y la probabilidad es
+afín. Por el teorema de Krein--Milman contiene un punto extremo, que
+también es extremo en la clase original. Para ver que su soporte contiene
+a lo sumo dos puntos, suponga que contiene tres y tome entornos borelianos
+disjuntos $I_1,I_2,I_3$ de masa positiva. Los tres vectores
+$(\nu(I_j),\int_{I_j}d^2\,d\nu)$ son linealmente dependientes. Escoja una
+relación no nula de coeficientes $c_j$ y ponga $h=\sum_jc_j\mathbf1_{I_j}$.
+Las leyes $(1\pm\delta h)\nu$, con $\delta>0$ suficientemente pequeño, son
+distintas y conservan masa y momento. Su media es $\nu$, contradicción.
+El argumento cubre también leyes difusas. Fijada esta marginal de $D$,
+se repite la construcción con el momento $w^p$ para la de $W$. \end{proof}
+
+\begin{lemma}[Caracterización exacta del peor caso]\label{lem:exact}
+Si se verifica \eqref{eq:nontrivial}, el supremo minimax es
+\begin{equation}\label{eq:bidim}
+\boxed{\displaystyle
+M(A,B,p)=\max_{\substack{0\leq x\leq\sqrt A\\0\leq y\leq B^{1/p}}}
+\left[1-
+\frac{(1-y)^2-A}{(1-y)^2-x^2}\,
+\frac{(1-x)^p-B}{(1-x)^p-y^p}\right].}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Por el lema anterior, podemos escribir $D\in\{u_1,u_2\}$ y $W\in\{w_1,w_2\}$, con $u_1\leq\sqrt A\leq u_2$, $w_1\leq B^{1/p}\leq w_2$, y probabilidades superiores $\alpha$ y $\beta$. El par inferior $(u_1,w_1)$ no alcanza el umbral, ya que $u_1+w_1\leq\sqrt A+B^{1/p}<1$. Si ningún par alcanza el umbral, la probabilidad es cero. En otro caso, la monotonía deja tres patrones con probabilidad potencialmente positiva.
+
+\emph{Solo el par superior supera el umbral.} La probabilidad es $\alpha\beta\leq AB/(u_2^2w_2^p)$. El máximo de este último cociente, bajo $u_2+w_2\geq1$, está en uno de los extremos de $u_2+w_2=1$ y queda acotado por
+\begin{equation}\label{eq:unilateral}
+\max\left\{\frac{A}{(1-B^{1/p})^2},\frac{B}{(1-\sqrt A)^p}\right\}.
+\end{equation}
+Esto se ve tomando $u_2\in[\sqrt A,1-B^{1/p}]$: la función $u_2^{-2}(1-u_2)^{-p}$ tiene su único mínimo interior, de modo que su máximo se obtiene en los extremos.
+
+\emph{Solo un par cruzado, además del par superior, supera el umbral.} La probabilidad es $\alpha$ o $\beta$, respectivamente, y queda nuevamente acotada por \eqref{eq:unilateral}, pues $u_2\geq1-B^{1/p}$ o $w_2\geq1-\sqrt A$.
+
+\emph{Los dos pares cruzados superan el umbral.} Entonces la probabilidad es $\alpha+\beta-\alpha\beta$. Para bases fijas $x:=u_1$, $y:=w_1$, las probabilidades superiores disminuyen al aumentar $u_2,w_2$; por ello el máximo se alcanza en $u_2=1-y$ y $w_2=1-x$. Las restricciones de momentos dan
+\begin{equation}\label{eq:alphabeta}
+\alpha=\frac{A-x^2}{(1-y)^2-x^2},\qquad
+\beta=\frac{B-y^p}{(1-x)^p-y^p}.
+\end{equation}
+Los casos unilaterales de \eqref{eq:unilateral} se obtienen en los bordes $(x,y)=(0,B^{1/p})$ y $(\sqrt A,0)$ del mismo rectángulo. Esto demuestra \eqref{eq:bidim}.\end{proof}
+
+\begin{notebox}
+La reducción anterior es una \emph{caracterización exacta} del problema minimax, pero aún exige una maximización en dos variables. La DAOI reemplazará dicha maximización por una expresión cerrada, bajo hipótesis comprobables directamente con $A,B,p$.
+\end{notebox}
+
+\section{Teorema principal: desigualdad DAOI}
+Definimos los auxiliares
+\begin{align}
+\label{eq:x0}
+x_0&:=\frac{3pB}{4-9B},\\
+\label{eq:c0}
+C_0&:=\frac{p(p+1)}{2(1-x_0)^{p+2}},\\
+\label{eq:gamma}
+\gamma&:=1-B\bigl(1+C_0+px_0\bigr).
+\end{align}
+Llamaremos \emph{régimen DAOI admisible} al sistema de desigualdades
+\begin{equation}\label{eq:regime}
+\left\{\begin{aligned}
+&0<p\leq1,\quad A\geq0,\quad B>0,\\
+&\sqrt A+B^{1/p}<1,\\
+&2AB^{(1-p)/p}\leq p\bigl[(1-B^{1/p})^2-A\bigr]^2,\\
+&B\leq\frac{4}{9(1+p)},\qquad \gamma>0.
+\end{aligned}\right.
+\end{equation}
+Las expresiones de las dos ramas son
+\begin{align}
+\label{eq:uint}
+U_{\Int}(A,B,p)&:= A+(1-A)\left(B+\frac{p^2B^2}{4\gamma}\right),\\
+\label{eq:ufr}
+U_{\fr}(A,B,p)&:=\frac{B}{(1-\sqrt A)^p}.
+\end{align}
+
+\begin{theorem}[DAOI: cota algebraica bajo independencia]\label{thm:daoi}
+Sean $U,V$ variables aleatorias reales independientes, $\varepsilon>0$ y $0<p\leq1$. Definidos $A,B$ por \eqref{eq:moments}, si se cumple el régimen \eqref{eq:regime}, entonces
+\begin{equation}\label{eq:daoi}
+\boxed{\displaystyle
+\PP(|U+V|\geq\varepsilon)
+\leq M(A,B,p)
+\leq \min\bigl\{1,\ \max\{U_{\Int}(A,B,p),U_{\fr}(A,B,p)\}\bigr\}.}
+\end{equation}
+No se requieren centrado de $U$, distribución conocida de $U+V$, ni segundo momento finito de $V$.
+\end{theorem}
+
+\begin{keybox}
+\textbf{Fórmula de aplicación inmediata.} Si conocemos $\EE U^2$, $\EE|V|^p$ y la independencia, calculamos $A,B$, verificamos las cuatro condiciones de \eqref{eq:regime}, y finalmente evaluamos solo $x_0,C_0,\gamma,U_{\Int},U_{\fr}$. No hay ecuaciones implícitas, integrales truncadas ni búsqueda de parámetros auxiliares.
+\end{keybox}
+
+\section{Demostración completa del teorema DAOI}
+
+\subsection{Eliminación rigurosa de la variable $y$}
+Si $A=0$, entonces $U=0$ casi seguramente y $\PP(|U+V|\geq\varepsilon)\leq B\leq\max\{U_{\Int},U_{\fr}\}$. En el resto de la demostración suponemos $0<A<1$.
+
+Escribamos la función del lema \ref{lem:exact} como
+\begin{equation}
+F(x,y):=\alpha(x,y)+\beta(x,y)-\alpha(x,y)\beta(x,y),
+\end{equation}
+con $\alpha,\beta$ dadas en \eqref{eq:alphabeta}. Para $0<y\leq B^{1/p}$, la derivada $\partial F/\partial y$ tiene el mismo signo que
+\begin{align}\label{eq:H}
+H(x,y):={}&2(1-y)(A-x^2)\bigl[(1-x)^p-y^p\bigr]\\
+&{}-py^{p-1}\bigl[(1-y)^2-A\bigr]\bigl[(1-y)^2-x^2\bigr].\notag
+\end{align}
+En efecto, al derivar, el factor que multiplica a $H$ es positivo en el rectángulo admisible. Definamos
+\begin{equation}
+R:=(1-B^{1/p})^2-A>0.
+\end{equation}
+Como $0\leq x\leq\sqrt A$, $0<y\leq B^{1/p}$ y $0<p\leq1$, se tiene
+\begin{equation}
+H(x,y)\leq 2A-py^{p-1}R^2
+\leq 2A-pB^{(p-1)/p}R^2.
+\end{equation}
+La segunda condición de \eqref{eq:regime} garantiza que el último miembro es no positivo. Por continuidad de $F$ en $y=0$,
+\begin{equation}\label{eq:y0}
+M(A,B,p)=\max_{0\leq x\leq\sqrt A}F(x,0).
+\end{equation}
+Sustituyendo $y=0$ y simplificando,
+\begin{equation}\label{eq:phi}
+F(x,0)=A+(1-A)\Phi(x),\qquad
+\Phi(x):=\frac{B(1-x)^{-p}-x^2}{1-x^2}.
+\end{equation}
+
+\subsection{Localización algebraica del máximo interior}
+Derivamos \eqref{eq:phi}:
+\begin{equation}\label{eq:dphi}
+\Phi'(x)=\frac{p+(p+2)x}{(1-x)^p(1-x^2)^2}\bigl[B-G_p(x)\bigr],
+\qquad
+G_p(x):=\frac{2x(1-x)^p}{p+(p+2)x}.
+\end{equation}
+El factor externo es positivo en $0\leq x<1$; el signo lo determina $B-G_p(x)$. Una nueva derivación da
+\begin{equation}\label{eq:Gderiv}
+G_p'(x)=\frac{2p(1-x)^{p-1}(1+x)\,[1-(p+2)x]}{[p+(p+2)x]^2}.
+\end{equation}
+Por tanto, $G_p$ crece hasta $x=1/(p+2)\in[1/3,1/2)$ y decrece después. En particular, es creciente en $[0,1/3]$.
+
+La condición $B\leq4/[9(1+p)]$ garantiza $x_0\leq1/3$; para $x\in[0,1/3]$,
+\begin{equation}\label{eq:Gbound}
+G_p(x)\geq\frac{2x(1-x)}{p+3x}\geq\frac{4x/3}{p+3x}.
+\end{equation}
+Evaluando en $x=x_0$ obtenemos $G_p(x_0)\geq B$. Así, si existe un primer cruce de $G_p(x)=B$, pertenece a $[0,x_0]$. La unimodalidad de $G_p$ prueba que $\Phi$ puede tener, a lo sumo, un máximo local interior, situado en ese primer cruce: después solo puede aparecer un mínimo local. Por eso
+\begin{equation}\label{eq:boundaryreduce}
+\max_{0\leq x\leq\sqrt A}F(x,0)\leq
+\max\left\{\max_{0\leq x\leq x_0}F(x,0),\ F(\sqrt A,0)\right\}.
+\end{equation}
+La misma conclusión cubre el caso degenerado en que $G_p$ toca el nivel $B$ en su máximo. Finalmente,
+\begin{equation}\label{eq:front}
+F(\sqrt A,0)=\frac{B}{(1-\sqrt A)^p}=U_{\fr}(A,B,p).
+\end{equation}
+
+\begin{corollary}[Extremo exacto por radicales para $p=1$]
+En el régimen \eqref{eq:regime}, para $p=1$, defina
+\[
+ x_-=\frac{2B}{2-3B+\sqrt{(2-3B)^2-8B}},
+ \qquad z=\min\{\sqrt A,x_-\}.
+\]
+Entonces el supremo exacto es $\max\{F(z,0),F(\sqrt A,0)\}$, con
+$F$ dado por \eqref{eq:phi}.
+\end{corollary}
+\begin{proof}
+El caso $A=0$ da $M=B$. Para $A>0$ se aplica \eqref{eq:y0}.
+La ecuación $G_1(x)=B$ equivale a
+$2x^2-(2-3B)x+B=0$. La cota $B\le2/9$ garantiza discriminante
+$(2-B)(2-9B)\ge0$. Racionalizando, su raíz menor es $x_-$.
+El signo de $\Phi'$ es positivo antes de ese primer cruce; entre las
+dos raíces es negativo y después vuelve a ser positivo. Para raíz doble
+el signo es no negativo a ambos lados. Al restringir a $[0,\sqrt A]$,
+los dos candidatos de la fórmula cubren también el caso en que el primer
+cruce está fuera del intervalo.
+\end{proof}
+
+\subsection{Mayorante parabólica y cálculo del vértice}
+Para todo $x\in[0,x_0]$, el teorema de Taylor con resto de Lagrange da
+\begin{equation}\label{eq:taylor}
+(1-x)^{-p}-1-px\leq
+\frac{p(p+1)}{2(1-x_0)^{p+2}}x^2=C_0x^2.
+\end{equation}
+Afirmamos que
+\begin{equation}\label{eq:parabola}
+\Phi(x)\leq B+pBx-\gamma x^2\qquad(0\leq x\leq x_0).
+\end{equation}
+Al multiplicar por $1-x^2>0$, esta afirmación equivale a
+\begin{equation}\label{eq:algebra}
+B\bigl[(1-x)^{-p}-1-px\bigr]
+\leq(1-B-\gamma)x^2-pBx^3+\gamma x^4.
+\end{equation}
+El miembro izquierdo es a lo sumo $BC_0x^2$ por \eqref{eq:taylor}. Como $0\leq x\leq x_0$ y $\gamma>0$, el derecho es al menos
+\begin{equation}
+(1-B-\gamma-pBx_0)x^2=BC_0x^2,
+\end{equation}
+donde la igualdad procede de la definición \eqref{eq:gamma}. Esto demuestra \eqref{eq:parabola}.
+
+La parábola $B+pBx-\gamma x^2$ es cóncava y tiene máximo global en $x=pB/(2\gamma)$, con valor
+\begin{equation}\label{eq:parmax}
+\max_{x\in\RR}(B+pBx-\gamma x^2)
+=B+\frac{p^2B^2}{4\gamma}.
+\end{equation}
+Insertando \eqref{eq:parmax} en \eqref{eq:phi} y \eqref{eq:boundaryreduce} obtenemos
+\begin{equation}
+M(A,B,p)\leq\max\{U_{\Int}(A,B,p),U_{\fr}(A,B,p)\},
+\end{equation}
+que junto con $M\leq1$ demuestra \cref{thm:daoi}. \hfill$\qed$
+
+\section{Precisión asintótica: una mejora hasta orden cuarto}
+La construcción original anticipaba un error $O(B^3)$. El desarrollo correcto muestra que también \emph{se cancela el término cúbico}.
+
+\begin{theorem}[Brecha de cuarto orden]\label{thm:fourth}
+Sea $A\in(0,1)$ fijo. La conclusión siguiente es válida en cualquiera de estos casos:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $0<p<1$ fijo y $B\to0^+$;
+\item $p=1$, $B\to0^+$ y $0<A<2-\sqrt3$.
+\end{enumerate}
+Para $B$ suficientemente pequeño se cumplen las condiciones DAOI, la rama interior domina a la de frontera y
+\begin{equation}\label{eq:fourth}
+\boxed{\displaystyle
+U_{\Int}(A,B,p)-M(A,B,p)
+=(1-A)\frac{p^4(7p^2+21p+26)}{96}\,B^4+O(B^5).}
+\end{equation}
+En particular, la brecha es $O(B^4)$ y, con mayor razón, $O(B^3)$.
+\end{theorem}
+\begin{proof}
+Para $0<p<1$, el miembro izquierdo de la segunda condición de \eqref{eq:regime} tiende a cero, mientras el derecho converge a $p(1-A)^2>0$. Para $p=1$, la condición converge a $2A\leq(1-A)^2$; la desigualdad estricta se asegura cuando $A<2-\sqrt3$. Las restantes condiciones se cumplen para $B$ pequeño, ya que $x_0\to0$ y $\gamma\to1$.
+
+El máximo local interior está determinado por $G_p(x_\ast)=B$. El teorema de la función implícita da una raíz analítica cerca de cero con desarrollo
+\begin{equation}\label{eq:xstar-series}
+x_\ast=\frac p2B+\frac{p(p^2+p+2)}4B^2
++\frac{p(3p^4+7p^3+14p^2+8p+8)}{16}B^3+O(B^4).
+\end{equation}
+Sustituyendo en $F(x_\ast,0)$ se obtiene, con $K:=1-A$,
+\begin{align}\label{eq:Mseries}
+M(A,B,p)=A+K\biggl[&B+\frac{p^2}{4}B^2
++\frac{p^2(p^2+p+2)}8B^3\\
+&+\frac{p^2(4p^4+9p^3+20p^2+12p+12)}{48}B^4\biggr]
++O(B^5).\notag
+\end{align}
+La definición explícita de $\gamma$ proporciona, por su parte,
+\begin{align}\label{eq:Useries}
+U_{\Int}(A,B,p)=A+K\biggl[&B+\frac{p^2}{4}B^2
++\frac{p^2(p^2+p+2)}8B^3\\
+&+\frac{p^2(5p^4+13p^3+22p^2+8p+8)}{32}B^4\biggr]
++O(B^5).\notag
+\end{align}
+La resta de \eqref{eq:Mseries} y \eqref{eq:Useries} cancela todos los términos hasta grado tres, y su coeficiente de grado cuatro se simplifica a
+\begin{equation}
+\frac{p^2(5p^4+13p^3+22p^2+8p+8)}{32}
+-\frac{p^2(4p^4+9p^3+20p^2+12p+12)}{48}
+=\frac{p^4(7p^2+21p+26)}{96}.
+\end{equation}
+Como $U_{\fr}=O(B)$ y $M\to A>0$, la rama interior es la relevante para $B$ pequeño. Se obtiene \eqref{eq:fourth}.\end{proof}
+
+\begin{notebox}
+\textbf{Alcance exacto del teorema.} No es correcto asegurar que \eqref{eq:regime} se cumple automáticamente para todo $A\in(0,1)$ fijo cuando $p=1$. La condición límite $2A\leq(1-A)^2$ puede fallar si $A$ es grande. En cambio, para sucesiones $A_n\to0$, $B_n\to0$, sí se cumple eventualmente para cualquier $p\in(0,1]$ fijo.
+\end{notebox}
+
+\section{Versión racional y extensión global sin ambigüedades}
+
+\subsection{DAOI racional: operaciones y raíces cuadradas}
+Definamos
+\begin{equation}\label{eq:rational}
+C_0^{\rat}:=\frac{p(p+1)}{2(1-x_0)^3},\qquad
+\gamma_{\rat}:=1-B\bigl(1+C_0^{\rat}+px_0\bigr).
+\end{equation}
+Como $p+2\leq3$ y $0<1-x_0\leq1$, se verifica $C_0^{\rat}\geq C_0$, de donde $0<\gamma_{\rat}\leq\gamma$ siempre que $\gamma_{\rat}>0$.
+
+\begin{corollary}[DAOI racional]\label{cor:rational}
+Si $U\perp\!\!\!\perp V$, $0<p\leq1$ y
+\begin{equation}\label{eq:ratregime}
+\boxed{\begin{gathered}
+\sqrt A+B<1,\quad 0<B\leq \frac{4}{9(1+p)},\\
+2A\leq p\bigl[(1-B)^2-A\bigr]^2,\qquad \gamma_{\rat}>0,
+\end{gathered}}
+\end{equation}
+entonces
+\begin{equation}\label{eq:ratbound}
+\boxed{\displaystyle
+\PP(|U+V|\geq\varepsilon)\leq
+\min\!\left\{1,\,\max\!\left\{
+A+(1-A)\left(B+\frac{p^2B^2}{4\gamma_{\rat}}\right),\,
+\frac{B}{1-\sqrt A}\right\}\right\}.}
+\end{equation}
+La fórmula y las condiciones emplean únicamente operaciones aritméticas y la raíz cuadrada $\sqrt A$; no aparecen potencias fraccionarias dependientes de $p$ ni búsquedas numéricas.
+\end{corollary}
+\begin{proof}
+Como $0<B<1$ y $0<p\leq1$, se cumple $B^{1/p}\leq B$ y $B^{(1-p)/p}\leq1$. Las condiciones \eqref{eq:ratregime} implican las de \eqref{eq:regime}. Además, $U_{\Int}\leq U_{\Int}^{\rat}$ porque $\gamma\geq\gamma_{\rat}$, mientras $U_{\fr}\leq B/(1-\sqrt A)$ porque $0<1-\sqrt A<1$. Aplicamos \cref{thm:daoi}.\end{proof}
+
+Para $A\in(0,1)$ fijo y $0<p<1$ (o $p=1$ con $A<2-\sqrt3$), la rama racional interior también tiene brecha de orden $O(B^4)$. Es ligeramente menos ajustada que \eqref{eq:uint}, pero evita cualquier potencia con exponente variable.
+
+\subsection{Uso incondicional: tratar correctamente los dominios}
+Fuera del régimen DAOI no se debe evaluar la rama $U_{\Int}$ como si fuera una desigualdad demostrada. Establecemos la siguiente definición universal:
+\begin{equation}\label{eq:piecewise}
+\mathcal U_{\DAOI}:=
+\begin{cases}
+\min\{1,\max\{U_{\Int},U_{\fr}\}\},&\text{si se cumple \eqref{eq:regime}},\\
+1,&\text{en caso contrario}.
+\end{cases}
+\end{equation}
+Una cota elemental válida para cualquier $A,B\geq0$, $0<p\leq1$, es
+\begin{equation}\label{eq:A2B}
+\PP(|U+V|\geq\varepsilon)\leq\min\{1,A+2B\},
+\end{equation}
+incluso sin independencia: basta la dominación puntual $\ind_{\{d+w\geq1\}}\leq d^2+2w^p$ para $d,w\geq0$.
+
+También existe, bajo independencia y para $0\leq B<1$, la cota parabólica
+\begin{equation}\label{eq:cpi}
+\mathcal U_{\CPI}(A,B):=
+\frac{A+B-\tfrac34B^2}{(1-B/2)^2}.
+\end{equation}
+Su demostración breve se incluye en el \cref{sec:appendix-cpi}. \textbf{No} se debe emplear \eqref{eq:cpi} para $B\geq1$, cuando puede dejar de ser una cota válida o incluso quedar indefinida.
+
+Así, una extensión global bien definida es
+\begin{equation}\label{eq:global}
+\boxed{\displaystyle
+\PP(|U+V|\geq\varepsilon)\leq
+\min\bigl\{1,\ A+2B,\ \mathcal U_{\DAOI},\ \mathcal U_{\CPI}^{\mathrm{adm}}\bigr\},}
+\end{equation}
+con $\mathcal U_{\CPI}^{\mathrm{adm}}=\mathcal U_{\CPI}$ si $0\leq B<1$ y $+\infty$ en caso contrario. Los casos $A=0$ y $B=0$ admiten, respectivamente, las cotas exactas minimax $\min(1,B)$ y $\min(1,A)$.
+
+\section{Ejemplo numérico reproducible}
+Tomemos $A=B=0.01$ y dos órdenes de momento. En ambos casos se satisfacen las hipótesis del teorema DAOI. El máximo verdadero del problema minimax se obtiene al resolver, \emph{solo como referencia de verificación},
+\begin{equation}\label{eq:extremal-root}
+2x_\ast(1-x_\ast)^p=B\bigl[p+(2+p)x_\ast\bigr]
+\end{equation}
+y evaluar
+\begin{equation}\label{eq:eval-m}
+M=A+(1-A)\frac{B(1-x_\ast)^{-p}-x_\ast^2}{1-x_\ast^2}.
+\end{equation}
+La DAOI no necesita resolver \eqref{eq:extremal-root}; se incluye para verificar el error residual.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Magnitud} & \textbf{$p=\tfrac12$} & \textbf{$p=1$}\\
+\midrule
+$x_0$ & 0.00383631713555 & 0.00767263427110\\
+$C_0$ & 0.378620832615 & 1.023375688089\\
+$\gamma$ & 0.986194610088 & 0.979689516776\\
+$x_\ast$ (verificación) & 0.00253490116518 & 0.00510257489396\\
+\addlinespace[3pt]
+$100\,U_{\Int}$ (porcentaje) & \textbf{1.990627411663} & \textbf{1.992526310589}\\
+$100\,M$ (porcentaje) & 1.990627385508 & 1.992525708134\\
+$U_{\Int}-M$ (probabilidad) & $2.61551105\cdot10^{-10}$ & $6.02454353\cdot10^{-9}$\\
+$100\,U_{\Int}^{\rat}$ (porcentaje) & 1.990627416296 & 1.992526310589\\
+\bottomrule
+\end{tabular}
+\caption{Comparación de DAOI, variante racional y supremo minimax. Las cifras numéricas se verificaron mediante aritmética multiprecisión.}
+\label{tab:values}
+\end{table}
+
+Para $p=1/2$, la probabilidad extrema es $0.019906273855075274\ldots$, mientras que la desigualdad cerrada da $0.019906274116626379\ldots$. La diferencia $2.6155\cdot10^{-10}$ está expresada \emph{en unidades de probabilidad}; en puntos porcentuales es $2.6155\cdot10^{-8}$.
+
+La construcción extremal que alcanza $M$ tiene dos niveles por marginal, independientes:
+\begin{equation}\label{eq:atoms}
+D\sim(1-\alpha_\ast)\delta_{x_\ast}+\alpha_\ast\delta_1,
+\qquad
+W\sim(1-\beta_\ast)\delta_{0}+\beta_\ast\delta_{1-x_\ast},
+\end{equation}
+con
+\begin{equation}
+\alpha_\ast=\frac{A-x_\ast^2}{1-x_\ast^2},\qquad
+\beta_\ast=\frac{B}{(1-x_\ast)^p}.
+\end{equation}
+En este ejemplo, el evento $D+W\geq1$ ocurre exactamente cuando al menos una de las variables toma su nivel superior.
+
+\section{Aplicación a convergencia en probabilidad}
+
+\begin{corollary}[Criterio DAOI para sucesiones]\label{cor:convergence}
+Sean $U_n,V_n$ independientes \emph{para cada $n$}, $X_n=U_n+V_n$, y fijemos $0<p\leq1$. Si
+\begin{equation}\label{eq:conv-mom}
+\EE[U_n^2]\longrightarrow0,\qquad
+\EE|V_n|^p\longrightarrow0,
+\end{equation}
+entonces $X_n\xrightarrow{\PP}0$. Además, para cada $\varepsilon>0$, definiendo $A_n=\EE[U_n^2]/\varepsilon^2$ y $B_n=\EE|V_n|^p/\varepsilon^p$, se tiene, para $n$ suficientemente grande,
+\begin{equation}\label{eq:conv-rate}
+\PP(|X_n|\geq\varepsilon)
+\leq A_n+B_n+o(A_n+B_n),
+\end{equation}
+donde el término $o(\cdot)$ se refiere a la cota algebraica evaluada en la sucesión de momentos.
+\end{corollary}
+\begin{proof}
+En los índices con $A_n B_n=0$ basta la cota exacta univariante. En los demás, para $A_n,B_n\to0$ se cumplen eventualmente todas las condiciones DAOI, incluso si $p=1$: en particular, $2A_nB_n^{(1-p)/p}\to0$, mientras el miembro derecho de la condición segunda tiende a $p>0$. Además $\gamma_n\to1$. Por \eqref{eq:uint},
+\begin{equation}
+U_{\Int}(A_n,B_n,p)
+=A_n+B_n-A_nB_n+O(B_n^2),
+\end{equation}
+y, por \eqref{eq:ufr}, $U_{\fr}(A_n,B_n,p)=B_n\bigl(1+O(\sqrt{A_n})\bigr)$. Ambas ramas son como máximo $A_n+B_n+o(A_n+B_n)$. Como sus valores tienden a cero, la cota DAOI implica \eqref{eq:conv-rate}, y la convergencia en probabilidad sigue de la definición.\end{proof}
+
+\begin{notebox}
+\textbf{Precisión conceptual.} Este corolario ofrece una \emph{condición suficiente}, no necesaria. Una sucesión puede converger en probabilidad aunque sus momentos positivos de cualquier orden fijo diverjan por culpa de eventos extremadamente raros. Además, si $U_n$ y $V_n$ son las dos partes de un \emph{mismo} truncamiento de $X_n$, generalmente no son independientes y no debe aplicarse el teorema sin una justificación adicional.
+\end{notebox}
+
+\section{Alcance, límites y conclusión}
+La DAOI constituye una \emph{cota cerrada demostrada bajo hipótesis explícitas}. Su interés es reemplazar la caracterización minimax bidimensional por expresiones elementales manteniendo un error asintótico de cuarto orden para el régimen interior. La variante racional elimina las potencias variables en la formulación, con una pérdida numérica pequeña cuando $B$ es reducido.
+
+Las restricciones deben conservarse: no es legítimo aplicar la fórmula interior a parámetros arbitrarios sin verificar \eqref{eq:regime}; tampoco se debe confundir el carácter óptimo de $M$ con el de $U_{\Int}$. El nombre \emph{DAOI} se usa aquí como denominación de trabajo, sin implicar que se haya acreditado prioridad histórica o novedad editorial.
+
+La teoría general de cotas óptimas dadas restricciones de momentos cuenta con antecedentes importantes, en particular los de Bertsimas--Popescu sobre optimización de desigualdades probabilísticas y los de Hoeffding--Shrikhande sobre sumas independientes, estudiados posteriormente por otros autores. Las referencias seleccionadas contextualizan el método, pero no sustituyen una revisión bibliográfica especializada de esta fórmula concreta \cite{bertsimas2005,luczak2017,popescu2005}.
+
+\begin{keybox}
+\textbf{Resultado final.} Bajo independencia y las hipótesis \eqref{eq:regime}, la probabilidad $\PP(|U+V|\geq\varepsilon)$ está acotada por la DAOI de \eqref{eq:daoi}. Para momentos pequeños, la fórmula elimina la optimización y aproxima el supremo exacto con error $O(B^4)$ en el régimen establecido por \cref{thm:fourth}. La expresión racional \eqref{eq:ratbound} permite su uso sin potencias fraccionarias dependientes de $p$.
+\end{keybox}
+
+\appendix
+\section{Demostración de la cota parabólica de respaldo}\label{sec:appendix-cpi}
+Para $B<1$ y $0<p\leq1$, condicionando en $D$ y aplicando la desigualdad de Markov a $W^p$,
+\begin{equation}
+\PP(D+W\geq1)\leq\EE\left[\min\left\{1,\frac{B}{(1-D)_+^p}\right\}\right],
+\end{equation}
+con la convención de que la función vale $1$ si $D\geq1$. Como $(1-d)^p\geq1-d$ para $0\leq d<1$, es suficiente acotar el núcleo $\min\{1,B/(1-d)\}$.
+
+Definamos
+\begin{equation}
+c_B:=\frac{B-\frac34B^2}{(1-B/2)^2},\qquad
+d_B:=\frac1{(1-B/2)^2}.
+\end{equation}
+Para $0\leq d\leq1-B$ se verifica la identidad exacta
+\begin{equation}
+c_B+d_Bd^2-\frac{B}{1-d}
+=\frac{(d-B/2)^2(1-B-d)}{(1-B/2)^2(1-d)}\geq0.
+\end{equation}
+Para $d\geq1-B$, el polinomio $c_B+d_Bd^2$ es al menos $c_B+d_B(1-B)^2=1$. Por tanto, la función núcleo está dominada por $c_B+d_Bd^2$ para todo $d\geq0$. Tomando esperanza y usando $\EE D^2=A$, resulta
+\begin{equation}
+\PP(D+W\geq1)\leq c_B+d_BA
+=\frac{A+B-\frac34B^2}{(1-B/2)^2}.
+\end{equation}
+La demostración también aclara por qué se exige $0\leq B<1$.
+
+\section{Control de los órdenes asintóticos y criterios de comprobación}
+Los desarrollos de \cref{thm:fourth} pueden verificarse sin usar distribuciones concretas. Primero se sustituye
+\begin{equation}
+x_\ast=a_1B+a_2B^2+a_3B^3+O(B^4)
+\end{equation}
+en la ecuación $2x(1-x)^p=B[p+(2+p)x]$, y se igualan los coeficientes de las potencias de $B$. Se recupera
+\begin{equation}
+(a_1,a_2,a_3)=\left(
+\frac p2,\quad\frac{p(p^2+p+2)}4,\quad
+\frac{p(3p^4+7p^3+14p^2+8p+8)}{16}\right).
+\end{equation}
+Después se expanden $\Phi(x_\ast)$ y la expresión $B+p^2B^2/(4\gamma)$. La coincidencia de los coeficientes de grados uno, dos y tres es una identidad algebraica; no se deduce simplemente de la estimación numérica.
+
+Para la validación computacional se recomienda: (i) verificar las condiciones \eqref{eq:regime}; (ii) resolver la raíz $x_\ast$ solo a efectos de contraste; (iii) comprobar $0\leq M\leq U_{\Int}$ cuando domina la rama interior; y (iv) inspeccionar $\left(U_{\Int}-M\right)/B^4$ para varias magnitudes de $B$. Para $p=1/2$ o $p=1$, dicho cociente debe tender a
+\begin{equation}
+(1-A)\frac{p^4(7p^2+21p+26)}{96}.
+\end{equation}
+Esta prueba numérica es complementaria a la demostración analítica, no su sustituto.
+
+\begin{thebibliography}{9}
+\bibitem{bertsimas2005}
+D. Bertsimas e I. Popescu.
+\newblock Optimal inequalities in probability theory: A convex optimization approach.
+\newblock \emph{SIAM Journal on Optimization}, 15(3), 780--804 (2005).
+\newblock DOI: \href{https://doi.org/10.1137/S1052623401399903}{10.1137/S1052623401399903}.
+
+\bibitem{popescu2005}
+I. Popescu.
+\newblock A semidefinite programming approach to optimal-moment bounds for convex classes of distributions.
+\newblock \emph{Mathematics of Operations Research}, 30(3), 632--657 (2005).
+\newblock DOI: \href{https://doi.org/10.1287/moor.1040.0137}{10.1287/moor.1040.0137}.
+
+\bibitem{luczak2017}
+T. \L{}uczak, K. Mieczkowska y M. \v{S}ileikis.
+\newblock On maximal tail probability of sums of nonnegative, independent and identically distributed random variables.
+\newblock \emph{Statistics \& Probability Letters}, 129, 12--16 (2017).
+\newblock DOI: \href{https://doi.org/10.1016/j.spl.2017.04.024}{10.1016/j.spl.2017.04.024}.
+\end{thebibliography}
+\vfill
+{\color{rulegray}\rule{\linewidth}{0.4pt}}\par
+{\sffamily\scriptsize\color{teal}DAOI · Manuscrito matemático verificable · Versión 1.0 · 13-XI-2026}
+\end{document}

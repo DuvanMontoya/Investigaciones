@@ -1,6 +1,6 @@
-# Reproducir resultados de cinco proyectos
+# Reproducir resultados de seis proyectos
 
-El programa reúne siete verificadores originales y cuatro controles de la revisión matemática en cinco proyectos. Coteja cinco archivos JSON por su contenido, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne siete verificadores originales y cinco controles de la revisión matemática en seis proyectos. Coteja cinco archivos JSON por su contenido, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -9,6 +9,7 @@ El programa reúne siete verificadores originales y cuatro controles de la revis
 | Perfiles de distancia | Cobertura de las 2 556 hojas del certificado racional de contracción en el régimen local de cuatro puntos. | [Verificador exacto](../proyectos/distance-profile-dynamics/principal/experiments/verificar_certificado_exacto.py) |
 | Órbitas de polígonos | Conservación numérica del baricentro en 24 polígonos y razón de áreas de 1/4 en el triángulo de prueba. | [Programa y semilla](../proyectos/nested-polygon-orbits/principal/src/content/articles/geometria-dinamica/code/verification.py) |
 | Twists cuadráticos | Signos locales y criterio global en todos los enteros libres de cuadrados hasta 5000. | [Enumeración exacta](../proyectos/parity-resonance/revision/verificar_signos.py) |
+| Desigualdad de independencia | Cifras del ejemplo, raíz por radicales para p = 1 y coeficiente simbólico de la brecha. | [Verificador DAOI](../proyectos/daoi-independence/revision/verificar_daoi.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 

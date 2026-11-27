@@ -63,6 +63,7 @@ def main():
         run(PROJECTS / "negative-binomial-mle/revision", "verificar_continuacion.py")
         run(PROJECTS / "distance-profile-dynamics/revision", "verificar_tabla.py")
         run(PROJECTS / "parity-resonance/revision", "verificar_signos.py")
+        run(PROJECTS / "daoi-independence/revision", "verificar_daoi.py")
 
 
 if __name__ == "__main__":
