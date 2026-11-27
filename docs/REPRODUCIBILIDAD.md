@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y veintinueve controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y treinta controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|

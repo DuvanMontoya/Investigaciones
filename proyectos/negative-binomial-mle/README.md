@@ -10,7 +10,9 @@ La continuación revisada prueba la simplicidad de la raíz física para cada co
 
 ## Cuestiones abiertas
 
-Queda abierta la representación por otras funciones especiales, incluida una reducción a Lambert W. El argumento de continuidad requiere una fórmula regular sobre las frecuencias normalizadas. La revisión presente cubre la continuación del 28 de octubre.
+Queda abierta la representación por otras funciones especiales, incluida una reducción a Lambert W. El argumento de continuidad requiere una fórmula regular sobre las frecuencias normalizadas. La revisión cubre la continuación del 28 de octubre y la nota de cuadratura del 20. En esta última, una sucesión racional reduce el extremo superior sin perder el estimador. Para (0, 0, 2) pasa de 6 a 2 y después a 5/4. Setenta refinamientos se contrastaron con siete intervalos certificados. La revisión integral del tratado de fundamentos y sus figuras sigue abierta.
+
+[Cuadratura revisada, PDF](revision/cuadratura_global.pdf) · [LaTeX](revision/cuadratura_global.tex) · [Verificador racional](revision/verificar_extremos.py)
 
 [Leer la edición revisada](revision/continuacion_emv_binomial_negativa.pdf) · [Fuente LaTeX](revision/continuacion_emv_binomial_negativa.tex) · [Verificación de la revisión](revision/verificar_continuacion.py)
 
