@@ -7,3 +7,7 @@ Fecha del chat: 2025-12-10. El bloque se conservó como texto UTF-8 con saltos d
 [Fuente LaTeX](principal/main.tex)
 
 El PDF de consulta fue compilado para esta edición y añade una página de corrección. [Leer edición anotada](principal/resonancia_paridad.pdf)
+
+## Revisión matemática
+
+[Manuscrito corregido](revision/signos_cuadraticos.pdf) · [Fuente](revision/signos_cuadraticos.tex). Sustituye el enunciado y la tabla de signos de la primera edición de lectura.

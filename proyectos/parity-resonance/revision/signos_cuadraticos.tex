@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=28mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{teo}{Proposición}
+\title{Signos locales y globales en los twists cuadráticos de \(y^2=x^3-x\)}
+\author{Robert Duan Montoya Cardona}
+\date{Revisión matemática del manuscrito de diciembre de 2025}
+\begin{document}\maketitle
+\begin{abstract}
+La paridad de la valuación determina el signo local en cada primo impar.
+Para un primo inerte en \(\mathbb Q(i)\), las valuaciones pares dan siempre
+signo positivo. El producto de los factores impares omite el lugar 2 y el
+infinito. Se precisa la diferencia mediante los twists por 3 y por 7 y se
+cuantifica en todas las clases cuadráticas positivas de representante libre
+de cuadrados hasta 5000. Las fórmulas de signos utilizadas son clásicas.
+\end{abstract}
+
+\section{Reducción a una clase cuadrática}
+Para \(D\in\mathbb Q^\times\) escribimos \(E_D: Dy^2=x^3-x\).
+Multiplicar \(D\) por un cuadrado racional conserva la clase de isomorfismo.
+En las coordenadas \(X=Dx,\ Y=D^2y\) obtenemos
+\(Y^2=X^3-D^2X\), con \(c_4=48D^2\) y discriminante \(64D^6\).
+Para el conteo global tomamos \(n\ge1\) entero y libre de cuadrados.
+Cada clase positiva tiene exactamente un representante así.
+
+\begin{teo}
+Sea \(p\) un primo impar. Para todo \(D\in\mathbb Q^\times\),
+\[
+ w_p(E_D)=
+ \begin{cases}
+  +1, &v_p(D)\ \text{par},\\
+  \left(\frac{-1}{p}\right), &v_p(D)\ \text{impar}.
+ \end{cases}
+\]
+\end{teo}
+\begin{proof}
+En \(\mathbb Q_p^\times/\mathbb Q_p^{\times2}\) se puede tomar \(D=u\)
+o \(D=pu\), con \(u\) unidad. En el primer caso el discriminante es una
+unidad y la buena reducción da signo \(+1\). En el segundo, la curva
+es el twist por un carácter cuadrático ramificado \(\chi\) de una curva
+con buena reducción. Recordamos el cálculo clásico del factor local
+\cite{rohrlich}: tras la normalización unitaria los dos caracteres no
+ramificados de Frobenius tienen producto trivial. Al torcerlos por \(\chi\),
+sus contribuciones no ramificadas se cancelan en el producto de los
+dos factores épsilon. Queda \(w(\chi)^2=\chi(-1)\), por la identidad de
+dualidad para el factor épsilon de un carácter cuadrático. En característica
+residual impar la restricción de \(\chi\) a las unidades induce el carácter
+cuadrático no trivial de \(\mathbb F_p^\times\). Esto da el signo indicado,
+también para \(p=3\).
+\end{proof}
+
+El modelo \(Y^2=X^3-p^2u^2X\) tiene discriminante de valuación 6 y es
+minimal. En el paso de tipo \(I_0^*\) del algoritmo de Tate, el polinomio
+auxiliar es \(T^3-\bar u^2T=T(T-\bar u)(T+\bar u)\).
+Sus tres raíces son distintas para todo \(p\) impar: el tipo es escindido.
+La irreducibilidad atribuida a este polinomio en el manuscrito anterior
+era incorrecta. Para \(p=3,7\), la fracción teórica de signos positivos
+es exactamente 1 si \(v_p(D)=0\), y 0 si \(v_p(D)=1\).
+
+\section{La contribución que falta en el signo global}
+Sea \(H(n)=(-1)^{\#\{p\mid n:\ p\equiv3\bmod4\}}\).
+La proposición identifica \(H(n)\) con el producto de los factores en
+todos los primos impares. Como \(w_\infty=-1\),
+\(W(E_n)=-w_2(E_n)H(n)\). Para esta curva particular, el cálculo clásico
+del signo global \cite{tian} da
+\[
+ W(E_n)=
+ \begin{cases}
+ +1,&n\equiv1,2,3\pmod 8,\\
+ -1,&n\equiv5,6,7\pmod 8.
+ \end{cases}
+\]
+Así, \(H(3)=H(7)=-1\), mientras que \(W(E_3)=+1\) y \(W(E_7)=-1\).
+La ecuación funcional determina la paridad del orden de anulación
+analítico en el centro. La identificación con el rango algebraico es
+otra afirmación y no se usa aquí.
+
+\section{Enumeración reproducible}
+Se recorrieron los enteros \(1\le n\le5000\), descartando los divisibles
+por un cuadrado primo. En cada fila se contó cuántas veces \(H(n)=W(E_n)\);
+en la segunda se exigió además \(n>1\) y que todos sus primos fueran
+\(3\bmod4\).
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Dominio & Coincidencias & Total & Proporción\\\midrule
+Todos los representantes &2028&3042&\(2/3\)\\
+Solo primos inertes &357&724&\(49{,}31\,\%\)\\\bottomrule
+\end{tabular}
+\end{center}
+El programa \texttt{verificar\_signos.py} usa división entera y la fórmula
+clásica módulo 8. Esta comprobación es exhaustiva en el intervalo indicado.
+El programa Sage y las muestras que sustentaban la cifra histórica superior
+al 99\,\% no están disponibles. Ninguna de las dos poblaciones aquí definidas
+sustenta esa cifra. Una ley de densidad para una población infinita requeriría
+especificar la población y demostrar una estimación asintótica.
+
+\begin{thebibliography}{9}
+\bibitem{rohrlich} D. E. Rohrlich, \emph{Elliptic curves and the Weil--Deligne
+group}, CRM Proceedings and Lecture Notes 4 (1994), 125--157.
+\bibitem{tian} Y. Tian, \emph{Congruent numbers and Heegner points},
+Cambridge Journal of Mathematics 2 (2014), 117--161, introducción.
+\href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/232/8762-35_Ye_Tian_Congruent_Numbers_and_Heegner_Points.pdf}{Texto del autor}.
+\end{thebibliography}
+\end{document}

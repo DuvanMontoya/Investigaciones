@@ -13,7 +13,7 @@
 
 - **Valuaciones.** Se presenta la v5 como artículo principal. La v4 queda en el historial y la auditoría de agosto se refiere a otro manuscrito. [Comparar las versiones](../proyectos/valuation-anchoring/README.md)
 - **Galileo.** Las fases I a III conservan informes y datos en sus propias carpetas. La fase IV es el acceso principal a la predicción sin ajuste. [Leer la secuencia](../proyectos/galileo-dynamics/README.md)
-- **Resonancia de paridad.** La edición de lectura incorpora una corrección a la tabla del manuscrito original. La ficha enlaza tanto esa edición como el original LaTeX. [Consultar la corrección](../proyectos/parity-resonance/README.md)
+- **Resonancia de paridad.** La edición matemática corrige el teorema de signos, compara los twists por 3 y 7 y vuelve a enumerar las clases hasta 5000. La ficha conserva también la versión histórica. [Consultar la corrección](../proyectos/parity-resonance/README.md)
 - **Cribas espectrales.** Se conserva un borrador con bibliografía incompleta y una diferencia entre el número de casos anunciado y el enumerado por el programa. [Estado del borrador](../proyectos/spectral-sieve-constants/README.md)
 
 ## Procedencia y reutilización

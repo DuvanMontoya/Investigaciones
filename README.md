@@ -20,6 +20,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Demostración de simplicidad de la raíz física y EDO racional para toda la familia de composiciones fijas sobre 0, 1 y 2. |
 | [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Constante de Lipschitz óptima y vecindad suficiente de estabilidad ampliada para cuatro puntos. |
 | [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Cota inferior del segundo momento mejorada a 4AΔ²/3 y once tablas de auditoría regeneradas. |
+| [Signos locales y globales de twists cuadráticos](proyectos/parity-resonance/README.md) | Corrección del signo en primos impares y enumeración de los 3042 parámetros libres de cuadrados hasta 5000. |
 
 ## Un resultado que se puede repetir
 

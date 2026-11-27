@@ -4,11 +4,19 @@ Teoría de números · Manuscrito con corrección editorial
 
 Estudia cómo la paridad de la valuación de un parámetro de torsión afecta al signo local de una curva elíptica con multiplicación compleja.
 
-## Lectura científica
+## Signos locales y globales
 
-La tabla local contiene una incompatibilidad matemática. Para un primo impar que no divide D, el modelo y² = x³ − D²x tiene discriminante 64D⁶, buena reducción y signo local +1. En las filas de valuación cero para 3 y 7, la proporción correcta es 1. La primera página del PDF explica la corrección. La correlación global anunciada sigue pendiente de reproducción.
+La edición revisada del manuscrito histórico corrige el teorema local, el tipo de reducción y la interpretación de la tabla global.
 
-## Material de trabajo
+[Artículo corregido](revision/signos_cuadraticos.pdf) · [Fuente LaTeX](revision/signos_cuadraticos.tex) · [Repetir la enumeración](revision/verificar_signos.py)
+
+**Demostrado.** Para cualquier primo impar, una valuación par da signo local +1. Con valuación impar, el signo es el símbolo de Legendre de −1. En este último caso el polinomio auxiliar de Tate tiene tres raíces distintas y el tipo I₀* es escindido. El producto de los signos impares por sí solo no determina el signo global. Los twists por 3 y 7 dan un contraejemplo explícito.
+
+**Comprobado en el intervalo.** Entre los 724 enteros libres de cuadrados entre 2 y 5000 compuestos exclusivamente de primos inertes, el predictor coincide en 357 casos (49,31 %). El conteo utiliza la fórmula clásica del signo global; no estima el rango algebraico.
+
+**Abierto.** Se desconoce la muestra exacta de la cifra histórica superior al 99 %. Una densidad asintótica para una familia infinita y una afirmación sobre rangos algebraicos necesitarían argumentos adicionales.
+
+## Material histórico
 
 - [Fuente LaTeX](principal/main.tex)
 
