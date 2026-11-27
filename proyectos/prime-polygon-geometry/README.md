@@ -1,12 +1,16 @@
 # Áreas máximas de polígonos primos y jerarquía espectral
 
-Geometría y análisis · Notas matemáticas
+Geometría convexa · Revisión del 27 de noviembre de 2026
 
-Investiga las áreas máximas de polígonos inscritos y su relación con números primos, productos infinitos y modos de Fourier.
+[Leer el PDF](revision/areas_primas.pdf) · [Fuente LaTeX](revision/areas_primas.tex) · [Verificador](revision/verificar_areas.py)
 
-## Lectura científica
+## Qué está demostrado
 
-Las dos notas enlazan las áreas de polígonos regulares con productos infinitos y modos de Fourier. La nota de noviembre organiza los resultados demostrados. Conviene contrastar allí las identidades con las propuestas de la primera nota.
+Un armónico puro de frecuencia 4, 8, 16 y, en general, cualquier potencia de dos mayor que dos, es invisible a primer orden para todos los polígonos de tamaño primo impar. La revisión demuestra que el triángulo máximo sí lo detecta a segundo orden. En la familia de funciones de soporte estudiada los primeros coeficientes de la variación relativa son 6, 18 y 90. El texto deriva el desplazamiento de los vértices que maximiza el área y comprueba su optimalidad.
+
+## Qué sigue abierto
+
+Detectar un solo armónico no determina su signo, la frecuencia y la amplitud de una perturbación desconocida, ni una combinación de varios modos. Queda abierta la reconstrucción estable a partir de áreas ruidosas. La nota histórica mantiene los resultados sobre productos sobre primos y coeficientes afines, fuera del alcance de esta extensión.
 
 ## Material de trabajo
 
