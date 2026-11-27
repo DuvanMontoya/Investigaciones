@@ -1,6 +1,6 @@
 # Reproducir cuatro resultados
 
-El programa reúne siete verificadores originales de cuatro proyectos. Coteja cinco archivos JSON por su contenido, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne siete verificadores originales y tres controles de la revisión matemática en cuatro proyectos. Coteja cinco archivos JSON por su contenido, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|

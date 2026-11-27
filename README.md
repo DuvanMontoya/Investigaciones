@@ -12,6 +12,14 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 - **Teoría de números.** El estudio de R² − c² conecta valuaciones p-ádicas, normas cuadráticas y conteo de representaciones. El artículo global v5 y la auditoría de otro manuscrito se conservan como trabajos diferenciados. [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md)
 - **Geometría métrica y computación.** La dinámica de perfiles de distancia enlaza un operador matemático con experimentos sobre redes ecológicas y datos astronómicos. [Operador y estudios relacionados](proyectos/distance-profile-dynamics/README.md)
 
+## Revisiones matemáticas
+
+| Manuscrito | Cambio comprobado |
+|---|---|
+| [Beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Certificado de grupo S₅ para una muestra con dos frecuencias nulas, con recuperación exacta de ambos estimadores. |
+| [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Demostración de simplicidad de la raíz física y EDO racional para toda la familia de composiciones fijas sobre 0, 1 y 2. |
+| [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Constante de Lipschitz óptima y vecindad suficiente de estabilidad ampliada para cuatro puntos. |
+
 ## Un resultado que se puede repetir
 
 En la familia binomial negativa con soporte empírico en 0, 1 y 2, el verificador calcula el parámetro de dispersión por bisección y por integración. Con media 1/2 y peso 1/5 en el valor 2, ambos procedimientos dan **r ≈ 0,81255418**. La reproducción local coincidió con los cinco casos archivados. [Resultados, código y condiciones de ejecución](proyectos/negative-binomial-mle/reproduccion_local/README.md)

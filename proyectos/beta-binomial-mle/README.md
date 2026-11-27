@@ -4,11 +4,21 @@ Inferencia estadística · Manuscrito
 
 Con tres ensayos por observación, el informe reduce el problema de máxima verosimilitud a un polinomio de grado nueve. Examina la existencia de soluciones y las obstrucciones de Galois a una fórmula por radicales.
 
+## Resultados demostrados y comprobados
+
+Para tres ensayos, la clasificación interior requiere h > 0 y Δ > 0. La prueba cubre también las fronteras. Para los conteos (3, 1, 2, 5), la concentración y ambos parámetros generan un cuerpo de grado nueve con clausura normal de grupo S₉. Para (3, 0, 2, 0), la revisión prueba grado cinco y grupo S₅ para los tres estimadores. El grado cae aunque persiste la obstrucción por radicales.
+
+## Cuestiones abiertas
+
+La prioridad bibliográfica, la clasificación de las especializaciones resolubles y el grado genérico para cuatro o más ensayos siguen abiertos. Los grados 22 y 40 corresponden a ejemplos calculados.
+
+[Leer la edición revisada](revision/beta_binomial_m3_investigacion.pdf) · [Fuente LaTeX](revision/beta_binomial_m3_investigacion.tex) · [Verificación de la revisión](revision/verificar_quintica.py)
+
 ## Lectura científica
 
 El informe clasifica el máximo interior y la frontera. Para los conteos (3, 1, 2, 5), estudia una ecuación de grado nueve con grupo de Galois S₉. Distingue la obstrucción por radicales en esa muestra de la obstrucción funcional en abiertos de frecuencias. El paquete deja abierta la revisión de prioridad bibliográfica.
 
-## Material de trabajo
+## Material de la edición de origen
 
 - [Fuente LaTeX](principal/beta_binomial_m3_investigacion.tex)
 

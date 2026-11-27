@@ -4,11 +4,21 @@ Inferencia estadística · Manuscrito y verificador
 
 ¿Puede expresarse el estimador de máxima verosimilitud del parámetro de dispersión mediante funciones conocidas? La serie parte de la ecuación de verosimilitud y estudia qué clases de expresiones admite su inversa.
 
+## Resultados demostrados y comprobados
+
+La continuación revisada prueba la simplicidad de la raíz física para cada composición fija θ en [1/2, 1) con media estrictamente sobredispersa. Da una EDO racional para toda esa familia. La obstrucción liouvilliana se refiere a gérmenes analíticos en la media. La prueba de no holonomicidad utiliza la ramificación de la continuación compleja. Para la muestra (0, 0, 2), el verificador encierra la raíz entre dos racionales separados por 10⁻³².
+
+## Cuestiones abiertas
+
+Queda abierta la representación por otras funciones especiales, incluida una reducción a Lambert W. El argumento de continuidad requiere una fórmula regular sobre las frecuencias normalizadas. La revisión presente cubre la continuación del 28 de octubre.
+
+[Leer la edición revisada](revision/continuacion_emv_binomial_negativa.pdf) · [Fuente LaTeX](revision/continuacion_emv_binomial_negativa.tex) · [Verificación de la revisión](revision/verificar_continuacion.py)
+
 ## Lectura científica
 
 La continuación de octubre y la nota computacional responden a preguntas diferentes. La nota comprueba identidades y compara dos cálculos de la raíz para cinco muestras. La continuación delimita la clase funcional a la que se refiere la obstrucción.
 
-## Material de trabajo
+## Material de la edición de origen
 
 - [Leer PDF](principal/continuacion_emv_binomial_negativa.pdf)
 - [Fuente LaTeX](principal/continuacion_emv_binomial_negativa.tex)

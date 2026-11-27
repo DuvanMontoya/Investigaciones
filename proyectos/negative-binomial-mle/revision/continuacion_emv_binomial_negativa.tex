@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[provide=*,spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{microtype}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs,array,tabularx}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{enumitem}
+\geometry{margin=27mm,top=24mm,bottom=24mm}
+\definecolor{navy}{HTML}{152C43}
+\definecolor{softblue}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{455969}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy,pdftitle={Sobre la expresibilidad exacta del EMV binomial negativo},pdfauthor={Nota de investigacion matematica}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\allowdisplaybreaks[1]
+\newtheorem{teo}{Teorema}[section]
+\newtheorem{cor}[teo]{Corolario}
+\newtheorem{lem}[teo]{Lema}
+\theoremstyle{remark}\newtheorem{obs}[teo]{Observación}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted} ESTADÍSTICA \quad/\quad INVERSIÓN EXACTA}
+\fancyhead[R]{\footnotesize\sffamily\color{muted} 28 OCT 2026}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{15pt}
+\newtcolorbox{resultado}{enhanced,breakable,colback=softblue,colframe=navy,boxrule=.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{navy} Sobre la expresibilidad exacta del EMV\\ de la binomial negativa}\par
+\vspace{5mm}
+{\large Obstrucciones funcionales, una EDO racional y selección de la rama física}\par
+\vspace{2mm}
+{\small Edición revisada del 28 de octubre de 2026 \quad $\cdot$ \quad Continuación de la investigación de Robert Duan Montoya Cardona}
+\end{center}
+\vspace{3mm}
+\begin{resultado}
+\textbf{Resultado central.} Se demuestra, con un teorema clásico de Rosenlicht, una obstrucción a las fórmulas liouvillianas del estimador finito como función analítica de las frecuencias normalizadas en las familias descritas. La imposibilidad ya aparece en familias con soporte observado $\{0,2\}$ y se extiende a cualquier composición positiva fija con conteos $\geq2$. Además, en la familia $\{0,1,2\}$, el estimador como función de la media \emph{no es holónomo} (no es $D$-finito). Estas obstrucciones no excluyen expresiones con Lambert $W$ u otras inversas no holónomas. La forma cerrada finita en funciones especiales preexistentes continúa sin encontrarse.
+\end{resultado}
+
+\section{Problema estadístico y parámetro libre}
+
+Adoptamos $X_i\sim\mathrm{NB}(r,p)$ con $r>0$, $0<p<1$ y masa
+\[
+\Pr(X_i=x)=\frac{\Gamma(x+r)}{\Gamma(r)x!}\,p^r(1-p)^x,
+\qquad x=0,1,\ldots .
+\]
+Dados $n$ conteos y su media observada $\mu>0$, el perfilado da exactamente
+\[
+\widehat p(r)=\frac{r}{r+\mu},\qquad
+S(r)=\frac1n\ell_p'(r)=\sum_{j=0}^{K-1}\frac{a_j}{r+j}
+-\log\left(1+\frac{\mu}{r}\right),
+\quad a_j=\frac{\#\{i:x_i>j\}}{n},
+\]
+donde $K=\max_i x_i$. El problema de una expresión cerrada finita consiste en aislar $\widehat r$ con una cantidad finita de funciones previamente especificadas, sin crear la inversa particular de $S$ como nueva función. La solución que maximiza el perfil no debe confundirse con un punto estacionario cualquiera.
+
+En la familia de muestras observadas en $\{0,1,2\}$, sea
+\[
+\theta=\frac{n_1+n_2}{n_1+2n_2},\quad \frac12\leq\theta<1,\qquad
+\mu=\frac{n_1+2n_2}{n},\qquad c=\frac{n_2}{n}=(1-\theta)\mu.
+\]
+La condición estricta de sobredispersión es $c>\mu^2/2$, equivalente a
+$0<\mu<2(1-\theta)$. La clasificación general de unicidad se discute en [1]. Para esta familia daremos además una demostración directa. El score queda
+\begin{equation}\label{eq:score}
+\frac{\theta\mu}{r}+\frac{(1-\theta)\mu}{r+1}
+=\log\left(1+\frac{\mu}{r}\right).
+\end{equation}
+
+\begin{lem}[La raíz física es simple]\label{lem:simple}
+Para $1/2\le\theta<1$ y $0<\mu<2(1-\theta)$, el score tiene exactamente
+una raíz positiva en $r$, que da el máximo global. La rama depende
+analíticamente de $\mu$ también para frecuencias normalizadas reales.
+\end{lem}
+\begin{proof}
+Ponga $u=\mu/r$ y
+$H(u,\mu)=\theta u+(1-\theta)\mu u/(\mu+u)-\log(1+u)$.
+Por diferenciación exacta,
+\[
+ H_u=\frac{uP_\theta(u,\mu)}{(1+u)(\mu+u)^2},\qquad
+ P_\theta=\theta u^2+(2\theta\mu+\theta-1)u+
+                 \mu[\mu-2(1-\theta)].
+\]
+El término constante de la cuadrática es negativo y su coeficiente
+principal es positivo. Tiene exactamente una raíz positiva. Por tanto,
+$H$ decrece desde $H(0,\mu)=0$ hasta su mínimo estricto y después crece
+hasta $+\infty$. En su único cero positivo, $H_u>0$. Cuando $r$ aumenta,
+$u$ decrece y el score cambia de positivo a negativo. Esto prueba la
+maximalidad global y la función implícita proporciona la analiticidad.
+\end{proof}
+
+\section{Transformación exponencial exacta}
+
+Definamos $u=\mu/r>0$, $t=\log(1+u)>0$ e $y=e^t=1+u$. La ecuación \eqref{eq:score} equivale a
+\begin{equation}\label{eq:theta}
+ t=\theta u+(1-\theta)\frac{\mu u}{\mu+u},
+\qquad
+\boxed{\ \theta(y-1)^2+\mu(y-1)-t(y-1+\mu)=0.\ }
+\end{equation}
+La recuperación del estimador es
+\begin{equation}\label{eq:recovery}
+\widehat r=\frac{\mu}{e^t-1},\qquad
+\widehat p=\frac{\widehat r}{\widehat r+\mu}.
+\end{equation}
+
+Para $\theta=1/2$ (solo ceros y doses), la ecuación puede invertirse algebraicamente en el parámetro $\mu$, aunque no en $t$. Poniendo $q(t)=e^t-1-t$,
+\begin{equation}\label{eq:fhalf}
+\boxed{\quad \mu=f_{1/2}(t)
+=\frac12\left(\frac{t^2}{q(t)}-q(t)\right).\quad}
+\end{equation}
+En general, para $1/2\le\theta<1$ se obtiene la función meromorfa
+\begin{equation}\label{eq:fth}
+\boxed{\quad
+\mu=f_\theta(t)= -\theta q(t)+(1-2\theta)t+(1-\theta)\frac{t^2}{q(t)}.
+\quad}
+\end{equation}
+Estas son identidades exactas. La exigencia de forma cerrada finita obliga aún a invertir $f_\theta$.
+
+\section{Imposibilidad liouvilliana}
+
+Una \emph{función liouvilliana sobre $\mathbb C(\mu)$} pertenece a una torre finita de extensiones algebraicas, exponenciales e integraciones (las extensiones logarítmicas quedan incluidas). Este concepto es deliberadamente más amplio que el de función elemental. La siguiente demostración usa la proposición de Rosenlicht [2, p.~21]: si $y,z$ pertenecen a una extensión liouvilliana del cuerpo diferencial $k$ con el mismo cuerpo de constantes, $y'/y=z'$, y $k(y,z)$ es algebraico tanto sobre $k(y)$ como sobre $k(z)$, entonces $y,z$ son algebraicos sobre $k$.
+
+\begin{teo}[Obstrucción para el soporte observado $\{0,1,2\}$]\label{th:liou}
+Para cada $\theta\in[1/2,1)$ fija, el EMV finito $\widehat r(\mu)$ definido por \eqref{eq:score} para $0<\mu<2(1-\theta)$ no es liouvilliano sobre $\mathbb C(\mu)$. El enunciado se refiere a la rama analítica en frecuencias normalizadas. Una composición fija realizable con conteos enteros tiene $\theta$ racional.
+\end{teo}
+\begin{proof}
+Trabajamos con ramas analíticas locales y la derivación $d/d\mu$. Supongamos que $\widehat r(\mu)$ fuese liouvilliana. Entonces lo serían $y=1+\mu/\widehat r$ y $t=\log y$. Por \eqref{eq:theta},
+\[
+ t=\frac{\theta(y-1)^2+\mu(y-1)}{y-1+\mu}\in k(y),
+ \qquad k=\mathbb C(\mu),
+\]
+y, recíprocamente, $y$ satisface una ecuación polinómica de grado a lo sumo dos sobre $k(t)$; así $k(y,t)$ es algebraico sobre ambos cuerpos. Además $y'/y=t'$. La proposición de Rosenlicht obliga a que tanto $t$ como $y$ sean algebraicos sobre $k$.
+
+Pero $t$ no es constante: si lo fuera, $u=e^t-1$ también sería constante, mientras que el lado derecho de \eqref{eq:theta}, con $u>0$ fijo, tiene derivada respecto de $\mu$ igual a
+\[
+ (1-\theta)\frac{u^2}{(\mu+u)^2}>0.
+\]
+Finalmente, una función algebraica no constante $t$ sobre $\mathbb C(\mu)$ posee algún polo en su superficie compacta de Riemann. En ese polo, $e^t=y$ tiene una singularidad esencial, imposible para una función algebraica (meromorfa en una cubierta algebraica finita). Contradicción.
+\end{proof}
+
+\begin{cor}[Cualquier composición fija de conteos positivos]\label{cor:general}
+Sea $w_x\in\mathbb Q_{\ge0}$, $x=1,\ldots,K$, una distribución fija entre observaciones positivas, con $\sum_xw_x=1$ y $w_x>0$ para algún $x\ge2$. Consideremos, para $\mu$ en un intervalo sobredisperso no vacío, la familia de histogramas con masa $\Pr_{\rm emp}(X=0)=1-\mu/m_1$ y $\Pr_{\rm emp}(X=x)=\mu w_x/m_1$, donde $m_1=\sum_xxw_x$. El EMV finito de $r$ no es una función liouvilliana de $\mu$.
+\end{cor}
+\begin{proof}
+Definamos $b_j=m_1^{-1}\sum_{x>j} w_x$; entonces $a_j=\mu b_j$, $b_0>0$ y algún $b_j>0$ con $j\ge1$. Con $u=\mu/r$ y $y=e^t=1+u$, el score equivale a
+\[
+ t=\sum_{j=0}^{K-1} b_j\frac{\mu(y-1)}{\mu+j(y-1)}=:R_\mu(y).
+\]
+La función $R_\mu(y)$ es racional no constante en $y$; por tanto $t\in k(y)$ e $y$ es algebraico sobre $k(t)$. Si $t$ fuese constante, $u>0$ sería constante, pero
+\[
+ \frac{\partial R_\mu(1+u)}{\partial\mu}
+=\sum_{j=1}^{K-1}b_j\frac{j u^2}{(\mu+j u)^2}>0,
+\]
+contradicción. Rosenlicht y el argumento de la singularidad esencial concluyen la prueba. Se restringe $\mu$ a $0<\mu<\min\{m_1,m_2/m_1-1\}$, con $m_2=\sum_x x^2 w_x$, de modo que las masas son válidas y la sobredispersión es estricta. Para $w_x$ y $\mu$ racionales, tales histogramas corresponden a muestras finitas de enteros.
+\end{proof}
+
+\begin{resultado}
+\textbf{Consecuencia universal.} Una fórmula liouvilliana en las frecuencias normalizadas que sea regular en un intervalo de una composición racional tendría que coincidir allí con el EMV: los valores racionales admisibles son densos y ambas funciones son continuas. Basta la familia $\{0,2\}$ para obtener la contradicción. Este argumento requiere que la fórmula defina un germen en la familia elegida. Una regla definida únicamente en conteos enteros y dependiente además del tamaño muestral queda fuera del enunciado. Esto excluye expresiones uniformes construidas exclusivamente mediante operaciones algebraicas, radicales, exponenciales, logaritmos y un número finito de integraciones indefinidas. No excluye Lambert $W$ ni otras funciones especiales no liouvillianas.
+\end{resultado}
+
+\section{Obstrucción adicional: el EMV no es holónomo}
+
+Una función $D$-finita satisface una ecuación diferencial lineal no nula con coeficientes polinómicos en $\mu$. Las soluciones de tales ecuaciones solo pueden tener singularidades finitas entre los ceros de su coeficiente principal; por tanto, el conjunto de posibles puntos de ramificación finitos es finito [3]. Probamos lo contrario para $\widehat r(\mu)$.
+
+\begin{teo}[Infinitos valores críticos y no holonomicidad]\label{th:dfinite}
+Para cada $\theta\in[1/2,1)$ fija, $f_\theta(t)$ de \eqref{eq:fth} tiene infinitos puntos críticos simples con valores críticos distintos y no acotados. En consecuencia, ninguna rama analítica local del EMV $\widehat r(\mu)$ de \eqref{eq:recovery} es $D$-finita.
+\end{teo}
+\begin{proof}
+Sea $q=e^t-1-t$ y $q'=e^t-1$. De \eqref{eq:fth} se sigue
+\begin{equation}\label{eq:H}
+H_\theta(t):=q(t)^2 f_\theta'(t)
+=\bigl(1-2\theta-\theta q'(t)\bigr)q(t)^2
+ +(1-\theta)\bigl(2tq(t)-t^2q'(t)\bigr).
+\end{equation}
+Pongamos $\lambda(t)=e^t/t$, para $t\ne0$. En cualquier región con $|t|\to\infty$ y $\lambda(t)$ en un compacto fijo, una expansión algebraica de \eqref{eq:H} da, uniformemente,
+\begin{equation}\label{eq:Hasy}
+\frac{H_\theta(t)}{t^3}
+=-\lambda(t)\left[\theta(\lambda(t)-1)^2+1-\theta\right]+O(t^{-1}).
+\end{equation}
+El polinomio principal en $\lambda$ tiene una raíz simple
+\[
+ \lambda_0=1+i\sqrt{\frac{1-\theta}{\theta}},
+\]
+puesto que $1-\theta>0$ y $\lambda_0\neq0$. Para todo entero $k$ de módulo grande, sea
+\[
+ \tau_k=-W_k\!\left(-\frac1{\lambda_0}\right).
+\]
+Entonces $e^{\tau_k}/\tau_k=\lambda_0$ y $|\tau_k|\to\infty$; los distintos $\tau_k$ están separados asintóticamente. Además
+$\lambda'(\tau_k)=\lambda_0(1-1/\tau_k)\neq0$. En un disco $|t-\tau_k|\le A/|\tau_k|$, la parte principal de \eqref{eq:Hasy} tiene un único cero simple, su valor absoluto sobre el borde es al menos $cA/|\tau_k|$ para una constante $c>0$, y el término de error es a lo sumo $C/|\tau_k|$. Elegimos $A>C/c$ y aplicamos el teorema de Rouché. Por ello existe un único cero simple $t_k$ de $H_\theta$ en ese disco, con
+\[
+ t_k=\tau_k+O(|\tau_k|^{-1}),\qquad
+\lambda(t_k)=\lambda_0+O(|\tau_k|^{-1}).
+\]
+No es un polo de $f_\theta$, porque $q(t_k)=(\lambda_0-1)t_k+O(1)\neq0$ para $k$ grande. Es, por tanto, un punto crítico simple de $f_\theta$.
+
+Sustituyendo en \eqref{eq:fth} obtenemos
+\begin{equation}\label{eq:criticalvalues}
+\mu_k=f_\theta(t_k)=C_\theta t_k+O(1),\qquad
+C_\theta=1-2\theta-2i\sqrt{\theta(1-\theta)},
+\qquad |C_\theta|=1.
+\end{equation}
+En particular $|\mu_k|\to\infty$, lo que prueba que hay infinitos valores críticos distintos. Cada punto crítico simple induce una ramificación local de raíz cuadrada para la inversa $t(\mu)$. La reconstrucción $r=f_\theta(t)/(e^t-1)$ no cancela esa ramificación: en $t=t_k$,
+\[
+\frac{d}{dt}\left(\frac{f_\theta(t)}{e^t-1}\right)\Big|_{t=t_k}
+=-\frac{\mu_k e^{t_k}}{(e^{t_k}-1)^2}\longrightarrow-\frac{C_\theta}{\lambda_0}\ne0.
+\]
+Partiendo de una rama física regular, podemos continuar analíticamente en el plano $t$ a una vecindad perforada de cualquier $t_k$, evitando los polos y puntos críticos (conjuntos discretos). Si el EMV satisficiera una ecuación diferencial lineal con coeficientes polinómicos, también evitaríamos las preimágenes de su conjunto \emph{finito} de singularidades. Al llegar a un $\mu_k$ exterior a ese conjunto, la continuación tendría una ramificación de raíz cuadrada, mientras que las soluciones de la ecuación lineal son holomorfas en dicho punto ordinario. Contradicción.
+\end{proof}
+
+Las funciones de Bessel de orden fijo son $D$-finitas: satisfacen una ecuación diferencial lineal con coeficientes polinómicos [4]. La clase $D$-finita es estable bajo sumas, productos y sustituciones algebraicas [3]. Por ello, este teorema excluye una reducción del estimador a una \emph{combinación finita mediante esas operaciones} de funciones de Bessel con orden fijo y argumentos algebraicos en $\mu$. No excluye cocientes arbitrarios, composiciones generales, inversas de funciones de Bessel o series infinitas de ellas.
+
+
+\section{Caracterización por una EDO racional exacta}
+
+El teorema de no holonomicidad no significa que el estimador sea
+\emph{diferencialmente trascendente}. De hecho, en la familia $\{0,2\}$
+se obtiene una ecuación diferencial de primer orden \emph{racional}, con
+un valor inicial explícito en Lambert $W$.
+
+\begin{teo}[Ecuación diferencial exacta para la familia $\{0,2\}$]
+Sea $u(\mu)=\mu/\widehat r(\mu)$, para $0<\mu<1$. Entonces
+\begin{equation}\label{eq:ode}
+\boxed{\quad
+\frac{du}{d\mu}=-\frac{u(u+1)}{u^2+(2\mu-1)u+2\mu(\mu-1)}.
+\quad}
+\end{equation}
+Esta solución se prolonga analíticamente a $\mu=0$, con
+\begin{equation}\label{eq:init}
+\boxed{\quad
+u(0)=-1-2W_{-1}\!\left(-\tfrac12 e^{-1/2}\right).
+\quad}
+\end{equation}
+Para $0<\mu<1$, el EMV se recupera mediante $\widehat r=\mu/u(\mu)$.
+\end{teo}
+\begin{proof}
+La ecuación del score en esta familia, escrita en términos de $u$, es
+\[
+\log(1+u)=\frac u2+\frac{\mu u}{2(\mu+u)}.
+\]
+Diferenciando implícitamente respecto de $\mu$ y denotando $u'=du/d\mu$,
+\[
+\frac{u'}{1+u}=\frac{u'}2+
+\frac12\left(\frac{u^2}{(\mu+u)^2}
++\frac{\mu^2u'}{(\mu+u)^2}\right).
+\]
+Despejando $u'$ y simplificando se obtiene \eqref{eq:ode}.
+El Lema~\ref{lem:simple} demuestra que $H_u>0$ en toda la rama física.
+En el extremo $\mu=0$ consideramos la ecuación
+$\log(1+u_0)=u_0/2$. Su solución positiva no nula se obtiene de
+$1+u_0=e^{u_0/2}$ mediante la rama $W_{-1}$, y es exactamente
+\eqref{eq:init}. Como $u_0>1$ (se tiene $\log 2>1/2$), $H_u(u_0,0)=1/2-1/(1+u_0)>0$.
+La función implícita da una rama positiva cerca de cero. La unicidad del lema
+la identifica con el EMV para $\mu>0$ y justifica el paso al límite.
+\end{proof}
+
+El mismo cálculo extiende la EDO a toda la familia. En efecto,
+$H_\mu=(1-\theta)u^2/(\mu+u)^2$. Con el denominador del
+Lema~\ref{lem:simple} se obtiene
+\[
+ \frac{du}{d\mu}=-\frac{(1-\theta)u(1+u)}{P_\theta(u,\mu)}<0.
+\]
+La fórmula anterior se recupera al poner $\theta=1/2$. La integral primera
+$H=0$ y el criterio de selección de raíz especifican la solución física.
+
+Esta EDO es una caracterización \emph{exacta, localmente bien puesta y
+sin logaritmos en su lado derecho}. No representa una expresión finita
+mediante funciones especiales conocidas; resolver la EDO sigue siendo un
+paso adicional. Muestra, eso sí, que la función inversa es
+\emph{diferencialmente algebraica} pese a no ser $D$-finita.
+
+\section{Comprobación numérica y certificado racional}
+
+Para la muestra $(0,0,2)$ tenemos $\mu=2/3$ y $\theta=1/2$. La raíz de la ecuación perfilada es
+\[
+\widehat r\approx0.7361308954240280009367195956389546078409717510232285\ldots .
+\]
+Además, $t=\log(1+\mu/\widehat r)\approx0.644815830417017488385741025395101429\ldots$, y al sustituirlo en \eqref{eq:fhalf} se recupera $\mu=2/3$ a la precisión de trabajo.
+
+Para no confundir concordancia decimal con demostración, construimos asimismo una \emph{certificación exacta de signo con fracciones racionales}. Sean
+\[
+ r_-=0.73613089542402800093671959563895,\quad
+ r_+=0.73613089542402800093671959563896.
+\]
+Para un racional $r>0$, ponemos $x=\mu/r$, $z=x/(2+x)\in(0,1)$, y
+\[
+ L_{60}(r)=2\sum_{j=0}^{59}\frac{z^{2j+1}}{2j+1},\qquad
+0<\log(1+x)-L_{60}(r)<\frac{2z^{121}}{121(1-z^2)}=:E_{60}(r).
+\]
+Todo lo escrito es racional cuando $r$ y $\mu$ lo son. Con $A(r)=\mu/(2r)+\mu/(2(r+1))$, la comprobación exacta proporciona
+\[
+ A(r_-)-L_{60}(r_-)-E_{60}(r_-)>0,
+ \qquad A(r_+)-L_{60}(r_+)<0.
+\]
+La unicidad del máximo finito y el cambio de signo del score implican el \emph{encierro certificado}
+\begin{resultado}
+\[
+r_-<\widehat r<r_+,\qquad r_+-r_-=10^{-32}.
+\]
+El archivo \texttt{verificar\_continuacion.py} reproduce estas desigualdades con \texttt{fractions.Fraction}, sin depender de aritmética de punto flotante para su validez.
+\end{resultado}
+
+Como control separado de la prueba compleja, el cómputo de alta precisión de los puntos críticos con $\theta=1/2$ encontró:
+\begin{center}
+\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+$r$\, (rama $W_r$) & $t_r$ (aproximación) & $f_{1/2}(t_r)$ (aproximación)\\
+\midrule
+5 & $3.853669-32.070509i$ & $-32.069642-3.846210i$\\
+10 & $4.516832-63.539700i$ & $-63.539430-4.512977i$\\
+20 & $5.194930-126.404441i$ & $-126.404362-5.192971i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Estos valores son ilustraciones numéricas; los teoremas se sostienen en las demostraciones, no en la tabla.
+
+\section{Estado de la meta original}
+
+La imposibilidad liouvilliana es general para el tipo de familia construido, y la no holonomicidad restringe fuertemente la vía Bessel/hipergeométrica. Sin embargo, \emph{ninguno de los dos resultados demuestra la imposibilidad de toda forma cerrada finita con funciones especiales existentes}. La clasificación de expresiones que admiten Lambert $W$ no se ha agotado, y una función inversa universal cuyo parámetro funcional reproduce literalmente el score no satisface el criterio de reducción no tautológica.
+
+La investigación previa (nota del 17 de octubre de 2026) proporciona fórmulas integrales exactas y localización de raíces por métodos algebraicos y complejos. Son resultados matemáticos exactos, pero \emph{no} son expresiones finitas en funciones especiales convencionales. Esta nota añade obstrucciones bien delimitadas y una certificación racional reproducible. No constituye una declaración de novedad bibliográfica ni una prueba absoluta de inexistencia.
+
+\section*{Fuentes}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item U. Bandara, R. Gill y R. Mitra, ``On computing maximum likelihood estimates for the negative binomial distribution'', \emph{Statistics \& Probability Letters} \textbf{148} (2019), 54--58, y referencias a Simonsen (1976, 1980).
+\item M. Rosenlicht, ``On the explicit solvability of certain transcendental equations'', \emph{Publications Mathématiques de l'IHÉS} \textbf{36} (1969), 15--22, especialmente la proposición en p.~21. \url{https://www.numdam.org/article/PMIHES_1969__36__15_0.pdf}
+\item H. Huang y M. Kauers, trabajo sobre singularidades de funciones $D$-finitas (2018), \url{https://cs.uwaterloo.ca/~h2huang/Papers/HuKa2018.pdf}.
+\item NIST Digital Library of Mathematical Functions, \S10.2 (ecuación diferencial de Bessel), \url{https://dlmf.nist.gov/10.2}.
+\item M. Bronstein, R. Corless, J. Davenport y D. Jeffrey, ``Algebraic properties of the Lambert W function from a result of Rosenlicht and of Liouville'', \emph{Integral Transforms and Special Functions} \textbf{19} (2008), 709--712.
+\end{enumerate}
+\vspace{2mm}
+{\footnotesize\color{muted}\emph{Nota de alcance.} Las demostraciones presentadas son propuestas matemáticas completas y verificables, pero no han pasado por arbitraje externo. Separamos de manera explícita identidad exacta, teorema condicionado a literatura, experimento numérico y objetivo aún abierto.}
+\end{document}

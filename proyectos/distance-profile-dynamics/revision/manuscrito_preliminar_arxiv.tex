@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,geometry}
+\geometry{margin=24mm}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\title{Iterated Leave-Two-Out Distance Profiles on Finite Metric Spaces:\\Fixed Points and Certified Local Contraction}
+\author{Scientific collection of Robert Duan Montoya Cardona}
+\date{Revised edition of the research draft dated 9 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a nonlinear operator that replaces each pairwise distance by the mean absolute difference between the two corresponding distance profiles, excluding both endpoints. We prove that it sends symmetric hollow dissimilarities to pseudometrics; on pseudometrics its iterates decrease monotonically, and their limiting fixed points have at most two zero-distance equivalence classes. The operator is invariant under uniform off-diagonal translation and is Lipschitz with sharp constant two in the supremum norm. In four points, one invariant family reduces to Euclid's subtractive algorithm and exhibits discontinuous asymptotic behavior near balanced binary fixed points. For an unbalanced $3+1$ fixed point, we derive an explicit optimal local decay inequality, $Y_{t+3}\le Y_t/2$, supported by a complete set of independently checkable rational linear-programming dual certificates. We also describe a contraction-based anchored regularization and report preliminary clustering experiments, including failures. The originality of the exact operator and its results remains to be established by a comprehensive literature review.
+\end{abstract}
+\noindent\textbf{Keywords:} finite metric spaces; pseudometrics; nonlinear iterations; distance profiles; computer-assisted proof; clustering.\\
+\noindent\textbf{Status:} mathematical research draft, not peer reviewed. The rational certificate and verification code are distributed with the accompanying experimental project.
+
+\section{Definition and elementary structure}
+Let $n\ge3$ and let $D=(d_{ij})_{1\le i,j\le n}$ be a symmetric nonnegative matrix with zero diagonal. Define
+\begin{equation}\label{eq:operator}
+\OO_n(D)_{ij}=\begin{cases}\displaystyle\frac{1}{n-2}\sum_{k\notin\{i,j\}}|d_{ik}-d_{jk}|,&i\ne j,\\0,&i=j.\end{cases}
+\end{equation}
+If $L_{ij}=\sum_k |d_{ik}-d_{jk}|$ denotes the taxicab distance between rows $i$ and $j$, then
+\begin{equation}\label{eq:l1}
+\OO_n(D)_{ij}=\frac{L_{ij}-2d_{ij}}{n-2}.
+\end{equation}
+
+\begin{proposition}\label{prop:metric}
+For every symmetric hollow dissimilarity matrix $D$, $\OO_n(D)$ is a pseudometric. If $D$ itself is a pseudometric, then $0\le\OO_n(D)\le D$ entrywise.
+\end{proposition}
+\begin{proof}
+For three distinct indices $i,j,\ell$, and any $k\notin\{i,j,\ell\}$, the scalar triangle inequality gives
+$|d_{ik}-d_{jk}|\le |d_{ik}-d_{\ell k}|+|d_{\ell k}-d_{jk}|$.
+The left-hand summand corresponding to $k=\ell$ is bounded by
+$|d_{i\ell}-d_{j\ell}|\le |d_{i\ell}-d_{ij}|+|d_{ij}-d_{j\ell}|$.
+The two terms on the right are supplied respectively by $k=i$ in $\OO_n(D)_{\ell j}$ and $k=j$ in $\OO_n(D)_{i\ell}$. Summing proves the triangle inequality. Nonnegativity, symmetry, and zero diagonal are immediate. If $D$ is a pseudometric, $|d_{ik}-d_{jk}|\le d_{ij}$ termwise, implying $\OO_n(D)_{ij}\le d_{ij}$.
+\end{proof}
+Consequently, starting from any pseudometric, $D_{t+1}=\OO_n(D_t)$ converges componentwise to a fixed point $D_\infty$; continuity follows from the Lipschitz bound below. Starting from a dissimilarity, the same conclusion applies after the first iterate.
+
+\begin{proposition}\label{prop:fixed}
+Every fixed pseudometric of $\OO_n$ has at most two equivalence classes for the relation $i\sim j\iff d_{ij}=0$. Conversely, any two-class pseudometric with a common positive distance between classes is fixed.
+\end{proposition}
+\begin{proof}
+If a pseudometric is fixed and $d_{ij}>0$, each of the $n-2$ terms in \eqref{eq:operator} is at most $d_{ij}$. Equality of their mean to $d_{ij}$ forces $|d_{ik}-d_{jk}|=d_{ij}$ for every third index $k$. Were there three distinct zero-distance classes, selecting one representative from each would force every side of the positive three-point metric to equal the absolute difference of the other two sides, which is impossible. Conversely, for a cross-class pair, every third index is in exactly one of the two classes and contributes the common cross-class distance; internal distances remain zero.
+\end{proof}
+
+\begin{proposition}[Equilateral-background invariance]\label{prop:gauge}
+Let $E=\mathbf 1\mathbf 1^\top-I$. Whenever $D+cE$ is an admissible nonnegative dissimilarity matrix,
+\[\OO_n(D+cE)=\OO_n(D).\]
+More generally, for $a\ge0$, $\OO_n(aD+cE)=a\OO_n(D)$. Furthermore, for symmetric hollow matrices,
+\[\norm{\OO_n(D)-\OO_n(H)}_\infty\le 2\norm{D-H}_\infty.\]
+\end{proposition}
+\begin{proof}
+The constant $c$ cancels from each difference in \eqref{eq:operator}; homogeneity is immediate. For the last inequality, use $\big||a|-|b|\big|\le |a-b|$ to bound each difference of summands by $2\norm{D-H}_\infty$, where the norm is the maximum absolute entry.
+The constant is attained even on metrics. Take $H=E$ and fix indices $i,j$.
+For $k\notin\{i,j\}$ put $d_{ik}=1+\varepsilon$ and $d_{jk}=1-\varepsilon$,
+symmetrically, and retain the other entries of $H$. For $0<\varepsilon<1/3$
+the largest side is less than twice the smallest, so $D$ is a metric.
+Then $\OO_n(H)=0$, $\OO_n(D)_{ij}=2\varepsilon$ and $\norm{D-H}_\infty=\varepsilon$.
+\end{proof}
+
+\section{Four points: explicit dynamics}
+With $a=d_{12}$, $b=d_{13}$, $c=d_{14}$, $d=d_{23}$, $e=d_{24}$, $f=d_{34}$, the six updates are
+\begin{align*}
+ a'&=\tfrac12(|b-d|+|c-e|),&b'&=\tfrac12(|a-d|+|c-f|),&c'&=\tfrac12(|a-e|+|b-f|),\\
+ d'&=\tfrac12(|a-b|+|e-f|),&e'&=\tfrac12(|a-c|+|d-f|),&f'&=\tfrac12(|b-c|+|d-e|).
+\end{align*}
+The family with equal opposite edges, $a=f=A$, $b=e=B$, $c=d=C$, is invariant and reduces to
+\begin{equation}\label{eq:euclid}
+(A,B,C)\longmapsto (|B-C|,|A-C|,|A-B|).
+\end{equation}
+Ordering $A,B,C$ and writing consecutive gaps as $u,v$ shows that after one step the triple is the unordered collection $\{u,v,u+v\}$; the subsequent gaps follow the subtractive Euclidean algorithm. Subtracting the smaller gap from the larger preserves their additive subgroup.
+For commensurable nonzero gaps, the usual integer algorithm in units of their
+positive generator $g$ terminates at gaps $0,g$; the corresponding triple
+$\{0,g,g\}$ is fixed. This also covers one initially zero gap. Two zero gaps
+give the zero matrix after one step. For an irrational ratio, batch successive
+subtractions into Euclidean divisions. The successive positive remainders satisfy
+$r_j=q_jr_{j+1}+r_{j+2}$ with $q_j\ge1$ and $r_{j+1}>r_{j+2}$.
+Hence $r_{j+2}<r_j/2$. Along the division endpoints both gaps tend to zero.
+Between endpoints their maximum cannot increase, so the whole orbit tends to zero. This is an interpretation of a classical Euclidean mechanism, not a claim to have invented the gcd algorithm.
+
+\begin{proposition}[Instability of the $2+2$ asymptotic map]
+The limit map $D\mapsto D_\infty$ is discontinuous at every positive binary pseudometric of type $2+2$.
+\end{proposition}
+\begin{proof}
+After normalization and relabeling consider $(A,B,C)=(0,1,1)$ in the family \eqref{eq:euclid}. Choose $\varepsilon=1/k$ with integers $k\ge2$ tending to infinity and take $(A,B,C)=(\varepsilon,1,1+\varepsilon/\sqrt2)$. This is a metric tending to the binary pseudometric. Its consecutive gaps are $u=1-\varepsilon$, $v=\varepsilon/\sqrt2$, so $u/v=(k-1)\sqrt2$ is irrational. The Euclidean reduction therefore gives $D_\infty=0$ for all $k$, whereas the limiting initial pseudometric is a nonzero fixed point.
+\end{proof}
+
+\section{Optimal contraction around a \texorpdfstring{$3+1$}{3+1} fixed point}
+Label the singleton by $0$ and the other points by $1,2,3$. Write $x_i=d(0,i)$ and $y_{ij}=d(i,j)$. A triangular triple $y$ has the representation $y_{ij}=u_i+u_j$, where $u_i\ge0$. Then $Y:=y_{12}+y_{13}+y_{23}=2\sum_i u_i$, and the original triangle inequalities imply $|x_i-x_j|\le u_i+u_j$.
+
+In the local regime $\min_i x_i>\max_{i<j}y_{ij}$, the updates satisfy
+\begin{equation}\label{eq:localrec}
+ x_i'=\frac{\sum_jx_j-\sum_ju_j-x_i-u_i}{2},\qquad
+ y_{ij}'=\frac{|x_i-x_j|+|u_i-u_j|}{2},\qquad
+ u_i'=\frac{y_{ij}'+y_{ik}'-y_{jk}'}{2}.
+\end{equation}
+
+\begin{theorem}[Optimal three-step contraction; rationally certified]\label{thm:q}
+If separation holds at the three input times $t,t+1,t+2$, then
+\begin{equation}\label{eq:q}
+Y_{t+3}\le\tfrac12Y_t.
+\end{equation}
+The factor $1/2$ cannot be replaced by any smaller universal constant.
+\end{theorem}
+\begin{proof}[Computer-assisted proof with exact rational verification]
+If $Y_0=0$, the binary pseudometric is fixed and the claim is immediate. Otherwise, by homogeneity normalize $\sum_i u_i=1$ so $Y_0=2$, and by translation of the $x_i$ set $x_1=0$. The constraints $u_i\ge0$ and $|x_i-x_j|\le u_i+u_j$ define a four-dimensional polytope. The choice $x_1=0$ is a coordinate gauge for the reduced recurrence: a common shift of all $x_i$ produces the same shift of all $x_i^\prime$ and leaves $y^\prime$ unchanged. The shifted vector need not itself be a metric. Each update \eqref{eq:localrec} is affine after fixing the relative orders of the three $x_i$ and three $u_i$; there are $6\cdot6=36$ weak sign chambers at each step. These chambers cover all possible tie configurations as well.
+
+On a chamber described by $Az\le b$, $Y_t=c^\top z+c_0$. The inequality $Y_t\le1$ follows from any explicitly provided rational dual multiplier $\lambda\ge0$ satisfying
+$A^\top\lambda=c$ and $c_0+b^\top\lambda\le1$.
+A complete finite enumeration builds 36 branches at depth 1, certifying 12, then 864 branches at depth 2, certifying 816, and finally 1728 branches at depth 3, certifying all 1728. These 2556 terminal branches cover the whole parameter polytope. The accompanying `certificado\_q\_mitad.json` records sparse rational dual multipliers for each terminal branch. An independent verifier reconstructs the affine recurrences and every inequality with Python's exact rational arithmetic, verifies $A^\top\lambda=c$ and the dual bound without numerical optimization, and checks coverage of the entire ternary-depth sign tree (branching number 36). Its recorded result is 2556 valid branches, maximum upper bound $1$. At a terminal branch of depth one or two the bound persists through step three, because Proposition~\ref{prop:metric} makes every internal edge nonincreasing on physical trajectories. This proves $Y_3\le1=Y_0/2$ and, by homogeneity and the recurrence, \eqref{eq:q}.
+
+For sharpness, $u=(h,0,0)$, $x=(s+h,s,s)$ with $h=1,s=10$ gives $Y_0,Y_1,Y_2,Y_3=2,2,2,1$.
+This example has a zero internal edge. For strict metrics, add $\varepsilon E$
+to the initial pseudometric. The first and later iterates are unchanged by
+Proposition~\ref{prop:gauge}, whereas $Y_0$ becomes $2+3\varepsilon$.
+Their ratios therefore tend to $1/2$.
+\end{proof}
+
+\begin{corollary}[An explicit stable neighborhood]
+Let $X_0=x_1+x_2+x_3$. For a four-point metric initially satisfying $X_0>17Y_0/2$, the separation regime persists, $Y_t\le 2^{-\lfloor t/3\rfloor}Y_0$, and the iterates converge to a positive binary fixed point of type $3+1$.
+\end{corollary}
+\begin{proof}
+The triangle inequalities give $\max y_{ij}\le Y/2$ and
+$\operatorname{osc}(x)\le\max y_{ij}$. Thus $\min x_i\ge(X-Y)/3$.
+These inequalities give strict separation at time zero. Suppose $T$ is the
+first time of exit. For every $t\le T$, each complete three-step block
+ending at $t$ used separated input times. By the theorem and entrywise
+monotonicity for the remaining steps,
+$Y_t\le2^{-\lfloor t/3\rfloor}Y_0$. Summing the separated recurrence for
+$t<T$ gives $X_T=X_0-\sum_{t<T}Y_t\ge X_0-6Y_0$. Consequently
+\[
+ \min_i x_{i,T}\ge(X_0-7Y_0)/3>Y_0/2\ge\max_{i<j}y_{ij,T},
+\]
+contradicting exit. The bound persists for every $t$. The total $X_t$
+converges to a positive value and $\operatorname{osc}(x_t)\le Y_t/2\to0$.
+The displayed neighborhood is sufficient; its threshold is not claimed optimal.
+\end{proof}
+
+\begin{remark}
+The exact dual certificates furnish a machine-checkable proof contingent on the correctness of the transparent combinatorial encoding and arithmetic verifier. An independent human and code audit is still necessary prior to publication.
+\end{remark}
+
+\section{A contraction-based anchored transformation}
+The original iteration can lose all positive distances. A separate metric-preserving family fixes the input metric $D_0$ and defines
+\begin{equation}\label{eq:anchored}
+R_{t+1}=(1-\lambda)D_0+\lambda\OO_n(R_t),\qquad 0\le\lambda<\tfrac12.
+\end{equation}
+By Proposition~\ref{prop:gauge}, the map on the right is a contraction in the supremum norm with constant $2\lambda$. Start at $R_0=D_0$. If $R_t$ is a pseudometric with $R_t\le D_0$, then
+$0\le\OO_n(R_t)\le R_t\le D_0$ entrywise. Convexity of the pseudometric cone
+and \eqref{eq:anchored} preserve these properties. This closed invariant set
+is complete. Banach's theorem gives a unique limit $R_*$ satisfying $(1-\lambda)D_0\le R_*\le D_0$, so strict distances remain positive. For two initial metric matrices $D_0,H_0$,
+\[
+\norm{R_*(D_0)-R_*(H_0)}_\infty\le \frac{1-\lambda}{1-2\lambda}\norm{D_0-H_0}_\infty.
+\]
+A distinct multiscale metric is $\rho_T=\sum_{t=0}^T w_tD_t$ with $w_t\ge0$, $w_0>0$, and $\sum_t w_t=1$.
+
+\section{Exploratory clustering evidence and limitations}
+We evaluated average-linkage hierarchical clustering on raw Euclidean distances $D_0$, on $\OO_n^2(D_0)$, and on the fixed multiscale mixture $0.5D_0+0.3D_1+0.2D_2$. A standard spectral-clustering baseline used a ten-nearest-neighbor graph. Each synthetic row below is the average adjusted Rand index (ARI) over 30 randomly seeded datasets with 120 observations. The number of clusters was set to the \emph{true} number of classes for evaluation; this is not automatic selection of class count.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & $D_0$ & $\OO_n^2(D_0)$ & Multiscale & Spectral-10\\\midrule
+Two Gaussian blobs & 0.322 & 0.398 & 0.207 & 0.982\\
+Three Gaussian blobs & 0.975 & 0.977 & 0.976 & 0.987\\
+Concentric circles ($r=0.46$) & 0.006 & 0.085 & 0.035 & 0.028\\
+Two moons & 0.577 & 0.487 & 0.584 & 0.606\\
+Elliptical clusters & 0.650 & 0.538 & 0.601 & 0.773\\
+XOR clusters & -0.008 & 0.008 & -0.008 & 0.237\\
+Eight added noise dimensions & 0.000 & 0.001 & 0.000 & 0.530\\\bottomrule
+\end{tabular}
+\end{center}
+The circles result depends strongly on geometry: at inner-to-outer radius ratio $0.40$, two iterations gave mean ARI $1.00$ over 20 seeds for noise $0.035$, whereas at ratio $0.46$ the mean was $0.135$. A five-neighbor spectral graph also yielded ARI $1.00$ in the latter case: spectral-10 is therefore \emph{not} a tuned spectral baseline. Outlier contamination and duplication of observations change results substantially. The transformation is transductive, and it costs $O(n^3)$ time per iteration; the optimized implementation uses $O(n^2)$ memory. The experiments do not establish general superiority or original algorithmic novelty.
+
+\section{Research agenda}
+Several mathematical questions remain: a human-readable proof of the sharp contraction bound avoiding extensive case enumeration; a complete classification of four-point attraction basins; quantitative rates for higher $n$; and a stability theory for data-dependent sample size. Applied work must evaluate unsupervised class-count determination, genuine held-out protocols, tuned spectral and density baselines, sample duplication, and adversarial or noisy perturbations. The possibility that this operator or its properties have previously been studied requires thorough searches of the mathematical literature.
+
+\begin{thebibliography}{9}
+\bibitem{CoifmanLafon2006} R. R. Coifman and S. Lafon, ``Diffusion maps,'' \emph{Applied and Computational Harmonic Analysis} \textbf{21} (2006), 5--30, \href{https://doi.org/10.1016/j.acha.2006.04.006}{doi:10.1016/j.acha.2006.04.006}.
+\bibitem{Jin2014} R. Jin, V. E. Lee and L. Li, ``Scalable and axiomatic ranking of network role similarity,'' \emph{ACM Transactions on Knowledge Discovery from Data} \textbf{8}(1) (2014), \href{https://doi.org/10.1145/2518176}{doi:10.1145/2518176}.
+\end{thebibliography}
+\end{document}

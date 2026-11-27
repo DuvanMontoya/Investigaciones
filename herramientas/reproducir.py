@@ -59,6 +59,10 @@ def main():
         polygon = PROJECTS / "nested-polygon-orbits/principal/src/content/articles/geometria-dinamica/code"
         run(polygon, "verification.py")
 
+        run(PROJECTS / "beta-binomial-mle/revision", "verificar_quintica.py")
+        run(PROJECTS / "negative-binomial-mle/revision", "verificar_continuacion.py")
+        run(PROJECTS / "distance-profile-dynamics/revision", "verificar_tabla.py")
+
 
 if __name__ == "__main__":
     main()
