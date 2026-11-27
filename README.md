@@ -42,6 +42,9 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Teoría de Galois](complementarios/galois-theory/README.md) | Corrección del signo del discriminante en grado par y prueba para distinguir los casos C₄ y D₄. |
 | [Evolución estelar](complementarios/stellar-evolution/README.md) | Teorema virial con presión superficial y luminosidad de Eddington para opacidad especificada. |
 | [Medicina pública en Colombia](complementarios/public-medicine-colombia/README.md) | Cuatro tasas contrastadas con las universidades y cálculo corregido para cohortes con cero admitidos. |
+| [Transporte intracelular](complementarios/intracellular-transport/README.md) | Error exacto de la cuadratura y corrección de la cola de supervivencia en la malla. |
+| [Trazo Board](complementarios/trazo-board-protocol/README.md) | Incertidumbre axial y transversal para dos estimadores de la punta. |
+| [Auditoría del Baloto](complementarios/baloto-audit/README.md) | Distribución exacta de las repeticiones entre sorteos consecutivos. |
 
 ## Un resultado que se puede repetir
 

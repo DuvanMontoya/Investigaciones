@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting]{babel}
+\spanishplainpercent
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Incertidumbre en la punta de un marcador con dos balizas}
+\author{Revisión del archivo de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+El protocolo H0-B estima la punta a partir de dos posiciones trianguladas. Derivamos la diferencia entre usar una separación calibrada y normalizar el eje observado. Esta distinción altera la incertidumbre axial aun cuando los estimadores coincidan en una pose ideal.
+\end{abstract}
+\section{Qué estima el protocolo}
+Sean $p_1,p_2$ las balizas, $v=p_2-p_1$, $d=\|v\|>0$, $u=v/d$ y $h$ la distancia de la punta a la primera baliza. Para el estimador afín con separación calibrada $d_0$, la punta es $t_A=p_1-(h/d_0)v$. Para el estimador de eje normalizado, $t_N=p_1-h v/\|v\|$. Ambos coinciden para $d=d_0$. En datos ruidosos dan resultados distintos. La rotación alrededor del eje queda indeterminada en ambos modelos.
+\section{Propagación de la incertidumbre}
+La derivada de $v/\|v\|$ es $P/d$, donde $P=I-uu^\mathsf T$. Esto se obtiene diferenciando el numerador y la norma. Con $a=h/d_0$ y $d=d_0$, los jacobianos respecto de ambas posiciones son
+\[
+ J_A=[I+aI,\;-aI],\qquad J_N=[I+aP,\;-aP].
+\]
+Para covarianza conjunta $\Sigma$ de las dos reconstrucciones se usa $J\Sigma J^\mathsf T$, exacta para el estimador afín con $a$ fijo y de primer orden para el normalizado. Un sesgo común de traslación atraviesa ambos estimadores con ganancia uno. Para errores independientes isotrópicos de varianza $\sigma^2$, la ganancia transversal de desviación estándar es $\sqrt{(1+a)^2+a^2}$. En dirección axial vale lo mismo para $t_A$ y exactamente uno en la linealización de $t_N$. Para $h=12$ y $d_0=100$ mm la ganancia transversal es $1{,}12641$.
+\section{La calibración y el ensayo}
+La derivada respecto de $h$ es $-u$ en la pose ideal, y la de $t_A$ respecto de $d_0$ es $a u$. Si se estiman estos parámetros a partir de los mismos datos, se añaden dichas columnas y sus covarianzas cruzadas al jacobiano. La normalización suprime la fluctuación de longitud a primer orden en el eje; cuando las balizas apenas se separan, la derivada transversal aumenta como $1/d$.
+Para una prueba de precisión, registrar el estimador utilizado, la longitud observada, las componentes de error axial y transversal y la referencia mecánica. Para $n$ poses independientes de una misma distribución continua, el máximo cubre el percentil 95 con probabilidad $1-0{,}95^n$. Se necesitan al menos 59 poses para confianza del 95\,\%; con 63 la confianza es del $96{,}05\,\%$. Una malla espacial fija caracteriza sus propios puntos.
+\section{Estado}
+La derivación y las diferencias finitas prueban la distinción matemática. La precisión, el contacto y la sincronización del dispositivo siguen pendientes de medición en hardware.
+
+\end{document}

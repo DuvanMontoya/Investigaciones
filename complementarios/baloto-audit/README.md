@@ -1,12 +1,14 @@
 # Auditoría estadística de sorteos Baloto
 
-Estadística aplicada · Auditoría de datos
+Probabilidad · Sorteos sin reemplazo · Revisión del 27 de noviembre de 2026
 
-Auditoría de registros históricos de sorteos de Baloto con datos transcritos y resultados de revisión.
+[Leer el PDF](revision/baloto.pdf) · [Fuente LaTeX](revision/baloto.tex) · [Verificador](revision/verificar_baloto.py)
 
-## Lectura científica
+**Demostrado.** Bajo sorteos independientes y uniformes, los números de coincidencias entre pares adyacentes son independientes y siguen una distribución hipergeométrica. La prueba permite calcular la distribución exacta de su suma.
 
-La retranscripción abarca 100 sorteos. El archivo de resultados registra el cotejo de 600 números y 236 celdas de frecuencias. El alcance es descriptivo y se limita a los registros examinados.
+**Observado.** En 99 pares hubo 51 repeticiones frente a 57,56 esperadas. La probabilidad bilateral exacta de una desviación al menos así de grande es 0,33983.
+
+**Abierto.** Este contraste exploratorio deja sin resolver otras formas de dependencia y el comportamiento físico del mecanismo. La estadística describe los 100 sorteos del archivo histórico.
 
 ## Material de trabajo
 

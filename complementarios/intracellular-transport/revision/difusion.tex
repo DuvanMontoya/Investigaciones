@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Tiempo medio de captura en una malla de volúmenes finitos}
+\author{Revisión del archivo de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Para la difusión unidimensional con una frontera absorbente y otra reflectante, el algoritmo archivado integra la supervivencia mediante trapecios y corta la cola. Derivamos por separado el error espacial, el de cuadratura y el del corte. La corrección de la cola puede evaluarse a partir del último estado de la malla.
+\end{abstract}
+\section{Referencia continua}
+Con $D>0$, absorción en $x=0$ y reflexión en $L>0$, el tiempo medio $m$ satisface $Dm''=-1$, $m(0)=0$, $m'(L)=0$. La integración da $m(x)=x(2L-x)/(2D)$. Así, $m(L)=L^2/(2D)$ mientras que una distribución inicial uniforme en la última celda de ancho $h$ da $m(L)-h^2/(6D)$. Esta última describe la condición inicial del programa de volúmenes finitos.
+\section{Problema discreto y positividad}
+Sea $h=L/n$, $x_i=(i+1/2)h$ para $0\le i<n$. El generador $Q$ tiene factor $D/h^2$, elementos vecinos $1$ y diagonal $(-3,-2,\ldots,-2,-1)$. El $-3$ procede del flujo absorbente a distancia $h/2$. En Euler explícito $P=I+\Delta t Q$, la condición necesaria y suficiente de positividad para todos los estados es $0\le D\Delta t/h^2\le1/3$: los términos de la diagonal dan la necesidad y los demás son no negativos. El límite $1/4$ del programa es conservador. Con paso positivo admisible todos los estados comunican con la salida, por lo que la masa superviviente tiende geométricamente a cero (hay una probabilidad positiva de absorción en a lo sumo $n$ pasos desde cada celda).
+\section{Identidad exacta para cualquier parada}
+El vector $b$ que resuelve $-Qb=\mathbf 1$ tiene componentes
+\[
+ b_i=m(x_i)+\frac{h^2}{8D}.
+\]
+En el interior la segunda diferencia del polinomio cuadrático da $-1/D$. En los extremos se comprueba $3b_0-b_1=h^2/D$ y $b_{n-1}-b_{n-2}=h^2/D$. En particular $b_{n-1}=L^2/(2D)$. Para masas por celda $w_j$, $S_j=\mathbf 1^\mathsf T w_j$ y $w_{j+1}=P w_j$, la simetría da $b^\mathsf T(w_j-w_{j+1})=\Delta t S_j$. Sumando desde $N$ a infinito y pasando de rectángulos a trapecios se obtiene la cola omitida
+\[
+ R_N=b^\mathsf T w_N-\tfrac12\Delta t\,S_N .
+\]
+Se usa masa por celda $w_i=h c_i$, no densidad. Para masa inicial unitaria en la última celda, la integral trapezoidal completa vale $L^2/(2D)-\Delta t/2$. Su exceso sobre el continuo uniforme es exactamente $h^2/(6D)-\Delta t/2$. Con la elección histórica $D\Delta t/h^2=0{,}20$ el exceso es $h^2/(15D)$; un buen acuerdo mezcla error espacial y de cuadratura.
+\section{Reproducción y alcance}
+El verificador ejecuta el solucionador original en tres mallas, dos pasos relativos y dos horizontes, compara el estado final con la identidad y comprueba un caso que pierde positividad por encima del umbral. Los resultados se refieren al modelo homogéneo de difusión. Una interpretación biológica requiere parámetros medidos y una evaluación independiente de fronteras y geometría.
+
+\end{document}

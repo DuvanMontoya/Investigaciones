@@ -1,6 +1,6 @@
-# Reproducir resultados de veinticinco proyectos
+# Reproducir resultados de veintiocho proyectos
 
-El programa reúne ocho verificadores originales y veinticinco controles de la revisión matemática en veinticinco proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y veintiocho controles de la revisión matemática en veintiocho proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -29,6 +29,9 @@ El programa reúne ocho verificadores originales y veinticinco controles de la r
 | Teoría de Galois | Nueve discriminantes, dos cuárticas y un certificado de irreducibilidad para la quíntica. | [Verificador](../complementarios/galois-theory/revision/verificar_galois.py) |
 | Evolución estelar | Integración simbólica del modelo uniforme y recálculo de las escalas del taller. | [Verificador](../complementarios/stellar-evolution/revision/verificar_estrellas.py) |
 | Medicina pública en Colombia | Siete registros, agregado por institución, selección en dos etapas y casos límite de denominadores. | [Verificador](../complementarios/public-medicine-colombia/revision/verificar_medicina.py) |
+| Transporte intracelular | Doce ejecuciones de volúmenes finitos en tres mallas y dos horizontes. | [Verificador](../complementarios/intracellular-transport/revision/verificar_difusion.py) |
+| Trazo Board | Seis jacobianos por diferencias finitas en tres orientaciones y umbral de tamaño muestral. | [Verificador](../complementarios/trazo-board-protocol/revision/verificar_trazo.py) |
+| Auditoría del Baloto | Convolución entera de 99 distribuciones hipergeométricas sobre los sorteos archivados. | [Verificador](../complementarios/baloto-audit/revision/verificar_baloto.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 

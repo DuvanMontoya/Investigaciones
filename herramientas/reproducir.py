@@ -95,6 +95,9 @@ def main():
         run(PROJECTS.parent / "complementarios/galois-theory/revision", "verificar_galois.py")
         run(PROJECTS.parent / "complementarios/stellar-evolution/revision", "verificar_estrellas.py")
         run(PROJECTS.parent / "complementarios/public-medicine-colombia/revision", "verificar_medicina.py")
+        run(PROJECTS.parent / "complementarios/intracellular-transport/revision", "verificar_difusion.py")
+        run(PROJECTS.parent / "complementarios/trazo-board-protocol/revision", "verificar_trazo.py")
+        run(PROJECTS.parent / "complementarios/baloto-audit/revision", "verificar_baloto.py")
 
 
 if __name__ == "__main__":
