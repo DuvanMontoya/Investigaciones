@@ -1,0 +1,76 @@
+All physical modeling and metric tests passed
+{
+  "n": 150,
+  "ruwe": 50,
+  "velocity_fit": {
+    "speed_kms": 46.45750673424787,
+    "n_rv_used": 111,
+    "median_abs_rv_residual_kms": 0.3808987235190102
+  },
+  "metrics": {
+    "knn_original": {
+      "auc": 0.6977399999999999,
+      "brier": 0.19903906249999997,
+      "average_precision": 0.5623752249436582
+    },
+    "knn_operador": {
+      "auc": 0.71394,
+      "brier": 0.18612239583333334,
+      "average_precision": 0.6149969153008717
+    },
+    "logistica_3vars": {
+      "auc": 0.39615999999999996,
+      "brier": 0.23310686866816263,
+      "average_precision": 0.3187239626838721
+    },
+    "logistica_5vars": {
+      "auc": 0.6422399999999999,
+      "brier": 0.20542482270387086,
+      "average_precision": 0.5524706315678852
+    }
+  },
+  "bootstrap": {
+    "auc_difference_mean_oof": 0.014399999999999968,
+    "auc_bootstrap_95_percentile": [
+      -0.031704999999999955,
+      0.05890749999999991
+    ],
+    "brier_difference_mean_oof": -0.012889583333333343,
+    "brier_bootstrap_95_percentile": [
+      -0.024731614583333342,
+      -0.0009805729166666574
+    ],
+    "bootstrap_interpretation": "Internal paired resampling of same catalog, after prior exploration; not external replication."
+  },
+  "groups": {
+    "original": [
+      {
+        "n": 94,
+        "ruwe_high": 29,
+        "prevalence": 0.30851063829787234
+      },
+      {
+        "n": 56,
+        "ruwe_high": 21,
+        "prevalence": 0.375
+      }
+    ],
+    "operador": [
+      {
+        "n": 27,
+        "ruwe_high": 19,
+        "prevalence": 0.7037037037037037
+      },
+      {
+        "n": 123,
+        "ruwe_high": 31,
+        "prevalence": 0.25203252032520324
+      }
+    ]
+  },
+  "controls": {
+    "robust_radial_norm": 0.778,
+    "k15_density_original": 0.7724000000000001,
+    "k15_density_operator": 0.7762
+  }
+}

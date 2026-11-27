@@ -1,0 +1,6 @@
+PDF: /mnt/data/Articulo_Anclaje_Global_Entrega_v4/Articulo_Anclaje_Valuaciones_Global_v4.pdf
+Pages: 40
+Encrypted: False
+Openable (PyMuPDF): True
+Likely scanned: False
+XFA present: False

@@ -1,0 +1,11 @@
+{
+  "total": 22500,
+  "por_tipo": {
+    "disimilitudes": 10000,
+    "metricas": 10000,
+    "casi_equilateras": 2500
+  },
+  "error_referencia_max": 1.7763568394002505e-15,
+  "error_traslacion_max": 2.7977620220553945e-14,
+  "error_homogeneidad_max": 7.105427357601002e-14
+}

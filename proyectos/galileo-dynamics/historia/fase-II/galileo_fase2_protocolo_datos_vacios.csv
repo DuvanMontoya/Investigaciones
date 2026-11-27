@@ -1,0 +1,1 @@
+experiment_id,apparatus_id,session_id,object_id,trial_id,surface_id,theta_deg,theta_unc_deg,position_m,time_s,time_unc_s,angular_velocity_rad_s,angular_velocity_unc_rad_s,release_timestamp_s,gate_timestamp_s,air_density_kg_m3,object_mass_kg,object_radius_m,object_inertia_kg_m2,contact_radius_m,calibration_id,frame_id,quality_flag,notes

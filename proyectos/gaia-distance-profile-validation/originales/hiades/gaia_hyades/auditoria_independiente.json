@@ -1,0 +1,65 @@
+{
+  "n": 150,
+  "n_ruwe_high": 50,
+  "operator_group_size": 27,
+  "operator_group_ruwe_high": 19,
+  "paper": "Torniamenti et al. 2023, MNRAS 524 1965, Table 5",
+  "paper_description": "56 candidate binaries with excess astrometric and spectroscopic noise, not independent proven spectroscopic orbits",
+  "paper_ids_total": 56,
+  "paper_overlap_sample": 19,
+  "candidate_table": {
+    "group_27": {
+      "in_paper": 11,
+      "not_in_paper": 16
+    },
+    "group_123": {
+      "in_paper": 8,
+      "not_in_paper": 115
+    }
+  },
+  "paper_odds_ratio": 9.8828125,
+  "fisher_p_exploratory": 2.6607932046104007e-05,
+  "classical_controls": {
+    "radial_kinematics": {
+      "auroc_ruwe": 0.778,
+      "top_n": 27,
+      "ruwe_high_in_top_n": 19,
+      "published_candidates_in_top_n": 11,
+      "overlap_with_operator": 27,
+      "jaccard": 1.0
+    },
+    "distance_to_15th_neighbor_original": {
+      "auroc_ruwe": 0.7724000000000001,
+      "top_n": 27,
+      "ruwe_high_in_top_n": 19,
+      "published_candidates_in_top_n": 11,
+      "overlap_with_operator": 27,
+      "jaccard": 1.0
+    },
+    "distance_to_15th_neighbor_operator": {
+      "auroc_ruwe": 0.7762,
+      "top_n": 27,
+      "ruwe_high_in_top_n": 19,
+      "published_candidates_in_top_n": 11,
+      "overlap_with_operator": 26,
+      "jaccard": 0.9285714285714286
+    },
+    "LOF_15": {
+      "auroc_ruwe": 0.7724000000000001,
+      "top_n": 27,
+      "ruwe_high_in_top_n": 21,
+      "published_candidates_in_top_n": 12,
+      "overlap_with_operator": 22,
+      "jaccard": 0.6875
+    },
+    "IsolationForest_300": {
+      "auroc_ruwe": 0.7704,
+      "top_n": 27,
+      "ruwe_high_in_top_n": 19,
+      "published_candidates_in_top_n": 12,
+      "overlap_with_operator": 24,
+      "jaccard": 0.8
+    }
+  },
+  "conclusion": "O1 group is identical to largest classical radial-kinematics outliers at budget 27: not a novel population. Literature list also uses Gaia noise."
+}

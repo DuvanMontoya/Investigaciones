@@ -1,0 +1,260 @@
+{
+  "n": 120,
+  "factors": [
+    0.3,
+    0.4,
+    0.46,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "noises": [
+    0.015,
+    0.035,
+    0.055,
+    0.075,
+    0.11
+  ],
+  "records": [
+    {
+      "factor": 0.3,
+      "noise": 0.015,
+      "ARI_original": 0.1074539801547694,
+      "ARI_O2": 1.0,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.3,
+      "noise": 0.035,
+      "ARI_original": 0.10627187102646873,
+      "ARI_O2": 1.0,
+      "ARI_spectral5": 0.9120323630635792,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.3,
+      "noise": 0.055,
+      "ARI_original": 0.08536174299862793,
+      "ARI_O2": 1.0,
+      "ARI_spectral5": 0.9043895023316256,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.3,
+      "noise": 0.075,
+      "ARI_original": 0.10458229124105271,
+      "ARI_O2": 1.0,
+      "ARI_spectral5": 0.98185360894612,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.3,
+      "noise": 0.11,
+      "ARI_original": 0.10426953428806349,
+      "ARI_O2": 0.9900273537881816,
+      "ARI_spectral5": 0.5927283006041819,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.4,
+      "noise": 0.015,
+      "ARI_original": 0.10984904256693198,
+      "ARI_O2": 1.0,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.4,
+      "noise": 0.035,
+      "ARI_original": 0.10627187102646873,
+      "ARI_O2": 1.0,
+      "ARI_spectral5": 0.9533744516516066,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.4,
+      "noise": 0.055,
+      "ARI_original": 0.0849677111270662,
+      "ARI_O2": 1.0,
+      "ARI_spectral5": 0.9361629087190169,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.4,
+      "noise": 0.075,
+      "ARI_original": 0.09998226058552367,
+      "ARI_O2": 0.9574890948092889,
+      "ARI_spectral5": 0.7273918477536073,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.4,
+      "noise": 0.11,
+      "ARI_original": 0.09547230293369321,
+      "ARI_O2": 0.7287828816366294,
+      "ARI_spectral5": 0.3493075616503411,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.46,
+      "noise": 0.015,
+      "ARI_original": 0.014662630838792939,
+      "ARI_O2": 0.21560423048776559,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.46,
+      "noise": 0.035,
+      "ARI_original": 0.003887227643301909,
+      "ARI_O2": 0.13523914584170585,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.46,
+      "noise": 0.055,
+      "ARI_original": 0.013459321347750857,
+      "ARI_O2": 0.08632557755023125,
+      "ARI_spectral5": 0.9338002026226908,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.46,
+      "noise": 0.075,
+      "ARI_original": 0.005955775879908894,
+      "ARI_O2": 0.07763821146968607,
+      "ARI_spectral5": 0.5973068374390111,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.46,
+      "noise": 0.11,
+      "ARI_original": 0.01117062264349349,
+      "ARI_O2": 0.06894803857572729,
+      "ARI_spectral5": 0.09228213723693582,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.5,
+      "noise": 0.015,
+      "ARI_original": 0.00024955481180198786,
+      "ARI_O2": 0.014696907711069091,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.5,
+      "noise": 0.035,
+      "ARI_original": -0.001211780338483671,
+      "ARI_O2": 0.010419439385072107,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.5,
+      "noise": 0.055,
+      "ARI_original": 0.0008942781644094601,
+      "ARI_O2": 0.004226430676732246,
+      "ARI_spectral5": 0.9408033303606507,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.5,
+      "noise": 0.075,
+      "ARI_original": 0.0012655756959835125,
+      "ARI_O2": -0.00021814103079428657,
+      "ARI_spectral5": 0.3478936067539566,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.5,
+      "noise": 0.11,
+      "ARI_original": -0.00541010679235728,
+      "ARI_O2": 0.0077381893073229305,
+      "ARI_spectral5": 0.06915046925014764,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.6,
+      "noise": 0.015,
+      "ARI_original": -0.006124161561823665,
+      "ARI_O2": -0.006282122828117236,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.6,
+      "noise": 0.035,
+      "ARI_original": -0.005540538582417103,
+      "ARI_O2": -0.005389687593151878,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.6,
+      "noise": 0.055,
+      "ARI_original": -0.0049806748871012736,
+      "ARI_O2": -0.00660500756265048,
+      "ARI_spectral5": 0.4498236534929128,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.6,
+      "noise": 0.075,
+      "ARI_original": -0.005229003037945479,
+      "ARI_O2": -0.003776923709415758,
+      "ARI_spectral5": 0.019970370456732132,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.6,
+      "noise": 0.11,
+      "ARI_original": -0.004964657105972889,
+      "ARI_O2": -0.0039332174630195916,
+      "ARI_spectral5": -0.0002933494470227131,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.7,
+      "noise": 0.015,
+      "ARI_original": -0.0069295401255930495,
+      "ARI_O2": -0.00720197257353348,
+      "ARI_spectral5": 1.0,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.7,
+      "noise": 0.035,
+      "ARI_original": -0.007260512269019015,
+      "ARI_O2": -0.0071700199933535935,
+      "ARI_spectral5": -0.00666799214904581,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.7,
+      "noise": 0.055,
+      "ARI_original": -0.007056600646068363,
+      "ARI_O2": -0.0074452226620376595,
+      "ARI_spectral5": -0.007294780343706055,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.7,
+      "noise": 0.075,
+      "ARI_original": -0.006877587508551728,
+      "ARI_O2": -0.006758554849471657,
+      "ARI_spectral5": -0.005953915277385689,
+      "repeticiones": 20
+    },
+    {
+      "factor": 0.7,
+      "noise": 0.11,
+      "ARI_original": -0.006733730996854165,
+      "ARI_O2": -0.006056709398492252,
+      "ARI_spectral5": -0.005790783257724608,
+      "repeticiones": 20
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "paginas_pdf": 46,
+  "figuras_numeradas": 16,
+  "entornos_tikz": 23,
+  "referencias": 12,
+  "renderizado": "46 páginas a 110 dpi; inspección visual de contactos y páginas seleccionadas",
+  "control_geometrico": "Sin bloques de texto fuera de página ni referencias ??",
+  "log_latex": "Sin errores, sin overfull/underfull, sin referencias indefinidas. Avisos informativos de unicode-math sobre comandos no usados.",
+  "nota": "No se afirma verificación formal ni certificación intervalar de los decimales."
+}

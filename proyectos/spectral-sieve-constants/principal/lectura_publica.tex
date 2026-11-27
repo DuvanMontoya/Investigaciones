@@ -1,0 +1,19 @@
+% Compilar dos veces con pdfLaTeX desde este directorio.
+\AddToHook{package/amsthm/after}{\newtheorem{theorem}{Teorema}}
+\AddToHook{begindocument/end}{%
+\thispagestyle{empty}
+\noindent{\Large Constantes espectrales de cribas}\par\bigskip
+\noindent{\bfseries Nota de lectura del borrador del 9 de diciembre de 2025}\par\medskip
+Esta copia permite consultar el esquema del manuscrito y su programa
+de cálculo. La factorización y las comprobaciones numéricas que anuncia
+el resumen tienen partes pendientes de documentación.\par\medskip
+El programa conservado enumera ocho valores de \(D\):
+\(3,4,7,11,19,43,67,163\). El resumen habla de once casos.
+La tabla histórica y el archivo bibliográfico \texttt{refs.bib}
+siguen pendientes. La demostración aparece esbozada y varios apartados
+contienen indicaciones de trabajo.\par\medskip
+La portada histórica conserva dos nombres de ejemplo y usa la fecha
+de compilación. Esta edición facilita la lectura documental del
+borrador; sus afirmaciones requieren contrastarse con pruebas y datos.
+\clearpage}
+\input{manuscript.tex}

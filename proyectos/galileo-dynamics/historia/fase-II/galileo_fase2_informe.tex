@@ -1,0 +1,244 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\usepackage{geometry,amsmath,amssymb,graphicx,booktabs,array,xcolor,hyperref,microtype,multicol,longtable}
+\geometry{left=21mm,right=20mm,top=23mm,bottom=23mm}
+\definecolor{navy}{HTML}{183950}
+\definecolor{muted}{HTML}{47596B}
+\hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{muted} Galileo \quad|\quad Auditoría y contraste de hipótesis}\fancyhead[R]{\sffamily\small\color{muted} 27 oct 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.7em}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\large\bfseries\color{navy}}{\thesection.}{.65em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{navy}}{\thesubsection.}{.65em}{}
+\newcommand{\nota}[1]{\noindent\textcolor{muted}{\small #1}\par}
+\newcommand{\fuente}[1]{{\small\textcolor{muted}{#1}}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\color{navy}\fontsize{24}{29}\selectfont\bfseries ¿Persiste una desviación de la ley cuadrática de Galileo?\par}
+\vspace{6mm}
+{\sffamily\Large Fase II: auditoría metrológica, modelado físico y protocolo de falsación\par}
+\vspace{6mm}
+\rule{\linewidth}{1pt}
+{\sffamily\small 27 de octubre de 2026\quad|\quad Informe de investigación reproducible\par}
+\vspace{10mm}
+\section*{Resumen ejecutivo}
+Se reanalizan registros de cinco ensayos con una pelota de béisbol y cinco con una de ping-pong publicados en febrero de 2026, junto con las medias publicadas en septiembre de 2026 por un estudio instrumental independiente. La pregunta se desdobla: (i) ¿la aceleración medida coincide con la aceleración predicha por la \emph{geometría y dinámica real}?, y (ii) ¿existe una variación temporal reproducible de la aceleración que sobreviva a la calibración y a los modelos clásicos de pérdida?
+
+En el primer conjunto, el ajuste cuadrático produce aceleraciones de \textbf{0,896 y 0,807 m/s\textsuperscript{2}}. Con 24 grados de inclinación, la predicción sin pérdidas y con una geometría idealizada de dos apoyos sería aproximadamente \textbf{2,785 y 2,112 m/s\textsuperscript{2}} para las dos pelotas (la segunda tratada como cáscara). Esta gran discrepancia \textbf{no prueba física nueva}: no se midieron de forma independiente todas las fuerzas y características de contacto que permitirían predecir la aceleración a priori.
+
+Una corrección no cuadrática de dos parámetros, $t(s)=c\sqrt{s}+ds$, no supera al modelo de Galileo en predicción sobre ensayos retenidos; los intervalos bootstrap del coeficiente $d$ incluyen cero en ambos objetos. En un estudio con fototransistores, tres medias de tiempo no pueden tratarse como una única trayectoria hasta aclarar su origen temporal: bajo esa hipótesis conducirían a velocidades inverosímiles y un intercepto geométricamente incompatible con el montaje.
+
+\vspace{2mm}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.32\linewidth}p{.58\linewidth}}
+\toprule
+\textbf{Resultado} & \textbf{Estado de la evidencia}\\\midrule
+Diferencia entre aceleración ideal y observada & \textbf{Detectada}; sin atribución causal demostrada.\\
+Desviación reproducible de $s\propto t^2$ & \textbf{No detectada} con los datos abiertos existentes.\\
+Refutación de la dinámica clásica & \textbf{No sustentada}.\\
+Próxima prueba decisiva & Trayectorias y rotación simultáneas; calibración independiente, controles y replicación externa.\\\bottomrule
+\end{tabular}
+\vfill
+\nota{Los datos empíricos utilizados son públicos y preexistentes. Los valores calculados, los intervalos bootstrap y los gráficos provienen de reanálisis informático. No se realizaron nuevas mediciones físicas ni se generaron datos experimentales ficticios.}
+\clearpage
+
+\section{Proveniencia y controles de integridad}
+\textbf{Conjunto A.} Sharma, DeMairo y Liddawi (2026), DOI \href{https://doi.org/10.64804/yzsmqz88}{10.64804/yzsmqz88}. Datos \href{https://github.com/devangel77b/427bdemairo-lab1/tree/main/figures}{CSV públicos en GitHub}. Montaje declarado: canaleta de aluminio de 2 cm de anchura interior; inclinación 24 grados, 90 pulgadas de recorrido; cámara a 60 fotogramas por segundo y software Tracker. Un total de 159 filas, incluidas diez posiciones de origen; 149 filas de distancia positiva con tiempo conocido, asociadas a \textbf{10 trayectorias} y no a 149 ensayos independientes.
+
+\textbf{Conjunto B.} Satta y colaboradores (2026), DOI \href{https://doi.org/10.21014/actaimeko.v15i3.2316}{10.21014/actaimeko.v15i3.2316}. Se usaron fototransistores, pero en la publicación consultada las tres medias finales se presentan sin las marcas temporales emparejadas de cada repetición. Los tres valores son \emph{estadísticos resumidos}, no un registro crudo individual.
+
+\subsection{Inconsistencias que no deben ocultarse}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Ping-pong: ocho transiciones entre posiciones consecutivas tienen tiempos decrecientes dentro de un mismo ensayo. Ello no concuerda con un reloj de tiempos acumulados estrictamente monótono. Se conservaron para la auditoría y no se corrigieron inventando marcas de tiempo.
+\item En el conjunto A, el tiempo promedio hasta 90 pulgadas computado desde los CSV es 2,2458 s para béisbol (cinco valores) y 2,3675 s para ping-pong (cuatro valores; el quinto está ausente). El artículo cita 2,221 s y 2,332 s, respectivamente. Hay una discrepancia entre los resúmenes publicados y la versión abierta de los datos que requiere aclaración.
+\item Los tiempos con tres decimales en un video de 60 fotogramas/s no deben interpretarse automáticamente como precisión instrumental de 1 ms: el espaciado temporal de fotogramas es aproximadamente 16,7 ms y se requiere documentación de la interpolación empleada.
+\end{itemize}
+
+\subsection{Estrategia estadística reproducida}
+Se ajustó el \emph{tiempo observado en función de la distancia nominal} $t(s)$, minimizando residuos temporales. Para estimar desempeño predictivo se retiró un ensayo completo en cada iteración y se ajustó con los otros cuatro; las filas de un mismo recorrido nunca se dividieron entre entrenamiento y prueba. También se verificó la extrapolación desde las primeras 60 pulgadas a las últimas 30. El bootstrap se aplicó a las \textbf{cinco trayectorias} por objeto, no a las observaciones dependientes dentro de cada trayectoria.
+\clearpage
+
+\section{Modelo dinámico: la canaleta importa}
+Para un cuerpo rígido que rueda sin deslizar por una pista de inclinación $\theta$, sin pérdidas disipativas,
+\begin{equation}
+ a_0=\frac{g\sin\theta}{1+I/(m r_c^2)},
+ \label{eq:roll}
+\end{equation}
+donde $r_c$ es el radio efectivo de contacto. En un apoyo plano, $r_c=R$. Si la esfera se apoyara \emph{exactamente sobre dos bordes} a distancia $w$,
+\[
+ r_c=\sqrt{R^2-(w/2)^2},\qquad \frac{I}{m r_c^2}=\frac{\kappa}{1-(w/2R)^2},\quad \kappa=\frac{I}{mR^2}.
+\]
+Es una idealización geométrica, no una descripción verificada de los contactos reales del experimento. En béisbol se usa $\kappa=2/5$ como aproximación. En una pelota de ping-pong de pared delgada, la aproximación es $\kappa=2/3$; tratarla como maciza es físicamente inadecuado.
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{galileo_fase2_fig1_aceleraciones.png}
+\end{center}
+
+\begin{tabular}{lrrr}\toprule
+\textbf{Objeto} & $a_0$ sin pérdidas & $\hat a$ datos & $\hat a/a_0$\\\midrule
+Béisbol & 2,785 & 0,896 & 0,322\\
+Ping-pong (cáscara) & 2,112 & 0,807 & 0,382\\\bottomrule
+\end{tabular}
+\nota{Aceleraciones en m/s\textsuperscript{2}. Los valores teóricos presuponen $w=0,02$ m, radios nominales 0,0365 y 0,020 m, $\theta=24^\circ$, y geometría de contacto específica. La inclinación fue reportada, no verificada independientemente.}
+
+En el modelo simplificado con pérdidas longitudinales constantes $F_{\rm loss}=\mu_{\rm eq}mg\cos\theta$, la aceleración sería
+\[
+ a=\frac{g(\sin\theta-\mu_{\rm eq}\cos\theta)}{1+I/(m r_c^2)}.
+\]
+Resolver esta ecuación por $\mu_{\rm eq}$ produce 0,302 (béisbol) y 0,275 (ping-pong). Son coeficientes \emph{equivalentes} y no mediciones directas de fricción; otras causas pueden producir exactamente las mismas aceleraciones.
+\clearpage
+
+\section{¿Se sostiene una corrección no cuadrática?}
+\subsection{Cuatro modelos comparados con trayectorias retenidas}
+\begin{align*}
+ H_G &: \; t(s)=c\sqrt{s},\\
+ H_C &: \; t(s)=c\sqrt{s}+ds,\\
+ H_E &: \; t(s)=c\sqrt{s}+d s^{3/2},\\
+ H_V &: \; s(t)=v_0t+\tfrac12 at^2,\quad v_0\ge 0.
+\end{align*}
+$H_C$ introduce una corrección cinemática susceptible de capturar arrastre en aproximación perturbativa; $H_E$ puede representar un error de calibración espacial suave; $H_V$ permite una pequeña velocidad inicial. No todos estos modelos implican una teoría física distinta.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+\textbf{Modelo} & \textbf{Béisbol RMSE (ms)} & \textbf{Ping-pong RMSE (ms)}\\\midrule
+Galileo, $H_G$ & \textbf{62,26} & \textbf{136,55}\\
+Curvatura adicional, $H_C$ & 62,31 & 137,93\\
+Calibración espacial, $H_E$ & 62,09 & 137,63\\
+Velocidad inicial positiva, $H_V$ & 62,26 & 136,55\\\bottomrule
+\end{tabular}
+\end{center}
+\nota{Validación cruzada dejando un ensayo completo fuera en cada paso. La mejora de 0,17 ms de calibración espacial en béisbol es mínima frente a la dispersión observada y no autoriza una conclusión causal.}
+
+\begin{center}
+\includegraphics[width=.93\linewidth]{galileo_fase2_fig2_trayectorias.png}
+\end{center}
+
+El ajuste en el conjunto completo para $H_C$ fue $d=0,0143$ s/m (béisbol) y $d=-0,1029$ s/m (ping-pong). Los dos signos son distintos y ninguno es estable frente a todas las realizaciones. En el ajuste de $H_V$, la estimación de velocidad inicial quedó esencialmente en el límite $v_0=0$ para ambos objetos.
+\clearpage
+
+\section{Incertidumbre, robustez y potencia inferencial}
+Se efectuaron \textbf{5.000 réplicas bootstrap por objeto}, muestreando con reemplazo los cinco recorridos completos. Los intervalos son exploratorios porque únicamente existen cinco unidades independientes por tipo de pelota.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+\textbf{Parámetro} & \textbf{Béisbol, 95\%} & \textbf{Ping-pong, 95\%}\\\midrule
+Aceleración $\hat a$ (m/s$^2$) & [0,878;\; 0,914] & [0,748;\; 0,865]\\
+Corrección $d$ (s/m) & [-0,0037;\; 0,0367] & [-0,2526;\; 0,0291]\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Resultado inferencial:} ambos intervalos de $d$ incluyen cero; no hay evidencia robusta de una corrección no cuadrática. En cada objeto, el modelo $H_C$ mejoró tres ensayos y empeoró dos en términos de RMSE por ensayo. Las predicciones no mejoran de forma sistemática al retirar trayectorias completas.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{galileo_fase2_fig3_residuos_cv.png}
+\end{center}
+
+Los intervalos de aceleración resumen \emph{variabilidad entre trayectorias}, no incertidumbre total: no incluyen errores sistemáticos en ángulo, escala longitudinal, distancia, distribución de masa o geometría de contacto. Un intervalo estrecho \emph{no} elimina el sesgo instrumental.
+
+\subsection{Sensibilidad a los primeros puntos}
+Al excluir únicamente la marca de 6 pulgadas, el exponente de la ley de potencia ajustada para béisbol cambia aproximadamente de 2,006 a 1,933; si se eliminan las marcas hasta 12 pulgadas pasa a 1,841. En ping-pong cambia de 2,169 a 2,124 y después a 2,042. Estos cambios muestran que el exponente libre no es suficientemente estable frente a decisiones razonables sobre la región inicial. No se deben presentar tales variaciones como nueva ley física.
+\clearpage
+
+\section{Auditoría del segundo experimento: el origen del tiempo}
+Satta et al. (2026) publican tres tiempos medios, en milisegundos, asociados a las posiciones 33, 55 y 77 cm: 579, 600 y 606. El artículo se refiere a mediciones por \emph{intervalos}, pero su representación gráfica de distancia frente a $t^2$ podría leerse como tiempos acumulados desde un mismo origen.
+
+\textbf{Prueba condicional:} suponiendo (sin haberlo demostrado) que las tres medias fueran marcas consecutivas de un mismo reloj, los promedios de velocidad de los dos tramos serían
+\[
+ \bar v_{33\to55}=\frac{0,22}{0,600-0,579}=10,48\ \mathrm{m/s},\qquad
+ \bar v_{55\to77}=\frac{0,22}{0,606-0,600}=36,67\ \mathrm{m/s}.
+\]
+La diferencia entre las velocidades medias dividida entre la separación temporal de los puntos medios da una aceleración aproximada de \textbf{1.940 m/s\textsuperscript{2}}, físicamente inverosímil para una esfera liberada del reposo y movida por gravedad sobre una rampa. \textbf{No es un resultado experimental de aceleración}; es un \emph{test de consistencia} de la interpretación de los tiempos.
+
+A partir de las tres medias, la recta ordinaria de mínimos cuadrados en el gráfico $s$ contra $t^2$ resulta
+\[
+ \boxed{s=12,5021\,t^2-3,8777\quad(\mathrm{m}),\qquad R^2=0,9091.}
+\]
+La figura 11 del artículo publica aproximadamente estos coeficientes. El intercepto de $-3,88$ m y la aceleración formal $2(12,50)=25,0$ m/s$^2$ no describen el desplazamiento desde reposo en esa canaleta. Con tres medias y una regresión de dos parámetros solo queda \emph{un} grado de libertad residual; un $R^2$ elevado por sí mismo no identifica una ley.
+
+\textbf{Interpretación permitida:} (i) la definición de los intervalos podría no corresponder a tiempos acumulados; (ii) las medias podrían proceder de recorridos distintos; (iii) podría haber un problema en etiquetas o transcripción de resultados. No hay datos crudos suficientes para escoger entre estas posibilidades. Antes de sacar conclusiones físicas se requieren \textbf{timestamps de cada sensor, por trayectoria, definición explícita de $t=0$, registro de disparo y código de adquisición}.
+\clearpage
+
+\section{Teorema de no identificabilidad práctica: un término cúbico no basta}
+Consideremos un movimiento perfectamente clásico $s(t)=\frac12at^2$. Un reloj con distorsión suave puede registrar
+\[
+ \tau=t+\varepsilon t^2.
+\]
+Al invertir asintóticamente $t=\tau-\varepsilon\tau^2+O(\varepsilon^2)$ y expresar posición frente al tiempo \emph{registrado}, obtenemos
+\[
+ s(\tau)=\frac a2\tau^2-a\varepsilon\tau^3+O(\varepsilon^2\tau^4).
+\]
+\textbf{Conclusión 1:} un coeficiente cúbico distinto de cero no permite separar una verdadera aceleración variable de una distorsión temporal, salvo que el reloj se calibre de forma independiente.
+
+De forma análoga, si la escala de posición tuviera una pequeña distorsión
+\[
+ s_{\rm med}=s_{\rm real}+\eta s_{\rm real}^{3/2},
+\]
+entonces, aun cuando $s_{\rm real}=\frac12at^2$,
+\[
+ s_{\rm med}=\frac12at^2+\eta\left(\frac a2\right)^{3/2}t^3.
+\]
+\textbf{Conclusión 2:} el mismo término cúbico aparece por una calibración espacial no lineal. En consecuencia, \textbf{el hallazgo de $\beta\ne0$ en $s(t)=\frac12at^2+\beta t^3+\cdots$ no bastaría para refutar la mecánica}. Se necesitan pruebas independientes de las escalas espacial y temporal y un modelo explícito de fuerzas.
+
+\subsection{Hipótesis científicas que deben separarse}
+\begin{description}\setlength{\itemsep}{3pt}
+\item[$H_{0G}$ (Galileo)] Aceleración constante en la ventana experimental. Puede ser menor que la aceleración sin pérdidas.
+\item[$H_{0N}$ (dinámica clásica)] La trayectoria es la solución de las leyes de Newton con geometría, rotación, fuerzas aerodinámicas, contacto y condiciones iniciales \emph{medidos de manera independiente}.
+\item[$H_1$ (anomalía residual)] Existe una estructura reproducible de residuos que no se explica por la incertidumbre propagada de $H_{0N}$ y predice resultados nuevos en otro aparato.
+\end{description}
+Rechazar $H_{0G}$ por arrastre aéreo no implica rechazar $H_{0N}$. Solo la última prueba abriría una cuestión física más fundamental.
+\clearpage
+
+\section{Protocolo propuesto para una prueba decisiva}
+\subsection{Instrumentación y controles operacionales}
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item \textbf{Rampa recta con geometría medida:} documentar $\theta(s)$ con inclinómetro calibrado, longitud real de la pista, anchura entre apoyos, secciones transversales y curvatura. Medir el ángulo nuevamente después de cada serie.
+\item \textbf{Objetos caracterizados:} al menos una esfera maciza y una hueca; medir masa, radio y momento de inercia por método independiente. Registrar temperatura y estado de superficie.
+\item \textbf{Dos relojes independientes:} fotopuertas con marcas temporales crudas y cámara de alta velocidad; calibrar pulsos comunes y deriva relativa con un mismo patrón de tiempo.
+\item \textbf{Posición y rotación simultáneas:} registrar $s(t)$ y $\omega(t)$; verificar el no deslizamiento con $v(t)\approx r_c\omega(t)$. Si hay deslizamiento, ajustar dinámica traslacional y rotacional acoplada, no la fórmula simplificada (1).
+\item \textbf{Liberación sin impulso:} usar mecanismo repetible, comprobar con video $v_0$ y el instante real de liberación. Variar deliberadamente el mecanismo para diagnosticar sesgos.
+\item \textbf{Fuerzas no ideales:} caracterizar pérdidas por contacto, resistencia del aire y su dependencia de $s$ y $v$; si es viable, comparar dos superficies y dos presiones ambientales. Predecir la cinemática utilizando mediciones de fuerzas distintas de los ensayos de validación.
+\item \textbf{Aleatorización y replicación:} alternar orden de ángulos y pelotas. Reservar aparatos y operadores diferentes para confirmar cualquier residuo.
+\end{enumerate}
+
+\subsection{Ecuación de trabajo}
+En rodadura pura y con la geometría conocida, un modelo clásico de referencia es
+\[
+ \left(m+\frac I{r_c^2}\right)\ddot s
+ =mg\sin\theta(s)-F_{\rm contacto}(s,\dot s)
+ -\tfrac12\rho C_D A\dot s|\dot s|.
+\]
+Todos los términos del lado derecho deben obtenerse a partir de calibraciones separadas o incluirse como parámetros con incertidumbres explícitas. Si cambia la condición de contacto, habrá que extender las ecuaciones. Los residuos no deben absorber a posteriori cualquier mecanismo arbitrario: el modelo de control se fija antes de abrir los datos de confirmación.
+\clearpage
+
+\section{Plan de contraste estadístico y criterio de decisión}
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item \textbf{Piloto:} cinco ensayos por condición para estimar dispersión y corrección de cámara. Calcular con esos datos el tamaño muestral definitivo; no afirmar potencia estadística sin un piloto instrumental.
+\item \textbf{Diseño base:} por ejemplo, 3 ángulos $\times$ 2 clases de esferas $\times$ 2 superficies $\times$ 30 trayectorias independientes $=360$ recorridos en un aparato, seguidos de replicación independiente. El tamaño es una \emph{propuesta}, no un cálculo formal de potencia.
+\item \textbf{Conjuntos separados:} calibración de instrumentos; ajuste de fuerzas y parámetros; ensayo ciego de confirmación, reservado hasta finalizar el modelado. Nunca dividir fotogramas de la misma trayectoria entre entrenamiento y prueba.
+\item \textbf{Variable principal:} desviación de la trayectoria temporal predicha por el modelo clásico calibrado, medida como error de posición con intervalos predictivos que incorporen ruido, escala y variación entre ensayos.
+\item \textbf{Pruebas de robustez:} repetir al cambiar aparato, inclinación, tipo de esfera, superficie, método de reloj y región de la trayectoria. Registrar coeficientes con signos y magnitudes, no limitarse a $R^2$.
+\item \textbf{Criterio de investigación propuesto:} considerar un candidato si el patrón permanece fuera de muestra, supera las bandas de incertidumbre preespecificadas y se replica en otro montaje, con una mejora predictiva material y no solo estadísticamente significativa. Ningún umbral único equivale por sí solo a una nueva ley natural.
+\end{itemize}
+
+\section*{Conclusión}
+Esta fase \textbf{no ha encontrado una desviación de $s\propto t^2$ que sobreviva a una evaluación predictiva independiente}. Sí encontró una discrepancia amplia entre la aceleración calculada con un montaje idealizado y la observada, y una ambigüedad importante en la interpretación de tres medias de un estudio fotométrico. Ambos hallazgos son preguntas metrológicas comprobables.
+
+Una física más precisa no se alcanza sustituyendo arbitrariamente la parábola por una curva flexible: se alcanza midiendo de forma independiente aquello que el modelo clásico necesita para producir predicciones precisas. Una anomalía reproducible \emph{después de esos controles} sí sería científicamente significativa.
+
+\vspace{2mm}
+{\small\sffamily\bfseries Fuentes primarias y referencias}
+\begin{enumerate}\setlength{\itemsep}{0pt}\small
+\item Sharma, I.; DeMairo, B.; Liddawi, A. (2026). \emph{Analyzing Galileo's distance-time relationship for rolling motion on an inclined plane}. \url{https://doi.org/10.64804/yzsmqz88}. Datos: \url{https://github.com/devangel77b/427bdemairo-lab1}.
+\item Satta, G. et al. (2026). \emph{Time measurement and uncertainty in Galileo's inclined plane}. \url{https://doi.org/10.21014/actaimeko.v15i3.2316}.
+\item D'Anna, M.; Fuchs, H. U.; Corni, F. (2021). \emph{Spheres rolling on an inclined track}. \url{https://doi.org/10.1088/1361-6552/ac015b}.
+\item Halpern, J. \emph{Galileo's Law: Modern Treatment}. \url{https://phys.libretexts.org/Courses/Prince_Georges_Community_College/General_Physics_I%3A_Classical_Mechanics/45%3A__Galileos_Law/45.02%3A_Modern_Treatment}.
+\end{enumerate}
+\vfill
+\nota{Reproducibilidad: \texttt{galileo\_fase2\_reanalisis.py}, \texttt{galileo\_fase2\_bootstrap.py}, \texttt{galileo\_fase2\_figuras.py} y CSV del paquete adjunto. Fecha de cierre: 27 de octubre de 2026.}
+\end{document}

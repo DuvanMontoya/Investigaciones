@@ -1,0 +1,194 @@
+{
+  "n": 10000,
+  "seed": 2028,
+  "puntos_entrenamiento": 88,
+  "puntos_test": 88,
+  "verificacion_exacta_arboles": 10000,
+  "unicos": 10000,
+  "tiempo_s": 3.5856569999998555,
+  "error_test": {
+    "p0": 7.51408854659311e-17,
+    "p25": 1.0474635181200796e-16,
+    "p50": 1.0286965805964826e-11,
+    "p75": 3.536429142137267e-05,
+    "p90": 0.021434075553748613,
+    "p95": 0.04085949946716897,
+    "p99": 0.05221395351240194,
+    "p100": 0.06445492047564765
+  },
+  "R": {
+    "p0": 7.322780781767403e-16,
+    "p25": 2.4409557644011695e-15,
+    "p50": 2.9105168891699026e-11,
+    "p75": 0.00012207031250118173,
+    "p90": 0.1250000000000007,
+    "p95": 0.12500000000045575,
+    "p99": 0.15625000000000114,
+    "p100": 0.3750000000000078
+  },
+  "rho_spearman_R_vs_error_test": 0.9769653323253237,
+  "rho_spearman_distancia_ancla_vs_error_test": 0.9979691445352453,
+  "rho_spearman_nodos_vs_error_test": 0.1564808519914629,
+  "rho_spearman_error_train_vs_error_test": 0.9976486065634264,
+  "auc_R_identificar_20pct_error_alto": 0.9964921245772462,
+  "auc_distancia_ancla_identificar_20pct_error_alto": 0.9997156823719922,
+  "auc_nodos_identificar_20pct_error_alto": 0.5276646439377211,
+  "umbral_error_top20pct": 4.3574675685626225e-05,
+  "clusters": [
+    {
+      "cluster": 0,
+      "cantidad": 8616,
+      "mediana_error_test": 7.821653401290814e-14,
+      "p90_error_test": 3.5364291421380465e-05,
+      "mediana_R": 4.554290394602397e-13,
+      "mediana_nodos": 19.0
+    },
+    {
+      "cluster": 1,
+      "cantidad": 494,
+      "mediana_error_test": 0.04085949946716897,
+      "p90_error_test": 0.04085949946716897,
+      "mediana_R": 0.1250000000000086,
+      "mediana_nodos": 21.0
+    },
+    {
+      "cluster": 2,
+      "cantidad": 246,
+      "mediana_error_test": 0.03893864198365799,
+      "p90_error_test": 0.038938641983658005,
+      "mediana_R": 0.12500000000045572,
+      "mediana_nodos": 21.0
+    },
+    {
+      "cluster": 3,
+      "cantidad": 132,
+      "mediana_error_test": 0.021434075553748592,
+      "p90_error_test": 0.021434075553748613,
+      "mediana_R": 0.12500000000000094,
+      "mediana_nodos": 17.0
+    },
+    {
+      "cluster": 4,
+      "cantidad": 248,
+      "mediana_error_test": 0.05221395351240194,
+      "p90_error_test": 0.05221395351240195,
+      "mediana_R": 0.125000000000005,
+      "mediana_nodos": 19.0
+    },
+    {
+      "cluster": 5,
+      "cantidad": 264,
+      "mediana_error_test": 0.012889023868839337,
+      "p90_error_test": 0.012889023868839342,
+      "mediana_R": 0.09375000000000037,
+      "mediana_nodos": 19.0
+    }
+  ],
+  "kruskal_p_logerror_clusters_test": 0.0,
+  "eta2_log_error_test_explicada_clusters": 0.39725057972932665,
+  "demostraciones": {
+    "directo": {
+      "arbol": "((x * x) - 1)",
+      "nodos": 5,
+      "R_rms": 5.073975315307064e-16,
+      "error_rms": 1.049292286409276e-16,
+      "valores_en_x1mas2^-52": 4.440892098500626e-16,
+      "ideal_en_x1mas2^-52": 4.440892098500626e-16
+    },
+    "factorizado": {
+      "arbol": "((x - 1) * (x + 1))",
+      "nodos": 7,
+      "R_rms": 6.836288879477765e-16,
+      "error_rms": 9.484398190665391e-17,
+      "valores_en_x1mas2^-52": 4.440892098500626e-16,
+      "ideal_en_x1mas2^-52": 4.440892098500626e-16
+    },
+    "desplazado": {
+      "arbol": "(((x * x) + 1125899906842624) - 1125899906842625)",
+      "nodos": 7,
+      "R_rms": 0.1250000000000005,
+      "error_rms": 0.03940518084208529,
+      "valores_en_x1mas2^-52": 0.0,
+      "ideal_en_x1mas2^-52": 4.440892098500626e-16
+    },
+    "distancias_dmu": {
+      "directo_factorizado": 6.409333318597195e-17,
+      "directo_desplazado": 0.03940518084208528,
+      "factorizado_desplazado": 0.039405180842085274
+    }
+  },
+  "distancias_pares": [
+    {
+      "id_a": 4973,
+      "id_b": 4551,
+      "d_mu": 1.5156217107288928e-16,
+      "mismo_cluster": true
+    },
+    {
+      "id_a": 4551,
+      "id_b": 9730,
+      "d_mu": 7.919601953047315e-14,
+      "mismo_cluster": true
+    },
+    {
+      "id_a": 9730,
+      "id_b": 2541,
+      "d_mu": 5.2838376604888176e-05,
+      "mismo_cluster": true
+    },
+    {
+      "id_a": 2541,
+      "id_b": 9268,
+      "d_mu": 0.0,
+      "mismo_cluster": true
+    },
+    {
+      "id_a": 9268,
+      "id_b": 5445,
+      "d_mu": 0.012953787922955233,
+      "mismo_cluster": false
+    },
+    {
+      "id_a": 5445,
+      "id_b": 3329,
+      "d_mu": 0.03679498251985403,
+      "mismo_cluster": false
+    },
+    {
+      "id_a": 3329,
+      "id_b": 4128,
+      "d_mu": 0.034971827549250316,
+      "mismo_cluster": false
+    },
+    {
+      "id_a": 4128,
+      "id_b": 747,
+      "d_mu": 3.626003162050943e-05,
+      "mismo_cluster": true
+    },
+    {
+      "id_a": 747,
+      "id_b": 9704,
+      "d_mu": 3.8123258892704924e-08,
+      "mismo_cluster": true
+    },
+    {
+      "id_a": 9704,
+      "id_b": 1080,
+      "d_mu": 3.626117394602461e-05,
+      "mismo_cluster": true
+    },
+    {
+      "id_a": 1080,
+      "id_b": 4901,
+      "d_mu": 0.034971827549250316,
+      "mismo_cluster": false
+    }
+  ],
+  "advertencias": [
+    "R es un modelo lineal relativo, no una cota rigurosa para cualquier cálculo.",
+    "Clustering basado en resultados de entrenamiento; es exploratorio y no demuestra novedad.",
+    "El oracle utiliza longdouble y forma factorizada, comprobado también en puntos racionales.",
+    "Los cambios de expresión preservan identidad exacta; dominio restringido si se introduce división por cero."
+  ]
+}

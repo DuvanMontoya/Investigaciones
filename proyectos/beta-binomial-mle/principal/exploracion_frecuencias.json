@@ -1,0 +1,10 @@
+{
+  "total": 14520,
+  "sign_changes": {
+    "0": 2223,
+    "1": 12297
+  },
+  "ambiguous": [],
+  "multiple_positive_roots": [],
+  "status": "Exploraci\u00f3n num\u00e9rica; no es prueba universal."
+}

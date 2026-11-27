@@ -1,0 +1,17 @@
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.05]
+  \coordinate (A) at (-3.4,1.4);
+  \coordinate (B) at (2.5,1.8);
+  \coordinate (C) at (3.5,-0.7);
+  \coordinate (D) at (-0.6,-2.1);
+  \coordinate (E) at (-3.7,-0.4);
+  \draw[fill={rgb,255:red,232;green,241;blue,245},draw={rgb,255:red,30;green,58;blue,138},very thick]
+    (A)--(B)--(C)--(D)--(E)--cycle;
+  \foreach \X/\Y/\N in {A/B/AB,B/C/BC,C/D/CD,D/E/DE,E/A/EA}
+    \coordinate (M\N) at ($(\X)!0.5!(\Y)$);
+  \draw[draw={rgb,255:red,14;green,116;blue,144},very thick]
+    (MAB)--(MBC)--(MCD)--(MDE)--(MEA)--cycle;
+  \foreach \P in {A,B,C,D,E}
+    \fill[fill={rgb,255:red,15;green,23;blue,42}] (\P) circle (2.2pt);
+  \foreach \P in {MAB,MBC,MCD,MDE,MEA}
+    \fill[fill={rgb,255:red,14;green,116;blue,144}] (\P) circle (1.8pt);
+\end{tikzpicture}

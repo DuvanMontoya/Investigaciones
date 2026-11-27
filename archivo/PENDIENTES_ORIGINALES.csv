@@ -1,0 +1,19 @@
+id,investigacion,evidencia_referenciada,estado
+05,Geometría de torsión de Möbius,Chat y auditoría 2026-10-13,Sin fuente independiente localizada.
+08,Barreras algebraico-trascendentes del EMV,Programa general 2026-10-17,Se conservaron los manuscritos de los casos binomial negativo y beta-binomial. El manuscrito general sigue pendiente.
+09,Índice de Retroceso Informacional (IRI),Chat 2026-11-27,Discusión del 27/11/2026 recuperada como referencia de historial; no se localizó archivo LaTeX original.
+14,Billar proyectivo sobre una parábola,Chat 2026-07-09,Sin fuente independiente.
+15,Curvas baricéntricas exponenciales,Chat 2026-07-16,Sin fuente independiente.
+16,Trayectorias de centros de Fréchet,Chat 2026-07-16,Sin fuente independiente.
+17,Teoría afín de polígonos inscritos,Chat 2026-07-08 y 25,Solo se recuperó prototipo relacionado; faltan documentos matemáticos.
+19,Trigonometría universal de cónicas,Chat 2026-11-02,Sin fuente independiente.
+21,Atlas de integrales trigonométricas racionales,Chat 2026-08-10,Sin fuente independiente.
+22,CGRM,Chat 2026-10-29,Sin fuente independiente.
+23,CAM,Chat 2026-10-29,Sin fuente independiente.
+24,Máquinas analíticas y deformaciones fraccionarias,Chat 2026-06-17,Sin fuente independiente.
+25,Geometría divisorial,Chat 2026-10-09/10,Sin fuente independiente.
+26,Triángulo como operador evaluativo,Chat 2026-07-07,Sin fuente independiente.
+N1,Flujo Gamma-Pascal Simétrico,Chat 2026-06-20,Sin fuente independiente.
+N2,Unificación de la densidad cuadrática hiperbólica,Chat 2025-12-10; parity_hyperbola_experiment.sage,"Referencia histórica, no archivo recuperado."
+12,Esfera de Kendall,main.pdf y nota de junio 2026,PDF y nota en la carpeta 02. El PDF carece de adjuntos embebidos. Sigue pendiente main.tex.
+34,Cálculo Residual de Escalas,Pasted text(12).txt,Nota original presente en carpeta 02; no LaTeX original.

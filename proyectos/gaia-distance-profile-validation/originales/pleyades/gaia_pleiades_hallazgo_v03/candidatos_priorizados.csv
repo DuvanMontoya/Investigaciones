@@ -1,0 +1,6 @@
+source_id,ra_deg,dec_deg,G_mag,bp_rp,Pb_fotometrica,RUWE,gaia_nss,ipd_calidad_basica,identificacion_independiente,nota
+66502281478384000,57.3503,23.8390,11.115,0.981,0.438,7.325,0,si,SB1_HII_2284_Wang_2026,"Binaria conocida por espectroscopia; valida retrospectivamente el grupo, no es descubrimiento nuevo"
+70024154658949120,56.6452,25.8437,8.646,0.491,0.411,6.652,0,si,SB1_TRU_S93_Wang_2026,"Binaria conocida por espectroscopia; valida retrospectivamente el grupo, no es descubrimiento nuevo"
+65030344643851776,55.7468,22.9007,11.829,1.180,0.490,3.242,0,si,no_verificada,"Candidata prioritaria: comprobar SIMBAD y órbita/espectroscopia antes de afirmar novedad"
+51742471745296768,58.6161,21.3895,10.766,0.915,0.223,1.472,0,si,no_verificada,"Anomalía RUWE marginal: candidata de baja confianza"
+66499154741977216,57.3699,23.7120,11.177,0.999,0.042,1.422,0,si,no_verificada,"Anomalía RUWE marginal: candidata de baja confianza"

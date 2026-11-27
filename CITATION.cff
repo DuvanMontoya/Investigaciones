@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Para citar la colección, utilice estos metadatos. Para resultados concretos, cite el manuscrito correspondiente."
+title: "Investigaciones científicas de Robert Duan Montoya Cardona"
+authors:
+  - family-names: "Montoya Cardona"
+    given-names: "Robert Duan"
+repository-code: "https://github.com/DuvanMontoya/Investigaciones"
+url: "https://github.com/DuvanMontoya/Investigaciones"
+abstract: "Colección de manuscritos, notas, datos y verificaciones en inferencia estadística, teoría de números, geometría y ciencias aplicadas."

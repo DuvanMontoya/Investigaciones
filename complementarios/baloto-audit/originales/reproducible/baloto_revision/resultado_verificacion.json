@@ -1,0 +1,29 @@
+{
+  "rows_compared": 100,
+  "row_mismatches": [],
+  "numerical_draw_entries_compared": 600,
+  "frequency_cells_checked": 236,
+  "earliest_draw": "2026-01-21",
+  "latest_draw": "2026-09-09",
+  "main_expected_count": 11.627906976744185,
+  "main_pearson_unadjusted": 30.62,
+  "main_pearson_adjusted": 33.84315789473684,
+  "main_degrees_freedom": 42,
+  "main_p_asymptotic": 0.8108663172174868,
+  "sb_expected_count": 6.25,
+  "sb_pearson": 17.12,
+  "sb_degrees_freedom": 15,
+  "sb_p_asymptotic": 0.3117415672465982,
+  "main_combinations": 962598,
+  "jackpot_combinations": 15401568,
+  "jackpot_probability_percent": 6.492845403792653e-06,
+  "descriptive_main_selection": [
+    8,
+    11,
+    16,
+    30,
+    38
+  ],
+  "descriptive_sb_selection": 14,
+  "method": "Retranscripción de las 100 filas Baloto visibles en las páginas oficiales 1 a 20 mediante navegador; cotejo programático contra el archivo original. No se auditaron videos, baloteras ni independencia temporal."
+}

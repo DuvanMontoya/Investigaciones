@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vida geométrica poligonal — autómata sobre triangulaciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Configuración poligonal + autómata geométrico</div>
+        <h1>Vida geométrica sobre triangulaciones</h1>
+        <p class="subtitle">
+          Cada vértice interior se mueve sobre un lado del polígono exterior. La construcción produce
+          <strong>n</strong> triángulos exteriores y <strong>n − 2</strong> triángulos centrales.
+          Cada triángulo se convierte en una célula de un autómata tipo vida, pero sus vecinos e influencias
+          dependen de la geometría: área, lados compartidos, posición afín y grafo dual.
+        </p>
+      </div>
+      <div class="status-pill">
+        Estado: <strong id="runState">pausado</strong> · generación <strong id="genPill">0</strong>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="panel">
+        <h2>Configuración</h2>
+
+        <div class="formula">
+          Pᵢ = (1 − tᵢ)Vᵢ + tᵢVᵢ₊₁<br>
+          celdas = n + (n − 2) = 2n − 2
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <strong>Número de lados</strong>
+            <span id="nValue">5</span>
+          </div>
+          <input id="nRange" type="range" min="3" max="16" value="5" step="1" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <strong>Regla dinámica</strong>
+          </div>
+          <select id="ruleMode">
+            <option value="weighted">Vida geométrica ponderada por área y contacto</option>
+            <option value="classic">B3/S23 sobre el grafo elegido</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <strong>Vecindad</strong>
+          </div>
+          <select id="adjacencyMode">
+            <option value="edge">Solo borde común</option>
+            <option value="vertex">Borde o vértice común</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <strong>Velocidad</strong>
+            <span id="speedValue">420 ms</span>
+          </div>
+          <input id="speedRange" type="range" min="80" max="1200" value="420" step="20" />
+        </div>
+
+        <label class="toggle-line">
+          <input id="geometryDrift" type="checkbox" />
+          <span>
+            Activar deriva geométrica suave: los parámetros tᵢ respiran lentamente y la regla ponderada
+            cambia con la forma.
+          </span>
+        </label>
+
+        <label class="toggle-line">
+          <input id="showLabels" type="checkbox" checked />
+          <span>Mostrar etiquetas de las celdas triangulares.</span>
+        </label>
+
+        <div class="btn-grid">
+          <button id="playBtn" class="primary">Iniciar</button>
+          <button id="stepBtn">Un paso</button>
+          <button id="randomSeedBtn">Semilla viva</button>
+          <button id="clearBtn" class="subtle">Limpiar</button>
+          <button id="fillBtn">Llenar</button>
+          <button id="resetBtn" class="danger">Reiniciar</button>
+        </div>
+
+        <h3>Posición de vértices interiores</h3>
+        <p class="tiny">
+          Cada tᵢ es una coordenada afín sobre el lado VᵢVᵢ₊₁. Valores cercanos a 0 o 1 producen
+          configuraciones extremas casi degeneradas.
+        </p>
+
+        <div class="btn-row">
+          <button id="symmetricTBtn">Simétrico</button>
+          <button id="randomTBtn">Aleatorio</button>
+          <button id="exportBtn">Exportar datos</button>
+        </div>
+
+        <div id="tSliders" class="slider-list"></div>
+      </aside>
+
+      <section class="stage">
+        <div class="stage-toolbar">
+          <div class="stage-title">
+            <strong>Escena geométrica</strong>
+            <span>Haga clic sobre cualquier triángulo para activar/desactivar una célula.</span>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="swatch alive"></i> viva</span>
+            <span class="legend-item"><i class="swatch"></i> muerta</span>
+            <span class="legend-item"><i class="swatch central"></i> contorno interior</span>
+          </div>
+        </div>
+
+        <div class="svg-wrap" id="svgWrap">
+          <svg id="scene" viewBox="-1.18 -1.18 2.36 2.36" role="img" aria-label="Triangulación poligonal interactiva"></svg>
+          <div id="tooltip" class="tooltip"></div>
+        </div>
+
+        <div class="footer-note">
+          Interpretación investigativa: la geometría fija una descomposición de área; el autómata estudia cómo una regla local
+          sobre el grafo dual transforma subconjuntos de regiones. Lo interesante no es “jugar”, sino observar estabilidad,
+          ciclos, sensibilidad a tᵢ y cambios bajo simetrías.
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Métricas e invariantes</h2>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>Celdas</span>
+            <strong id="cellCount">8</strong>
+          </div>
+          <div class="metric">
+            <span>Vivas</span>
+            <strong id="aliveCount">0</strong>
+          </div>
+          <div class="metric">
+            <span>Área viva</span>
+            <strong id="aliveArea">0%</strong>
+          </div>
+          <div class="metric">
+            <span>Área central</span>
+            <strong id="centralArea">0%</strong>
+          </div>
+          <div class="metric">
+            <span>Entropía área</span>
+            <strong id="entropy">0.000</strong>
+          </div>
+          <div class="metric">
+            <span>Ciclo detectado</span>
+            <strong id="period">—</strong>
+          </div>
+          <div class="metric wide">
+            <span>Firma viva</span>
+            <strong id="signature" style="font-family: var(--mono); font-size: 13px;">∅</strong>
+          </div>
+        </div>
+
+        <h3>Distribución de áreas</h3>
+        <div id="areaBars" class="bars"></div>
+
+        <h3>Celda seleccionada</h3>
+        <div id="selectedInfo" class="selected-card">
+          Seleccione un triángulo para ver área, vecinos, presión geométrica y tipo de región.
+        </div>
+
+        <h3>Lectura matemática</h3>
+        <div class="invariant-list">
+          <div class="invariant">
+            <b>I₀: conteo combinatorio</b>
+            <p>La triangulación produce siempre 2n − 2 celdas: n externas y n − 2 internas.</p>
+          </div>
+          <div class="invariant">
+            <b>I₁: conservación de área</b>
+            <p>La suma de las áreas triangulares coincide con el área del polígono exterior.</p>
+          </div>
+          <div class="invariant">
+            <b>I₂: invariancia afín relativa</b>
+            <p>Las razones de áreas se conservan bajo transformaciones afines no singulares.</p>
+          </div>
+          <div class="invariant">
+            <b>I₃: coordenadas laterales</b>
+            <p>Los parámetros tᵢ sobreviven a cambios afines porque son coordenadas sobre segmentos.</p>
+          </div>
+          <div class="invariant">
+            <b>I₄: grafo dual</b>
+            <p>Las celdas se relacionan por contacto: borde común o borde/vértice común, según el modo.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

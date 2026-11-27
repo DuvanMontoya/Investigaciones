@@ -1,0 +1,8 @@
+{
+  "theta_calibrado_con_beisbol_deg": 7.5195851490527,
+  "a_predicho_ping_sin_ajustar_ping": 0.6794195777515127,
+  "a_ping_observado": 0.8069550927421109,
+  "t84_ping_cruzado_s": 2.5061235099147714,
+  "t84_ping_observado_s": 2.3139999999999996,
+  "interpretacion": "Comparador exploratorio; θ ajustado con otra pelota, no medición externa"
+}

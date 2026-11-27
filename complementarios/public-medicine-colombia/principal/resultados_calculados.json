@@ -1,0 +1,110 @@
+{
+  "advertencia": "Tasas descriptivas, no probabilidades personales ni ranking nacional.",
+  "cohortes_comparables": [
+    {
+      "institucion": "Universidad de Nariño",
+      "periodo": "2022-1",
+      "fuente": "NARDATA",
+      "tipo": "inscritos_a_admitidos_programa",
+      "inscritos": 999,
+      "admitidos": 74,
+      "tasa_porcentaje": "7.41",
+      "solicitudes_por_admitido": "13.50"
+    },
+    {
+      "institucion": "Universidad de Nariño",
+      "periodo": "2023-1",
+      "fuente": "NARDATA",
+      "tipo": "inscritos_a_admitidos_programa",
+      "inscritos": 862,
+      "admitidos": 63,
+      "tasa_porcentaje": "7.31",
+      "solicitudes_por_admitido": "13.68"
+    },
+    {
+      "institucion": "Universidad de Nariño",
+      "periodo": "2024-1",
+      "fuente": "NARDATA",
+      "tipo": "inscritos_a_admitidos_programa",
+      "inscritos": 879,
+      "admitidos": 62,
+      "tasa_porcentaje": "7.05",
+      "solicitudes_por_admitido": "14.18"
+    },
+    {
+      "institucion": "Universidad del Atlántico",
+      "periodo": "2025-1",
+      "fuente": "ATLRES",
+      "tipo": "inscritos_a_admitidos_programa",
+      "inscritos": 4242,
+      "admitidos": 50,
+      "tasa_porcentaje": "1.18",
+      "solicitudes_por_admitido": "84.84"
+    }
+  ],
+  "agregados_por_institucion": [
+    {
+      "institucion": "Universidad de Nariño",
+      "periodos": [
+        "2022-1",
+        "2023-1",
+        "2024-1"
+      ],
+      "numero_cohortes": 3,
+      "inscritos_totales": 2740,
+      "admitidos_totales": 199,
+      "promedio_inscritos": "913.33",
+      "promedio_admitidos": "66.33",
+      "tasa_agrupada_porcentaje": "7.26",
+      "solicitudes_por_admitido": "13.77",
+      "promedio_multianual": true
+    },
+    {
+      "institucion": "Universidad del Atlántico",
+      "periodos": [
+        "2025-1"
+      ],
+      "numero_cohortes": 1,
+      "inscritos_totales": 4242,
+      "admitidos_totales": 50,
+      "promedio_inscritos": "4242.00",
+      "promedio_admitidos": "50.00",
+      "tasa_agrupada_porcentaje": "1.18",
+      "solicitudes_por_admitido": "84.84",
+      "promedio_multianual": false
+    }
+  ],
+  "etapas_condicionales": [
+    {
+      "institucion": "Universidad de Caldas",
+      "periodo": "2026 primera aplicacion",
+      "fuente": "CALEXAM",
+      "tipo": "cupos_frente_a_convocados_examen",
+      "numerador": 60,
+      "denominador": 370,
+      "cociente_porcentaje": "16.22",
+      "comparable_con_tasa_desde_inscripcion": false
+    },
+    {
+      "institucion": "Universidad Militar Nueva Granada",
+      "periodo": "2026-2",
+      "fuente": "UMPRE",
+      "tipo": "admitidos_entre_finalizadores_premedico",
+      "numerador": 16,
+      "denominador": 156,
+      "cociente_porcentaje": "10.26",
+      "comparable_con_tasa_desde_inscripcion": false,
+      "advertencia": "La fuente dice admisión a la Facultad de Medicina y Ciencias de la Salud, sin desagregar por programa. No acredita A/I de Medicina."
+    }
+  ],
+  "datos_sin_denominador_completo": [
+    {
+      "institucion": "Universidad del Magdalena",
+      "periodo": "2021-1",
+      "fuente": "MAGI",
+      "tipo": "solo_inscritos",
+      "inscritos": 1174,
+      "tasa_porcentaje": null
+    }
+  ]
+}

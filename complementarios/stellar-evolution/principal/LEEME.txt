@@ -1,0 +1,25 @@
+EVOLUCIÓN ESTELAR — ARTÍCULO MONOGRÁFICO END TO END
+Autor: Robert Duan Montoya Cardona
+Versión: 1.0 — 27 de julio de 2026
+
+ARCHIVOS
+- Evolucion_Estelar_End_to_End.pdf: PDF final, 70 páginas en A4.
+- Evolucion_Estelar_End_to_End.tex: fuente LaTeX autocontenida.
+
+COMPILACIÓN
+Recomendado: TeX Live completo 2024/2025 o MiKTeX actualizado.
+
+Desde la carpeta del archivo:
+
+  latexmk -pdf -interaction=nonstopmode -halt-on-error Evolucion_Estelar_End_to_End.tex
+
+Para limpiar archivos auxiliares:
+
+  latexmk -C
+
+CARACTERÍSTICAS
+- 19 capítulos y 2 apéndices.
+- Índice general, de figuras, de cuadros y analítico.
+- Gráficos vectoriales creados dentro del propio LaTeX con TikZ y PGFPlots.
+- Ecuaciones, ejemplos resueltos, taller matemático, preguntas, respuestas, glosario y bibliografía.
+- No requiere imágenes ni datos externos para compilar.

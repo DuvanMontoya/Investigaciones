@@ -1,0 +1,56 @@
+MEDICINA EN LA EDUCACIÓN SUPERIOR PÚBLICA DE COLOMBIA
+Corte documental: 24 de septiembre de 2026
+
+ALCANCE Y LÍMITES
+El informe reúne un inventario de 22 IES con Medicina documentada: 21 universidades
+más UCEVA. No certifica exhaustividad censal al corte. La relación institucional
+ministerial de partida tiene 34 entradas y diferencia el caso seccional UFPS Ocaña.
+Las casillas NC significan oferta no confirmada en las fuentes revisadas, no una
+certificación de inexistencia. ND o casilla vacía significa dato no recuperado.
+
+Solo hay pares inscritos/admitidos para tres cohortes de Nariño y una de Atlántico.
+No se procesó una exportación nacional completa de SNIES. Los resultados faltantes
+no se imputan. Las cinco rutas discutidas NO son las cinco mayores probabilidades
+nacionales demostradas. Los cupos, admitidos, inscritos y matriculados son variables
+distintas; los cocientes de etapas condicionales no se mezclan con A/I inicial.
+En el dato de Premédico UMNG, la noticia habla de admisión a una Facultad y no
+desagrega por programa; no es una tasa de admisión inicial al pregrado de Medicina.
+
+CONTENIDO
+- Informe_Medicina_Publica_Colombia.pdf: informe compilado.
+- Informe_Medicina_Publica_Colombia.tex: fuente LaTeX autocontenida.
+- universo_publico_base.csv: 34 entradas ministeriales y filtro documental.
+- inventario_medicina.csv / .json: 22 IES, procedimientos y cobertura de evidencia.
+- cohortes_verificadas.csv: cuatro pares I/A, dos etapas condicionales y un I aislado.
+- fuentes.csv / .json: 49 fuentes primarias, direcciones y localizadores.
+- calculos.py: cálculos reproducibles sin librerías externas.
+- resultados_calculados.json: salida de ese script sobre los CSV entregados.
+
+Los CSV son transcripciones estructuradas del trabajo, NO bases oficiales completas
+ni copias íntegramente descargadas de SNIES. El catálogo de fuentes contiene enlaces;
+no se incluye un archivo local de cada publicación original. Las páginas oficiales
+pueden actualizarse después del corte. La referencia y la fecha delimitan el uso.
+
+COMPILACIÓN LATEX
+Requiere TeX Live u otra distribución actual con XeLaTeX y los paquetes indicados
+en el preámbulo. Fuentes instaladas localmente: Liberation Serif, Lato y DejaVu Sans
+Mono. No se distribuyen archivos de fuentes tipográficas.
+Ejecutar, en la carpeta descomprimida, dos o tres veces:
+    xelatex -interaction=nonstopmode -halt-on-error Informe_Medicina_Publica_Colombia.tex
+La repetición resuelve referencias y páginas del índice. No requiere BibTeX ni
+gráficos externos. Otra opción, con latexmk instalado:
+    latexmk -xelatex Informe_Medicina_Publica_Colombia.tex
+En un equipo sin las fuentes indicadas, instalarlas por una vía legítima o editar
+las tres declaraciones de fuente del preámbulo.
+
+REPRODUCIR CÁLCULOS
+Requiere Python 3.10 o superior; sin dependencias de terceros:
+    python calculos.py
+    python calculos.py --salida resultados_calculados.json
+El script valida conteos y tipos de población; no descarga nuevos datos, no altera
+los CSV y no construye una media nacional a partir de cobertura parcial.
+
+RESULTADOS DE CONTROL
+Nariño: I=2.740; A=199; tres cohortes; media I=913,33; media A=66,33;
+tasa agrupada=7,26%; I/A=13,77. Atlántico 2025-1: I=4.242; A=50;
+tasa=1,18%; I/A=84,84. Ninguna es una probabilidad personal garantizada.

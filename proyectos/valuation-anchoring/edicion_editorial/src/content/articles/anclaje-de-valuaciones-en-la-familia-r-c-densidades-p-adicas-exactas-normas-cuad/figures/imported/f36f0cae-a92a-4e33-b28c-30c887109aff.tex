@@ -1,0 +1,25 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\vp}{v_p}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Heegner}{\mathcal H}
+\newcommand{\MRC}{M_R(c)}
+\newcommand{\lambdaLoc}{\lambda_{p,\Delta}^{(m)}}
+\newcommand{\Hloc}{H_{\Delta}^{\mathrm{loc}}}
+\newcommand{\Cnorm}{\mathcal C_\Delta}
+\newcommand{\BDelta}{\mathcal B_\Delta}
+\newcommand{\SDelta}{\mathfrak S_\Delta}
+\begin{document}
+\begin{tikzpicture}[ >=Latex, box/.style={draw=black!70,rounded corners=2pt,minimum width=3.55cm,minimum height=1.15cm,align=center,font=\small} ]\node[box,fill=green!10] (a) at (0,0) {$\vp(c)<m$\\$\vp(M_{R}(c))=2\vp(c)$\\paridad forzosamente par}; \node[box,fill=orange!16] (b) at (4.65,0) {$\vp(c)=m$\\capa crítica\\única fuente de anomalía}; \node[box,fill=green!10] (c) at (9.30,0) {$\vp(c)>m$\\$\vp(M_{R}(c))=2m$\\paridad forzosamente par}; \draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c); \draw[decorate,decoration={brace,amplitude=4pt},gray!75] (3.1,1.0)--(6.2,1.0) node[midway,above=5pt,font=\small]{masa $(p-1)p^{-m-1}$};\end{tikzpicture}
+\end{document}

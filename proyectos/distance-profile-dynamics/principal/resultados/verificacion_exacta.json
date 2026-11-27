@@ -1,0 +1,7 @@
+{
+  "resultado": "CERTIFICADO EXACTO VÁLIDO",
+  "hojas": 2556,
+  "maxima_cota_superior_racional": "1",
+  "cobertura": "Todas las ramas hasta profundidad 3, con poda mediante certificados racionales.",
+  "conclusion": "Y3<=Y0/2 en el sistema local 3+1 de cuatro puntos."
+}

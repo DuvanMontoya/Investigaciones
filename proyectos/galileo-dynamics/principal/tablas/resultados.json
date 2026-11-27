@@ -1,0 +1,112 @@
+{
+  "parameters": {
+    "beisbol": {
+      "m_kg": 0.143,
+      "R_m": 0.0365,
+      "kappa_cm": 0.4,
+      "kappa_model": "esfera maciza (HIPÓTESIS)",
+      "rcontact_m": 0.0351034186369362,
+      "kappa_rail": 0.43246094542503555,
+      "a_ideal_m_s2": 2.7845254096165073,
+      "a_flat_m_s2": 2.8490885005852116,
+      "a_theta22_m_s2": 2.5645625879399616,
+      "a_theta26_m_s2": 3.0010957160046923,
+      "mu_min_static": 0.13441484655747046,
+      "t_90_pred_s": 1.2813787520670505,
+      "t_84_pred_s": 1.23792948338438,
+      "rmse_physico_s": 0.7165425344259508,
+      "rmse_galileo_cv_s": 0.062261002384785664,
+      "a_obs_m_s2": 0.8959044191795554,
+      "ratio_a_obs_vs_pred": 0.3217440272175293,
+      "mu_equiv_24": 0.30197901506460173,
+      "theta_equiv_sin_resistencia_cero_deg": 7.5195851490527,
+      "t84_diff_mean_s": 0.9542705166156201,
+      "t84_diff_ci95percentile_s": [
+        0.9344705166156201,
+        0.9740705166156202
+      ],
+      "t84_ratio_observed_expected": 1.7708601575646592,
+      "n_90": 5,
+      "media_90_obs_s": 2.2458,
+      "t84_diff_ci95_t_s": [
+        0.922030261988736,
+        0.9865107712425042
+      ]
+    },
+    "pingpong": {
+      "m_kg": 0.0018,
+      "R_m": 0.02,
+      "kappa_cm": 0.6666666666666666,
+      "kappa_model": "cáscara delgada (HIPÓTESIS)",
+      "rcontact_m": 0.017320508075688773,
+      "kappa_rail": 0.8888888888888888,
+      "a_ideal_m_s2": 2.1116773592572744,
+      "a_flat_m_s2": 2.3932343404915777,
+      "a_theta22_m_s2": 1.9448659849352576,
+      "a_theta26_m_s2": 2.275915979995997,
+      "mu_min_static": 0.2095193813216641,
+      "t_90_pred_s": 1.4714290606058302,
+      "t_84_pred_s": 1.42153552483538,
+      "rmse_physico_s": 0.6716384757294155,
+      "rmse_galileo_cv_s": 0.13654792417279701,
+      "a_obs_m_s2": 0.8069550927421109,
+      "ratio_a_obs_vs_pred": 0.3821393875368989,
+      "mu_equiv_24": 0.2750892681908734,
+      "theta_equiv_sin_resistencia_cero_deg": 8.941741003676526,
+      "t84_diff_mean_s": 0.8924644751646198,
+      "t84_diff_ci95percentile_s": [
+        0.8104644751646198,
+        0.9764644751646199
+      ],
+      "t84_ratio_observed_expected": 1.6278172156604889,
+      "n_90": 4,
+      "media_90_obs_s": 2.3675,
+      "t84_diff_ci95_t_s": [
+        0.7545894428234161,
+        1.0303395075058235
+      ]
+    }
+  },
+  "summary": [
+    {
+      "objeto": "beisbol",
+      "registros": 75,
+      "ensayos": 5,
+      "a_geometria_m_s2": 2.7845254096165073,
+      "a_observada_ajuste_m_s2": 0.8959044191795554,
+      "rmse_fisico_milisegundos": 716.5425344259509,
+      "rmse_calibrado_CV_milisegundos": 62.26100238478566,
+      "media_t_84_s": 2.1922,
+      "pred_t_84_s": 1.23792948338438,
+      "delta_84_s": 0.9542705166156201,
+      "intervalo_bootstrap_95_s": "[0.9344705166156201, 0.9740705166156202]",
+      "mu_equiv_a24": 0.30197901506460173
+    },
+    {
+      "objeto": "pingpong",
+      "registros": 74,
+      "ensayos": 5,
+      "a_geometria_m_s2": 2.1116773592572744,
+      "a_observada_ajuste_m_s2": 0.8069550927421109,
+      "rmse_fisico_milisegundos": 671.6384757294155,
+      "rmse_calibrado_CV_milisegundos": 136.54792417279702,
+      "media_t_84_s": 2.314,
+      "pred_t_84_s": 1.42153552483538,
+      "delta_84_s": 0.8924644751646198,
+      "intervalo_bootstrap_95_s": "[0.8104644751646198, 0.9764644751646199]",
+      "mu_equiv_a24": 0.2750892681908734
+    }
+  ],
+  "cross_object": {
+    "theta_calibrado_con_beisbol_deg": 7.5195851490527,
+    "a_predicho_ping_sin_ajustar_ping": 0.6794195777515127,
+    "a_ping_observado": 0.8069550927421109,
+    "t84_ping_cruzado_s": 2.5061235099147714,
+    "t84_ping_observado_s": 2.3139999999999996,
+    "interpretacion": "Comparador exploratorio; θ ajustado con otra pelota, no medición externa"
+  },
+  "raw_n": 159,
+  "usable_n": 149,
+  "decreasing_time_steps": 8,
+  "note": "Ningún parámetro de la predicción ideal se ajustó a tiempos de prueba. Los valores I/mR2 son hipótesis físicas, no mediciones independientes. Modelos de comparación sí calibran la aceleración."
+}

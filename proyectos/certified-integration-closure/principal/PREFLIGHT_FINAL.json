@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "pages": 18,
+  "source_sha256": "b1d65fbe203726e448838827b8ac4d121fa6b22af7ab4c3f270f0482ad7e4c50",
+  "pdf_sha256": "d96d3a09d4bc93639df9390b36404109a8f6fc205ea1a1b2cbf395b8a880cb06",
+  "source_zip_sha256": "f814a22534a57376cdd5de39b5c98aa4ebc68d209cce97d194d15888a3a5bc40",
+  "clean_archive_compile": true,
+  "clean_rebuild_page_text_equal": true,
+  "compile_warnings": [],
+  "unresolved_reference_markers": false,
+  "text_spans_inside_page": true,
+  "all_fonts_embedded": true,
+  "type3_fonts": false,
+  "verification_assertions": 1041,
+  "clean_verification_identical": true,
+  "visual_review": "All 18 pages rendered; contact sheets and selected full-size pages reviewed. Final renders checked after edits.",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "scope": "Technical preflight and exact finite regression tests; not external peer review, formal verification, or arXiv server acceptance."
+}

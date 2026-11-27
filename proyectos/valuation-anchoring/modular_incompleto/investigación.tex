@@ -1,0 +1,271 @@
+\documentclass[12pt,a4paper]{article}
+
+% -------------------------------------------------------------------
+% PAQUETES BÁSICOS
+% -------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+
+% -------------------------------------------------------------------
+% TIPOGRAFÍA MODERNA Y LIMPIA
+% -------------------------------------------------------------------
+\usepackage[tt=false]{libertine}
+\usepackage[varqu]{zi4}
+\usepackage[libertine]{newtxmath} % carga amsmath, amsfonts, amssymb, etc.
+
+% -------------------------------------------------------------------
+% GEOMETRÍA DE PÁGINA CON MÁRGENES AMPLIOS
+% -------------------------------------------------------------------
+\usepackage[
+  top=3cm,
+  bottom=3cm,
+  left=3.3cm,
+  right=3.3cm,
+  headheight=15pt
+]{geometry}
+
+% -------------------------------------------------------------------
+% PAQUETES MATEMÁTICOS Y UTILIDADES
+% -------------------------------------------------------------------
+% newtxmath ya cargó amsmath/amsfonts/amssymb
+% Evita choque de \openbox (amssymb/newtx) con amsthm (QED)
+\let\openbox\relax
+\usepackage{amsthm}
+\usepackage{mathtools}
+
+\usepackage{csquotes}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{
+  group-separator = {.},
+  group-minimum-digits = 4,
+  output-decimal-marker = {,},
+  detect-all = true
+}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{graphicx}
+\usepackage[section]{placeins} % \FloatBarrier al final de cada \section
+\usepackage{float}             % opción [H]
+\usepackage{tabularx}          % tablas de ancho fijo
+\usepackage{adjustbox}         % ajustar tablas que desbordan
+\usepackage{caption}           % mejor formato de captions
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  format=hang,
+  margin=1cm
+}
+
+% -------------------------------------------------------------------
+% SECCIONES ELEGANTES (cada sección en página nueva)
+% -------------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\clearpage\normalfont\Large\bfseries\color{accent}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}{1em}{}
+
+% -------------------------------------------------------------------
+% COLORES DE ACENTO
+% -------------------------------------------------------------------
+\definecolor{accent}{RGB}{20,40,120}
+\definecolor{teal}{RGB}{0,128,128}
+
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={De obstructores a anclas: primos inertes en cortes esfericos y la familia MR(c)},
+  pdfauthor={Robert Duan Montoya Cardona},
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent
+}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% -------------------------------------------------------------------
+% ENTORNOS TEÓRICOS
+% -------------------------------------------------------------------
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{corollary}[theorem]{Corolario}
+\newtheorem{conjecture}[theorem]{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\newtheorem{example}[theorem]{Ejemplo}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observación}
+
+% -------------------------------------------------------------------
+% COMANDOS ÚTILES
+% -------------------------------------------------------------------
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+% Valoraciones p-ádicas: evita ambigüedad cuando p varía en productos
+\newcommand{\vpp}[2]{\nu_{#1}\!\left(#2\right)} % \vpp{p}{n}
+\newcommand{\vp}{\nu_p} % Úsalo SOLO cuando p esté fijo en el contexto
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Prob}{\mathbb{P}}          % Probabilidad
+\newcommand{\E}{\mathbb{E}}             % Esperanza
+\DeclareMathOperator{\Var}{Var}
+
+% --- Campos p-ádicos (comodidad)
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Fp}{\mathbb{F}_p}
+
+% --- Operadores (evita \operatorname{med} repetido)
+\DeclareMathOperator{\med}{med}
+
+% --- cleveref en español (fija nombres y capitalización)
+\crefname{theorem}{teorema}{teoremas}
+\crefname{proposition}{proposición}{proposiciones}
+\crefname{lemma}{lema}{lemas}
+\crefname{corollary}{corolario}{corolarios}
+\crefname{conjecture}{conjetura}{conjeturas}
+\crefname{definition}{definición}{definiciones}
+\crefname{example}{ejemplo}{ejemplos}
+\crefname{remark}{observación}{observaciones}
+\crefname{heuristic}{heurística}{heurísticas}
+\crefname{figure}{figura}{figuras}
+\crefname{table}{tabla}{tablas}
+\crefname{section}{sección}{secciones}
+
+\Crefname{theorem}{Teorema}{Teoremas}
+\Crefname{proposition}{Proposición}{Proposiciones}
+\Crefname{lemma}{Lema}{Lemas}
+\Crefname{corollary}{Corolario}{Corolarios}
+\Crefname{conjecture}{Conjetura}{Conjeturas}
+\Crefname{definition}{Definición}{Definiciones}
+\Crefname{example}{Ejemplo}{Ejemplos}
+\Crefname{remark}{Observación}{Observaciones}
+\Crefname{heuristic}{Heurística}{Heurísticas}
+\Crefname{figure}{Figura}{Figuras}
+\Crefname{table}{Tabla}{Tablas}
+\Crefname{section}{Sección}{Secciones}
+
+% Definición del entorno 'heuristic' (comparte contador con theorem)
+\newtheoremstyle{heuristicstyle}
+  {6pt}   % Espacio arriba
+  {6pt}   % Espacio abajo
+  {\itshape} % Fuente del cuerpo
+  {}      % Indentación
+  {\bfseries} % Fuente de cabecera
+  {.}     % Puntuación tras cabecera
+  {.5em}  % Espacio tras cabecera
+  {}      % Especificación de cabecera
+\theoremstyle{heuristicstyle}
+\newtheorem{heuristic}[theorem]{Heurística}
+
+% -------------------------------------------------------------------
+% INCLUDEGRAPHICS ROBUSTO (busca en Graficos/ explícitamente)
+% -------------------------------------------------------------------
+\newcommand{\smartincludegraphics}[2][]{%
+  \IfFileExists{Graficos/#2}{%
+    \includegraphics[#1]{#2}%
+  }{%
+    \IfFileExists{#2}{%
+      \includegraphics[#1]{#2}%
+    }{%
+      \fbox{%
+        \parbox[c][0.2\textwidth][c]{0.7\textwidth}{%
+          \centering\small Figura no disponible: \texttt{\detokenize{#2}}%
+        }%
+      }%
+    }%
+  }%
+}
+
+% -------------------------------------------------------------------
+% MACROS DE NOTACIÓN GLOBAL (para evitar contradicciones)
+% -------------------------------------------------------------------
+\newcommand{\Csiguniv}{C_\sigma^{\mathrm{univ}}}
+\newcommand{\Csigin}{C_\sigma^{\mathrm{inerte}}}
+\newcommand{\Kinerte}{K_{\mathrm{inerte}}}
+\newcommand{\Cinf}{C_\infty}
+
+% -------------------------------------------------------------------
+% RUTA DE GRÁFICOS (sin caracteres especiales para compatibilidad)
+% -------------------------------------------------------------------
+\graphicspath{{Graficos/}}
+
+% -------------------------------------------------------------------
+\begin{document}
+
+% ===================================================================
+% PORTADA (archivo separado)
+% ===================================================================
+\input{Secciones/Portada.tex}
+
+% ===================================================================
+% ABSTRACT (Sección 0)
+% ===================================================================
+\input{Secciones/0. Abstract y Resumen.tex}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ===================================================================
+% CUERPO DEL DOCUMENTO - SECCIONES PRINCIPALES
+% ===================================================================
+
+% Sección 1: Panorama Histórico
+\input{Secciones/1. Panorama Historico.tex}
+
+% Sección 2: Motivación Geométrica
+\input{Secciones/2. Motivacion Geometrica.tex}
+
+% Sección 3: Definiciones Básicas
+\input{Secciones/3. Definiciones Basicas.tex}
+
+% Sección 4: Distribución p-ádica
+\input{Secciones/4. Distribucion p-adica.tex}
+
+% Sección 5: Teorema Local
+\input{Secciones/5. Teorema Local.tex}
+
+% Sección 6: Evidencia Computacional Local
+\input{Secciones/6. Evidencia Computacional Local.tex}
+
+% Sección 7: Modelo Global y Constante de Anclaje
+\input{Secciones/7. Modelo Global y Constante de Anclaje.tex}
+
+% Sección 8: La constante de Anclaje Inerte
+\input{Secciones/8. La constante de Anclaje Inerte.tex}
+
+% Sección 9: Evidencia Computacional de Gran Escala
+\input{Secciones/9. Evidencia Computacional de Gran Escala.tex}
+
+% Sección 10: Ansatz empírico de relajación logarítmica
+\input{Secciones/10. Ansatz empirico de relajacion logaritmica.tex}
+
+% Sección 11: Discusión Especulativa
+\input{Secciones/11. Discusion Especulativa.tex}
+
+% Sección 12: Contribuciones y Perspectivas (contiene \appendix)
+\input{Secciones/12. Contribuciones y Perspectivas.tex}
+
+% ===================================================================
+% APÉNDICE: AUDITORÍA COMPUTACIONAL
+% ===================================================================
+
+% Sección 13: Auditoría Computacional (Apéndice A)
+\input{Secciones/13. Auditoria Computacional.tex}
+
+% ===================================================================
+% BIBLIOGRAFÍA (archivo separado)
+% ===================================================================
+
+\input{Secciones/14. Bibliografia.tex}
+
+\end{document}

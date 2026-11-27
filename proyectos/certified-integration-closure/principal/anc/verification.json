@@ -1,0 +1,5230 @@
+{
+  "status": "PASS",
+  "python": "3.13.5",
+  "sympy": "1.14.0",
+  "seed": 20260915,
+  "assertions": 1041,
+  "groups": {
+    "classical_reductions": 37,
+    "cyclic_polynomial": 4,
+    "explicit_primitives": 11,
+    "exponential_examples": 4,
+    "exponential_normal_form": 480,
+    "input_validation": 5,
+    "matrix_degree_bound": 50,
+    "matrix_kernel": 54,
+    "parametric_profile_counterexample": 228,
+    "profile_counterexample": 79,
+    "relation_certificates": 54,
+    "tabular_identity": 35
+  },
+  "tests": [
+    {
+      "group": "explicit_primitives",
+      "name": "x^3 exp(2x)",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "exp(2x) sin(3x)",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "mixed quadratic",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "sec cubed local branch",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "exp(x) log(x), x>0",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "Gaussian positive",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "weighted Gaussian",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "elementary pole-growth partner",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "Ei rational weight",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "sine integral, x!=0",
+      "passed": true
+    },
+    {
+      "group": "explicit_primitives",
+      "name": "Gaussian cosine representation",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 0; steps 1",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 0; steps 2",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 1; steps 1",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 1; steps 2",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 1; steps 3",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 2; steps 1",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 2; steps 2",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 2; steps 3",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 2; steps 4",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 3; steps 1",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 3; steps 2",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 3; steps 3",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 3; steps 4",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 3; steps 5",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 4; steps 1",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 4; steps 2",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 4; steps 3",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 4; steps 4",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 4; steps 5",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 4; steps 6",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 5; steps 1",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 5; steps 2",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 5; steps 3",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 5; steps 4",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 5; steps 5",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 5; steps 6",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 5; steps 7",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 6; steps 1",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 6; steps 2",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 6; steps 3",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 6; steps 4",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 6; steps 5",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 6; steps 6",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 6; steps 7",
+      "passed": true
+    },
+    {
+      "group": "tabular_identity",
+      "name": "degree 6; steps 8",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan exponent 2",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "sec exponent 2, coefficient identity",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan step count 2",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan exponent 3",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "sec exponent 3, coefficient identity",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan step count 3",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan exponent 4",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "sec exponent 4, coefficient identity",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan step count 4",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan exponent 5",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "sec exponent 5, coefficient identity",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan step count 5",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan exponent 6",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "sec exponent 6, coefficient identity",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan step count 6",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan exponent 7",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "sec exponent 7, coefficient identity",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan step count 7",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan exponent 8",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "sec exponent 8, coefficient identity",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "tan step count 8",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=0,m=1",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=0,m=2",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=0,m=3",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=0,m=4",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=1,m=1",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=1,m=2",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=1,m=3",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=1,m=4",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=2,m=1",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=2,m=2",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=2,m=3",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=2,m=4",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=3,m=1",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=3,m=2",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=3,m=3",
+      "passed": true
+    },
+    {
+      "group": "classical_reductions",
+      "name": "log reduction n=3,m=4",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "singular example row 0",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "singular example row 1",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "singular target difference",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "singular null witness",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "singular witness separates f1",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "base row closes augmented matrix",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 0",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 0",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 0",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 1",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 1",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 1",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 2",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 2",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 2",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 3",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 3",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 3",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 4",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 4",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 4",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 5",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 5",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 5",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 6",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 6",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 6",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 7",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 7",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 7",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 8",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 8",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 8",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 9",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 9",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 9",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 10",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 10",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 10",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 11",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 11",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 11",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 12",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 12",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 12",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 13",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 13",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 13",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 14",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 14",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 14",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random row membership 15",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random checked identities 15",
+      "passed": true
+    },
+    {
+      "group": "relation_certificates",
+      "name": "random reconstructed primitive 15",
+      "passed": true
+    },
+    {
+      "group": "cyclic_polynomial",
+      "name": "annihilator T^3+2I",
+      "passed": true
+    },
+    {
+      "group": "cyclic_polynomial",
+      "name": "divided-difference inverse",
+      "passed": true
+    },
+    {
+      "group": "cyclic_polynomial",
+      "name": "eigenvalue-one singular target",
+      "passed": true
+    },
+    {
+      "group": "cyclic_polynomial",
+      "name": "nonresonant target in singular operator",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=1,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=1,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=1,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=1,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=1,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=1,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=1,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=1,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=1,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=1,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=1,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=1,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=1,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=1,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=1,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=1,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=1,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=1,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=1,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=1,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=2,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=2,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=2,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=2,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=2,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=2,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=2,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=2,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=2,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=2,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=2,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=2,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=2,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=2,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=2,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=2,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=2,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=2,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=2,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=2,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=3,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=3,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=3,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=3,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=3,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=3,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=3,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=3,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=3,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=3,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=3,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=3,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=3,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=3,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=3,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=3,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=3,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=3,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=3,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=3,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=4,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=4,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=4,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=4,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=4,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=4,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=4,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=4,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=4,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=4,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=4,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=4,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=4,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=4,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=4,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=4,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=4,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=4,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=4,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=4,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=5,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=5,degree<=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=5,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=5,n=0",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=5,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=5,degree<=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=5,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=5,n=1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=5,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=5,degree<=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=5,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=5,n=2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=5,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=5,degree<=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=5,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=5,n=3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "invertible c=5,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "nilpotent c=5,degree<=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp degree c=5,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_degree_bound",
+      "name": "sharp leading coefficient c=5,n=4",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "conjugated mixed Fitting block 1",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "conjugated mixed Fitting block 2",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "conjugated mixed Fitting block 3",
+      "passed": true
+    },
+    {
+      "group": "matrix_kernel",
+      "name": "conjugated mixed Fitting block 4",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=0,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=0,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=0,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=0,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=0,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=0,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=0,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=0,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=1,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=1,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=1,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=1,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=1,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=1,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=1,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=1,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=2,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=2,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=2,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=2,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=2,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=2,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=2,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=2,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=3,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=3,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=3,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=3,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=3,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=3,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=3,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=3,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=4,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=4,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=4,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=4,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=4,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=4,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=4,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=4,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=5,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=5,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=5,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=5,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=5,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=5,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=5,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=5,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=6,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=6,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=6,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=6,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=6,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=6,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=6,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=6,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=7,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=7,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=7,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=7,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=7,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=7,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=7,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=7,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=8,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=8,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=8,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=8,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=8,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=8,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=8,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=8,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=9,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=9,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=9,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=9,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=9,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=9,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=9,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=1,Wdegree<=9,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=0,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=0,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=0,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=0,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=0,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=0,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=0,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=0,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=1,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=1,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=1,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=1,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=1,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=1,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=1,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=1,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=2,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=2,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=2,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=2,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=2,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=2,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=2,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=2,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=3,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=3,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=3,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=3,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=3,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=3,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=3,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=3,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=4,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=4,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=4,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=4,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=4,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=4,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=4,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=4,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=5,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=5,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=5,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=5,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=5,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=5,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=5,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=5,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=6,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=6,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=6,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=6,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=6,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=6,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=6,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=6,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=7,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=7,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=7,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=7,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=7,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=7,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=7,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=7,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=8,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=8,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=8,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=8,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=8,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=8,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=8,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=8,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=9,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=9,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=9,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=9,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=9,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=9,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=9,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=2,Wdegree<=9,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=0,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=0,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=0,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=0,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=0,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=0,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=0,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=0,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=1,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=1,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=1,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=1,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=1,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=1,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=1,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=1,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=2,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=2,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=2,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=2,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=2,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=2,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=2,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=2,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=3,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=3,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=3,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=3,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=3,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=3,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=3,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=3,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=4,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=4,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=4,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=4,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=4,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=4,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=4,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=4,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=5,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=5,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=5,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=5,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=5,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=5,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=5,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=5,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=6,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=6,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=6,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=6,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=6,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=6,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=6,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=6,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=7,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=7,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=7,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=7,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=7,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=7,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=7,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=7,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=8,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=8,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=8,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=8,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=8,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=8,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=8,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=8,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=9,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=9,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=9,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=9,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=9,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=9,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=9,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=3,Wdegree<=9,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=0,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=0,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=0,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=0,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=0,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=0,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=0,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=0,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=1,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=1,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=1,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=1,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=1,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=1,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=1,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=1,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=2,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=2,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=2,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=2,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=2,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=2,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=2,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=2,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=3,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=3,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=3,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=3,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=3,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=3,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=3,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=3,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=4,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=4,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=4,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=4,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=4,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=4,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=4,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=4,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=5,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=5,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=5,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=5,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=5,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=5,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=5,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=5,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=6,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=6,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=6,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=6,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=6,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=6,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=6,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=6,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=7,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=7,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=7,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=7,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=7,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=7,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=7,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=7,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=8,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=8,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=8,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=8,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=8,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=8,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=8,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=8,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=9,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=9,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=9,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=9,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=9,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=9,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=9,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=4,Wdegree<=9,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=0,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=0,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=0,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=0,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=0,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=0,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=0,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=0,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=1,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=1,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=1,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=1,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=1,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=1,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=1,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=1,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=2,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=2,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=2,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=2,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=2,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=2,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=2,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=2,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=3,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=3,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=3,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=3,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=3,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=3,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=3,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=3,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=4,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=4,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=4,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=4,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=4,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=4,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=4,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=4,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=5,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=5,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=5,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=5,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=5,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=5,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=5,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=5,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=6,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=6,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=6,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=6,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=6,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=6,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=6,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=6,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=7,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=7,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=7,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=7,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=7,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=7,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=7,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=7,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=8,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=8,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=8,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=8,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=8,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=8,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=8,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=8,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=9,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=9,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=9,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=9,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=9,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=9,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=9,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=5,Wdegree<=9,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=0,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=0,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=0,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=0,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=0,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=0,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=0,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=0,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=1,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=1,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=1,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=1,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=1,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=1,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=1,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=1,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=2,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=2,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=2,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=2,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=2,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=2,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=2,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=2,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=3,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=3,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=3,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=3,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=3,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=3,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=3,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=3,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=4,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=4,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=4,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=4,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=4,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=4,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=4,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=4,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=5,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=5,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=5,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=5,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=5,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=5,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=5,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=5,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=6,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=6,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=6,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=6,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=6,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=6,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=6,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=6,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=7,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=7,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=7,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=7,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=7,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=7,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=7,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=7,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=8,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=8,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=8,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=8,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=8,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=8,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=8,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=8,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=9,trial=0 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=9,trial=0 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=9,trial=0 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=9,trial=0 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=9,trial=1 identity",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=9,trial=1 remainder bound",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=9,trial=1 idempotence",
+      "passed": true
+    },
+    {
+      "group": "exponential_normal_form",
+      "name": "Pdegree=6,Wdegree<=9,trial=1 image and uniqueness",
+      "passed": true
+    },
+    {
+      "group": "exponential_examples",
+      "name": "illustrated reduction 1",
+      "passed": true
+    },
+    {
+      "group": "exponential_examples",
+      "name": "illustrated reduction 2*x",
+      "passed": true
+    },
+    {
+      "group": "exponential_examples",
+      "name": "illustrated reduction x**2",
+      "passed": true
+    },
+    {
+      "group": "exponential_examples",
+      "name": "illustrated reduction x**2 + 1/2",
+      "passed": true
+    },
+    {
+      "group": "input_validation",
+      "name": "zero input, P=x",
+      "passed": true
+    },
+    {
+      "group": "input_validation",
+      "name": "zero input, P=x**2",
+      "passed": true
+    },
+    {
+      "group": "input_validation",
+      "name": "zero input, P=x**6 + x",
+      "passed": true
+    },
+    {
+      "group": "input_validation",
+      "name": "reject constant P=0",
+      "passed": true
+    },
+    {
+      "group": "input_validation",
+      "name": "reject constant P=3",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=0",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=0",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=0",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=0",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=0",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=0",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=1",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=1",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=1",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=1",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=1",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=1",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=2",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=2",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=2",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=2",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=2",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=2",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=3",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=3",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=3",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=3",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=3",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=3",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=4",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=4",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=4",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=4",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=4",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=4",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=5",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=5",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=5",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=5",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=5",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=5",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=6",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=6",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=6",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=6",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=6",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=6",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=7",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=7",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=7",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=7",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=7",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=7",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=8",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=8",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=8",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=8",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=8",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=8",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=9",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=9",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=9",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=9",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=9",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=9",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=10",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=10",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=10",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=10",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=10",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=10",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=11",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=11",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=11",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=11",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=11",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=11",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "elementary partner derivative n=12",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "non-elementary partner derivative n=12",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E pole order n=12",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "E zero polynomial part n=12",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N pole order n=12",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "N zero polynomial part n=12",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric elementary primitive m=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "non-elementary reduction identity m=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=1,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=1,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=1,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=1,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric elementary primitive m=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "non-elementary reduction identity m=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=2,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=2,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=2,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=2,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric elementary primitive m=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "non-elementary reduction identity m=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=3,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=3,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=3,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=3,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric elementary primitive m=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "non-elementary reduction identity m=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=4,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=4,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=4,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=4,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric elementary primitive m=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "non-elementary reduction identity m=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=5,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=5,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=5,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=5,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric elementary primitive m=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "non-elementary reduction identity m=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=0",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=1",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=2",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=3",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=4",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=5",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=6",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=7",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E pole m=6,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric E proper m=6,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N pole m=6,n=8",
+      "passed": true
+    },
+    {
+      "group": "parametric_profile_counterexample",
+      "name": "parametric N proper m=6,n=8",
+      "passed": true
+    },
+    {
+      "group": "profile_counterexample",
+      "name": "forced simple-pole substitution",
+      "passed": true
+    }
+  ],
+  "scope": "Exact finite regression checks; not a proof-assistant formalization or a proof of general non-elementarity.",
+  "symbolic_antiderivative_calls": 0
+}

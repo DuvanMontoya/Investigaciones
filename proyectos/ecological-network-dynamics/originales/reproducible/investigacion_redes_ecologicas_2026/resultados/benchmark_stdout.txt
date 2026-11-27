@@ -1,0 +1,27 @@
+           target              model  rmse_mean  rmse_std_over_cv_seeds  r2_mean  r2_min  r2_max  spearman_mean
+     grey500_frac               nulo     0.1431                  0.0016  -0.0395 -0.1027 -0.0101        -0.2430
+     grey500_frac    estatico_basico     0.1473                  0.0031  -0.1017 -0.2274 -0.0310        -0.1861
+     grey500_frac   basico_mas_firma     0.1508                  0.0042  -0.1549 -0.3798 -0.0728        -0.2799
+     grey500_frac  estatico_ampliado     0.1497                  0.0043  -0.1387 -0.3096 -0.0545        -0.1605
+     grey500_frac ampliado_mas_firma     0.1530                  0.0054  -0.1898 -0.4352 -0.0879        -0.2480
+     grey500_frac         firma_sola     0.1482                  0.0035  -0.1165 -0.3100 -0.0586        -0.3402
+              no2               nulo    49.1141                  0.5286  -0.0444 -0.0920 -0.0040        -0.2348
+              no2    estatico_basico    47.9897                  0.9543   0.0026 -0.0802  0.0707         0.1969
+              no2   basico_mas_firma    48.7235                  1.1077  -0.0283 -0.1641  0.0514         0.1854
+              no2  estatico_ampliado    46.3715                  1.0458   0.0686 -0.0426  0.1526         0.2540
+              no2 ampliado_mas_firma    47.3645                  1.2223   0.0282 -0.1140  0.1083         0.2185
+              no2         firma_sola    47.6128                  0.8658   0.0183 -0.0961  0.0675         0.1946
+target_robustness               nulo     0.0631                  0.0008  -0.0415 -0.0960 -0.0053        -0.2432
+target_robustness    estatico_basico     0.0286                  0.0007   0.7856  0.7545  0.8016         0.8849
+target_robustness   basico_mas_firma     0.0269                  0.0006   0.8105  0.7866  0.8251         0.8985
+target_robustness  estatico_ampliado     0.0268                  0.0007   0.8122  0.7882  0.8315         0.8918
+target_robustness ampliado_mas_firma     0.0258                  0.0006   0.8258  0.8073  0.8399         0.8964
+target_robustness         firma_sola     0.0468                  0.0009   0.4265  0.3828  0.4665         0.6320
+
+Incremental 95% site-bootstrap intervals:
+grey500_frac {"basico_mas_firma_vs_estatico_basico": {"mean_mse_reduction": -0.0010483069217930515, "bootstrap_95pct_CI_mse_reduction": [-0.001525789917926131, -0.0006275433368581984], "fraction_sites_with_lower_MSE": 0.25925925925925924, "sign_comparison": "positive favors dynamic signature"}, "ampliado_mas_firma_vs_estatico_ampliado": {"mean_mse_reduction": -0.001006495345078229, "bootstrap_95pct_CI_mse_reduction": [-0.0014762841243621395, -0.0006037744738195281], "fraction_sites_with_lower_MSE": 0.24074074074074073, "sign_comparison": "positive favors dynamic signature"}}
+no2 {"basico_mas_firma_vs_estatico_basico": {"mean_mse_reduction": -71.28914032733381, "bootstrap_95pct_CI_mse_reduction": [-222.84455424551967, 62.65172417072955], "fraction_sites_with_lower_MSE": 0.5, "sign_comparison": "positive favors dynamic signature"}, "ampliado_mas_firma_vs_estatico_ampliado": {"mean_mse_reduction": -93.47942153665969, "bootstrap_95pct_CI_mse_reduction": [-213.01405794817686, 6.952609359280041], "fraction_sites_with_lower_MSE": 0.4444444444444444, "sign_comparison": "positive favors dynamic signature"}}
+target_robustness {"basico_mas_firma_vs_estatico_basico": {"mean_mse_reduction": 9.508037273735623e-05, "bootstrap_95pct_CI_mse_reduction": [-7.571539714279175e-06, 0.00020428779949020843], "fraction_sites_with_lower_MSE": 0.5185185185185185, "sign_comparison": "positive favors dynamic signature"}, "ampliado_mas_firma_vs_estatico_ampliado": {"mean_mse_reduction": 5.214848883187859e-05, "bootstrap_95pct_CI_mse_reduction": [-1.7270969973735737e-05, 0.00012731423569072712], "fraction_sites_with_lower_MSE": 0.5740740740740741, "sign_comparison": "positive favors dynamic signature"}}
+
+Unsupervised: {"static_core": {"sizes": [30, 24], "means_grey500_frac": [0.46446482099999997, 0.47710440375], "abs_diff_urban_fraction": 0.012639582750000045, "permutation_p_two_sided_fixed_labels": 0.7486502699460108, "silhouette": 0.2698266511062416, "labels_by_site": [0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1]}, "dynamic_only": {"sizes": [37, 17], "means_grey500_frac": [0.4679827470270271, 0.47465227529411763], "abs_diff_urban_fraction": 0.006669528267090552, "permutation_p_two_sided_fixed_labels": 0.877624475104979, "silhouette": 0.4486026098161123, "labels_by_site": [0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1]}, "static_plus_dynamic": {"sizes": [25, 29], "means_grey500_frac": [0.4708045728, 0.46945986206896545], "abs_diff_urban_fraction": 0.0013447107310345374, "permutation_p_two_sided_fixed_labels": 0.9726054789042191, "silhouette": 0.2509890901701284, "labels_by_site": [1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0]}, "comparisons": {"static_core vs static_plus_dynamic": {"ARI": 0.3388686211595095}, "dynamic_only vs static_core": {"ARI": 0.03218241385670745}, "dynamic_only vs static_plus_dynamic": {"ARI": 0.38603094613095357}}}
+Files: /mnt/data/investigacion_redes_ecologicas_2026/resultados/benchmark.json

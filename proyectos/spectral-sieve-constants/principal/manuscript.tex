@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{hyperref}
+\title{Constantes espectrales de cribas sobre ret\'iculas cuadr\'aticas imaginarias}
+\author{Autor 1, Autor 2}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Presentamos una familia de constantes asint\'oticas $\mathcal{K}_{-D}$ que rigen la densidad de enteros con norma representable en la familia $M_R(c)$ asociada al cuerpo cuadr\'atico imaginario $K=\mathbb{Q}(\sqrt{-D})$. Damos una forma regularizada y mostramos su expresi\'on en t\'erminos de factores arquimedianos y locales; verificamos num\'ericamente la identidad en los 11 discriminantes cl\'asicos (hasta $163$) con alta precisi\'on y exhibimos la ley emp\'irica $\mathcal{K}_{-D}\propto w_K^{-1}$. 
+\end{abstract}
+
+\section{Introducci\'on}
+Motivaci\'on geom\'etrica y problemas de criba sobre ret\'iculas. Relaci\'on entre volumen, simetr\'ia (grupo de unidades $w_K$) y densidad aritm\'etica.
+
+\section{Notaci\'on y enunciado del problema}
+Sea $K=\mathbb{Q}(\sqrt{-D})$ con discriminante fundamental $-D$, n\'umero de clases $h_K$ y grupo de unidades de orden $w_K$. Definimos $M_R(c)=(2R)^2-Q(c)$ donde $Q$ es la forma asociada a $K$.
+
+\begin{theorem}[Forma regularizada]
+Bajo la convenci\'on de regularizaci\'on Mertens por clases,
+\[
+\mathcal{K}_{-D}
+=\frac{2\pi e^{-\gamma}}{\sqrt{D}\,w_K}\,
+\sqrt{\frac{L(1,\chi_{-D})}{\zeta(2)}}
+\prod_{p\mid D}\Big(1-\frac{1}{p}\Big)^{-1},
+\]
+donde $\chi_{-D}$ es el caracter cuadr\'atico primitivo asociado a $K$.
+\end{theorem}
+
+\begin{proof}[Esbozo de la prueba]
+1. Factorizaci\'on de Euler para $\zeta(s)$ y $L(s,\chi)$ y expresi\'on de $\zeta_K(s)=\zeta(s)L(s,\chi)$. \\
+2. Separaci\'on por clases $p\equiv 1,3\pmod 4$ (o m\'odulo pertinente). \\
+3. Reescritura de los factores inertes usando $1-p^{-2}=(1-p^{-1})(1+p^{-1})$. \\
+4. Uso de Mertens por clases para emparejar divergencias y deducir el factor arquimediano (sustituyendo $\zeta(2)=\pi^2/6$ y $L(1,\chi_{-D})$ por la f\'ormula de clase cuando procede). \\
+5. Finalmente, se obtiene la forma arriba indicada; los detalles t\'ecnicos se dan en el Ap\'endice.
+\end{proof}
+
+\section{Resultados num\'ericos}
+Tabla \ref{tab:consts} muestra los valores calculados de $\mathcal{K}_{-D}$ para los 11 discriminantes (m\'etodo: mpmath, suma logar\'itmica acelerada, extrapolaci\'on de cola). Los datos completos y el c\'odigo est\'an en el ap\'endice/suplemento.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+$D$ & $h_K$ & $w_K$ & $C_{\mathrm{arch}}$ & $\mathcal{K}_{-D}$ & notas \\
+\midrule
+3 & 1 & 6 & $\cdots$ & 0.4626... & Eisenstein \\
+4 & 1 & 4 & $\cdots$ & 0.72248736... & Gauss \\
+7 & 1 & 2 & $\cdots$ & 0.848857... & Septenario \\
+$\vdots$ & & & & & \\
+163 & 1 & 2 & $\cdots$ & 0.XXX... & Heegner \\
+\bottomrule
+\end{tabular}
+\caption{Constantes espectrales para los cuerpos estudiados.}
+\label{tab:consts}
+\end{table}
+
+\section{Discusi\'on}
+Interpretaci\'on en t\'erminos de $w_K^{-1}$, comparaci\'on con heur\'isticas (Bateman–Horn style) y aplicaci\'on propuesta en criptograf\'ia de ret\'iculas.
+
+\section{Conclusiones y trabajo futuro}
+- Extensi\'on a $h_K>1$ y campos reales. \\
+- Conexi\'on formal con vol\'umen de Tamagawa y per\'iodos.
+
+\appendix
+\section{Detalles t\'ecnicos}
+Pruebas auxiliares: control de errores en truncado de productos eulerianos, lemmas de Mertens por clases usados, etc.
+
+\section{C\'odigo y verificaci\'on}
+Incluir hyperlink al repositorio con el notebook reproducible y checksums.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

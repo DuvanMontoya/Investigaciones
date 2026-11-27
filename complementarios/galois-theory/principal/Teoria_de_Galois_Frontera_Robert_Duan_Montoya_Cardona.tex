@@ -1,0 +1,2009 @@
+\documentclass[11pt,a4paper,spanish]{scrartcl}
+
+% ================================================================
+% MONOGRAFIA-ARTICULO: TEORIA DE GALOIS
+% Autor: Robert Duan Montoya Cardona
+% Compilacion recomendada: latexmk -pdf teoria_galois_frontera.tex
+% ================================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.2cm,bottom=2.4cm,left=2.35cm,right=2.35cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,automata,backgrounds,babel,calc,cd,decorations.pathmorphing,fit,intersections,matrix,patterns,positioning,quotes,shapes.geometric,shapes.multipart,trees}
+\usepackage{tikz-cd}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{thmtools}
+\usepackage{listings}
+\usepackage{imakeidx}
+\usepackage{scrlayer-scrpage}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\definecolor{GaloisBlue}{HTML}{17324D}
+\definecolor{GaloisNavy}{HTML}{0B1F33}
+\definecolor{GaloisGold}{HTML}{B88A2B}
+\definecolor{GaloisTeal}{HTML}{176B70}
+\definecolor{GaloisViolet}{HTML}{563D7C}
+\definecolor{GaloisRed}{HTML}{9C2F3A}
+\definecolor{GaloisGray}{HTML}{F3F5F7}
+\definecolor{GaloisDarkGray}{HTML}{4B5563}
+\definecolor{GaloisGreen}{HTML}{2D6A4F}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=GaloisBlue,
+  citecolor=GaloisViolet,
+  urlcolor=GaloisTeal,
+  pdftitle={Teoria de Galois: de la simetria de las raices a la frontera aritmetica},
+  pdfauthor={Robert Duan Montoya Cardona},
+  pdfsubject={Teoria clasica, computacional, geometrica e inversa de Galois},
+  pdfkeywords={teoria de Galois, extensiones de cuerpos, resolubilidad por radicales, grupo de Galois, problema inverso}
+}
+
+\setkomafont{section}{\color{GaloisNavy}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{GaloisBlue}\sffamily\bfseries\large}
+\setkomafont{subsubsection}{\color{GaloisTeal}\sffamily\bfseries\normalsize}
+\setkomafont{paragraph}{\color{GaloisViolet}\sffamily\bfseries}
+\setkomafont{disposition}{\sffamily\bfseries}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.57em}
+\setlength{\emergencystretch}{3em}
+\linespread{1.045}
+
+\clearpairofpagestyles
+\ihead{\small\sffamily\color{GaloisDarkGray} Teoría de Galois}
+\ohead{\small\sffamily\color{GaloisDarkGray}\headmark}
+\cfoot{\sffamily\color{GaloisBlue}\pagemark}
+\automark{section}
+
+\makeindex[columns=2,title=Índice analítico,intoc]
+
+% ----------------------------------------------------------------
+% Operadores y macros
+% ----------------------------------------------------------------
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\charac}{char}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\core}{core}
+\DeclareMathOperator{\ed}{ed}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\lcm}{mcm}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Gm}{\mathbb{G}_{m}}
+\newcommand{\Ql}{\mathbb{Q}_{\ell}}
+\newcommand{\Zl}{\mathbb{Z}_{\ell}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Fbar}{\overline{\mathbb{F}}}
+\newcommand{\Kbar}{\overline{K}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\normal}{\trianglelefteq}
+\newcommand{\iso}{\cong}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\suchthat}{\,\middle|\,}
+\newcommand{\defeq}{\vcentcolon=}
+\newcommand{\longto}{\longrightarrow}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\restr}[2]{#1\!\mid_{#2}}
+\newcommand{\minpol}[2]{m_{#1,#2}}
+\newcommand{\Spl}{\operatorname{Spl}}
+\newcommand{\ol}[1]{\overline{#1}}
+
+% ----------------------------------------------------------------
+% Teoremas
+% ----------------------------------------------------------------
+\declaretheoremstyle[
+  headfont=\sffamily\bfseries\color{GaloisNavy},
+  bodyfont=\itshape,
+  headpunct={.},
+  postheadspace=0.6em,
+  spaceabove=0.9em,
+  spacebelow=0.9em
+]{galoistheorem}
+\declaretheoremstyle[
+  headfont=\sffamily\bfseries\color{GaloisTeal},
+  bodyfont=\normalfont,
+  headpunct={.},
+  postheadspace=0.6em,
+  spaceabove=0.75em,
+  spacebelow=0.75em
+]{galoisdefinition}
+\declaretheoremstyle[
+  headfont=\sffamily\bfseries\color{GaloisViolet},
+  bodyfont=\normalfont,
+  headpunct={.},
+  postheadspace=0.6em,
+  spaceabove=0.75em,
+  spacebelow=0.75em
+]{galoisremark}
+
+\declaretheorem[numberwithin=section,style=galoistheorem,name=Teorema]{theorem}
+\declaretheorem[sibling=theorem,style=galoistheorem,name=Proposición]{proposition}
+\declaretheorem[sibling=theorem,style=galoistheorem,name=Lema]{lemma}
+\declaretheorem[sibling=theorem,style=galoistheorem,name=Corolario]{corollary}
+\declaretheorem[sibling=theorem,style=galoisdefinition,name=Definición]{definition}
+\declaretheorem[sibling=theorem,style=galoisremark,name=Observación]{remark}
+\declaretheorem[sibling=theorem,style=galoisremark,name=Ejemplo]{example}
+\declaretheorem[sibling=theorem,style=galoisremark,name=Problema abierto]{openproblem}
+
+\crefname{theorem}{teorema}{teoremas}
+\crefname{proposition}{proposición}{proposiciones}
+\crefname{lemma}{lema}{lemas}
+\crefname{corollary}{corolario}{corolarios}
+\crefname{definition}{definición}{definiciones}
+\crefname{remark}{observación}{observaciones}
+\crefname{example}{ejemplo}{ejemplos}
+\crefname{openproblem}{problema abierto}{problemas abiertos}
+
+\makeatletter
+\def\theHtheorem{\thesection.\arabic{theorem}.t}
+\def\theHproposition{\thesection.\arabic{theorem}.p}
+\def\theHlemma{\thesection.\arabic{theorem}.l}
+\def\theHcorollary{\thesection.\arabic{theorem}.c}
+\def\theHdefinition{\thesection.\arabic{theorem}.d}
+\def\theHremark{\thesection.\arabic{theorem}.r}
+\def\theHexample{\thesection.\arabic{theorem}.e}
+\def\theHopenproblem{\thesection.\arabic{theorem}.o}
+\makeatother
+
+% ----------------------------------------------------------------
+% Cajas editoriales
+% ----------------------------------------------------------------
+\newtcolorbox{idea}[1][]{
+  enhanced,breakable,colback=GaloisGray,colframe=GaloisBlue,
+  boxrule=0.8pt,arc=1.2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  borderline west={2.5pt}{0pt}{GaloisGold},
+  fonttitle=\sffamily\bfseries,coltitle=GaloisNavy,
+  title={Idea estructural},#1
+}
+\newtcolorbox{intuition}[1][]{
+  enhanced,breakable,colback=GaloisTeal!4,colframe=GaloisTeal,
+  boxrule=0.7pt,arc=1mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  fonttitle=\sffamily\bfseries,title={Lectura conceptual},#1
+}
+\newtcolorbox{warningbox}[1][]{
+  enhanced,breakable,colback=GaloisRed!4,colframe=GaloisRed,
+  boxrule=0.7pt,arc=1mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  fonttitle=\sffamily\bfseries,title={Precaución lógica},#1
+}
+\newtcolorbox{frontier}[1][]{
+  enhanced,breakable,colback=GaloisViolet!4,colframe=GaloisViolet,
+  boxrule=0.8pt,arc=1mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  borderline north={1.8pt}{0pt}{GaloisGold},
+  fonttitle=\sffamily\bfseries,title={Frontera del conocimiento},#1
+}
+\newtcolorbox{computation}[1][]{
+  enhanced,breakable,colback=white,colframe=GaloisDarkGray!70,
+  boxrule=0.6pt,arc=0.8mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  fonttitle=\sffamily\bfseries,title={Cálculo completo},#1
+}
+
+\lstdefinestyle{galoiscode}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries\color{GaloisBlue},
+  commentstyle=\itshape\color{GaloisGreen},
+  stringstyle=\color{GaloisRed},
+  numbers=left,numberstyle=\scriptsize\color{GaloisDarkGray},
+  frame=single,rulecolor=\color{GaloisDarkGray!50},
+  backgroundcolor=\color{GaloisGray},
+  breaklines=true,showstringspaces=false,columns=fullflexible,
+  xleftmargin=1.5em,framexleftmargin=1em
+}
+
+\title{Teoría de Galois: de la simetría de las raíces a la frontera aritmética}
+\author{Robert Duan Montoya Cardona}
+\date{Julio de 2026}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+
+% ================================================================
+% PORTADA
+% ================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[GaloisNavy] (current page.south west) rectangle (current page.north east);
+  \fill[GaloisBlue!65!black] ($(current page.north west)+(0,-4.8)$) rectangle ($(current page.north east)+(0,-5.0)$);
+  \fill[GaloisGold] ($(current page.north west)+(0,-5.0)$) rectangle ($(current page.north east)+(0,-5.12)$);
+  \draw[GaloisGold!45,line width=0.35pt] ($(current page.center)+(-7.2,-10)$) grid[step=0.8cm] ($(current page.center)+(7.2,10)$);
+  \node[opacity=0.08] at ($(current page.center)+(0,-1.2)$) {\begin{tikzpicture}[scale=1.4]
+    \foreach \a in {0,60,...,300}{
+      \coordinate (r\a) at (\a:3);
+      \fill[white] (r\a) circle (2pt);
+    }
+    \foreach \a/\b in {0/60,60/120,120/180,180/240,240/300,300/0,0/180,60/240,120/300}{
+      \draw[white,line width=1.2pt] (r\a)--(r\b);
+    }
+    \draw[white,line width=2pt,->] (0:3.5) arc[start angle=0,end angle=58,radius=3.5];
+  \end{tikzpicture}};
+\end{tikzpicture}
+
+\vspace*{1.4cm}
+{\color{GaloisGold}\sffamily\bfseries\Large MONOGRAFÍA MATEMÁTICA DE SÍNTESIS Y FRONTERA}\par
+\vspace{1.25cm}
+{\color{white}\sffamily\bfseries\fontsize{31}{36}\selectfont
+TEORÍA DE GALOIS\par}
+\vspace{0.35cm}
+{\color{white!90}\sffamily\fontsize{18}{23}\selectfont
+De la simetría de las raíces a la frontera aritmética\par}
+\vspace{0.85cm}
+{\color{GaloisGold}\rule{0.75\textwidth}{1.2pt}}\par
+\vspace{0.65cm}
+{\color{white!85}\large
+Extensiones de cuerpos, correspondencia de Galois, resolubilidad por radicales,\par
+teoría computacional, grupos profinitos, monodromía y problemas inversos\par}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\sffamily}]
+  \def\rad{2.35}
+  \foreach \k in {0,...,5}{
+    \coordinate (z\k) at ({90-60*\k}:\rad);
+    \fill[GaloisGold] (z\k) circle (2.2pt);
+    \node[white,fill=GaloisBlue!80!black,circle,inner sep=3pt] at (z\k) {$\alpha_{\k+1}$};
+  }
+  \foreach \i in {0,...,5}{
+    \pgfmathtruncatemacro{\j}{mod(\i+1,6)}
+    \draw[white!72,line width=0.8pt,-{Stealth[length=2.2mm]}] (z\i) to[bend left=10] (z\j);
+  }
+  \node[align=center,text=white,font=\sffamily\bfseries] at (0,0) {$\Gal(L/K)$\\[1mm]\small simetrías compatibles};
+  \draw[GaloisGold,line width=0.8pt] (0,-3.25)--(0,-4.05);
+  \node[align=center,text=white!90,font=\sffamily\small] at (0,-4.55)
+  {polinomio $\longleftrightarrow$ cuerpo de descomposición\\$\longleftrightarrow$ grupo $\longleftrightarrow$ subcuerpos};
+\end{tikzpicture}
+\end{center}
+\vfill
+
+{\color{white}\sffamily\bfseries\large Robert Duan Montoya Cardona}\par
+{\color{white!70}\sffamily Investigador independiente -- Acacías, Meta, Colombia}\par
+\vspace{0.25cm}
+{\color{GaloisGold}\sffamily Julio de 2026}\par
+\end{titlepage}
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+
+\begin{abstract}
+La teoría de Galois convierte una pregunta aparentemente analítica --``¿pueden escribirse las raíces de un polinomio mediante radicales?''-- en una pregunta estructural sobre grupos de simetrías. Esta monografía desarrolla esa conversión desde sus componentes elementales hasta formulaciones contemporáneas. Se construyen con detalle los conceptos de extensión de cuerpos, grado, polinomio mínimo, cuerpo de descomposición, separabilidad, normalidad y automorfismo; se demuestra el teorema fundamental de la teoría de Galois y se interpreta su inversión del orden como un principio de dualidad entre información algebraica y simetría. La teoría se hace explícita mediante los ejemplos $\Q(\sqrt2,\sqrt3)$, $x^3-2$, $x^4-2$, cuerpos ciclotómicos y cuerpos finitos. Después se prueba el criterio de resolubilidad por radicales, se explica el teorema de Abel--Ruffini y se determina rigurosamente que $x^5-x-1$ tiene grupo de Galois $S_5$. La parte avanzada introduce métodos de cálculo mediante discriminantes, resolventes y tipos de factorización módulo primos; presenta la teoría infinita de Galois y la topología de Krull; conecta grupos de Galois con recubrimientos, monodromía, grupos fundamentales étale y representaciones $\ell$-ádicas; y formula varios frentes abiertos, entre ellos el problema inverso de Galois, la conjetura de Malle, la dimensión esencial y el programa anabeliano/Grothendieck--Teichmüller. El propósito no es atribuir resultados originales, sino ofrecer una síntesis de nivel doctoral, autocontenida y verificable, que haga visible la arquitectura común de la teoría clásica y de su frontera actual.
+\end{abstract}
+
+\begin{center}
+\small
+\textbf{Palabras clave:} extensiones de cuerpos; grupo de Galois; correspondencia de Galois; resolubilidad por radicales; problema inverso; grupos profinitos; monodromía.\\
+\textbf{MSC 2020:} 12F05, 12F10, 12F12, 11R32, 14H30.
+\end{center}
+
+\begin{warningbox}[title={Alcance y originalidad}]
+Este documento es una monografía expositiva avanzada. Su nivel de frontera reside en las conexiones, formulaciones abiertas y métodos modernos presentados, no en la afirmación de un teorema nuevo. Allí donde el conocimiento actual es incompleto se distingue explícitamente entre teorema, heurística, conjetura y programa de investigación.
+\end{warningbox}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+% ================================================================
+\section{La tesis de Galois: una ecuación es una geometría de simetrías}
+\label{sec:tesis}
+\index{simetría de raíces}
+
+Considérese un polinomio separable
+\[
+ f(x)=a_n\prod_{j=1}^{n}(x-\alpha_j)\in K[x]
+\]
+y supóngase que sus raíces viven en algún cuerpo $L\supseteq K$. Si se permutan arbitrariamente los símbolos $\alpha_1,\dots,\alpha_n$, casi siempre se destruyen relaciones algebraicas que los coeficientes de $f$ obligan a conservar. Por ejemplo, las fórmulas de Viète exigen
+\[
+ \alpha_1+\cdots+\alpha_n=-\frac{a_{n-1}}{a_n},
+ \qquad
+ \alpha_1\cdots\alpha_n=(-1)^n\frac{a_0}{a_n}.
+\]
+Una ``simetría legítima'' debe preservar no solo estas dos identidades, sino \emph{todas} las relaciones polinómicas con coeficientes en $K$.
+
+\begin{definition}
+Si $L/K$ es una extensión, un \emph{$K$-automorfismo} de $L$ es un isomorfismo de cuerpos $\sigma:L\to L$ que fija punto por punto a $K$. El conjunto de todos ellos forma el grupo
+\[
+ \Aut_K(L)=\set{\sigma\in\Aut(L)\suchthat \sigma(a)=a\text{ para todo }a\in K}.
+\]
+Cuando $L/K$ es una extensión de Galois se escribe $\Gal(L/K)$.
+\end{definition}
+
+La intuición decisiva es que $\sigma$ conmuta con las operaciones algebraicas. Si $f\in K[x]$ y $f(\alpha)=0$, entonces
+\[
+ f(\sigma(\alpha))=\sigma(f(\alpha))=0.
+\]
+Por tanto, todo $K$-automorfismo permuta las raíces de cada polinomio de $K[x]$ que se descompone en $L$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=13mm and 14mm,
+  box/.style={draw=GaloisBlue,rounded corners=2mm,fill=GaloisGray,align=center,minimum width=35mm,minimum height=12mm,font=\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]},line width=0.8pt,GaloisGold}
+]
+\node[box] (p) {Polinomio\\$f\in K[x]$};
+\node[box,right=of p] (r) {Raíces\\$\alpha_1,\ldots,\alpha_n$};
+\node[box,right=of r] (l) {Cuerpo de\\descomposición $L$};
+\node[box,below=of l] (g) {Grupo de Galois\\$G=\Gal(L/K)$};
+\node[box,left=of g] (s) {Retículo de\\subgrupos $H\leq G$};
+\node[box,left=of s] (e) {Retículo de\\subcuerpos $K\subseteq E\subseteq L$};
+\draw[arr] (p)--node[above,font=\scriptsize\sffamily]{se factoriza} (r);
+\draw[arr] (r)--node[above,font=\scriptsize\sffamily]{se adjuntan} (l);
+\draw[arr] (l)--node[right,font=\scriptsize\sffamily]{automorfismos} (g);
+\draw[arr] (g)--node[above,font=\scriptsize\sffamily]{estructura interna} (s);
+\draw[arr] (s)--node[above,font=\scriptsize\sffamily]{puntos fijos} (e);
+\draw[arr,bend left=28] (e) to node[below,font=\scriptsize\sffamily]{explica las expresiones algebraicas} (p);
+\end{tikzpicture}
+\caption{El circuito conceptual completo. La teoría de Galois no termina al calcular un grupo: usa su estructura para reconstruir la jerarquía de cuerpos intermedios y decidir qué operaciones algebraicas son posibles.}
+\label{fig:circuito}
+\end{figure}
+
+\begin{idea}
+La teoría de Galois reemplaza una búsqueda de fórmulas por una clasificación de simetrías. La pregunta ``¿cómo son las raíces?'' se transforma en ``¿qué permutaciones de las raíces son compatibles con el cuerpo base?''.
+\end{idea}
+
+El paso más sorprendente aparece en el teorema fundamental: los subgrupos de $G$ y los cuerpos intermedios de $L/K$ contienen la misma información, pero con el orden invertido. Cuantas más simetrías se exigen, menos elementos quedan fijos; cuantas menos simetrías se exigen, mayor es el cuerpo fijo.
+
+% ================================================================
+\section{Génesis histórica: del cálculo de fórmulas al estudio de invariantes}
+\label{sec:historia}
+\index{Galois, Évariste}
+\index{Abel, Niels Henrik}
+\index{Lagrange, Joseph-Louis}
+
+La historia suele resumirse como una sucesión de fracasos en la búsqueda de la fórmula general de grado cinco. Esa descripción es incompleta: el verdadero acontecimiento fue un cambio de objeto matemático. La raíz individual dejó de ser el centro; en su lugar aparecieron las transformaciones que preservan relaciones entre todas las raíces.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,font=\sffamily\small]
+\draw[GaloisBlue,line width=1.2pt,-{Stealth[length=3mm]}] (0,0)--(15.5,0);
+\foreach \x/\year/\name/\txt in {
+  0.6/1770/Lagrange/{resolventes y permutaciones},
+  3.7/1799/Ruffini/{primer intento de imposibilidad},
+  6.6/1824/Abel/{imposibilidad general del quintico},
+  9.1/1832/Galois/{criterio estructural por grupos},
+  12.2/1846/Liouville/{publicacion de la memoria},
+  14.7/1890+/Modernidad/{cuerpos, topologia y geometria}
+}{
+  \draw[GaloisGold,line width=1pt] (\x,-0.15)--(\x,0.15);
+  \node[above=3pt,align=center,text=GaloisNavy] at (\x,0) {\textbf{\year}\\\name};
+  \node[below=7pt,align=center,text width=2.3cm,text=GaloisDarkGray] at (\x,0) {\scriptsize\txt};
+}
+\end{tikzpicture}
+\caption{La transición histórica esencial: de manipular expresiones a clasificar invariantes bajo permutaciones.}
+\label{fig:historia}
+\end{figure}
+
+\subsection{Lagrange y la información contenida en una permutación}
+
+Al estudiar las fórmulas de Cardano y Ferrari, Lagrange observó que ciertas combinaciones de raíces adquieren pocos valores bajo todas las permutaciones. Si una expresión $R(\alpha_1,\ldots,\alpha_n)$ tiene una órbita pequeña, entonces satisface una ecuación auxiliar de grado menor: una \emph{resolvente}. En lenguaje moderno, el tamaño de la órbita es el índice del estabilizador,
+\[
+ \abs{G\cdot R}=[G:\Stab_G(R)].
+\]
+La resolvente no es un truco aislado: es la sombra computacional del teorema órbita--estabilizador y anticipa la correspondencia de Galois.
+
+\subsection{Abel y el límite de las fórmulas universales}
+
+Abel demostró que no existe una fórmula por radicales que resuelva toda ecuación general de quinto grado. Sin embargo, ``no existe una fórmula general'' no equivale a ``ninguna quíntica es resoluble''. Algunas sí lo son; otras no. Faltaba un criterio que leyera la respuesta en la estructura particular de cada ecuación.
+
+\subsection{Galois y el criterio exacto}
+
+Galois identificó el objeto correcto: el grupo de permutaciones de las raíces que deja invariantes las relaciones racionales. Su criterio, traducido al lenguaje moderno, afirma que un polinomio de característica cero es resoluble por radicales si y solo si su grupo de Galois es un grupo resoluble. La imposibilidad dejó de ser un argumento sobre la ausencia de ingenio para convertirse en una obstrucción algebraica precisa.
+
+\begin{intuition}
+El salto epistemológico de Galois puede expresarse así: una fórmula de raíces es una cadena de extensiones simples; cada radical produce una capa de simetrías abelianas; por tanto, una fórmula por radicales solo puede construir grupos ensamblados mediante cocientes abelianos.
+\end{intuition}
+
+% ================================================================
+\section{Cuerpos y extensiones: el lenguaje donde viven las raíces}
+\label{sec:extensiones}
+\index{extensión de cuerpos}
+\index{grado de una extensión}
+
+\subsection{Por qué un cuerpo es el ambiente natural}
+
+Un cuerpo es un sistema donde suma, resta, producto y división por elementos no nulos están disponibles. Las ecuaciones fuerzan a abandonar cuerpos pequeños. La ecuación $x^2-2=0$ no tiene solución en $\Q$, pero sí en $\Q(\sqrt2)$; la ecuación $x^2+1=0$ no tiene solución en $\R$, pero sí en $\C$. La teoría registra este crecimiento mediante inclusiones
+\[
+ K\subseteq E\subseteq L.
+\]
+
+\begin{definition}
+Una \emph{extensión de cuerpos} $L/K$ es una inclusión $K\subseteq L$. El cuerpo $L$ es naturalmente un espacio vectorial sobre $K$; su dimensión se llama \emph{grado} y se denota $[L:K]$.
+\end{definition}
+
+\begin{example}
+Todo elemento de $\Q(\sqrt2)$ tiene forma única $a+b\sqrt2$ con $a,b\in\Q$. Por tanto,
+\[
+ \Q(\sqrt2)=\Q\oplus\Q\sqrt2,
+ \qquad [\Q(\sqrt2):\Q]=2.
+\]
+La unicidad se deduce de que $a+b\sqrt2=0$ con $b\neq0$ implicaría $\sqrt2=-a/b\in\Q$.
+\end{example}
+
+\subsection{Elementos algebraicos y polinomios mínimos}
+
+\begin{definition}
+Un elemento $\alpha\in L$ es \emph{algebraico sobre $K$} si existe $0\neq f\in K[x]$ con $f(\alpha)=0$. El único polinomio mónico irreducible de $K[x]$ que anula a $\alpha$ se llama \emph{polinomio mínimo} y se denota $\minpol{\alpha}{K}(x)$.
+\end{definition}
+
+El homomorfismo de evaluación
+\[
+ \operatorname{ev}_\alpha:K[x]\longto K[\alpha],
+ \qquad f\longmapsto f(\alpha),
+\]
+tiene núcleo $(\minpol{\alpha}{K})$. El primer teorema de isomorfía produce
+\[
+ K[\alpha]\iso K[x]/(\minpol{\alpha}{K}).
+\]
+Si $d=\deg \minpol{\alpha}{K}$, las clases de $1,x,\dots,x^{d-1}$ forman una base del cociente; en consecuencia,
+\begin{equation}
+ [K(\alpha):K]=d.
+ \label{eq:grado-minimo}
+\end{equation}
+
+\begin{proposition}[Ley de la torre]
+Si $K\subseteq E\subseteq L$ y los grados relevantes son finitos, entonces
+\[
+ [L:K]=[L:E][E:K].
+\]
+\end{proposition}
+
+\begin{proof}
+Sea $e_1,\ldots,e_m$ una base de $E/K$ y $\ell_1,\ldots,\ell_n$ una base de $L/E$. Entonces los $mn$ productos $\ell_i e_j$ generan $L$ sobre $K$, porque cada $x\in L$ se escribe como $x=\sum_i a_i\ell_i$ con $a_i\in E$ y luego $a_i=\sum_j c_{ij}e_j$ con $c_{ij}\in K$. Si
+\[
+ \sum_{i,j}c_{ij}\ell_i e_j=0,
+\]
+la independencia de los $\ell_i$ sobre $E$ da $\sum_jc_{ij}e_j=0$ para cada $i$, y la independencia de los $e_j$ sobre $K$ obliga a $c_{ij}=0$. Por tanto los productos forman una base.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  field/.style={draw=GaloisBlue,fill=GaloisGray,rounded corners=1.5mm,minimum width=28mm,minimum height=9mm,font=\sffamily\bfseries},
+  lab/.style={font=\sffamily\small,text=GaloisDarkGray}
+]
+\node[field] (K) {$K$};
+\node[field,above=17mm of K] (E) {$E$};
+\node[field,above=17mm of E] (L) {$L$};
+\draw[GaloisGold,line width=1pt] (K)--node[right,lab] {$[E:K]=m$} (E);
+\draw[GaloisGold,line width=1pt] (E)--node[right,lab] {$[L:E]=n$} (L);
+\draw[GaloisTeal,dashed,line width=0.9pt,bend left=42] (K) to node[left,lab] {$[L:K]=mn$} (L);
+\end{tikzpicture}
+\caption{La ley de la torre convierte una construcción por etapas en un producto de grados.}
+\label{fig:torre}
+\end{figure}
+
+\subsection{Extensiones simples y el teorema del elemento primitivo}
+
+Una extensión finita puede escribirse como $K(\alpha_1,\ldots,\alpha_r)$. No siempre puede comprimirse a un solo generador, pero sí en el caso separable.
+
+\begin{theorem}[Elemento primitivo]
+Toda extensión finita y separable $L/K$ es simple: existe $\theta\in L$ tal que $L=K(\theta)$.
+\end{theorem}
+
+En característica cero toda extensión algebraica es separable, de modo que toda extensión finita de $\Q$ admite un elemento primitivo. Esta compresión es importante: permite codificar toda la extensión en un solo polinomio mínimo, aunque el elemento primitivo raramente sea el generador más conceptual.
+
+% ================================================================
+\section{Cuerpos de descomposición, separabilidad y normalidad}
+\label{sec:galois-ext}
+\index{cuerpo de descomposición}
+\index{separabilidad}
+\index{normalidad}
+
+\begin{definition}
+Sea $f\in K[x]$. Un \emph{cuerpo de descomposición} de $f$ sobre $K$ es una extensión $L/K$ tal que $f$ se factoriza completamente en $L[x]$ y $L$ está generado sobre $K$ por las raíces de $f$.
+\end{definition}
+
+Los cuerpos de descomposición existen y son únicos salvo $K$-isomorfismo. La unicidad no significa que sean literalmente el mismo subconjunto de un universo fijo, sino que su estructura como extensión de $K$ está determinada.
+
+\begin{definition}
+Un polinomio $f\in K[x]$ es \emph{separable} si no tiene raíces múltiples en un cuerpo de descomposición. Una extensión algebraica $L/K$ es separable si todo elemento de $L$ es separable sobre $K$.
+\end{definition}
+
+El criterio diferencial es
+\[
+ f\text{ separable}\quad\Longleftrightarrow\quad \gcd(f,f')=1.
+\]
+En característica cero, todo polinomio irreducible es separable. En característica $p>0$ aparece el fenómeno nuevo
+\[
+ f'(x)=0 \quad\Longleftrightarrow\quad f(x)\in K[x^p].
+\]
+Por ejemplo, sobre $K=\F_p(t)$, el polinomio $x^p-t$ es irreducible pero tiene una única raíz de multiplicidad $p$ en una clausura algebraica.
+
+\begin{definition}
+Una extensión algebraica $L/K$ es \emph{normal} si todo polinomio irreducible de $K[x]$ que tiene una raíz en $L$ se descompone completamente en $L[x]$.
+\end{definition}
+
+\begin{theorem}[Criterio de Galois]
+Para una extensión finita $L/K$ son equivalentes:
+\begin{enumerate}[label=(\roman*)]
+\item $L/K$ es normal y separable;
+\item $L$ es el cuerpo de descomposición de algún polinomio separable de $K[x]$;
+\item $\abs{\Aut_K(L)}=[L:K]$.
+\end{enumerate}
+Cuando se cumplen, $L/K$ es una \emph{extensión de Galois}.
+\end{theorem}
+
+\begin{warningbox}
+No toda extensión generada por una raíz es normal. Por ejemplo, $\Q(\sqrt[3]{2})/\Q$ tiene grado $3$, pero el polinomio $x^3-2$ posee además las raíces complejas $\zeta_3\sqrt[3]{2}$ y $\zeta_3^2\sqrt[3]{2}$, que no pertenecen al cuerpo real $\Q(\sqrt[3]{2})$. Su grupo de automorfismos sobre $\Q$ es trivial, no de orden $3$.
+\end{warningbox}
+
+\subsection{Embeddings y conteo de conjugados}
+
+Si $L/K$ es finita y separable, existen exactamente $[L:K]$ embeddings $K$-lineales de $L$ en una clausura algebraica $\Kbar$. Normalidad significa que todos esos embeddings tienen imagen en $L$; por eso se convierten en automorfismos de $L$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzcd}[column sep=huge,row sep=large]
+& \Kbar \arrow[dd, phantom, "\supseteq"] & \\
+L \arrow[ur,bend left=13,"\sigma_1"] \arrow[r,hook] \arrow[dr,bend right=13,"\sigma_r"'] & \Kbar & \\
+& K \arrow[ul,hook] \arrow[u,hook] &
+\end{tikzcd}
+\caption{Los $K$-embeddings envían un elemento a sus conjugados. Si la extensión es normal, todas las imágenes de $L$ regresan a $L$.}
+\label{fig:embeddings}
+\end{figure}
+
+% ================================================================
+\section{Automorfismos, acciones y cuerpos fijos}
+\label{sec:acciones}
+\index{cuerpo fijo}
+\index{acción de grupo}
+
+Sea $L$ el cuerpo de descomposición de un polinomio separable $f$ de grado $n$ sobre $K$. Cada $\sigma\in\Gal(L/K)$ permuta las raíces de $f$, por lo que existe una representación fiel
+\[
+ \rho:\Gal(L/K)\hookrightarrow S_n.
+\]
+El adjetivo ``fiel'' significa que si un automorfismo fija todas las raíces generadoras, entonces fija todo $L$ y es la identidad.
+
+\begin{definition}
+Si $H\leq\Aut(L)$, el \emph{cuerpo fijo} de $H$ es
+\[
+ L^H=\set{x\in L\suchthat \sigma(x)=x\text{ para todo }\sigma\in H}.
+\]
+\end{definition}
+
+\begin{example}
+En $L=\Q(\sqrt2)$, el automorfismo no trivial es $\tau(\sqrt2)=-\sqrt2$. Si $a+b\sqrt2$ queda fijo,
+\[
+ a+b\sqrt2=\tau(a+b\sqrt2)=a-b\sqrt2,
+\]
+de donde $b=0$. Así, $L^{\angles{\tau}}=\Q$.
+\end{example}
+
+\subsection{Independencia lineal de automorfismos}
+
+El siguiente resultado es el motor técnico que relaciona el número de automorfismos con el grado.
+
+\begin{lemma}[Independencia de Dedekind]
+Sean $\sigma_1,\ldots,\sigma_r:L\to\Omega$ homomorfismos de cuerpos distintos. Entonces son linealmente independientes como funciones sobre $\Omega$: si
+\[
+ c_1\sigma_1(x)+\cdots+c_r\sigma_r(x)=0\qquad\text{para todo }x\in L,
+\]
+con $c_i\in\Omega$, entonces $c_1=\cdots=c_r=0$.
+\end{lemma}
+
+\begin{proof}
+Supóngase una relación no trivial con el menor número posible de términos y $c_1\neq0$. Como $\sigma_1\neq\sigma_r$, existe $y\in L$ con $\sigma_1(y)\neq\sigma_r(y)$. Aplicando la relación a $xy$ y restando $\sigma_r(y)$ veces la relación aplicada a $x$, se obtiene
+\[
+ \sum_{i=1}^{r-1}c_i\bigl(\sigma_i(y)-\sigma_r(y)\bigr)\sigma_i(x)=0.
+\]
+El coeficiente de $\sigma_1$ es no nulo, contradiciendo la minimalidad.
+\end{proof}
+
+\begin{theorem}[Teorema de Artin sobre cuerpos fijos]
+Si $G$ es un grupo finito de automorfismos de un cuerpo $L$, entonces
+\[
+ [L:L^G]=\abs{G}
+ \qquad\text{y}\qquad
+ \Gal(L/L^G)=G.
+\]
+\end{theorem}
+
+\begin{proof}[Idea de la demostración]
+La independencia de Dedekind da $\abs{G}\leq[L:L^G]$. Para la desigualdad inversa se eligen elementos $x_1,\dots,x_m\in L$ y se estudia la matriz $(\sigma_i(x_j))$. Si $m>\abs G$, toda matriz de evaluación tiene columnas dependientes, lo que fuerza una dependencia lineal de los $x_j$ sobre $L^G$. Así $[L:L^G]\leq\abs G$. La igualdad implica que no existen más $L^G$-automorfismos que los elementos de $G$.
+\end{proof}
+
+% ================================================================
+\section{El teorema fundamental: la dualidad entre subgrupos y subcuerpos}
+\label{sec:teorema-fundamental}
+\index{teorema fundamental de la teoría de Galois}
+\index{correspondencia de Galois}
+
+\begin{theorem}[Teorema fundamental de la teoría de Galois]
+Sea $L/K$ una extensión finita de Galois y sea $G=\Gal(L/K)$. Las aplicaciones
+\[
+ \Phi:\set{H\leq G}\longto\set{E\suchthat K\subseteq E\subseteq L},
+ \qquad H\longmapsto L^H,
+\]
+\[
+ \Psi:\set{E\suchthat K\subseteq E\subseteq L}\longto\set{H\leq G},
+ \qquad E\longmapsto\Gal(L/E),
+\]
+son biyecciones inversas que invierten inclusiones. Además,
+\[
+ [L:L^H]=\abs H,
+ \qquad
+ [L^H:K]=[G:H].
+\]
+Finalmente, $L^H/K$ es de Galois si y solo si $H\normal G$, y en ese caso
+\[
+ \Gal(L^H/K)\iso G/H.
+\]
+\end{theorem}
+
+\begin{proof}
+Para $H\leq G$, el teorema de Artin da $\Gal(L/L^H)=H$, luego $\Psi(\Phi(H))=H$. Si $E$ es intermedio, $L/E$ es Galois porque $L/K$ es normal y separable; por tanto
+\[
+ [L:L^{\Gal(L/E)}]=\abs{\Gal(L/E)}=[L:E].
+\]
+Como $E\subseteq L^{\Gal(L/E)}$, la igualdad de grados obliga a $E=L^{\Gal(L/E)}$, y así $\Phi(\Psi(E))=E$.
+
+La inversión del orden es inmediata: si $H_1\subseteq H_2$, entonces todo elemento fijo por $H_2$ también es fijo por $H_1$, de modo que $L^{H_2}\subseteq L^{H_1}$.
+
+Para la última afirmación, si $H\normal G$, cada $\sigma\in G$ preserva $L^H$, porque para $x\in L^H$ y $h\in H$,
+\[
+ h(\sigma x)=\sigma(\sigma^{-1}h\sigma)(x)=\sigma x.
+\]
+La restricción $G\to\Gal(L^H/K)$ tiene núcleo $H$ y es sobreyectiva; el primer teorema de isomorfía da el cociente. Recíprocamente, si $L^H/K$ es normal, la estabilidad del cuerpo fijo bajo $G$ implica que los conjugados $\sigma H\sigma^{-1}$ tienen el mismo cuerpo fijo y, por la biyección, coinciden con $H$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\sffamily},
+  field/.style={draw=GaloisTeal,fill=GaloisTeal!5,rounded corners=1mm,minimum width=28mm,minimum height=8mm},
+  group/.style={draw=GaloisViolet,fill=GaloisViolet!5,rounded corners=1mm,minimum width=28mm,minimum height=8mm},
+  rel/.style={line width=0.9pt,GaloisDarkGray}
+]
+\node[field] (L) at (-3,3.2) {$L$};
+\node[field] (E1) at (-4.3,1.6) {$E_1$};
+\node[field] (E2) at (-1.7,1.6) {$E_2$};
+\node[field] (K) at (-3,0) {$K$};
+\draw[rel] (K)--(E1)--(L);
+\draw[rel] (K)--(E2)--(L);
+
+\node[group] (one) at (3,3.2) {$\{1\}$};
+\node[group] (H1) at (1.7,1.6) {$H_1$};
+\node[group] (H2) at (4.3,1.6) {$H_2$};
+\node[group] (G) at (3,0) {$G$};
+\draw[rel] (G)--(H1)--(one);
+\draw[rel] (G)--(H2)--(one);
+
+\draw[GaloisGold,line width=1.1pt,{Stealth[length=2.5mm]}-{Stealth[length=2.5mm]}] (-0.6,1.6)--(0.6,1.6);
+\node[align=center,text=GaloisGold!70!black,font=\sffamily\bfseries] at (0,2.05) {orden\\invertido};
+\node[below=3mm of K,text=GaloisDarkGray] {retículo de cuerpos};
+\node[below=3mm of G,text=GaloisDarkGray] {retículo de subgrupos};
+\end{tikzpicture}
+\caption{Correspondencia antítona: la parte superior de un retículo corresponde a la parte inferior del otro.}
+\label{fig:correspondencia}
+\end{figure}
+
+\begin{intuition}
+¿Por qué se invierte el orden? Un grupo grande impone muchas ecuaciones $\sigma(x)=x$, así que deja pocos elementos fijos. Un grupo pequeño impone pocas ecuaciones y deja un cuerpo fijo más grande.
+\end{intuition}
+
+\subsection{Norma y traza como invariantes de órbita}
+
+Si $L/K$ es finita de Galois con grupo $G$, para $\alpha\in L$ se definen
+\[
+ \Tr_{L/K}(\alpha)=\sum_{\sigma\in G}\sigma(\alpha),
+ \qquad
+ \Nm_{L/K}(\alpha)=\prod_{\sigma\in G}\sigma(\alpha).
+\]
+Ambas cantidades quedan fijas bajo $G$, luego pertenecen a $K$. Si el estabilizador de $\alpha$ no es trivial, la suma y el producto repiten conjugados; la versión intrínseca usa los embeddings o el determinante de la multiplicación por $\alpha$.
+
+% ================================================================
+\section{Primer laboratorio completo: extensiones cuadráticas y biquadráticas}
+\label{sec:cuadraticas}
+
+\subsection{Una sola raíz cuadrada}
+
+Sea $d\in\Q^\times$ no cuadrado y $L=\Q(\sqrt d)$. Todo automorfismo fija $\Q$ y debe enviar $\sqrt d$ a otra raíz de $x^2-d$, es decir, a $\pm\sqrt d$. Por tanto
+\[
+ \Gal(L/\Q)=\set{1,\tau},
+ \qquad \tau(\sqrt d)=-\sqrt d,
+ \qquad \Gal(L/\Q)\iso C_2.
+\]
+No hay cuerpos intermedios propios porque $C_2$ no tiene subgrupos propios no triviales.
+
+\subsection{El campo $\Q(\sqrt2,\sqrt3)$ y el grupo de Klein}
+
+Sea
+\[
+ L=\Q(\sqrt2,\sqrt3).
+\]
+Como $\sqrt3\notin\Q(\sqrt2)$, la ley de la torre da $[L:\Q]=4$. Las elecciones independientes de signo
+\[
+ \sigma(\sqrt2)=\pm\sqrt2,
+ \qquad
+ \sigma(\sqrt3)=\pm\sqrt3
+\]
+definen cuatro automorfismos. Si
+\[
+ a:\sqrt2\mapsto-\sqrt2,\ \sqrt3\mapsto\sqrt3,
+ \qquad
+ b:\sqrt2\mapsto\sqrt2,\ \sqrt3\mapsto-\sqrt3,
+\]
+entonces $a^2=b^2=1$ y $ab=ba$. Así,
+\[
+ \Gal(L/\Q)=\set{1,a,b,ab}\iso C_2\times C_2=V_4.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\sffamily},
+  f/.style={draw=GaloisTeal,fill=GaloisTeal!5,rounded corners=1mm,minimum width=34mm,minimum height=8mm},
+  g/.style={draw=GaloisViolet,fill=GaloisViolet!5,rounded corners=1mm,minimum width=30mm,minimum height=8mm}
+]
+\node[f] (L) at (-4,3.3) {$\Q(\sqrt2,\sqrt3)$};
+\node[f] (q2) at (-6,1.65) {$\Q(\sqrt2)$};
+\node[f] (q3) at (-4,1.65) {$\Q(\sqrt3)$};
+\node[f] (q6) at (-2,1.65) {$\Q(\sqrt6)$};
+\node[f] (Q) at (-4,0) {$\Q$};
+\foreach \x in {q2,q3,q6}{\draw[GaloisDarkGray] (Q)--(\x)--(L);}
+
+\node[g] (one) at (4,3.3) {$\{1\}$};
+\node[g] (ha) at (2,1.65) {$\angles a$};
+\node[g] (hb) at (4,1.65) {$\angles b$};
+\node[g] (hab) at (6,1.65) {$\angles{ab}$};
+\node[g] (V) at (4,0) {$V_4$};
+\foreach \x in {ha,hb,hab}{\draw[GaloisDarkGray] (V)--(\x)--(one);}
+
+\draw[GaloisGold,line width=1.1pt,{Stealth}-{Stealth}] (-0.8,1.65)--(0.8,1.65);
+\end{tikzpicture}
+\caption{La correspondencia completa para una extensión biquadrática. Cada subgrupo de orden $2$ fija un subcampo cuadrático.}
+\label{fig:v4}
+\end{figure}
+
+Todos los subgrupos de $V_4$ son normales; por eso los tres subcampos cuadráticos son extensiones de Galois de $\Q$.
+
+% ================================================================
+\section{El ejemplo arquetípico \texorpdfstring{$x^3-2$}{x3-2}: aparición de \texorpdfstring{$S_3$}{S3}}
+\label{sec:cubica}
+\index{grupo simétrico $S_3$}
+
+Sea $\alpha=\sqrt[3]{2}$ y $\zeta=\zeta_3=e^{2\pi i/3}$. Las raíces de $f(x)=x^3-2$ son
+\[
+ \alpha,\qquad \zeta\alpha,\qquad \zeta^2\alpha.
+\]
+El cuerpo de descomposición es
+\[
+ L=\Q(\alpha,\zeta).
+\]
+Eisenstein en $p=2$ muestra que $x^3-2$ es irreducible, de modo que $[\Q(\alpha):\Q]=3$. Como $\Q(\alpha)\subset\R$ y $\zeta\notin\R$, se tiene $\zeta\notin\Q(\alpha)$; además $[\Q(\zeta):\Q]=2$. Por la torre,
+\[
+ [L:\Q]=6.
+\]
+
+Definamos
+\[
+ r(\alpha)=\zeta\alpha,\quad r(\zeta)=\zeta,
+\qquad
+ s(\alpha)=\alpha,\quad s(\zeta)=\zeta^{-1}.
+\]
+Entonces $r^3=s^2=1$ y $srs=r^{-1}$. Por tanto
+\[
+ \Gal(L/\Q)=\angles{r,s\mid r^3=s^2=1,\ srs=r^{-1}}\iso S_3.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2,font=\sffamily]
+\coordinate (a) at (90:2.35);
+\coordinate (b) at (210:2.35);
+\coordinate (c) at (330:2.35);
+\draw[GaloisBlue!45,line width=0.8pt] (a)--(b)--(c)--cycle;
+\fill[GaloisGold] (a) circle (2.4pt) node[above,text=GaloisNavy] {$\alpha$};
+\fill[GaloisGold] (b) circle (2.4pt) node[below left,text=GaloisNavy] {$\zeta\alpha$};
+\fill[GaloisGold] (c) circle (2.4pt) node[below right,text=GaloisNavy] {$\zeta^2\alpha$};
+\draw[GaloisTeal,line width=1pt,-{Stealth}] (20:2.75) arc[start angle=20,end angle=132,radius=2.75];
+\node[text=GaloisTeal] at (2.8,1.9) {$r$};
+\draw[GaloisViolet,dashed,line width=1pt] (90:2.8)--(270:2.8);
+\node[text=GaloisViolet] at (0.35,-2.7) {$s$};
+\node[align=center,text=GaloisDarkGray] at (0,0) {rotaciones\\y reflexiones};
+\end{tikzpicture}
+\caption{Las raíces de $x^3-2$ forman algebraicamente un triángulo de simetrías. La rotación $r$ y la conjugación compleja $s$ generan $S_3\cong D_3$.}
+\label{fig:triangulo-cubico}
+\end{figure}
+
+\subsection{El retículo completo y sus cuerpos fijos}
+
+Los subgrupos de $S_3$ son
+\[
+ \{1\},\quad \angles r=A_3,\quad
+ \angles s,\ \angles{rs},\ \angles{r^2s},\quad S_3.
+\]
+El subgrupo $A_3$ es normal y de índice $2$; su cuerpo fijo es cuadrático. El discriminante de $x^3-2$ es
+\[
+ \Disc(x^3-2)=-27(-2)^2=-108=-3\cdot6^2,
+\]
+por lo que el subcampo cuadrático es $\Q(\sqrt{-3})=\Q(\zeta)$. Cada subgrupo de orden $2$ fija un campo cúbico conjugado.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.90,transform shape,
+  every node/.style={font=\sffamily\small},
+  f/.style={draw=GaloisTeal,fill=GaloisTeal!4,rounded corners=1mm,minimum width=36mm,minimum height=8mm},
+  g/.style={draw=GaloisViolet,fill=GaloisViolet!4,rounded corners=1mm,minimum width=28mm,minimum height=8mm}
+]
+\node[f] (L) at (-4.3,4.4) {$L=\Q(\alpha,\zeta)$};
+\node[f] (qa) at (-7.0,2.8) {$\Q(\alpha)$};
+\node[f] (qza) at (-4.3,2.8) {$\Q(\zeta\alpha)$};
+\node[f] (qz2a) at (-1.6,2.8) {$\Q(\zeta^2\alpha)$};
+\node[f] (qz) at (-4.3,1.4) {$\Q(\zeta)=\Q(\sqrt{-3})$};
+\node[f] (Q) at (-4.3,0) {$\Q$};
+\foreach \x in {qa,qza,qz2a,qz}{\draw[GaloisDarkGray] (Q)--(\x)--(L);}
+
+\node[g] (one) at (4.3,4.4) {$\{1\}$};
+\node[g] (hs) at (1.6,2.8) {$\angles s$};
+\node[g] (hrs) at (4.3,2.8) {$\angles{rs}$};
+\node[g] (hr2s) at (7.0,2.8) {$\angles{r^2s}$};
+\node[g] (A3) at (4.3,1.4) {$A_3=\angles r$};
+\node[g] (S3) at (4.3,0) {$S_3$};
+\foreach \x in {hs,hrs,hr2s,A3}{\draw[GaloisDarkGray] (S3)--(\x)--(one);}
+\draw[GaloisGold,line width=1.1pt,{Stealth}-{Stealth}] (-0.6,2.2)--(0.6,2.2);
+\end{tikzpicture}
+\caption{Correspondencia para $x^3-2$. El único subgrupo propio normal no trivial es $A_3$, por lo que el único subcampo intermedio normal sobre $\Q$ es el cuadrático.}
+\label{fig:s3-lattice}
+\end{figure}
+
+\begin{computation}[title={Reconstrucción explícita de los puntos fijos de $A_3$}]
+La cantidad
+\[
+ \Delta_0=(\alpha-\zeta\alpha)(\alpha-\zeta^2\alpha)(\zeta\alpha-\zeta^2\alpha)
+\]
+cambia de signo bajo cualquier transposición y queda fija bajo las permutaciones pares. Además $\Delta_0^2=\Disc(f)=-108$. Por tanto
+\[
+ L^{A_3}=\Q(\Delta_0)=\Q(\sqrt{-108})=\Q(\sqrt{-3}).
+\]
+Este mecanismo es general: la raíz cuadrada del discriminante detecta la paridad de una permutación de raíces.
+\end{computation}
+
+% ================================================================
+\section{El ejemplo cuártico \texorpdfstring{$x^4-2$}{x4-2}: el grupo diedral \texorpdfstring{$D_4$}{D4}}
+\label{sec:quartica}
+\index{grupo diedral}
+
+Sea $\alpha=\sqrt[4]{2}$. Las raíces de $x^4-2$ son
+\[
+ \alpha,\quad i\alpha,\quad -\alpha,\quad -i\alpha,
+\]
+y el cuerpo de descomposición es $L=\Q(\alpha,i)$. Eisenstein da $[\Q(\alpha):\Q]=4$ y, por realidad, $i\notin\Q(\alpha)$; por tanto $[L:\Q]=8$.
+
+Definamos
+\[
+ r(\alpha)=i\alpha,\quad r(i)=i,
+\qquad
+ s(\alpha)=\alpha,\quad s(i)=-i.
+\]
+Entonces
+\[
+ r^4=s^2=1,
+ \qquad srs=r^{-1},
+\]
+y
+\[
+ \Gal(L/\Q)\iso D_4,
+\]
+el grupo de simetrías de un cuadrado, de orden $8$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.25,font=\sffamily]
+\coordinate (a) at (0,2.2);
+\coordinate (b) at (-2.2,0);
+\coordinate (c) at (0,-2.2);
+\coordinate (d) at (2.2,0);
+\draw[GaloisBlue!50,line width=0.9pt] (a)--(b)--(c)--(d)--cycle;
+\foreach \p/\lab/\pos in {a/$\alpha$/above,b/$i\alpha$/left,c/$-\alpha$/below,d/$-i\alpha$/right}{
+  \fill[GaloisGold] (\p) circle (2.3pt) node[\pos,text=GaloisNavy] {\lab};
+}
+\draw[GaloisTeal,line width=1.1pt,-{Stealth}] (25:2.7) arc[start angle=25,end angle=112,radius=2.7];
+\node[text=GaloisTeal] at (2.6,2.1) {$r$};
+\draw[GaloisViolet,dashed,line width=1.1pt] (0,-2.8)--(0,2.8);
+\node[text=GaloisViolet] at (0.35,-2.65) {$s$};
+\end{tikzpicture}
+\caption{La geometría de las cuatro raíces refleja exactamente la presentación diedral del grupo de Galois.}
+\label{fig:d4-square}
+\end{figure}
+
+Algunos cuerpos fijos significativos son
+\[
+ L^{\angles s}=\Q(\alpha),
+ \qquad
+ L^{\angles r}=\Q(i),
+ \qquad
+ L^{\angles{r^2,s}}=\Q(\sqrt2),
+ \qquad
+ L^{\angles{r^2}}=\Q(\sqrt2,i).
+\]
+El subgrupo $\angles s$ no es normal, y por ello $\Q(\alpha)/\Q$ no es de Galois. En contraste, $\angles r$ es normal de índice $2$, por lo que $\Q(i)/\Q$ sí es de Galois.
+
+\begin{idea}
+El grupo no solo cuenta automorfismos. Su retículo distingue qué subextensiones son normales, qué grados aparecen y qué campos quedan unidos por conjugación. La no conmutatividad de $D_4$ registra que rotación y conjugación compleja no pueden intercambiarse libremente.
+\end{idea}
+
+% ================================================================
+\section{Cuerpos ciclotómicos: la aritmética de las raíces de la unidad}
+\label{sec:ciclotomica}
+\index{cuerpo ciclotómico}
+\index{polinomio ciclotómico}
+
+Sea $\zeta_n=e^{2\pi i/n}$. El $n$-ésimo polinomio ciclotómico $\Phi_n(x)$ es el polinomio mónico cuyas raíces son las raíces primitivas $n$-ésimas de la unidad. Es irreducible sobre $\Q$ y
+\[
+ \deg\Phi_n=\varphi(n).
+\]
+Todo automorfismo de $\Q(\zeta_n)$ queda determinado por
+\[
+ \sigma_a(\zeta_n)=\zeta_n^a,
+ \qquad a\in(\Z/n\Z)^\times.
+\]
+La composición satisface $\sigma_a\sigma_b=\sigma_{ab}$, de modo que
+\begin{equation}
+ \Gal(\Q(\zeta_n)/\Q)\iso(\Z/n\Z)^\times.
+ \label{eq:gal-ciclotomico}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15,font=\sffamily\small]
+\def\n{7}
+\def\r{2.4}
+\draw[GaloisBlue!35] (0,0) circle (\r);
+\foreach \k in {0,...,6}{
+  \coordinate (z\k) at ({90-360*\k/7}:\r);
+  \fill[GaloisGold] (z\k) circle (2pt);
+  \node[font=\scriptsize,text=GaloisNavy] at ({90-360*\k/7}:2.78) {$\zeta_7^{\k}$};
+}
+\foreach \k in {1,...,6}{
+  \pgfmathtruncatemacro{\j}{mod(3*\k,7)}
+  \draw[GaloisTeal!75,line width=0.55pt,-{Stealth[length=1.6mm]}] (z\k) to[bend left=18] (z\j);
+}
+\node[align=center,text=GaloisViolet] at (0,0) {$\sigma_3$\\$\zeta_7\mapsto\zeta_7^3$};
+\end{tikzpicture}
+\caption{Un automorfismo ciclotómico multiplica exponentes. La geometría circular hace visible la acción de $(\Z/7\Z)^\times$.}
+\label{fig:cyclo7}
+\end{figure}
+
+Para $n=7$, el grupo $(\Z/7\Z)^\times$ es cíclico de orden $6$. Sus subgrupos únicos de órdenes $2$ y $3$ producen subcampos únicos de grados $3$ y $2$. El subcampo real máximo es
+\[
+ \Q(\zeta_7+\zeta_7^{-1}),
+\]
+de grado $3$, mientras que el subcampo cuadrático es $\Q(\sqrt{-7})$.
+
+\begin{theorem}[Kronecker--Weber]
+Toda extensión abeliana finita de $\Q$ está contenida en algún cuerpo ciclotómico $\Q(\zeta_n)$.
+\end{theorem}
+
+Este teorema es una solución completa del problema inverso de Galois para grupos abelianos sobre $\Q$: todo grupo abeliano finito aparece como grupo de Galois de alguna extensión de $\Q$.
+
+% ================================================================
+\section{Cuerpos finitos: el caso perfecto y completamente cíclico}
+\label{sec:finitos}
+\index{cuerpo finito}
+\index{automorfismo de Frobenius}
+
+Para cada potencia prima $q=p^r$ y cada $n\geq1$ existe, salvo isomorfismo, un único cuerpo de $q^n$ elementos, denotado $\F_{q^n}$. Es el cuerpo de descomposición de
+\[
+ x^{q^n}-x
+\]
+sobre $\F_q$. Su automorfismo fundamental es el Frobenius
+\[
+ \Frob_q:x\longmapsto x^q.
+\]
+
+\begin{theorem}
+La extensión $\F_{q^n}/\F_q$ es de Galois y
+\[
+ \Gal(\F_{q^n}/\F_q)=\angles{\Frob_q}\iso C_n.
+\]
+Además, por cada divisor $d\mid n$ existe un único subcampo $\F_{q^d}$.
+\end{theorem}
+
+\begin{proof}
+El mapa $x\mapsto x^q$ fija $\F_q$ y es inyectivo, por tanto biyectivo. En $\F_{q^n}$ satisface $\Frob_q^n(x)=x^{q^n}=x$. El conjunto fijo de $\Frob_q^d$ es el conjunto de raíces de $x^{q^d}-x$ y tiene $q^{\gcd(n,d)}$ elementos. En particular, el orden de $\Frob_q$ es $n$. Como el grado es $n$, el criterio de Galois concluye.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\small,>=Stealth]
+\foreach \k/\lab in {0/$\alpha$,1/$\alpha^2$,2/$\alpha^4$}{
+  \node[draw=GaloisBlue,fill=GaloisGray,circle,minimum size=12mm] (a\k) at ({90-120*\k}:2.2) {\lab};
+}
+\draw[GaloisTeal,line width=1pt,->] (a0) to[bend left=14] node[above right] {$x\mapsto x^2$} (a1);
+\draw[GaloisTeal,line width=1pt,->] (a1) to[bend left=14] (a2);
+\draw[GaloisTeal,line width=1pt,->] (a2) to[bend left=14] (a0);
+\node[text=GaloisDarkGray,align=center] at (0,0) {$\F_{2^3}/\F_2$\\órbita de longitud $3$};
+\end{tikzpicture}
+\caption{En $\F_{2^3}$, el Frobenius $x\mapsto x^2$ recorre cíclicamente los conjugados de un elemento de grado $3$.}
+\label{fig:frobenius-finite}
+\end{figure}
+
+El caso finito anticipa la teoría infinita: pasando al límite,
+\[
+ \Gal(\overline{\F}_q/\F_q)\iso\widehat{\Z},
+\]
+un grupo pro-cíclico generado topológicamente por Frobenius.
+
+% ================================================================
+\section{Herramientas para calcular grupos de Galois}
+\label{sec:calculo}
+\index{discriminante}
+\index{resolvente}
+\index{factorización módulo primos}
+
+Para un polinomio irreducible de grado $n$, el grupo de Galois es un subgrupo transitivo de $S_n$. El problema computacional consiste en restringir ese subgrupo hasta identificarlo. Tres fuentes de información dominan el cálculo clásico.
+
+\subsection{Discriminante y paridad}
+
+Si $f(x)=a_n\prod_i(x-\alpha_i)$, su discriminante es
+\[
+ \Disc(f)=a_n^{2n-2}\prod_{i<j}(\alpha_i-\alpha_j)^2.
+\]
+Definamos el alternante de Vandermonde
+\[
+ \Delta=a_n^{n-1}\prod_{i<j}(\alpha_i-\alpha_j),
+ \qquad \Delta^2=\Disc(f).
+\]
+Una permutación $\pi$ de las raíces transforma $\Delta$ en $\operatorname{sgn}(\pi)\Delta$. Por tanto:
+
+\begin{proposition}
+Sea $f\in K[x]$ separable y sea $G\leq S_n$ su grupo de Galois. Entonces
+\[
+ G\leq A_n
+ \quad\Longleftrightarrow\quad
+ \Disc(f)\in K^{\times2}.
+\]
+\end{proposition}
+
+\subsection{Factorización módulo primos y tipos de ciclo}
+
+Sea $f\in\Z[x]$ mónico y separable. Para un primo $p$ que no divide $\Disc(f)$, la factorización
+\[
+ \ol f= f_1\cdots f_r\in\F_p[x],
+ \qquad \deg f_i=d_i,
+\]
+produce un elemento del grupo de Galois con tipo de ciclo $(d_1)\cdots(d_r)$. Este principio es una forma concreta del elemento de Frobenius y del teorema de Dedekind.
+
+\begin{example}
+Si $f$ permanece irreducible módulo un primo bueno, $G$ contiene un $n$-ciclo. Si factoriza como un factor lineal y uno irreducible de grado $n-1$, $G$ contiene un $(n-1)$-ciclo con un punto fijo.
+\end{example}
+
+\subsection{Resolventes}
+
+Sea $G\leq S_n$ y sea $R(\alpha_1,\dots,\alpha_n)$ una expresión con estabilizador $H$. La resolvente asociada es, esquemáticamente,
+\[
+ \mathcal R_{G/H}(T)=\prod_{gH\in G/H}
+ \left(T-g\cdot R(\alpha_1,\dots,\alpha_n)\right).
+\]
+Sus coeficientes son invariantes simétricos y, por tanto, se expresan en los coeficientes de $f$. La factorización de la resolvente detecta las órbitas del grupo real de Galois sobre $G/H$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=9mm and 14mm,
+  box/.style={draw=GaloisBlue,fill=GaloisGray,rounded corners=1.5mm,align=center,minimum width=39mm,minimum height=10mm,font=\sffamily\small},
+  arr/.style={-{Stealth[length=2.3mm]},GaloisGold,line width=0.85pt}
+]
+\node[box] (irr) {Irreducibilidad\\$\Rightarrow G$ transitivo};
+\node[box,below left=of irr] (disc) {Discriminante\\$G\subseteq A_n$ o no};
+\node[box,below right=of irr] (modp) {Factorización mod $p$\\tipos de ciclo};
+\node[box,below=18mm of irr] (res) {Resolventes\\estabilizadores y órbitas};
+\node[box,below=of res,draw=GaloisTeal,fill=GaloisTeal!5] (id) {Identificación del\\subgrupo transitivo $G\leq S_n$};
+\draw[arr] (irr)--(disc);
+\draw[arr] (irr)--(modp);
+\draw[arr] (disc)--(res);
+\draw[arr] (modp)--(res);
+\draw[arr] (res)--(id);
+\end{tikzpicture}
+\caption{Flujo conceptual de un cálculo de grupo de Galois. En grados altos se añaden teoría local, ramificación, resolventes especializadas y algoritmos de teoría de grupos computacional.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Clasificación inmediata para cúbicas irreducibles}
+
+\begin{proposition}
+Sea $f\in K[x]$ una cúbica irreducible y separable. Entonces
+\[
+ \Gal(f/K)\iso
+ \begin{cases}
+ C_3\iso A_3,& \Disc(f)\in K^{\times2},\\
+ S_3,& \Disc(f)\notin K^{\times2}.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+La irreducibilidad hace que el grupo sea transitivo en tres letras. Los únicos subgrupos transitivos de $S_3$ son $A_3$ y $S_3$. El discriminante distingue si el grupo está contenido en $A_3$.
+\end{proof}
+
+\subsection{La resolvente cúbica de una cuártica}
+
+Para una cuártica deprimida
+\[
+ f(x)=x^4+px^2+qx+r,
+\]
+una convención útil de resolvente es
+\[
+ R_f(y)=y^3-py^2-4ry+(4pr-q^2).
+\]
+Sus raíces pueden expresarse mediante las particiones de las cuatro raíces en dos pares. La factorización de $R_f$ y la cuadratura del discriminante separan, bajo hipótesis de irreducibilidad, los casos $V_4$, $C_4$, $D_4$, $A_4$ y $S_4$. La elección exacta de resolvente varía entre textos; lo invariante es la acción sobre las tres particiones
+\[
+ \{12|34,\ 13|24,\ 14|23\}.
+\]
+
+% ================================================================
+\section{Resolubilidad por radicales y series de grupos}
+\label{sec:radicales}
+\index{resolubilidad por radicales}
+\index{grupo resoluble}
+\index{extensión radical}
+
+\begin{definition}
+Una extensión $L/K$ es \emph{radical} si existe una torre
+\[
+ K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m=L,
+ \qquad K_i=K_{i-1}(\alpha_i),
+ \qquad \alpha_i^{n_i}\in K_{i-1}.
+\]
+Un polinomio es \emph{resoluble por radicales} si su cuerpo de descomposición está contenido en una extensión radical del cuerpo base.
+\end{definition}
+
+\begin{definition}
+Un grupo finito $G$ es \emph{resoluble} si admite una serie subnormal
+\[
+ 1=G_m\normal G_{m-1}\normal\cdots\normal G_1\normal G_0=G
+\]
+cuyos cocientes $G_i/G_{i+1}$ son abelianos. Equivalentemente, la serie derivada
+\[
+ G^{(0)}=G,
+ \qquad G^{(i+1)}=[G^{(i)},G^{(i)}]
+\]
+termina en el grupo trivial.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=9mm,
+  grp/.style={draw=GaloisViolet,fill=GaloisViolet!5,rounded corners=1mm,minimum width=31mm,minimum height=8mm,font=\sffamily\small},
+  quo/.style={font=\sffamily\scriptsize,text=GaloisTeal}
+]
+\node[grp] (G0) {$G=G^{(0)}$};
+\node[grp,below=of G0] (G1) {$G^{(1)}=[G,G]$};
+\node[grp,below=of G1] (G2) {$G^{(2)}$};
+\node[below=6mm of G2,font=\sffamily] (dots) {$\vdots$};
+\node[grp,below=6mm of dots] (one) {$G^{(m)}=1$};
+\draw[GaloisGold,line width=0.9pt,-{Stealth}] (G0)--node[right,quo] {cociente abeliano} (G1);
+\draw[GaloisGold,line width=0.9pt,-{Stealth}] (G1)--node[right,quo] {cociente abeliano} (G2);
+\draw[GaloisGold,line width=0.9pt,-{Stealth}] (G2)--(dots);
+\draw[GaloisGold,line width=0.9pt,-{Stealth}] (dots)--(one);
+\end{tikzpicture}
+\caption{Una serie resoluble descompone una simetría complicada en capas abelianas, análogas a las capas producidas por radicales.}
+\label{fig:derived-series}
+\end{figure}
+
+\begin{theorem}[Galois: criterio de resolubilidad por radicales]
+Sea $K$ un cuerpo de característica cero y $f\in K[x]$. Entonces $f$ es resoluble por radicales sobre $K$ si y solo si su grupo de Galois es resoluble.
+\end{theorem}
+
+\begin{proof}[Arquitectura de la demostración]
+Supóngase primero que las raíces están contenidas en una torre radical. Se adjuntan, si es necesario, raíces de la unidad para convertir cada paso $\alpha_i^{n_i}\in K_{i-1}$ en una extensión de Kummer. La clausura normal de cada paso tiene grupo de Galois abeliano; al componer las capas, el grupo total se construye mediante extensiones de grupos abelianos y es resoluble. Todo cociente o subgrupo relevante conserva resolubilidad.
+
+Recíprocamente, sea $L/K$ el cuerpo de descomposición y supóngase $G=\Gal(L/K)$ resoluble. Tras adjuntar suficientes raíces de la unidad, se refina una serie normal de $G$ hasta obtener cocientes cíclicos. Por la correspondencia de Galois, esto produce una torre de extensiones cíclicas. La teoría de Kummer identifica cada extensión cíclica, bajo las raíces de la unidad apropiadas, con la adjunción de un radical. Por tanto, $L$ queda contenido en una extensión radical.
+\end{proof}
+
+\subsection{Por qué los grados hasta cuatro son especiales}
+
+Todo subgrupo de $S_n$ es resoluble para $n\leq4$ porque $S_4$ lo es. Una serie posible es
+\[
+ 1\normal V_4\normal A_4\normal S_4,
+\]
+con cocientes $V_4$, $C_3$ y $C_2$, todos abelianos. En cambio, para $n=5$ aparece $A_5$, simple no abeliano, y
+\[
+ [S_5,S_5]=A_5,
+ \qquad [A_5,A_5]=A_5.
+\]
+La serie derivada no llega a $1$; por eso $S_5$ no es resoluble.
+
+\subsection{El casus irreducibilis}
+
+Una cúbica irreducible con tres raíces reales puede ser resoluble por radicales y, sin embargo, la fórmula de Cardano atraviesa números complejos. No es una contradicción: ``resoluble por radicales'' permite radicales en extensiones complejas intermedias. La geometría real de las raíces no obliga a que toda torre radical permanezca en $\R$.
+
+% ================================================================
+\section{Un quíntico concreto no resoluble: \texorpdfstring{$x^5-x-1$}{x5-x-1}}
+\label{sec:quintico}
+\index{Abel--Ruffini}
+
+La afirmación ``la quíntica general no tiene fórmula por radicales'' se vuelve más tangible al exhibir un polinomio específico con grupo $S_5$.
+
+Sea
+\[
+ f(x)=x^5-x-1\in\Z[x].
+\]
+Su reducción módulo $3$ es irreducible. En particular, $f$ es irreducible sobre $\Q$, y el grupo $G$ actúa transitivamente sobre cinco raíces. Además, el tipo de factorización módulo $3$ muestra que $G$ contiene un $5$-ciclo.
+
+Módulo $2$ se tiene
+\[
+ f(x)\equiv x^5+x+1
+ =(x^2+x+1)(x^3+x^2+1).
+\]
+Como $2\nmid\Disc(f)$ y
+\[
+ \Disc(f)=2869,
+\]
+el grupo contiene un elemento con tipo de ciclo $(2)(3)$. La tercera potencia de ese elemento es una transposición.
+
+\begin{lemma}
+Un subgrupo primitivo $G\leq S_n$ que contiene una transposición es todo $S_n$.
+\end{lemma}
+
+\begin{proof}
+Sea $N$ la clausura normal en $G$ de la transposición. Forme un grafo con vértices $\{1,\dots,n\}$ y una arista $\{i,j\}$ cuando $(ij)\in N$. Las componentes conexas son bloques para $G$, porque $N\normal G$. La primitividad obliga a que el grafo sea conexo. Las transposiciones asociadas a las aristas de un grafo conexo generan $S_n$, luego $N=S_n$ y $G=S_n$.
+\end{proof}
+
+Como toda acción transitiva de grado primo es primitiva, concluimos:
+
+\begin{theorem}
+El polinomio $x^5-x-1$ tiene grupo de Galois $S_5$ sobre $\Q$. En particular, no es resoluble por radicales.
+\end{theorem}
+
+\begin{computation}[title={La lógica completa en cinco líneas}]
+\[
+\begin{array}{rcl}
+ f\bmod 3\text{ irreducible}
+ &\Longrightarrow& G\text{ transitivo y contiene un }5\text{-ciclo},\\
+ f\bmod 2=(2)(3)
+ &\Longrightarrow& G\text{ contiene un elemento de tipo }(2)(3),\\
+ ((2)(3))^3=(2)
+ &\Longrightarrow& G\text{ contiene una transposición},\\
+ \deg f=5\text{ primo}
+ &\Longrightarrow& G\text{ primitivo},\\
+ \text{primitivo + transposición}
+ &\Longrightarrow& G=S_5.
+\end{array}
+\]
+\end{computation}
+
+\begin{idea}
+La obstrucción a una fórmula por radicales no está en el tamaño de los coeficientes ni en la complejidad numérica de las raíces. Está en la presencia de una simetría simple no abeliana, $A_5$, dentro de $S_5$.
+\end{idea}
+
+% ================================================================
+\section{Teoría de invariantes y resolventes: otra lectura de la correspondencia}
+\label{sec:invariantes}
+\index{teoría de invariantes}
+
+Sea $L/K$ de Galois con grupo $G$ y sea $H\leq G$. El teorema fundamental garantiza que $L^H$ es un cuerpo, pero para calcularlo se busca un elemento $\theta$ cuyo estabilizador sea exactamente $H$. Entonces
+\[
+ K(\theta)=L^H,
+ \qquad
+ [K(\theta):K]=[G:H].
+\]
+El polinomio mínimo de $\theta$ es
+\[
+ m_{\theta,K}(T)=\prod_{gH\in G/H}(T-g\theta).
+\]
+Así, una resolvente es un elemento primitivo del cuerpo fijo de un estabilizador. La teoría clásica de fórmulas y la teoría moderna de invariantes son dos expresiones del mismo principio.
+
+\begin{example}[El discriminante como resolvente de $A_n$]
+El alternante
+\[
+ \Delta=\prod_{i<j}(\alpha_i-\alpha_j)
+\]
+tiene estabilizador $A_n$ dentro de $S_n$. Su órbita posee dos elementos, $\Delta$ y $-\Delta$, y su resolvente es
+\[
+ T^2-\Delta^2=T^2-\Disc(f).
+\]
+Por eso adjuntar $\sqrt{\Disc(f)}$ reduce el grupo de $G$ a $G\cap A_n$.
+\end{example}
+
+\subsection{Acciones sobre cosets y subcampos no normales}
+
+Si $H$ no es normal, el cuerpo $L^H/K$ no es de Galois. Sin embargo, $G$ actúa transitivamente sobre los cosets $G/H$, produciendo una representación
+\[
+ G\longto S_{[G:H]}.
+\]
+El núcleo es el núcleo normal de $H$,
+\[
+ \core_G(H)=\bigcap_{g\in G}gHg^{-1},
+\]
+y la clausura normal de $L^H/K$ corresponde a ese núcleo. Esta observación explica por qué el grupo de Galois de la clausura normal de una extensión simple se obtiene de la acción sobre sus embeddings.
+
+% ================================================================
+\section{Ramificación, grupos de descomposición e inercia}
+\label{sec:ramificacion}
+\index{ramificación}
+\index{grupo de inercia}
+\index{grupo de descomposición}
+
+La teoría algebraica de números refina el grupo global observando qué ocurre en cada primo. Sea $L/K$ una extensión de Galois de cuerpos de números, $\mathfrak p$ un primo de $K$ y $\mathfrak P$ un primo de $L$ sobre $\mathfrak p$.
+
+\begin{definition}
+El \emph{grupo de descomposición} y el \emph{grupo de inercia} son
+\[
+ D_{\mathfrak P}=\set{\sigma\in G\suchthat \sigma\mathfrak P=\mathfrak P},
+\]
+\[
+ I_{\mathfrak P}=\set{\sigma\in D_{\mathfrak P}\suchthat
+ \sigma(x)\equiv x\pmod{\mathfrak P}\text{ para todo }x\in\mathcal O_L}.
+\]
+\end{definition}
+
+Existe una sucesión exacta
+\[
+ 1\longto I_{\mathfrak P}\longto D_{\mathfrak P}
+ \longto \Gal(\kappa(\mathfrak P)/\kappa(\mathfrak p))\longto1.
+\]
+Si $\mathfrak p$ no se ramifica, $I_{\mathfrak P}=1$ y el cociente residual es cíclico, generado por Frobenius.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=11mm,
+  n/.style={font=\sffamily\small,align=center},
+  arr/.style={-{Stealth[length=2.2mm]},GaloisGold,line width=0.85pt}
+]
+\node[n] (onea) {$1$};
+\node[n,right=of onea] (I) {$I_{\mathfrak P}$\\[-1mm]\scriptsize\color{GaloisTeal}ramificación};
+\node[n,right=of I] (D) {$D_{\mathfrak P}$\\[-1mm]\scriptsize\color{GaloisViolet}simetría local};
+\node[n,right=of D] (residue) {$\Gal(\kappa(\mathfrak P)/\kappa(\mathfrak p))$\\[-1mm]\scriptsize\color{GaloisTeal}Frobenius residual};
+\node[n,right=of residue] (oneb) {$1$};
+\draw[arr] (onea)--(I);
+\draw[arr] (I)--(D);
+\draw[arr] (D)--(residue);
+\draw[arr] (residue)--(oneb);
+\end{tikzpicture}
+\caption{La información local divide la simetría en una parte de inercia y una parte visible en el cuerpo residual.}
+\label{fig:inertia}
+\end{figure}
+
+El tipo de factorización módulo $p$ usado en la ``sección computacional'' es la manifestación elemental de esta teoría local.
+
+% ================================================================
+\section{Teoría infinita de Galois y topología de Krull}
+\label{sec:infinita}
+\index{grupo profinito}
+\index{topología de Krull}
+\index{grupo de Galois absoluto}
+
+Sea $L/K$ una extensión algebraica de Galois posiblemente infinita. El grupo $G=\Gal(L/K)$ ya no puede tratarse como un grupo discreto si se desea conservar la correspondencia exacta. Para cada subextensión finita de Galois $E/K$ dentro de $L$, la restricción da
+\[
+ G\longto\Gal(E/K).
+\]
+Tomando todas las $E$ se obtiene
+\[
+ G\iso\varprojlim_{E/K\text{ finita Galois}}\Gal(E/K).
+\]
+
+\begin{definition}
+Un grupo \emph{profinito} es un límite inverso de grupos finitos, equipado con la topología de límite inverso. En la topología de Krull, una base de entornos de la identidad está formada por los subgrupos
+\[
+ \Gal(L/E),
+\]
+donde $E/K$ recorre las subextensiones finitas.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzcd}[column sep=large,row sep=large]
+& G=\Gal(L/K) \arrow[dl] \arrow[d] \arrow[dr] & \\
+\Gal(E_1/K) \arrow[dr] & \Gal(E_2/K) \arrow[d] & \Gal(E_3/K) \arrow[dl]\\
+& \Gal(E_0/K) &
+\end{tikzcd}
+\caption{Un grupo de Galois infinito se observa mediante todas sus sombras finitas compatibles.}
+\label{fig:inverse-limit}
+\end{figure}
+
+\begin{theorem}[Correspondencia infinita de Galois]
+Si $L/K$ es una extensión de Galois arbitraria, los subcuerpos intermedios corresponden biyectivamente a los subgrupos \emph{cerrados} de $\Gal(L/K)$. Los subgrupos abiertos corresponden a las subextensiones finitas.
+\end{theorem}
+
+La palabra ``cerrado'' es indispensable. Un subgrupo denso propio fija el mismo cuerpo que su clausura, de modo que la correspondencia puramente algebraica no puede distinguirlos.
+
+\subsection{Grupos absolutos}
+
+El grupo de Galois absoluto de $K$ es
+\[
+ G_K=\Gal(K^{\sep}/K).
+\]
+En cuerpos finitos, $G_{\F_q}\iso\widehat\Z$; en $\R$, $G_\R\iso C_2$; en $\C$, $G_\C=1$. En contraste, el grupo
+\[
+ G_\Q=\Gal(\Qbar/\Q)
+\]
+contiene simultáneamente toda la teoría de las extensiones finitas de $\Q$ y permanece lejos de una descripción explícita completa.
+
+% ================================================================
+\section{De campos a recubrimientos: monodromía y teoría de Galois geométrica}
+\label{sec:geometrica}
+\index{monodromía}
+\index{grupo fundamental étale}
+\index{recubrimiento de Galois}
+
+Una extensión finita separable de cuerpos de funciones
+\[
+ K(X)\subseteq K(Y)
+\]
+corresponde, bajo hipótesis apropiadas, a un morfismo dominante finito de variedades
+\[
+ \pi:Y\longto X.
+\]
+Cuando la extensión es de Galois, el grupo actúa en $Y$ y $X$ es esencialmente el cociente $Y/G$. Las raíces de un polinomio parametrizado se convierten en hojas de un recubrimiento; recorrer un lazo en el espacio base permuta esas hojas. Esa permutación es la monodromía.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\draw[GaloisBlue,line width=1pt] (-4,-1.6) .. controls (-2,-2.2) and (2,-2.2) .. (4,-1.6);
+\node[text=GaloisNavy] at (0,-2.3) {base $X$};
+\fill[GaloisRed] (0,-1.9) circle (2.2pt) node[below right] {punto de ramificación};
+\draw[GaloisGold,line width=1.1pt,-{Stealth}] (-1.2,-1.65) arc[start angle=190,end angle=-120,x radius=1.3,y radius=0.55];
+\foreach \h/\lab in {1.1/$Y_1$,2.0/$Y_2$,2.9/$Y_3$}{
+  \draw[GaloisTeal!75,line width=0.8pt] (-4,\h) .. controls (-2,\h-0.35) and (2,\h+0.35) .. (4,\h);
+  \node[right,text=GaloisTeal] at (4,\h) {\lab};
+}
+\draw[GaloisViolet,dashed,-{Stealth}] (0,-1.75)--(0,1.05);
+\draw[GaloisViolet,dashed,-{Stealth}] (0,-1.75)--(0,1.95);
+\draw[GaloisViolet,dashed,-{Stealth}] (0,-1.75)--(0,2.85);
+\node[align=center,text=GaloisViolet] at (-2.9,0.25) {continuación\\analítica};
+\end{tikzpicture}
+\caption{Al rodear un punto de ramificación, las ramas de una función algebraica pueden permutarse. La permutación obtenida es un generador local de monodromía.}
+\label{fig:monodromy}
+\end{figure}
+
+Para un esquema geométricamente conexo $X$ sobre un cuerpo $K$ aparece la sucesión exacta fundamental
+\[
+ 1\longto\pi_1^{\mathrm{\acute et}}(X_{\Kbar})
+ \longto\pi_1^{\mathrm{\acute et}}(X)
+ \longto G_K\longto1.
+\]
+El grupo fundamental étale es profinito y clasifica recubrimientos finitos étale. Así, la teoría infinita de Galois se integra en una teoría general de recubrimientos algebraicos.
+
+\begin{idea}
+La teoría clásica estudia las simetrías de un conjunto finito de raíces. La teoría geométrica estudia cómo esas raíces varían en familias y cómo su permutación responde a la topología --ordinaria o étale-- del espacio de parámetros.
+\end{idea}
+
+% ================================================================
+\section{Representaciones de Galois: convertir simetrías aritméticas en matrices}
+\label{sec:representaciones}
+\index{representación de Galois}
+\index{módulo de Tate}
+
+Una representación de Galois es un homomorfismo continuo
+\[
+ \rho:G_K\longto\GL_n(R),
+\]
+donde $R$ puede ser un cuerpo finito, $\Z_\ell$, $\Q_\ell$ u otro anillo topológico. La estrategia moderna consiste en reemplazar el inmenso grupo profinito $G_K$ por imágenes lineales que puedan estudiarse mediante álgebra, análisis y geometría.
+
+\subsection{Curvas elípticas}
+
+Sea $E/\Q$ una curva elíptica y $\ell$ un primo. El módulo de Tate
+\[
+ T_\ell(E)=\varprojlim_n E[\ell^n](\Qbar)\iso\Z_\ell^2
+\]
+lleva una acción continua de $G_\Q$, que produce
+\[
+ \rho_{E,\ell}:G_\Q\longto\GL_2(\Z_\ell).
+\]
+Para un primo bueno $p\neq\ell$, el Frobenius satisface
+\[
+ \det\bigl(1-T\rho_{E,\ell}(\Frob_p)\bigr)
+ =1-a_pT+pT^2,
+\]
+donde
+\[
+ a_p=p+1-\#E(\F_p).
+\]
+Una cuenta de puntos finita revela así la traza de una simetría aritmética global.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=12mm and 18mm,
+  box/.style={draw=GaloisBlue,fill=GaloisGray,rounded corners=1.5mm,align=center,minimum width=38mm,minimum height=11mm,font=\sffamily\small},
+  arr/.style={-{Stealth[length=2.4mm]},GaloisGold,line width=0.9pt}
+]
+\node[box] (gq) {Grupo absoluto\\$G_\Q$};
+\node[box,right=of gq] (rho) {Representación\\$\rho_{E,\ell}$};
+\node[box,right=of rho] (mat) {Matrices\\$\GL_2(\Z_\ell)$};
+\node[box,below=of rho] (ap) {Datos locales\\$a_p=p+1-\#E(\F_p)$};
+\draw[arr] (gq)--(rho);
+\draw[arr] (rho)--(mat);
+\draw[arr] (ap)--(rho);
+\draw[arr,bend right=25] (mat) to node[below,font=\scriptsize\sffamily]{trazas y determinantes} (ap);
+\end{tikzpicture}
+\caption{Una representación de Galois traduce simetrías invisibles en invariantes matriciales observables.}
+\label{fig:galois-rep}
+\end{figure}
+
+Las representaciones de Galois son centrales en reciprocidad, formas modulares, teoría de Iwasawa, geometría aritmética y realizaciones del problema inverso.
+
+% ================================================================
+\section{El problema inverso de Galois}
+\label{sec:inverso}
+\index{problema inverso de Galois}
+
+La teoría directa parte de un polinomio y calcula su grupo. El problema inverso fija un grupo y pide construir la ecuación.
+
+\begin{openproblem}[Problema inverso clásico]
+¿Para todo grupo finito $G$ existe una extensión de Galois $L/\Q$ tal que
+\[
+ \Gal(L/\Q)\iso G?
+\]
+\end{openproblem}
+
+Se conocen respuestas positivas para todos los grupos abelianos mediante Kronecker--Weber y, más profundamente, para todos los grupos resolubles mediante el teorema de Shafarevich. También se conocen numerosas familias no resolubles y grupos específicos mediante rigidez, especialización de Hilbert, geometría de recubrimientos y representaciones automorfas. La pregunta general permanece abierta.
+
+\subsection{La variante regular y especialización}
+
+Una realización regular de $G$ sobre $\Q$ es una extensión de Galois
+\[
+ E/\Q(t)
+\]
+con grupo $G$ y $E\cap\Qbar=\Q$. El teorema de irreducibilidad de Hilbert permite, bajo las condiciones adecuadas, especializar $t\mapsto t_0\in\Q$ y conservar el grupo de Galois para infinitos valores $t_0$.
+
+\begin{tikzcd}[column sep=huge,row sep=large]
+E/\Q(t) \arrow[r,"\text{especialización }t\mapsto t_0"] \arrow[d,phantom,"\Gal\cong G"']
+& L_{t_0}/\Q \arrow[d,phantom,"\Gal\cong G"]\\
+\text{familia geométrica} & \text{campo numérico}
+\end{tikzcd}
+
+La ventaja es conceptual: sobre $\Q(t)$ pueden emplearse ramificación, monodromía y deformaciones. La dificultad se desplaza a construir un recubrimiento racional con la monodromía prescrita.
+
+\subsection{Rigidez}
+
+Un enfoque poderoso comienza con clases de conjugación $C_1,\dots,C_r$ en $G$ y busca tuplas
+\[
+ (g_1,\dots,g_r)\in C_1\times\cdots\times C_r,
+ \qquad g_1\cdots g_r=1,
+ \qquad \angles{g_1,\dots,g_r}=G.
+\]
+Si la acción simultánea por conjugación tiene una única órbita bajo condiciones de racionalidad, la tupla puede determinar un recubrimiento de la recta proyectiva con grupo $G$. El criterio de rigidez conecta tablas de caracteres, topología de superficies perforadas y realizaciones aritméticas.
+
+\begin{frontier}
+Las variantes contemporáneas no solo prescriben el grupo. También imponen condiciones locales: ramificación permitida, grupos de inercia, comportamiento en primos dados, campos base alternativos o regularidad sobre $\Q(t)$. Estas restricciones convierten un único problema en una familia de problemas inversos finamente estructurados.
+\end{frontier}
+
+% ================================================================
+\section{Contar extensiones: la conjetura de Malle}
+\label{sec:malle}
+\index{conjetura de Malle}
+
+Construir una extensión con grupo $G$ es una pregunta existencial. Contarlas según su discriminante es una pregunta estadística. Sea $G\leq S_n$ transitivo y defínase
+\[
+ N_{K,G}(X)=\#\set{L/K\text{ de grado }n\suchthat
+ \Gal(\widetilde L/K)\iso G,\ \abs{\Disc(L/K)}\leq X}.
+\]
+La filosofía de Malle predice una ley asintótica del tipo
+\[
+ N_{K,G}(X)\asymp X^{a(G)}(\log X)^{b(K,G)-1},
+\]
+donde $a(G)$ se obtiene del índice mínimo de un elemento no trivial en la acción de permutación y $b(K,G)$ incorpora órbitas aritméticas de clases de conjugación de índice mínimo. Las formulaciones originales requieren refinamientos en presencia de ciertos fenómenos aritméticos; aun así, el principio organiza una gran parte de la investigación sobre distribución de campos numéricos.
+
+\begin{frontier}
+El desafío no es meramente estimar una suma. El discriminante mide ramificación global, el grupo determina restricciones locales y la parametrización de extensiones puede involucrar geometría de números, espacios de módulos, pilas clasificantes, formas prehomogéneas y análisis armónico. La conjetura de Malle es un punto de encuentro entre Galois, estadística aritmética y geometría algebraica.
+\end{frontier}
+
+% ================================================================
+\section{Dimensión esencial: cuántos parámetros necesita una simetría}
+\label{sec:ed}
+\index{dimensión esencial}
+
+Supóngase que $G$ es un grupo finito sobre un cuerpo $K$. Una extensión o torsor con simetría $G$ puede estar descrita usando muchos coeficientes, aunque quizá dependa realmente de pocos parámetros algebraicamente independientes. La dimensión esencial $\ed_K(G)$ mide el mínimo número de parámetros necesarios, en el peor caso, para definir objetos con grupo estructural $G$.
+
+Una formulación conceptual es
+\[
+ \ed_K(G)=\sup_{F/K}\ \sup_{\xi\in H^1(F,G)}
+ \min\set{\operatorname{trdeg}_K(F_0)\suchthat
+ \xi\text{ desciende a }F_0}.
+\]
+Aquí $H^1(F,G)$ clasifica torsors de $G$ sobre $F$. La noción conecta polinomios genéricos, invariantes, teoría de compresión, acciones racionales y pilas clasificantes $BG$.
+
+\begin{example}
+Para $C_2$ en característica distinta de $2$, una extensión cuadrática tiene forma $F(\sqrt a)$ y depende de un parámetro $a$ módulo cuadrados; por ello la dimensión esencial es $1$ en el contexto usual.
+\end{example}
+
+\begin{frontier}
+Determinar $\ed_K(G)$ exactamente puede ser difícil incluso para familias clásicas. Cotas inferiores provienen de cohomología e invariantes; cotas superiores, de representaciones fieles y compresiones geométricas. Cálculos recientes para grupos pequeños muestran que incluso órdenes modestos esconden una estructura fina.
+\end{frontier}
+
+% ================================================================
+\section{Programa anabeliano y Grothendieck--Teichmüller}
+\label{sec:anabeliana}
+\index{geometría anabeliana}
+\index{grupo de Grothendieck--Teichmüller}
+
+La teoría de Galois clásica pregunta cuánto de una extensión puede recuperarse de su grupo. La geometría anabeliana formula una versión extrema: para ciertas variedades hiperbólicas, ¿puede reconstruirse la variedad --y hasta el cuerpo base-- a partir de su grupo fundamental étale?
+
+Para una curva hiperbólica $X/K$, la sucesión
+\[
+ 1\to\pi_1^{\mathrm{\acute et}}(X_{\Kbar})
+ \to\pi_1^{\mathrm{\acute et}}(X)
+ \to G_K\to1
+\]
+mezcla geometría y aritmética. El programa de Grothendieck estudia cuándo morfismos geométricos corresponden a homomorfismos apropiados entre estos grupos profinitos.
+
+El grupo de Grothendieck--Teichmüller surge al analizar automorfismos compatibles de completaciones profinitas de grupos de trenzas y grupos fundamentales de espacios de módulos de curvas. Existe una acción natural de $G_\Q$ en esta estructura; comprender cuán cerca está de capturar todo $G_\Q$ es una de las preguntas conceptuales más profundas del área.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=12mm and 16mm,
+  box/.style={draw=GaloisViolet,fill=GaloisViolet!4,rounded corners=1.5mm,align=center,minimum width=38mm,minimum height=11mm,font=\sffamily\small},
+  arr/.style={-{Stealth[length=2.4mm]},GaloisGold,line width=0.9pt}
+]
+\node[box] (gq) {$G_\Q$\\simetría aritmética};
+\node[box,right=of gq] (pi) {$\pi_1^{\mathrm{\acute et}}$ de espacios\\de módulos};
+\node[box,right=of pi] (braid) {grupos de trenzas\\y clases de mapeo};
+\node[box,below=of pi] (gt) {grupo de\\Grothendieck--Teichmüller};
+\draw[arr] (gq)--node[above,font=\scriptsize\sffamily]{acción} (pi);
+\draw[arr] (pi)--(braid);
+\draw[arr] (gq)--(gt);
+\draw[arr] (braid)--(gt);
+\end{tikzpicture}
+\caption{El programa Grothendieck--Teichmüller busca describir simetrías aritméticas mediante compatibilidades universales en espacios de módulos y grupos de trenzas.}
+\label{fig:gt}
+\end{figure}
+
+\begin{warningbox}
+El programa anabeliano contiene teoremas profundos, conjeturas abiertas y diversas formulaciones. No debe confundirse una reconstrucción en una clase específica de variedades con una presentación explícita completa del grupo absoluto $G_\Q$.
+\end{warningbox}
+
+% ================================================================
+\section{Una cartografía de la frontera contemporánea}
+\label{sec:frontera}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\sffamily\small,align=center},
+  center/.style={draw=GaloisNavy,fill=GaloisNavy,text=white,circle,minimum size=28mm,font=\sffamily\bfseries},
+  area/.style={draw=GaloisBlue,fill=GaloisGray,rounded corners=2mm,minimum width=37mm,minimum height=13mm},
+  arr/.style={GaloisGold,line width=0.9pt}
+]
+\node[center] (g) {SIMETRÍA\\DE GALOIS};
+\node[area] (igp) at (0,3.4) {Problema inverso\\y especialización};
+\node[area] (stats) at (4.5,2.2) {Estadística aritmética\\y Malle};
+\node[area] (rep) at (4.5,-2.2) {Representaciones\\y automorfía};
+\node[area] (ana) at (0,-3.4) {Anabeliana y\\Grothendieck--Teichmüller};
+\node[area] (ed) at (-4.5,-2.2) {Dimensión esencial\\e invariantes};
+\node[area] (comp) at (-4.5,2.2) {Algoritmos, bases de datos\\y cálculo exacto};
+\foreach \x in {igp,stats,rep,ana,ed,comp}{\draw[arr] (g)--(\x);}
+\end{tikzpicture}
+\caption{La teoría de Galois contemporánea no es una única línea, sino una red de problemas conectados por la noción de simetría aritmética.}
+\label{fig:frontier-map}
+\end{figure}
+
+\subsection{Preguntas de investigación precisas}
+
+\begin{openproblem}[Realización con control local]
+Dado un grupo finito $G$, ¿puede realizarse como $\Gal(L/\Q)$ imponiendo simultáneamente restricciones sobre los primos ramificados, los grupos de inercia o los grupos de descomposición?
+\end{openproblem}
+
+\begin{openproblem}[Distribución de grupos]
+Para una familia natural de polinomios de grado $n$, ¿con qué densidad aparece cada subgrupo transitivo de $S_n$ como grupo de Galois? ¿Cómo cambian las probabilidades al imponer altura, discriminante o restricciones locales?
+\end{openproblem}
+
+\begin{openproblem}[Estructura de $G_\Q$]
+¿Qué propiedades puramente profinitas caracterizan al grupo absoluto de Galois de $\Q$ entre todos los grupos profinitos? ¿Qué parte puede reconstruirse a partir de sus acciones geométricas o representaciones lineales?
+\end{openproblem}
+
+\begin{openproblem}[Complejidad paramétrica]
+¿Cómo se relacionan la dimensión esencial de $G$, el menor grado de una representación fiel, la existencia de un polinomio genérico y la dimensión mínima de un espacio de parámetros que realice regularmente a $G$?
+\end{openproblem}
+
+\begin{openproblem}[Algoritmos certificados]
+¿Puede diseñarse una cadena completamente certificada, escalable y auditable que determine grupos de Galois de grados altos combinando aritmética modular, resolventes, teoría local y reconocimiento de grupos, y que produzca pruebas humanas compactas?
+\end{openproblem}
+
+% ================================================================
+\section{Síntesis estructural: qué debe quedar conceptualmente}
+\label{sec:sintesis}
+
+La teoría puede comprimirse en nueve afirmaciones conectadas:
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.3em,itemsep=0.65em]
+\item Una raíz algebraica obliga a ampliar el cuerpo base; el grado de la ampliación es el grado del polinomio mínimo.
+\item El cuerpo de descomposición reúne todas las raíces y hace visible la simetría total del polinomio.
+\item Separabilidad garantiza raíces distinguibles; normalidad garantiza que todos los conjugados permanecen dentro del cuerpo.
+\item Una extensión finita es de Galois exactamente cuando posee tantos automorfismos como su grado.
+\item El grupo de Galois es un subgrupo de un grupo simétrico, pero conserva únicamente las permutaciones compatibles con todas las relaciones del cuerpo base.
+\item Los subgrupos y los subcuerpos intermedios son la misma información en orden inverso.
+\item Los subgrupos normales corresponden a subextensiones de Galois y los cocientes describen sus grupos.
+\item Los radicales generan capas con cocientes abelianos; por eso la resolubilidad por radicales equivale a la resolubilidad del grupo.
+\item En la teoría moderna, las mismas ideas reaparecen como grupos profinitos, monodromía, representaciones, torsors y problemas de reconstrucción.
+\end{enumerate}
+
+\begin{idea}[title={La frase más compacta posible}]
+La teoría de Galois estudia qué información algebraica permanece invariante bajo las simetrías de las soluciones y usa esa invariancia para decidir qué construcciones, fórmulas y extensiones pueden existir.
+\end{idea}
+
+% ================================================================
+\appendix
+\section{Apéndice A: diccionario mínimo de teoría de grupos}
+\label{app:grupos}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+\textbf{Concepto} & \textbf{Función en teoría de Galois}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Concepto} & \textbf{Función en teoría de Galois}\\
+\midrule
+\endhead
+Acción $G\acts X$ & Modela cómo los automorfismos permutan raíces, embeddings, primos o componentes geométricas.\\
+Órbita & Conjunto de conjugados accesibles desde un elemento. Su tamaño suele ser un grado de extensión.\\
+Estabilizador & Simetrías que fijan una expresión; su cuerpo fijo es generado frecuentemente por esa expresión.\\
+Transitivo & Para polinomios separables, equivale a irreducibilidad del polinomio sobre el cuerpo base.\\
+Primitivo & No preserva una partición no trivial en bloques; aparece en argumentos de irreducibilidad estructural.\\
+Subgrupo normal & Corresponde a un cuerpo intermedio normal/Galois sobre el cuerpo base.\\
+Cociente $G/H$ & Es el grupo de Galois del cuerpo fijo $L^H/K$ cuando $H\normal G$.\\
+Conmutador $[G,G]$ & Mide la parte no abeliana; su cuerpo fijo es la máxima subextensión abeliana dentro de $L/K$.\\
+Grupo resoluble & Puede descomponerse en capas abelianas; caracteriza la resolubilidad por radicales.\\
+Grupo simple no abeliano & Produce una obstrucción irreducible a una serie de cocientes abelianos.\\
+Grupo profinito & Límite inverso de grupos finitos; es la forma natural de los grupos de Galois infinitos.\\
+\bottomrule
+\end{longtable}
+
+\section{Apéndice B: criterios algebraicos de uso frecuente}
+\label{app:criterios}
+
+\subsection{Eisenstein}
+Si existe un primo $p$ tal que $p$ divide todos los coeficientes no líderes de $f$, $p$ no divide el coeficiente líder y $p^2$ no divide el término independiente, entonces $f$ es irreducible en $\Q[x]$.
+
+\subsection{Reducción módulo $p$}
+Si $f\in\Z[x]$ es primitivo y su reducción $\ol f\in\F_p[x]$ conserva el grado y es irreducible, entonces $f$ es irreducible en $\Q[x]$.
+
+\subsection{Irreducibilidad y transitividad}
+Si $f$ es separable, el grupo de Galois actúa transitivamente en sus raíces si y solo si $f$ es irreducible. En efecto, las órbitas corresponden a los factores irreducibles.
+
+\subsection{Discriminante de \texorpdfstring{$x^n-a$}{xn-a}}
+Con la convención usual,
+\[
+ \Disc(x^n-a)=(-1)^{n(n-1)/2}n^n a^{n-1}.
+\]
+Para $n=3$ y $a=2$ resulta $-108$.
+
+\section{Apéndice C: verificación computacional reproducible}
+\label{app:codigo}
+
+El siguiente fragmento en SageMath reproduce cálculos clave sin sustituir las demostraciones conceptuales.
+
+\begin{lstlisting}[style=galoiscode,language=Python,caption={Cálculos de discriminantes, factorizaciones y grupos de Galois en SageMath.}]
+R.<x> = PolynomialRing(QQ)
+
+# Cubica x^3 - 2
+f3 = x^3 - 2
+print(f3.discriminant())          # -108
+print(f3.galois_group())          # grupo isomorfo a S3
+
+# Cuartica x^4 - 2
+f4 = x^4 - 2
+print(f4.discriminant())
+print(f4.galois_group())          # grupo diedral de orden 8
+
+# Quintica x^5 - x - 1
+f5 = x^5 - x - 1
+print(f5.discriminant())          # 2869
+print(f5.change_ring(GF(2)).factor())
+# (x^2 + x + 1) * (x^3 + x^2 + 1)
+print(f5.change_ring(GF(3)).is_irreducible())  # True
+print(f5.galois_group())          # S5
+
+# Cuerpo finito F_8 y Frobenius
+F8.<a> = GF(2^3, modulus=x^3 + x + 1)
+print([a, a^2, a^4])
+print(a^(2^3) == a)               # True
+\end{lstlisting}
+
+\begin{warningbox}
+Un sistema algebraico computacional puede identificar un grupo mediante algoritmos sofisticados, pero una salida impresa no constituye por sí sola una explicación. La práctica rigurosa combina cómputo certificado con un argumento que indique qué invariantes excluyen cada grupo alternativo.
+\end{warningbox}
+
+\section{Apéndice D: tabla de ejemplos esenciales}
+\label{app:tabla}
+
+\begin{longtable}{p{0.18\textwidth}p{0.20\textwidth}p{0.14\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{\shortstack{Polinomio/\\extensión}} & \textbf{\shortstack{Cuerpo de\\descomposición}} & \textbf{Grupo} & \textbf{Idea decisiva}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\shortstack{Polinomio/\\extensión}} & \textbf{\shortstack{Cuerpo de\\descomposición}} & \textbf{Grupo} & \textbf{Idea decisiva}\\
+\midrule
+\endhead
+$x^2-d$ & $\Q(\sqrt d)$ & $C_2$ & Dos elecciones para la imagen de $\sqrt d$.\\
+$\Q(\sqrt2,\sqrt3)$ & el mismo & $V_4$ & Cambios independientes de dos signos.\\
+$x^3-2$ & $\Q(\sqrt[3]2,\zeta_3)$ & $S_3$ & Rotación de raíces y conjugación compleja.\\
+$x^4-2$ & $\Q(\sqrt[4]2,i)$ & $D_4$ & Simetrías de un cuadrado de raíces.\\
+$\Phi_n(x)$ & $\Q(\zeta_n)$ & $(\Z/n\Z)^\times$ & Exponentes invertibles módulo $n$.\\
+$\F_{q^n}/\F_q$ & $\F_{q^n}$ & $C_n$ & Frobenius $x\mapsto x^q$.\\
+$x^5-x-1$ & no elemental & $S_5$ & Patrones mod $2$ y mod $3$; primitividad.\\
+\bottomrule
+\end{longtable}
+
+% ================================================================
+\section*{Conclusión}
+\addcontentsline{toc}{section}{Conclusión}
+
+La grandeza de la teoría de Galois no consiste únicamente en demostrar que ciertas fórmulas no existen. Su logro es más general: proporciona un lenguaje para convertir ecuaciones en objetos estructurales, comparar cuerpos mediante sus simetrías y detectar posibilidades algebraicas mediante propiedades de grupos. El mismo principio que explica la quíntica reaparece en la clasificación de extensiones, la ramificación de primos, los recubrimientos algebraicos, las representaciones $\ell$-ádicas y la reconstrucción anabeliana.
+
+La teoría comienza con una pregunta accesible: ``¿qué ocurre si intercambio dos raíces?''. Llevada hasta sus últimas consecuencias, esa pregunta conduce al grupo absoluto de Galois de los racionales, a problemas inversos todavía abiertos y a una de las descripciones más profundas de la aritmética como geometría de simetrías.
+
+% ================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Referencias}
+
+\bibitem{Artin1942}
+E. Artin,
+\emph{Galois Theory},
+Notre Dame Mathematical Lectures, 1942; reimpresiones posteriores.
+
+\bibitem{BarySorokerGarzoni2022}
+L. Bary-Soroker y D. Garzoni,
+\emph{Hilbert's irreducibility theorem via random walks},
+arXiv:2202.05010, 2022.
+
+\bibitem{BuhlerReichstein1997}
+J. Buhler y Z. Reichstein,
+\emph{On the essential dimension of a finite group},
+Compositio Mathematica 106 (1997), 159--179.
+
+\bibitem{Collas2026}
+B. Collas,
+\emph{Anabelian perspectives in Galois--Teichmüller theory},
+arXiv:2603.02848, 2026.
+
+\bibitem{Cox2012}
+D. A. Cox,
+\emph{Galois Theory}, 2.a ed.,
+Wiley, 2012.
+
+\bibitem{Dedekind}
+R. Dedekind,
+\emph{Über den Zusammenhang zwischen der Theorie der Ideale und der Theorie der höheren Kongruenzen},
+Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen 23 (1878).
+
+\bibitem{DummitFoote}
+D. S. Dummit y R. M. Foote,
+\emph{Abstract Algebra}, 3.a ed.,
+Wiley, 2004.
+
+\bibitem{FriedJarden}
+M. D. Fried y M. Jarden,
+\emph{Field Arithmetic}, 3.a ed.,
+Springer, 2008.
+
+\bibitem{Galois1846}
+É. Galois,
+\emph{Mémoire sur les conditions de résolubilité des équations par radicaux},
+Journal de mathématiques pures et appliquées 11 (1846), 417--433.
+
+\bibitem{Grothendieck1984}
+A. Grothendieck,
+\emph{Esquisse d'un programme},
+manuscrito de 1984; publicado en Geometric Galois Actions, London Math. Soc. Lecture Note Ser. 242, 1997.
+
+\bibitem{KaurReichstein2024}
+D. Kaur y Z. Reichstein,
+\emph{Essential dimension of small finite groups},
+arXiv:2407.21449, 2024.
+
+\bibitem{LangAlgebra}
+S. Lang,
+\emph{Algebra}, edición revisada,
+Springer, 2002.
+
+\bibitem{Malle2002}
+G. Malle,
+\emph{On the distribution of Galois groups},
+Journal of Number Theory 92 (2002), 315--329.
+
+\bibitem{Malle2004}
+G. Malle,
+\emph{On the distribution of Galois groups II},
+Experimental Mathematics 13 (2004), 129--135.
+
+\bibitem{MalleMatzat}
+G. Malle y B. H. Matzat,
+\emph{Inverse Galois Theory},
+Springer Monographs in Mathematics, 1999.
+
+\bibitem{MilneFT}
+J. S. Milne,
+\emph{Fields and Galois Theory},
+notas en línea, versiones actualizadas periódicamente.
+
+\bibitem{Neukirch}
+J. Neukirch,
+\emph{Algebraic Number Theory},
+Springer, 1999.
+
+\bibitem{Rotman}
+J. J. Rotman,
+\emph{Advanced Modern Algebra},
+American Mathematical Society, 2010.
+
+\bibitem{SchmidtWingberg1998}
+A. Schmidt y K. Wingberg,
+\emph{Safarevic's theorem on solvable groups as Galois groups},
+arXiv:math/9809211, 1998.
+
+\bibitem{SerreLocal}
+J.-P. Serre,
+\emph{Local Fields},
+Springer, 1979.
+
+\bibitem{SerreTopics}
+J.-P. Serre,
+\emph{Topics in Galois Theory}, 2.a ed.,
+A K Peters, 2008.
+
+\bibitem{Stewart}
+I. Stewart,
+\emph{Galois Theory}, 4.a ed.,
+Chapman and Hall/CRC, 2015.
+
+\bibitem{Volklein}
+H. Völklein,
+\emph{Groups as Galois Groups: An Introduction},
+Cambridge University Press, 1996.
+
+\bibitem{Zywina2010}
+D. Zywina,
+\emph{Hilbert's irreducibility theorem and the larger sieve},
+arXiv:1011.6465, 2010.
+
+\end{thebibliography}
+
+\printindex
+
+\end{document}

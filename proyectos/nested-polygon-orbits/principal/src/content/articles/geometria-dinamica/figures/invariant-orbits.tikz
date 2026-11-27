@@ -1,0 +1,16 @@
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.15]
+  \coordinate (A0) at (-3.2,-1.6);
+  \coordinate (B0) at (3.0,-1.2);
+  \coordinate (C0) at (0.6,2.5);
+  \foreach \k in {0,...,4} {
+    \pgfmathtruncatemacro{\next}{\k+1}
+    \draw[draw={rgb,255:red,30;green,58;blue,138},opacity={1-\k*0.16},line width=1.1pt]
+      (A\k)--(B\k)--(C\k)--cycle;
+    \coordinate (A\next) at ($(A\k)!0.5!(B\k)$);
+    \coordinate (B\next) at ($(B\k)!0.5!(C\k)$);
+    \coordinate (C\next) at ($(C\k)!0.5!(A\k)$);
+  }
+  \coordinate (G) at (barycentric cs:A0=1,B0=1,C0=1);
+  \fill[fill={rgb,255:red,14;green,116;blue,144}] (G) circle (3pt);
+  \node[above right,scale=.75] at (G) {$g(T)$};
+\end{tikzpicture}

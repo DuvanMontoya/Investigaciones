@@ -1,0 +1,296 @@
+[
+  {
+    "datos": [
+      0,
+      0,
+      0
+    ],
+    "estado": "degenerado: r no identificable en la frontera p=1"
+  },
+  {
+    "datos": [
+      0,
+      1
+    ],
+    "mu_exacta": "1/2",
+    "delta_exacta": "-1/8",
+    "L_exacta": "1/8",
+    "grado_numerador_reducido": 0,
+    "coeficientes_P": [
+      "-1"
+    ],
+    "aislamientos_de_criticos": [],
+    "dps_solicitados": 20,
+    "paneles": 16,
+    "candidatos": [],
+    "log_verosimilitud_frontera": "-1.6931471805599453094",
+    "advertencia": "Evaluación numérica, no intervalo certificado ni prueba de originalidad.",
+    "estado_numerico": "frontera de Poisson preferida; sin máximo finito identificado"
+  },
+  {
+    "datos": [
+      0,
+      0,
+      2
+    ],
+    "mu_exacta": "2/3",
+    "delta_exacta": "1/9",
+    "L_exacta": "1/24",
+    "grado_numerador_reducido": 2,
+    "coeficientes_P": [
+      "2",
+      "-1",
+      "-2"
+    ],
+    "aislamientos_de_criticos": [
+      {
+        "inferior": "174324786569472/136108680404929",
+        "superior": "223271073689665/174324786569472",
+        "multiplicidad": 1
+      }
+    ],
+    "dps_solicitados": 20,
+    "paneles": 16,
+    "candidatos": [
+      {
+        "a": "0.041666666666666666667",
+        "b": "1.2807764064044151375",
+        "I0": "1.0",
+        "I1": "0.73613089542402800094",
+        "error_conteo_abs": "0.0",
+        "r_cociente": "0.73613089542402800094",
+        "p": "0.52475917788659169464",
+        "residuo_score": "0.0",
+        "log_verosimilitud": "-3.3597092784875010332",
+        "control_conteo": "coincidente",
+        "r_biseccion_verificacion": "0.73613089542402800094",
+        "discrepancia_relativa": "5.9292306307801023735e-21"
+      }
+    ],
+    "log_verosimilitud_frontera": "-3.5040773967762740734",
+    "advertencia": "Evaluación numérica, no intervalo certificado ni prueba de originalidad.",
+    "estado_numerico": "candidato interior preferido",
+    "r_seleccionado": "0.73613089542402800094",
+    "p_seleccionado": "0.52475917788659169464"
+  },
+  {
+    "datos": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "mu_exacta": "6/7",
+    "delta_exacta": "3/49",
+    "L_exacta": "3/56",
+    "grado_numerador_reducido": 2,
+    "coeficientes_P": [
+      "6",
+      "-15",
+      "-18"
+    ],
+    "aislamientos_de_criticos": [
+      {
+        "inferior": "562422427146027/166102265688008",
+        "superior": "353576408070017/104423009538005",
+        "multiplicidad": 1
+      }
+    ],
+    "dps_solicitados": 20,
+    "paneles": 16,
+    "candidatos": [
+      {
+        "a": "0.053571428571428571429",
+        "b": "3.386000936329382792",
+        "I0": "1.0",
+        "I1": "2.1119691690810982825",
+        "error_conteo_abs": "0.0",
+        "r_cociente": "2.1119691690810982825",
+        "p": "0.71131339957120088386",
+        "residuo_score": "4.2351647362715016953e-22",
+        "log_verosimilitud": "-8.9212739486958409222",
+        "control_conteo": "coincidente",
+        "r_biseccion_verificacion": "2.1119691690810982825",
+        "discrepancia_relativa": "3.3881317890172013563e-21"
+      }
+    ],
+    "log_verosimilitud_frontera": "-9.004345620643385754",
+    "advertencia": "Evaluación numérica, no intervalo certificado ni prueba de originalidad.",
+    "estado_numerico": "candidato interior preferido",
+    "r_seleccionado": "2.1119691690810982825",
+    "p_seleccionado": "0.71131339957120088386"
+  },
+  {
+    "datos": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      3
+    ],
+    "mu_exacta": "6/7",
+    "delta_exacta": "3/49",
+    "L_exacta": "2/21",
+    "grado_numerador_reducido": 4,
+    "coeficientes_P": [
+      "6",
+      "-33",
+      "-174",
+      "-232",
+      "-96"
+    ],
+    "aislamientos_de_criticos": [
+      {
+        "inferior": "1787974520750842/195375800588721",
+        "superior": "1500743810988091/163989486509705",
+        "multiplicidad": 1
+      }
+    ],
+    "dps_solicitados": 20,
+    "paneles": 16,
+    "candidatos": [
+      {
+        "a": "0.095238095238095238095",
+        "b": "9.1514635659236364893",
+        "I0": "0.9999999917653669396",
+        "I1": "5.8599202650177883346",
+        "error_conteo_abs": "8.2346330604035467937e-9",
+        "r_cociente": "5.8599203132720818776",
+        "p": "0.87239321182535371226",
+        "residuo_score": "-2.1175823681357508477e-22",
+        "log_verosimilitud": "-8.6843236249765384073",
+        "control_conteo": "revisar",
+        "r_biseccion_verificacion": "5.8599203132720818753",
+        "discrepancia_relativa": "3.9132922163148675665e-19"
+      }
+    ],
+    "log_verosimilitud_frontera": "-8.7166635481916048266",
+    "advertencia": "Evaluación numérica, no intervalo certificado ni prueba de originalidad.",
+    "estado_numerico": "candidato interior preferido",
+    "r_seleccionado": "5.8599203132720818776",
+    "p_seleccionado": "0.87239321182535371226"
+  },
+  {
+    "datos": [
+      0,
+      1,
+      7
+    ],
+    "mu_exacta": "8/3",
+    "delta_exacta": "31/9",
+    "L_exacta": "1/24",
+    "grado_numerador_reducido": 12,
+    "coeficientes_P": [
+      "62",
+      "2121",
+      "31864",
+      "275310",
+      "1500506",
+      "5285553",
+      "11593752",
+      "12938352",
+      "-3302432",
+      "-33254928",
+      "-47666304",
+      "-31311360",
+      "-8294400"
+    ],
+    "aislamientos_de_criticos": [
+      {
+        "inferior": "330544493898125/234169636143074",
+        "superior": "274849477423799/194713278576897",
+        "multiplicidad": 1
+      }
+    ],
+    "dps_solicitados": 20,
+    "paneles": 16,
+    "candidatos": [
+      {
+        "a": "0.041666666666666666667",
+        "b": "1.4115600098390530152",
+        "I0": "1.0",
+        "I1": "0.64281258884833907836",
+        "error_conteo_abs": "0.0",
+        "r_cociente": "0.64281258884833907836",
+        "p": "0.19423375679939337699",
+        "residuo_score": "0.0",
+        "log_verosimilitud": "-6.3765275888883414732",
+        "control_conteo": "coincidente",
+        "r_biseccion_verificacion": "0.64281258884833907836",
+        "discrepancia_relativa": "4.2351647362715016953e-21"
+      }
+    ],
+    "log_verosimilitud_frontera": "-8.6785273369716044053",
+    "advertencia": "Evaluación numérica, no intervalo certificado ni prueba de originalidad.",
+    "estado_numerico": "candidato interior preferido",
+    "r_seleccionado": "0.64281258884833907836",
+    "p_seleccionado": "0.19423375679939337699"
+  },
+  {
+    "datos": [
+      2,
+      2,
+      10
+    ],
+    "mu_exacta": "14/3",
+    "delta_exacta": "43/9",
+    "L_exacta": "3/56",
+    "grado_numerador_reducido": 18,
+    "coeficientes_P": [
+      "86",
+      "6473",
+      "222030",
+      "4576732",
+      "62778772",
+      "595950054",
+      "3886134052",
+      "15792102316",
+      "18854072502",
+      "-235272102007",
+      "-1969107442834",
+      "-8648219923248",
+      "-25622195114784",
+      "-54061621347600",
+      "-81737285982048",
+      "-86854895654400",
+      "-61947344664576",
+      "-26946504990720",
+      "-5530639564800"
+    ],
+    "aislamientos_de_criticos": [
+      {
+        "inferior": "1122797471815302/235133924809573",
+        "superior": "885284097678469/185394365131668",
+        "multiplicidad": 1
+      }
+    ],
+    "dps_solicitados": 20,
+    "paneles": 16,
+    "candidatos": [
+      {
+        "a": "0.053571428571428571429",
+        "b": "4.7751402641053077946",
+        "I0": "1.0",
+        "I1": "2.4471566495049859533",
+        "error_conteo_abs": "0.0",
+        "r_cociente": "2.4471566495049859533",
+        "p": "0.3440002008402337185",
+        "residuo_score": "0.0",
+        "log_verosimilitud": "-7.6073376586230818092",
+        "control_conteo": "coincidente",
+        "r_biseccion_verificacion": "2.4471566495049859533",
+        "discrepancia_relativa": "1.1011428314305904408e-20"
+      }
+    ],
+    "log_verosimilitud_frontera": "-8.9244763609353209903",
+    "advertencia": "Evaluación numérica, no intervalo certificado ni prueba de originalidad.",
+    "estado_numerico": "candidato interior preferido",
+    "r_seleccionado": "2.4471566495049859533",
+    "p_seleccionado": "0.3440002008402337185"
+  }
+]

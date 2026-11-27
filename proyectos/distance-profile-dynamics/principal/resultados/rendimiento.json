@@ -1,0 +1,54 @@
+{
+  "system": {
+    "python": "3.13.5",
+    "cpu": ""
+  },
+  "benchmarks": [
+    {
+      "n": 64,
+      "pdist_segundos": 0.00017552500003148452,
+      "numba_segundos": 0.0001776990000053047,
+      "max_error_numba": 8.881784197001252e-16,
+      "broadcast_temporal_estimado_MB": 2.1,
+      "broadcast_segundos": 0.0015905449999991106,
+      "max_error_broadcast": 1.3322676295501878e-15
+    },
+    {
+      "n": 128,
+      "pdist_segundos": 0.0009477790001710673,
+      "numba_segundos": 0.0009774159998414689,
+      "max_error_numba": 1.3322676295501878e-15,
+      "broadcast_temporal_estimado_MB": 16.78,
+      "broadcast_segundos": 0.014826308000010613,
+      "max_error_broadcast": 1.7763568394002505e-15
+    },
+    {
+      "n": 256,
+      "pdist_segundos": 0.007084389000056035,
+      "numba_segundos": 0.006903508000050351,
+      "max_error_numba": 1.3322676295501878e-15,
+      "broadcast_temporal_estimado_MB": 134.22
+    },
+    {
+      "n": 384,
+      "pdist_segundos": 0.024562233000096967,
+      "numba_segundos": 0.022718383999972502,
+      "max_error_numba": 1.5543122344752192e-15,
+      "broadcast_temporal_estimado_MB": 452.98
+    },
+    {
+      "n": 512,
+      "pdist_segundos": 0.05564934100016217,
+      "numba_segundos": 0.050145073000066986,
+      "max_error_numba": 1.3322676295501878e-15,
+      "broadcast_temporal_estimado_MB": 1073.74
+    },
+    {
+      "n": 768,
+      "pdist_segundos": 0.1881411870001557,
+      "numba_segundos": 0.1650272080000832,
+      "max_error_numba": 1.5543122344752192e-15,
+      "broadcast_temporal_estimado_MB": 3623.88
+    }
+  ]
+}

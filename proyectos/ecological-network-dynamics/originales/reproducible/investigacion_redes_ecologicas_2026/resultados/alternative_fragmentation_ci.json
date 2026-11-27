@@ -1,0 +1,38 @@
+{
+  "target_adaptive": {
+    "core_plus_dynamic_vs_core": {
+      "mean_mse_reduction": 8.817205424089691e-05,
+      "CI95_bootstrap_sites": [
+        2.8386777169477635e-06,
+        0.00018423973351936357
+      ],
+      "site_fraction_benefit": 0.5555555555555556
+    },
+    "extended_plus_dynamic_vs_extended": {
+      "mean_mse_reduction": 3.8632323984666906e-05,
+      "CI95_bootstrap_sites": [
+        -1.4115712401488874e-05,
+        9.551068789717119e-05
+      ],
+      "site_fraction_benefit": 0.5925925925925926
+    }
+  },
+  "target_random": {
+    "core_plus_dynamic_vs_core": {
+      "mean_mse_reduction": 1.726134662622188e-05,
+      "CI95_bootstrap_sites": [
+        7.561388896741119e-06,
+        2.7796855355783818e-05
+      ],
+      "site_fraction_benefit": 0.6296296296296297
+    },
+    "extended_plus_dynamic_vs_extended": {
+      "mean_mse_reduction": 1.9455773100846554e-05,
+      "CI95_bootstrap_sites": [
+        1.0136438970177434e-05,
+        2.964383091728274e-05
+      ],
+      "site_fraction_benefit": 0.6481481481481481
+    }
+  }
+}

@@ -1,0 +1,64 @@
+"""Ejecuta los verificadores seleccionados sobre copias de los paquetes científicos."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+PROJECTS = Path(__file__).resolve().parents[1] / "proyectos"
+
+
+def run(folder, script, *args):
+    subprocess.run(
+        [sys.executable, "-B", script, *args],
+        cwd=folder,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONOPTIMIZE": "0"},
+        check=True,
+    )
+
+
+def compare(actual, reference):
+    if json.loads(actual.read_bytes()) != json.loads(reference.read_bytes()):
+        raise ValueError(f"La salida difiere de {reference.name}")
+    print(f"Coincide con la referencia: {reference.name}", flush=True)
+
+
+def main():
+    with TemporaryDirectory() as temp:
+        work = Path(temp)
+        original = PROJECTS / "beta-binomial-mle/principal"
+        beta = work / "beta"
+        shutil.copytree(original, beta)
+        for script, output in [
+            ("verificar_beta_binomial.py", "certificados_resultados.json"),
+            ("verificar_existencia_unicidad.py", "estadistica_certificates.json"),
+            ("algebra_certificates.py", None),
+            ("verificar_monodromia.py", "certificados_monodromia.json"),
+        ]:
+            if output:
+                (beta / output).unlink()
+            run(beta, script)
+            if output:
+                compare(beta / output, original / output)
+
+        original = PROJECTS / "negative-binomial-mle/verificacion_obstruccion"
+        result = work / "binomial_negativa.json"
+        run(original, "verificacion_emv.py", "--dps", "80", "--salida", str(result))
+        compare(result, original / "resultados.json")
+
+        original = PROJECTS / "distance-profile-dynamics/principal"
+        distances = work / "distancias"
+        shutil.copytree(original, distances)
+        expected = Path("resultados/verificacion_exacta.json")
+        (distances / expected).unlink()
+        run(distances, "experiments/verificar_certificado_exacto.py")
+        compare(distances / expected, original / expected)
+
+        polygon = PROJECTS / "nested-polygon-orbits/principal/src/content/articles/geometria-dinamica/code"
+        run(polygon, "verification.py")
+
+
+if __name__ == "__main__":
+    main()

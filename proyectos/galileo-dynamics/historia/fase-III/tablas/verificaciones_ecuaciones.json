@@ -1,0 +1,12 @@
+{
+  "n_filas_con_origen_y_nulos": 159,
+  "n_pares_positivos": 149,
+  "n_recorridos": 10,
+  "tiempos_disminuyentes": 8,
+  "prueba_lambert_inversa_error_max_s": 1.0408340855860843e-14,
+  "prueba_logcosh_inversa_error_max_s": 3.941291737419306e-15,
+  "limite_lineal_error_rel_max": 6.666638381507102e-06,
+  "limite_cuadratico_error_rel_max": 6.066609831461817e-06,
+  "las_ecuaciones_satisfacen_su_ODE": true,
+  "interpretacion": "Control de consistencia numerica; no demuestra una nueva ley fisica."
+}

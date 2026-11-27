@@ -1,0 +1,4 @@
+angulo_deg,a_inicial_calculada_m_s2,a_reportada_paper_m_s2,diferencia_de_redondeo,beta_calibrada_45_kg_por_s,mu_longitud_calibrada_45_m,tiempo_modelado_2p1m_s,origen_comparador
+30,3.2058007514722235,3.21,-0.0041992485277764224,1.77e-05,0.0022,1.1446983775913273,Aceleración del artículo calculada a partir del modelo; no observación independiente
+45,4.71095436560233,4.71,0.0009543656023298652,1.77e-05,0.0022,0.944275689906879,Aceleración del artículo calculada a partir del modelo; no observación independiente
+60,5.8950642249368235,5.9,-0.004935775063176884,1.77e-05,0.0022,0.8441234253704731,Aceleración del artículo calculada a partir del modelo; no observación independiente

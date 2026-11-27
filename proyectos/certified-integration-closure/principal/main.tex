@@ -1,0 +1,789 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Certified closure in integration by parts},pdfauthor={Robert Duan Montoya Cardona},pdfsubject={Residual certificates, singular cycles, and elementary obstructions},pdfkeywords={symbolic integration, integration by parts, differential algebra, certificates, D-finite functions}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Certified closure in integration by parts}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\LibA}{\mathcal A}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Row}{\operatorname{Row}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\NF}{\operatorname{NF}}
+\newcommand{\Sig}{\operatorname{Sig}}
+\newcommand{\Ei}{\operatorname{Ei}}
+\newcommand{\Si}{\operatorname{Si}}
+\newcommand{\erfi}{\operatorname{erfi}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\CLOS}{\textsc{closed}}
+\newcommand{\NONEL}{\textsc{non-elementary}}
+\newcommand{\UNRES}{\textsc{unresolved}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,frame=single,framerule=0.25pt,xleftmargin=3pt,xrightmargin=3pt}
+\title{\bfseries Certified closure in integration by parts\\[0.35em]\large Residual relations, singular cycles, and elementary obstructions}
+\author{Robert Duan Montoya Cardona\\[0.2em]\small Independent researcher}
+\date{15 September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Repeated integration by parts is reformulated as the construction of verifiable differential identities, rather than as an autonomous dynamics of indefinite integrals. For a finite collection of residual identities, a target admits a constant-linear certificate precisely when its coefficient vector belongs to the row space of the relation matrix. This gives target-specific closure tests even for singular cyclic systems, together with dual witnesses for the limitations of a fixed certificate set. A well-founded block theorem combines nilpotent termination, solvable cycles, and reduction to known base cases. We also give an explicit polynomial right inverse for constant-matrix differential kernels, including a singular part and a sharp uniform coefficient-degree bound. Classical polynomial reduction for exponential weights is presented as a complementary, genuinely complete elementary-integrability test on its stated class. Finally, an elementary integrand and a non-elementarily integrable integrand are shown to have identical pole-order and family profiles at every step of the same tabular policy. Thus neither pole growth nor fixed-window structural scores can replace a certificate. Differential rank, exactness in a chosen library, elementary integrability, and successful certificate search are kept distinct throughout.
+\end{abstract}
+\noindent\textbf{Keywords:} integration by parts; symbolic integration; residual relations; proof certificates; polynomial reduction; D-finite functions.
+
+\section{Introduction and scope}\label{sec:intro}
+Integration by parts can terminate because repeated derivatives vanish, return to an earlier integral, or decrease a discrete exponent. These familiar mechanisms suggest a common language of residual closure. However, three different questions must first be separated. Does a chosen sequence of manipulations stop? Do finitely many identities determine the requested primitive? Does the integrand have an elementary primitive at all? These questions have different answers, and finite-dimensional differential representations do not make them equivalent.
+
+This paper develops a certificate-oriented formulation. A residual step is recorded as an identity
+\begin{equation}\label{eq:intro-step}
+ f=D(b)+\sum_j a_j f_j,\qquad D=\frac{\mathrm d}{\mathrm dx},
+\end{equation}
+where the coefficients $a_j$ are constants and $b$ is an explicitly admitted expression. The identity is checked before it is used. Search may choose the factorization, normal form, and integration-by-parts policy, but the resulting proof object does not depend on trusting those choices.
+
+The principal structural statement is the row-space criterion in Theorem~\ref{thm:row}. It is an exact characterization of what a \emph{fixed collection of constant-linear identities} can certify, not an assertion that all elementary primitives are discoverable by that collection. Theorem~\ref{thm:blocks} combines cyclic closure with well-founded descent. Theorem~\ref{thm:matrix} handles polynomial weights on constant-matrix kernels without assuming that every element of a rational function space already has a primitive in that space. Theorem~\ref{thm:indist} gives a concrete limitation on structural heuristics: two entire tabular feature histories can agree although elementary integrability differs.
+
+\subsection{Relation to established integration theory}
+The elementary-integrability problem belongs to Liouville--Risch theory; see Risch~\cite{Risch1969}, Rosenlicht~\cite{Rosenlicht1972}, and Bronstein~\cite{Bronstein2005}. Hermite-type reduction separates derivative terms from canonical remainders. Polynomial reduction for hyperexponential functions is already part of this theory, notably in Bostan, Chen, Chyzak, Li, and Xin~\cite{Bostan2013}. Generalized reduction modulo linear differential operators is developed by Bostan, Chyzak, Lairez, and Salvy~\cite{Bostan2018}. D-finite closure properties are classical; Stanley~\cite{Stanley1980} is a foundational reference.
+
+Certificate-oriented integration also has precedents. Xu, Li, and Zhan~\cite{Xu2021} record computations of definite integrals in an intermediate language and translate them into proofs in higher-order logic. The present focus is different: the constant-linear closure of a finite residual relation set, its target-specific limitations, and the distinction between structural profiles and elementary obstructions. The accompanying exact computations are not a proof-assistant implementation.
+
+Accordingly, repeated integration by parts, polynomial nilpotence, elementary linear algebra, and hyperexponential polynomial reduction are not claimed here as new discoveries. The contribution pursued is their precise organization into a residual proof interface: a finite relation space, target-specific closure and obstruction certificates, well-founded composition, and explicit separation of heuristic evidence from elementary-integrability proofs. Results that specialize established reduction theory are identified as such. No general completeness theorem for unrestricted symbolic integration is asserted.
+
+\section{Differential identities and the residual quotient}\label{sec:setup}
+\subsection{Ambient spaces, libraries, and constants}
+Let $C$ be a field of characteristic zero. Let $(\EE,D)$ be a differential $C$-algebra: $D$ is $C$-linear and satisfies the product rule. Let $\LibA\subseteq\EE$ be a fixed $C$-linear space of admitted primitive expressions. The notation
+\[
+ D(\LibA)=\{D(a):a\in\LibA\}
+\]
+denotes an image of a linear map, not an ideal. In the analytic examples, expressions are interpreted on a connected open set on which their branches are fixed and all displayed identities are defined. Constants of integration are then restored at the end. On real intervals, logarithms of absolute values are used where appropriate.
+
+A \emph{library} consists of admitted expressions, a specified collection of rewrite rules, and identities with known validity domains. Being exact in $\LibA$ means belonging to $D(\LibA)$. This is narrower than having a primitive in an elementary extension unless $\LibA$ has explicitly been enlarged to contain that primitive. The library is fixed when a statement about exactness is made; enlarging it changes that statement's reference space.
+
+A \emph{policy} specifies how an expression is normalized, how it is split into factors, which factor is differentiated, and which particular primitive is used for the other factor. The same integrand may admit several policies. We therefore do not define a policy-independent next-remainder operator.
+
+\subsection{The tabular formula without ambiguous primitives}
+Suppose $u,h_0,h_1,\ldots,h_n\in\EE$ satisfy
+\[
+ D(h_{j+1})=h_j\qquad(0\le j<n).
+\]
+Only these finitely many chosen primitives are needed; no global inverse of $D$ is assumed.
+
+\begin{proposition}[Tabular identity with a signed remainder]\label{prop:tabular}
+For every integer $n\ge1$,
+\begin{equation}\label{eq:tabular}
+ u h_0=D\left(\sum_{k=0}^{n-1}(-1)^kD^k(u)h_{k+1}\right)
+       +(-1)^nD^n(u)h_n.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Differentiate the finite sum. The terms involving $D^{k+1}(u)h_{k+1}$ cancel the terms involving $D^k(u)h_k$ with the next index. The two uncancelled terms are $u h_0$ and $(-1)^{n-1}D^n(u)h_n$. Rearrangement gives~\eqref{eq:tabular}.
+\end{proof}
+
+When functions are integrated from a point $x_0$, the exact analytic version is
+\begin{equation}\label{eq:based}
+\begin{split}
+ \int_{x_0}^x u(t)h_0(t)\dd t
+ &=B_n(x)-B_n(x_0)\\
+ &\quad+(-1)^n\int_{x_0}^x D^n(u)(t)h_n(t)\dd t,
+\end{split}
+\end{equation}
+where $B_n$ is the finite sum in~\eqref{eq:tabular}. This formulation fixes every constant. Alternatively, indefinite formulas are identities modulo additive constants.
+
+\subsection{Why the exactness quotient is not the search state space}
+The quotient $\EE/D(\LibA)$ is a $C$-vector space. It correctly records whether an integrand has an admitted primitive. It does not, by itself, preserve the computational information needed to choose the next step.
+
+\begin{proposition}[Collapse of a single residual chain]\label{prop:collapse}
+Suppose a chain satisfies
+\begin{equation}\label{eq:chain}
+ r_k=D(b_k)+r_{k+1},\qquad b_k\in\LibA.
+\end{equation}
+Then $[r_k]=[r_0]$ in $\EE/D(\LibA)$ for every $k$. In particular, the classes in one signed tabular chain span a space of dimension at most one.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:chain} gives $[r_k]=[r_{k+1}]$. Induction proves the claim. Unsigned tabular remainders have alternating classes and satisfy the same dimension bound.
+\end{proof}
+
+Thus a construction that identifies all exact derivatives and then attempts to detect an expanding span of the successive classes of \emph{one} tabular remainder has already discarded the desired information. We retain explicit representatives, factorizations, and identities as search states. The quotient is used only as a semantic invariant.
+
+\begin{example}[Failure of rational scalar closure]\label{ex:notmodule}
+In $K=\CC(x)$, the function $-x^{-2}=D(x^{-1})$ belongs to $D(K)$, but its multiple $-x^{-1}$ by $x$ does not. Indeed, the derivative of a rational function has zero coefficient of $(x-a)^{-1}$ in its Laurent expansion at every finite pole $a$, whereas $-x^{-1}$ has residue $-1$ at zero. Hence $D(K)$ is not a $K$-subspace. Forming a quotient by derivatives over $K$, as though integration were $K$-linear, is invalid.
+\end{example}
+
+The same issue appears in elementary notation:
+\[
+ \int a(x)f(x)\dd x\ne a(x)\int f(x)\dd x
+\]
+in general. If a relation uses variable coefficients, their derivatives must be retained. The constant-coefficient restriction in the next section is essential.
+
+\section{Finite residual certificates}\label{sec:certificates}
+Let $\boldsymbol f=(f_1,\ldots,f_n)^{\mathsf T}\in\EE^n$. A finite collection of identities has the form
+\begin{equation}\label{eq:relation}
+ B\boldsymbol f=D\boldsymbol b,
+ \qquad B\in C^{m\times n},\quad \boldsymbol b\in\LibA^m,
+\end{equation}
+with differentiation componentwise. Rows may arise from integration by parts, algebraic normalization, a known base primitive, or a verified constant-linear dependence among the $f_i$. No linear independence of the represented functions is assumed.
+
+\begin{definition}[Certificate relative to a relation set]\label{def:certificate}
+For a target row $\lambda\in C^{1\times n}$, a constant-linear certificate relative to~\eqref{eq:relation} is a row $y\in C^{1\times m}$ satisfying $yB=\lambda$. Its certified primitive is $y\boldsymbol b$.
+\end{definition}
+
+\begin{theorem}[Target-specific closure and dual obstruction]\label{thm:row}
+For the verified identity set~\eqref{eq:relation}, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $\lambda\boldsymbol f$ has a certificate in the sense of Definition~\ref{def:certificate};
+\item $\lambda\in\Row_C(B)$;
+\item $\lambda v=0$ for every $v\in\ker_C B$.
+\end{enumerate}
+When these conditions hold, $D(y\boldsymbol b)=\lambda\boldsymbol f$. When they fail, there is a vector $v$ such that $Bv=0$ and $\lambda v\ne0$. Such a vector certifies the failure of this \emph{particular constant-linear proof system}, not the nonexistence of an elementary primitive.
+\end{theorem}
+\begin{proof}
+The equivalence of (i) and (ii) is the definition of row space. Each row of $B$ annihilates $\ker B$, so (ii) implies (iii). Conversely, the annihilator of $\ker B$ has dimension $n-\dim\ker B=\rank B$, equal to the dimension of $\Row(B)$; hence the containment just proved is equality. This also produces a separating $v$ when membership fails. Finally, constancy of $y$ and~\eqref{eq:relation} give
+\[
+ D(y\boldsymbol b)=yD\boldsymbol b=yB\boldsymbol f=\lambda\boldsymbol f.
+\]
+\end{proof}
+
+\begin{corollary}[Formal unresolved dimension]\label{cor:dimension}
+The space of target rows modulo the available relations is
+\[
+ \mathcal O_B=C^{1\times n}/\Row_C(B),\qquad
+ \dim_C\mathcal O_B=n-\rank_C B.
+\]
+If further verified rows are appended, this dimension cannot increase. There is a well-defined surjection from $\mathcal O_B$ onto the span of $[f_1],\ldots,[f_n]$ in $\EE/D(\LibA)$, but it need not be injective.
+\end{corollary}
+\begin{proof}
+Rank--nullity proves the dimension formula. Appending rows enlarges the row space. The map $\lambda\mapsto[\lambda\boldsymbol f]$ kills every row of $B$ by~\eqref{eq:relation}, so it factors through $\mathcal O_B$ and has the stated image. Additional exact identities not included in $B$ may lie in its kernel.
+\end{proof}
+
+The word \emph{formal} in this corollary matters. The matrix measures missing information in the supplied proof presentation. It is not a complete invariant of elementary integrability. In particular, a change of library or the discovery of one extra identity can eliminate an obstruction in $\mathcal O_B$.
+
+\subsection{Cyclic systems, including singular ones}
+For residual identities
+\begin{equation}\label{eq:cyclic}
+ \boldsymbol f=D\boldsymbol b+A\boldsymbol f,
+ \qquad A\in C^{n\times n},
+\end{equation}
+set $B=I-A$. If $I-A$ is invertible, every component has primitive
+\begin{equation}\label{eq:cyclic-solution}
+ \boldsymbol F=(I-A)^{-1}\boldsymbol b.
+\end{equation}
+If $I-A$ is singular, it is wrong either to infer closure of every component or to discard every target. The row-space criterion gives the exact target-dependent answer.
+
+\begin{example}[A singular system with a certified difference]\label{ex:singular}
+On $x>0$, put $f_1=e^x+x^{-1}$, $f_2=x^{-1}$, and
+\[
+ A=\begin{pmatrix}0&1\\0&1\end{pmatrix},\qquad
+ \boldsymbol b=\begin{pmatrix}e^x\\0\end{pmatrix}.
+\]
+Then $I-A$ has rows $(1,-1)$ and $(0,0)$. The difference $f_1-f_2$ has certified primitive $e^x$. The target $f_1$ alone is not certified by these two rows: $v=(1,1)^{\mathsf T}$ is a dual witness. Nevertheless $f_1$ has the elementary primitive $e^x+\log x$. Adding the verified base identity $f_2=D(\log x)$ closes both targets. This distinguishes singular-cycle failure from non-elementarity.
+\end{example}
+
+\begin{example}[The exponential--trigonometric cycle]\label{ex:trigcycle}
+Let $a,b\in\mathbb R$, $a\ne0$, and set
+\[
+ f_1=e^{ax}\sin bx,\qquad f_2=e^{ax}\cos bx.
+\]
+Differentiation verifies
+\begin{equation}\label{eq:trigmatrix}
+ \begin{pmatrix}1&b/a\\-b/a&1\end{pmatrix}
+ \begin{pmatrix}f_1\\f_2\end{pmatrix}
+ =D\begin{pmatrix}e^{ax}\sin(bx)/a\\e^{ax}\cos(bx)/a\end{pmatrix}.
+\end{equation}
+The determinant is $(a^2+b^2)/a^2>0$, so the first primitive is
+\[
+ \frac{e^{ax}}{a^2+b^2}(a\sin bx-b\cos bx).
+\]
+For $a=0$, $b\ne0$, direct trigonometric primitives must be used instead of a derivation that divides by $a$. If $a=b=0$, the sine target is zero and the cosine target is one.
+\end{example}
+
+\subsection{A finite-orbit polynomial certificate}
+A constant-linear residual map sometimes permits a smaller certificate than a full system. The following statement concerns representatives in a vector space, not the quotient in Proposition~\ref{prop:collapse}.
+
+\begin{proposition}[Cyclic-space criterion]\label{prop:krylov}
+Let $U\subseteq\EE$ be finite-dimensional over $C$, let $T:U\to U$ and $H:U\to\LibA$ be $C$-linear, and suppose
+\[
+ DH=I-T\quad\hbox{on }U.
+\]
+For $0\ne f\in U$, let $p_f(z)$ be its monic minimal polynomial under $T$, and let $U_f=\Span_C\{f,Tf,T^2f,\ldots\}$. There is a $g\in U_f$ with $(I-T)g=f$ if and only if $p_f(1)\ne0$. In that case, with
+\[
+ q(z)=\frac{p_f(z)-p_f(1)}{z-1},
+\]
+a certified primitive is
+\begin{equation}\label{eq:krylov}
+ F=\frac{H(q(T)f)}{p_f(1)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $p_f(1)\ne0$, polynomial division defines $q$, and
+\[
+ (I-T)q(T)f=p_f(1)f-p_f(T)f=p_f(1)f.
+\]
+Apply $DH=I-T$. Conversely, every $g\in U_f$ has the form $s(T)f$. If $(I-T)s(T)f=f$, then $p_f$ divides $(1-z)s(z)-1$. A root $z=1$ of $p_f$ would give $0=-1$, which is impossible.
+\end{proof}
+
+This is a polynomial form of the same finite-dimensional linear algebra, not an additional elementary-integrability theorem. Nilpotent $T$ gives $p_f(z)=z^r$, and $p_f(1)=1$. A return eigenvalue $1$ obstructs this particular cyclic-space inversion; it need not obstruct another certificate.
+
+\section{A well-founded composition theorem}\label{sec:blocks}
+The three useful operational mechanisms can now be stated without a purported universal trichotomy. We use the labels \emph{A} for nilpotent termination, \emph{B} for finite cyclic relations that can be solved for the target, and \emph{C} for descent to explicitly solvable base cases. They are mechanisms, not mutually exclusive classes of functions.
+
+Let $(Q,\prec)$ be well-founded: there is no infinite strictly descending sequence. For each $q\in Q$, let $\boldsymbol f_q$ be a finite vector of residual states. Suppose a block identity is given:
+\begin{equation}\label{eq:blocks}
+ \boldsymbol f_q=D\boldsymbol b_q+A_q\boldsymbol f_q
+       +\sum_{t\in L(q)}C_{qt}\boldsymbol f_t,
+\end{equation}
+where $L(q)$ is finite, $t\prec q$ for every $t\in L(q)$, all matrices have constant entries, and $\boldsymbol b_q$ has entries in $\LibA$.
+
+\begin{theorem}[Certified closure of well-founded blocks]\label{thm:blocks}
+Suppose every block $I-A_q$ is invertible. Then every component of every $\boldsymbol f_q$ has a primitive in $\LibA$, obtained by a finite recursive construction from the given identities. More precisely,
+\begin{equation}\label{eq:blockprimitive}
+ \boldsymbol F_q=(I-A_q)^{-1}
+ \left(\boldsymbol b_q+\sum_{t\in L(q)}C_{qt}\boldsymbol F_t\right)
+\end{equation}
+is a valid construction. Empty lower sums are allowed and supply the base cases.
+\end{theorem}
+\begin{proof}
+Use well-founded induction. For a fixed $q$, assume each $\boldsymbol F_t$ in the finite lower set has already been constructed with $D\boldsymbol F_t=\boldsymbol f_t$. Formula~\eqref{eq:blockprimitive} belongs to $\LibA$ because this space is closed under finite constant-linear combinations. Differentiation and~\eqref{eq:blocks} yield $D\boldsymbol F_q=\boldsymbol f_q$. The construction is finite: each node has finitely many children, and well-founded induction ensures that each child's construction is finite; adjoining finitely many such constructions adds only finitely many steps.
+\end{proof}
+
+\begin{corollary}[Target-wise singular blocks]\label{cor:singblocks}
+For a target row $\lambda_q$, invertibility at a visited block may be replaced by a solution $y_q(I-A_q)=\lambda_q$. It suffices that each lower target $y_qC_{qt}\boldsymbol f_t$ also has a finite certificate. Then
+\[
+ y_q\boldsymbol b_q+\sum_{t\in L(q)}F_{qt}
+\]
+is a primitive of $\lambda_q\boldsymbol f_q$, where $D F_{qt}=y_qC_{qt}\boldsymbol f_t$.
+\end{corollary}
+\begin{proof}
+Multiply~\eqref{eq:blocks} by $y_q$ and substitute the lower certificates. Well-founded induction supplies finiteness exactly as above.
+\end{proof}
+
+A fixed well-founded order and valid base identities are necessary hypotheses. A different decreasing score selected independently at each step does not establish a global descent. Nor does a minimal score imply that the remaining integral is known.
+
+\subsection{Recovery of the three operational mechanisms}
+If $A_q$ is nilpotent with $A_q^s=0$, then
+\[
+ (I-A_q)^{-1}=I+A_q+\cdots+A_q^{s-1};
+\]
+this is mechanism A. An invertible $I-A_q$ with a nonnilpotent $A_q$ gives mechanism B. A family of blocks linked only to smaller $q$ supplies mechanism C. A mixture is simply their composition under~\eqref{eq:blocks}; no extra universal category is needed.
+
+For a finite directed graph of identities, draw an edge $i\to j$ whenever the residual relation for $i$ uses $f_j$. Group mutually reachable vertices into strongly connected components. The resulting component graph has no directed cycle: such a cycle would make its components mutually reachable and hence one component. Solving sink components first therefore implements the block construction. A component still requires the row-space test; graph finiteness alone proves nothing about its invertibility.
+
+\subsection{Classical reduction identities as base-certified descent}
+On an interval avoiding poles, for integers $n\ge2$,
+\begin{align}
+ \tan^n x
+ &=D\left(\frac{\tan^{n-1}x}{n-1}\right)-\tan^{n-2}x,\label{eq:tan}\\
+ \sec^n x
+ &=D\left(\frac{\sec^{n-2}x\tan x}{n-1}\right)
+   +\frac{n-2}{n-1}\sec^{n-2}x.\label{eq:sec}
+\end{align}
+These follow directly from $\sec^2x=1+\tan^2x$. The bases are
+\[
+ \int1\dd x=x,\quad
+ \int\tan x\dd x=-\log|\cos x|,\quad
+ \int\sec x\dd x=\log|\sec x+\tan x|.
+\]
+The number of exponent-reduction steps for $\tan^n x$ is $\lfloor n/2\rfloor$, including the even case. For $\sec^{2k+1}x$ it is $k$.
+
+On $x>0$, for integers $n,m\ge0$ and $m\ge1$,
+\begin{equation}\label{eq:logs}
+ x^n(\log x)^m
+ =D\left(\frac{x^{n+1}(\log x)^m}{n+1}\right)
+ -\frac{m}{n+1}x^n(\log x)^{m-1}.
+\end{equation}
+The rank function is $m$, and the base $m=0$ is polynomial integration. The separate case $n=-1$ has primitive $(\log x)^{m+1}/(m+1)$. These identities show how a base-certified reduction differs from a merely observed local improvement.
+
+\section{Polynomial weights on constant-matrix kernels}\label{sec:matrix}
+Let $\boldsymbol h$ be a column of $c$ functions satisfying
+\begin{equation}\label{eq:kernel}
+ D\boldsymbol h=A\boldsymbol h,\qquad A\in C^{c\times c}.
+\end{equation}
+For a polynomial column $p(x)\in C[x]^c$, a primitive of $p^{\mathsf T}\boldsymbol h$ can be sought as $q^{\mathsf T}\boldsymbol h$, since
+\begin{equation}\label{eq:coefficient}
+ D(q^{\mathsf T}\boldsymbol h)=(q'+A^{\mathsf T}q)^{\mathsf T}\boldsymbol h.
+\end{equation}
+No closure under arbitrary rational antiderivatives is required.
+
+Write $B=A^{\mathsf T}$. For a constant matrix, the Fitting decomposition is
+\begin{equation}\label{eq:fitting}
+ C^c=V_0\oplus V_*,\quad
+ V_0=\ker B^c,\quad V_*=\im B^c.
+\end{equation}
+Indeed, the ranks stabilize by the $c$th power. If $v=B^cw\in\ker B^c$, then $B^{2c}w=0$ implies $B^cw=0$ because the kernels have stabilized. The intersection is zero, and dimensions give the direct sum. The restriction $N=B|_{V_0}$ is nilpotent, while $B_*=B|_{V_*}$ is invertible. Denote the commuting projections by $E_0,E_*$. Let $s$ be the nilpotency index of $N$ when $V_0\ne0$, and put $s=0$ otherwise.
+
+Let $J$ be polynomial integration with zero constant term:
+\[
+ J\left(\sum_{k=0}^n v_kx^k\right)=\sum_{k=0}^n\frac{v_kx^{k+1}}{k+1}.
+\]
+It acts componentwise and commutes with constant matrices.
+
+\begin{theorem}[Explicit polynomial right inverse, including the singular part]\label{thm:matrix}
+Let $p\in C[x]^c$ have degree at most $n$, with $n\ge0$. Set $p_*=E_*p$ and $p_0=E_0p$. Then a polynomial solution of $q'+Bq=p$ is $q=q_*+q_0$, where
+\begin{align}
+ q_*&=\sum_{k=0}^{n}(-1)^k B_*^{-k-1}p_*^{(k)},\label{eq:qstar}\\
+ q_0&=\sum_{j=0}^{s-1}(-1)^j N^jJ^{j+1}p_0.\label{eq:qzero}
+\end{align}
+An absent summand is interpreted as zero. We have $\deg q_*\le n$ and $\deg q_0\le n+s$. Consequently, $q^{\mathsf T}\boldsymbol h$ is a primitive of $p^{\mathsf T}\boldsymbol h$. For the coefficient equation on a nilpotent block of index $s\ge1$, the uniform degree bound $n+s$ cannot be lowered.
+\end{theorem}
+\begin{proof}
+Differentiate~\eqref{eq:qstar} and add $B_*q_*$. Adjacent terms cancel, leaving $p_*$; the final derivative $p_*^{(n+1)}$ is zero. Similarly, $D J^{j+1}=J^j$, so differentiating~\eqref{eq:qzero} and adding $Nq_0$ cancels all noninitial terms; the final term vanishes because $N^s=0$. Thus $q'+Bq=p$, and~\eqref{eq:coefficient} proves the primitive formula. The degree estimates follow from differentiation lowering degree and $J$ raising degree by one.
+
+For sharpness, take one Jordan block with $Ne_j=e_{j-1}$ for $j\ge2$ and $Ne_1=0$, and choose $p=x^ne_s$. Formula~\eqref{eq:qzero} contains the nonzero term
+\[
+ (-1)^{s-1}\frac{n!}{(n+s)!}x^{n+s}e_1.
+\]
+Any two polynomial solutions differ by a solution of $r'+Nr=0$. Differentiating $e^{Nx}r$ gives zero, so $r=e^{-Nx}v$ with $v$ constant, which has degree at most $s-1$. Such a difference cannot cancel the term of degree $n+s$. This proves sharpness.
+\end{proof}
+
+\begin{remark}[What the degree bound measures]
+The sharp bound concerns the polynomial vector $q$ solving the coefficient equation. If the components of $\boldsymbol h$ have polynomial relations, the scalar expression $q^{\mathsf T}\boldsymbol h$ can simplify further. No claim of minimal scalar expression size is implied.
+\end{remark}
+
+\begin{corollary}[Nonresonant tabular termination]\label{cor:poly}
+If $A$ is invertible and $p=P_ne_j$ with $P_n$ of degree exactly $n$, the derivative column of the usual tabular policy first reaches zero at order $n+1$. The signed remainder is therefore zero by that stage. A primitive is given by~\eqref{eq:qstar}. Earlier closure through other identities is not excluded; this is not a lower bound on the number of operations in every integration method.
+\end{corollary}
+
+The theorem includes constant, polynomial, exponential, trigonometric, and exponential--trigonometric kernels whenever they are assembled into a finite constant-matrix system. The nilpotent block handles the zero-eigenvalue case that cannot be treated by dividing by an exponential parameter.
+
+\begin{example}[A mixed polynomial--cyclic case]\label{ex:mixed}
+For $\boldsymbol h=(e^x\sin x,e^x\cos x)^{\mathsf T}$, use
+\[
+ A=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad p=(x^2,0)^{\mathsf T}.
+\]
+Formula~\eqref{eq:qstar} gives
+\begin{equation}\label{eq:mixedanswer}
+ \int x^2e^x\sin x\dd x
+ =\frac{e^x}{2}\bigl((x^2-1)\sin x-(x-1)^2\cos x\bigr)+C.
+\end{equation}
+A direct differentiation verifies the result. This is mechanism A on a kernel whose elementary cyclic inversion is mechanism B.
+\end{example}
+
+\section{Elementary obstructions for polynomial exponential weights}\label{sec:exp}
+This section supplies an actual elementary-integrability test on a specified class, rather than an inference from the behavior of a chosen policy. The reduction is a specialization of classical hyperexponential polynomial reduction~\cite{Bostan2013,Bronstein2005}. It is included to make the certificate interface concrete and self-contained.
+
+We now work over $\CC$, with $P\in\CC[x]$ nonconstant and $t=e^P$. The element $t$ is transcendental over $\CC(x)$. For example, a rational-coefficient polynomial relation in $e^P$ is impossible along a complex ray on which $\Re P(x)\to+\infty$: its term of highest exponential degree dominates all the others after rational coefficients have been divided out. The analytic differential field $\CC(x,t)$ has constant field $\CC$.
+
+\begin{lemma}[The exponential first-order criterion]\label{lem:liouville}
+Let $r\in\CC(x)$ and let $P\in\CC[x]$ be nonconstant. The function $r e^P$ has an elementary primitive if and only if there is $q\in\CC(x)$ such that
+\begin{equation}\label{eq:risch}
+ q'+P'q=r.
+\end{equation}
+If such $q$ exists, $q e^P$ is a primitive.
+\end{lemma}
+\begin{proof}
+Sufficiency is the product rule. For necessity, use Liouville's theorem over $F=\CC(x,t)$ in its no-new-constants form~\cite{Rosenlicht1972}: elementary integrability implies
+\[
+ rt=Dv+\sum_{\ell=1}^N c_\ell\frac{Du_\ell}{u_\ell},
+ \quad v\in F,\quad u_\ell\in F^*,\quad c_\ell\in\CC.
+\]
+If Liouville's theorem is stated over a finite algebraic extension of $F$, normalized traces and norms give this expression in $F$, since the constants are algebraically closed. Consider Laurent expansions at $t=\infty$, with coefficients in $\CC(x)$. Since $Dt=P't$, differentiation preserves each $t$-exponent. A nonzero rational $u$ has the form $a(x)t^m(1+O(t^{-1}))$, so
+\[
+ \frac{Du}{u}=\frac{a'}a+mP'+O(t^{-1});
+\]
+there is no positive power of $t$. Write the polynomial part of $v$ as $\sum_{j\ge0}q_j(x)t^j$. Comparing the coefficient of $t$ gives $q_1'+P'q_1=r$. Taking $q=q_1$ proves necessity.
+\end{proof}
+
+Here Liouville's theorem is the explicitly cited external theorem. The coefficient argument explains its precise use; a failure of a search heuristic is not used at any point.
+
+\begin{lemma}[No finite poles for polynomial forcing]\label{lem:nopoles}
+If $W\in\CC[x]$ and $q\in\CC(x)$ satisfies $q'+P'q=W$, then $q$ is polynomial.
+\end{lemma}
+\begin{proof}
+At a finite pole of $q$ of order $m\ge1$, its derivative has a nonzero term of order $m+1$. Since $P'$ is polynomial, $P'q$ has order at most $m$ there. The highest pole cannot cancel, contradicting polynomial $W$. A rational function with no finite poles is polynomial.
+\end{proof}
+
+Write $d=\deg P\ge1$ and $L_P=D+P'$. Use $\CC[x]_{<0}=\{0\}$.
+
+\begin{theorem}[Canonical polynomial remainder and elementary integrability]\label{thm:expnormal}
+Every $W\in\CC[x]$ has a unique decomposition
+\begin{equation}\label{eq:expnormal}
+ W=L_P Q+R,\qquad Q\in\CC[x],\quad \deg R<d-1,
+\end{equation}
+where the degree condition includes $R=0$. The map $\NF_P(W)=R$ is $\CC$-linear and satisfies $\NF_P^2=\NF_P$. Moreover,
+\begin{equation}\label{eq:expcriterion}
+ W e^P\text{ has an elementary primitive}
+ \quad\Longleftrightarrow\quad \NF_P(W)=0.
+\end{equation}
+The obstruction space has dimension $d-1$:
+\begin{equation}\label{eq:expquotient}
+ \CC[x]/L_P(\CC[x])\simeq\CC[x]_{<d-1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $a\ne0$ be the leading coefficient of $P'$. For any nonzero polynomial $Q$ of degree $k$, the leading term of $L_PQ$ is $a\operatorname{lc}(Q)x^{k+d-1}$. This holds also for $d=1$, because $Q'$ has lower degree than $P'Q$.
+
+Starting with $W$, whenever the current degree is $m\ge d-1$, subtract
+\[
+ L_P\left(\frac{\operatorname{lc}(W_{\rm current})}{a}x^{m-d+1}\right).
+\]
+This lowers the current degree strictly and therefore terminates, yielding~\eqref{eq:expnormal}. If two decompositions existed, $L_P(Q_1-Q_2)=R_2-R_1$ would have degree at least $d-1$ on the left whenever $Q_1\ne Q_2$, and degree below $d-1$ on the right. Hence both differences vanish. Uniqueness proves linearity, idempotence, and~\eqref{eq:expquotient}.
+
+If $R=0$, the primitive is $Qe^P$. Conversely, an elementary primitive gives a rational solution of $L_Pq=W$ by Lemma~\ref{lem:liouville}, and Lemma~\ref{lem:nopoles} makes it polynomial. Uniqueness of the decomposition then forces $R=0$.
+\end{proof}
+
+A nonzero coefficient of the uniquely computed $R$ is therefore a genuine elementary obstruction on this class. It is not merely a missing row in a finite search matrix. When $d=1$, the obstruction space is zero; all polynomial weights close. When $d\ge2$, a fixed finite-dimensional remainder space suffices even though some integrals are non-elementary. This is another reason not to equate finite residual dimension with elementary closure.
+
+\subsection{Certificates and examples}
+An implementation returns $(Q,R)$ and checks the polynomial identity
+\[
+ W-Q'-P'Q-R=0.
+\]
+If $R=0$ it returns $Qe^P$. If $R\ne0$, Theorem~\ref{thm:expnormal} supplies the non-elementarity conclusion. No numerical integration or comparison against a black-box antiderivative is necessary.
+
+For $P=x^2$,
+\begin{align*}
+ 1&=L_P(0)+1,\\
+ 2x&=L_P(1),\\
+ x^2&=L_P(x/2)-1/2.
+\end{align*}
+Consequently $e^{x^2}$ and $x^2e^{x^2}$ have no elementary primitives, whereas $2xe^{x^2}$ does. The presence of a nonlinear exponential kernel alone is not an obstruction.
+
+The reduction also detects cancellation in sums. For example, $x^2e^{x^2}$ and $\tfrac12e^{x^2}$ are individually non-elementarily integrable, but their sum is $D(\tfrac{x}{2}e^{x^2})$. Reducing the total polynomial weight before making a negative decision is indispensable.
+
+\section{A limitation theorem for structural heuristics}\label{sec:heuristic-limit}
+The preceding negative test contrasts sharply with local complexity scores. To make that contrast exact, fix the tabular policy for $u(x)e^x$ which always differentiates the rational weight and takes the primitive of $e^x$ to be $e^x$. Its signed residual after $n$ steps is
+\[
+ r_n=(-1)^n e^x u^{(n)}.
+\]
+For a nonzero rational weight, let $\sigma$ be its largest finite pole order and let $p$ be the degree of its polynomial part, with the bookkeeping convention $p=0$ when that part vanishes. Let $c=1$ describe the constant-dimensional exponential kernel, and $\lambda=0$ the absence of logarithms. Use a single qualitative family for a linear exponential times a rational weight with a pole at zero. A new-family detector $\nu$ is then zero whenever the next residual remains in that family.
+
+\begin{theorem}[Identical feature histories, different elementary integrability]\label{thm:indist}
+Consider
+\begin{equation}\label{eq:pair}
+ f_{\rm E}=e^x\left(\frac1x-\frac1{x^2}\right),
+ \qquad f_{\rm N}=\frac{e^x}{x^2}.
+\end{equation}
+The first integrand has an elementary primitive and the second does not. Nevertheless, under the policy just specified, both signed residual sequences have, at every $n\ge0$, the same structural profile
+\begin{equation}\label{eq:sameprofile}
+ (c,\lambda,p,\sigma,\nu)=(1,0,0,n+2,0).
+\end{equation}
+They also have the same pole location and qualitative family at every step. Hence no rule depending only on these feature histories, even the full infinite histories, can correctly distinguish elementary integrability for every input in this class.
+\end{theorem}
+\begin{proof}
+The first primitive is explicit:
+\[
+ D(e^x/x)=e^x(x^{-1}-x^{-2}).
+\]
+For the second, Lemma~\ref{lem:liouville} would require a rational solution of $q'+q=x^{-2}$. Such $q$ can have no pole away from zero. If it has a pole at zero, comparison of orders forces a simple pole, and comparison of the coefficient of $x^{-2}$ forces its principal part to be $-x^{-1}$. A polynomial $q$ is impossible, so necessarily $q=-x^{-1}+s(x)$ with $s$ polynomial. Substitution gives
+\[
+ s'+s=x^{-1},
+\]
+which is impossible. Thus no elementary primitive exists.
+
+Finally,
+\begin{align*}
+ \left(x^{-1}-x^{-2}\right)^{(n)}
+ &=(-1)^n\left(n!x^{-n-1}-(n+1)!x^{-n-2}\right),\\
+ (x^{-2})^{(n)}&=(-1)^n(n+1)!x^{-n-2}.
+\end{align*}
+Both have precisely one pole, at zero, of order $n+2$, no polynomial part, and no logarithm. Both retain the same exponential kernel and family signature. This proves~\eqref{eq:sameprofile}. A rule receiving identical data must return the same answer for the two inputs, while their correct elementary-integrability answers differ.
+\end{proof}
+
+\begin{corollary}[Pole growth is not a non-elementarity certificate]\label{cor:nopolegrowth}
+Rejecting a candidate solely because its pole order grows in every step is not sound as an elementary-integrability test. No finite look-ahead window repairs this defect for the features of Theorem~\ref{thm:indist}.
+\end{corollary}
+
+\begin{corollary}[Arbitrarily large initial pole orders]\label{cor:allpoleorders}
+For every integer $m\ge1$, the pair
+\[
+ e^x\bigl(x^{-m}-m x^{-m-1}\bigr),\qquad e^xx^{-m-1}
+\]
+has different elementary-integrability answers and identical profiles $(1,0,0,m+n+1,0)$ after every $n\ge0$ steps of the same policy.
+\end{corollary}
+\begin{proof}
+The first function is $D(e^x/x^m)$. Set $g_k=e^x/x^k$. The identity
+\[
+ g_k=D(e^x/x^k)+k g_{k+1}\qquad(k\ge1)
+\]
+shows that elementary integrability of $g_{k+1}$ implies that of $g_k$. The proof of Theorem~\ref{thm:indist} rules out $g_2$, hence rules out every $g_{m+1}$ for $m\ge1$. The two rational weights have a pole of order $m+1$ at zero and no other pole; each derivative raises that order by one, with a nonzero leading coefficient. Their polynomial parts vanish throughout. The other profile coordinates are unchanged.
+\end{proof}
+
+The conclusion does not prohibit richer algorithms. Coefficients, exact identities, rational differential equations, or a change of policy can distinguish the pair immediately. It does show that a qualitative family detector and a largest-pole statistic have a provable information limit.
+
+\subsection{A disciplined interpretation of structural scores}
+A search engine may still attach a policy-dependent feature vector
+\[
+ \widetilde\mu_\pi(f)=(c,\rho,\lambda,p,\sigma)
+\]
+to a selected representative. Here $c$ must have a specified scalar field; $\rho$ is an explicitly supplied reduction rank, not an unknowable remaining solution length; $\lambda$ must be defined by the expression grammar; and $p,\sigma$ refer to a declared rational or polynomial representation. ``No kernel recognized'' should be a separate flag, not the numerical assertion $c=0$.
+
+For a fixed normalizer and a family library $\mathfrak L$, one may define
+\begin{equation}\label{eq:nu}
+ \nu_\pi(f\longrightarrow g)=|\Sig_\pi(g)\setminus\Sig_\pi(f)|.
+\end{equation}
+This is an edge statistic. The different quantity
+\[
+ N_k=\left|\bigcup_{j=0}^k\Sig_\pi(f_j)\right|
+\]
+counts all families visited so far. Neither need grow at every step. For $e^x\log x\to e^x/x\to e^x/x^2\to\cdots$, a library separating the logarithmic and rational envelopes records a new family in the first transition, but not in the subsequent ones.
+
+A weighted score such as $c+2\rho+3\lambda+4p+5\sigma+10\nu$ can order search candidates with finite, defined coordinates. Without a proved monotonicity statement, it is not a Lyapunov function. In particular, $\infty-\infty$ is not a valid score difference. Unknown ranks should remain unknown. Heuristic scores may affect the order in which certificates are sought, but they must not create a negative mathematical conclusion.
+
+\section{Differential rank without an elementary-closure claim}\label{sec:dfinite}
+Fix a differential field $K$ of characteristic zero, usually $K=\CC(x)$. A function is D-finite over $K$ if its derivatives span a finite-dimensional $K$-vector space. For $K=\CC(x)$ this is equivalent to a linear differential equation with polynomial coefficients after clearing denominators; see~\cite{Stanley1980}.
+
+Suppose $w$ satisfies an equation of order $r$ over $K$ and define
+\[
+ W=\Span_K\{w,w',\ldots,w^{(r-1)}\}.
+\]
+Then $D(W)\subseteq W$: derivatives of coefficients remain in $K$, and the differential equation reduces the highest derivative. Let $H=\Span_K\{h_1,\ldots,h_c\}$ also be stable under differentiation.
+
+\begin{proposition}[Product rank and compatible residuals]\label{prop:rank}
+The space
+\begin{equation}\label{eq:tensor}
+ N=\Span_K\{w^{(j)}h_\ell:0\le j<r,\ 1\le\ell\le c\}
+\end{equation}
+is stable under differentiation and has dimension at most $rc$. If, in addition, each chosen basis element $h_\ell$ has a specified primitive $J_\ell\in H$, a policy that writes a state as $\sum_\ell u_\ell h_\ell$ with $u_\ell\in W$, differentiates $u_\ell$, and integrates the chosen $h_\ell$, keeps every signed residual integrand in $N$.
+\end{proposition}
+\begin{proof}
+The product rule puts the derivative of each generator in $N$, and differentiation of $K$-coefficients preserves membership. There are $rc$ displayed generators. Under the stipulated policy the next residual is $-\sum_\ell u_\ell'J_\ell$. We have $u_\ell'\in W$ and $J_\ell\in H$, so this lies in $N$.
+\end{proof}
+
+Only the finitely many specified $J_\ell$ are assumed to exist in $H$. The proposition does not assume that every rational multiple of every kernel element has a primitive in $H$. Such an assumption would be much stronger and would often conceal the very integration problem being studied.
+
+\begin{corollary}[Rank bound after adjoining one primitive]\label{cor:primitive-rank}
+If $f\in N$ and $DF=f$, then $K F+N$ is stable under differentiation and has dimension at most $rc+1$. Thus $F$ is D-finite of order at most $rc+1$.
+\end{corollary}
+\begin{proof}
+Differentiate $aF+n$ to obtain $a'F+af+Dn\in KF+N$. A dependence among the first $rc+2$ derivatives gives the stated order bound.
+\end{proof}
+
+These are differential-rank bounds over $K$, not finite-dimensional spans over constants. For example, $e^{x^2}$ has differential rank one over $\CC(x)$, but Theorem~\ref{thm:expnormal} proves that it has no elementary primitive. The perfectly admissible choice $u=e^{x^2}$, $\mathrm dv=\mathrm dx$ gives
+\[
+ e^{x^2}=D(xe^{x^2})-2x^2e^{x^2}.
+\]
+The step uses an elementary primitive of $1$ and remains in a rank-one rational differential module; it does not solve the integral. Therefore it would be incorrect to claim that every natural first choice already requires a non-elementary primitive.
+
+\subsection{Why this is not a finite-dimensional Weyl-module statement}
+A finite constant-dimensional space stable under $D$ need not be stable under multiplication by $x$. In fact, a nonzero finite-dimensional vector space over a characteristic-zero field cannot carry operators satisfying $DX-XD=I$: taking traces would give $0=\dim V$. Consequently a finite constant-matrix kernel in Section~\ref{sec:matrix} must not be identified with a finite-dimensional representation of the Weyl algebra. Differential rank after localization and dimension over constants are different notions.
+
+\subsection{Elementary versus Liouvillian}
+An elementary extension is built by algebraic adjunctions, logarithms, and exponentials. A Liouvillian extension also permits arbitrary primitives of elements already in the field. Hence the primitive of an elementary integrand is Liouvillian: one simply adjoins that primitive after the elementary tower. Non-elementarity of $\Ei$, $\erfi$, or $\Si$ does not make these functions non-Liouvillian. Differential Galois theory may address other questions about linear differential equations, but no Galois-theoretic obstruction is needed or claimed for the results here.
+
+\section{Worked cases and special-function outputs}\label{sec:examples}
+All displayed primitive identities in this section are understood on their stated domains, up to an additive constant. Special-function names specify representations, not an independent test of non-elementarity.
+
+\subsection{Elementary polynomial and cyclic cases}
+For the scalar kernel $e^{2x}$, Theorem~\ref{thm:matrix} gives
+\begin{equation}\label{eq:x3}
+ \int x^3e^{2x}\dd x
+ =e^{2x}\left(\frac{x^3}{2}-\frac{3x^2}{4}+\frac{3x}{4}-\frac38\right)+C.
+\end{equation}
+The weight vanishes after four differentiations. The cyclic example~\eqref{eq:trigmatrix} with $a=2,b=3$ gives
+\begin{equation}\label{eq:e2sin3}
+ \int e^{2x}\sin(3x)\dd x
+ =\frac{e^{2x}}{13}(2\sin3x-3\cos3x)+C.
+\end{equation}
+The reduction~\eqref{eq:sec} gives, on each interval avoiding zeros of $\cos x$,
+\begin{equation}\label{eq:sec3}
+ \int\sec^3x\dd x
+ =\frac12\sec x\tan x+\frac12\log|\sec x+\tan x|+C.
+\end{equation}
+The mixed example is~\eqref{eq:mixedanswer}. All four formulas can be verified just by differentiation.
+
+\subsection{The exponential integral and a rigorous negative test}
+On $x>0$, integration by parts gives
+\begin{equation}\label{eq:exlog}
+ \int e^x\log x\dd x=e^x\log x-\Ei(x)+C,
+ \qquad \Ei'(x)=e^x/x.
+\end{equation}
+The function $e^x/x$ has no elementary primitive by Lemma~\ref{lem:liouville}: in $q'+q=x^{-1}$, a pole of $q$ at zero would create an uncancelled pole of order at least two; poles elsewhere are equally impossible; a polynomial $q$ cannot produce $x^{-1}$. Thus~\eqref{eq:exlog} is also non-elementarily integrable, since an elementary primitive of $e^x\log x$ would yield one for $e^x/x$ by subtraction. This argument, not the increasing poles of a particular remainder chain, is the certificate of non-elementarity.
+
+For the non-elementary member of~\eqref{eq:pair},
+\[
+ \int e^x/x^2\dd x=\Ei(x)-e^x/x+C.
+\]
+The increasing-pole policy has the elementary comparison partner in Theorem~\ref{thm:indist}, so that policy cannot certify the distinction.
+
+\subsection{Gaussian-type primitives and cancellation}
+Define the entire function
+\[
+ \erfi(z)=\frac2{\sqrt\pi}\int_0^z e^{t^2}\dd t.
+\]
+The integral is path independent because its integrand is entire. Then
+\begin{align}
+ \int e^{x^2}\dd x&=\frac{\sqrt\pi}{2}\erfi(x)+C,\label{eq:erfi}\\
+ \int x^2e^{x^2}\dd x&=\frac{x}{2}e^{x^2}-\frac{\sqrt\pi}{4}\erfi(x)+C.
+\end{align}
+Their non-elementarity was proved in Section~\ref{sec:exp}. For a nonlinear exponential times a trigonometric factor, a valid complex-valued representation is
+\begin{equation}\label{eq:erficos}
+ \int e^{x^2}\cos(2x)\dd x
+ =\frac{e\sqrt\pi}{4}\bigl(\erfi(x+i)+\erfi(x-i)\bigr)+C.
+\end{equation}
+It follows by completing squares and differentiating. On real $x$, the two terms are conjugates. Formula~\eqref{eq:erficos} is an exact representation; this paper does not infer a negative elementary-integrability result for a sum merely because its separately reduced summands have special-function representations.
+
+\subsection{The sine integral and removable singularities}
+Define
+\[
+ \Si(x)=\int_0^x\frac{\sin t}{t}\dd t,
+\]
+using the removable value $1$ at zero. The first tabular identity away from zero is
+\begin{equation}\label{eq:si}
+ \frac{\sin x}{x}
+ =D\left(-\frac{\cos x}{x}\right)-\frac{\cos x}{x^2}.
+\end{equation}
+The elementary nonintegrability of $\sin x/x$ can be checked by the same Liouville coefficient argument used in Lemma~\ref{lem:liouville}. Set $t=e^{ix}$, so $\sin x/x=(t-t^{-1})/(2ix)$. The coefficient of $t$ in a Liouville decomposition would require a rational $q$ with $q'+iq=1/(2ix)$. The pole-order argument used above rules this out. This is also a classical example in~\cite{Rosenlicht1972}.
+
+The integrand itself is analytic at zero, whereas the displayed terms on the right of~\eqref{eq:si} have poles which cancel. A singularity statistic of a factor or a summand is therefore not an intrinsic analytic singularity count. A normalizer must distinguish a genuine pole from one introduced by a chosen representation.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.34\textwidth}p{0.20\textwidth}p{0.37\textwidth}@{}}
+\toprule
+Input & Mechanism or test & Mathematically justified conclusion\\
+\midrule
+$P_n e^{ax}$, $a\ne0$ & A; matrix formula & Elementary primitive; fixed tabular weight terminates\\[3pt]
+$e^{ax}\sin bx$ & B; matrix rank & Closure after the relevant parameter cases are separated\\[3pt]
+$\tan^n x$, $\sec^{2k+1}x$ & C; base identities & Descent by two in the exponent\\[3pt]
+$x^n(\log x)^m$, $n,m\ge0$ & C; logarithmic rank & Descent to $m=0$ on $x>0$\\[3pt]
+$x^2e^x\sin x$ & A on a B kernel & Formula~\eqref{eq:mixedanswer}\\[3pt]
+$We^P$, $\deg P\ge1$ & Canonical remainder & Elementary iff \mbox{$\NF_P(W)=0$}\\[3pt]
+$e^x(x^{-1}-x^{-2})$ & Direct identity & Elementary despite unbounded tabular pole growth\\[3pt]
+$e^x/x^2$, $e^x/x$ & Rational first-order obstruction & Non-elementary; $\Ei$ representations\\[3pt]
+$\sin x/x$ & Liouville coefficient test & Non-elementary; $\Si$ representation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A proof-producing search architecture}\label{sec:algorithm}
+The preceding results support a solver with three distinct outputs:
+\[
+ \CLOS(F,\mathcal C),\qquad
+ \NONEL(\mathcal O),\qquad
+ \UNRES(\mathcal S).
+\]
+Here $\mathcal C$ is a checked differential certificate, $\mathcal O$ is an obstruction justified by an applicable theorem, and $\mathcal S$ records an exhausted budget or a relation-set limitation. The third output must not be relabelled as the second.
+
+\subsection{Certificate search and verification}
+For a finite set of candidate expressions, a transparent workflow is:
+\begin{enumerate}[label=\arabic*.]
+\item Fix domains, parameter assumptions, a library, a normalizer, and a finite search budget. Maintain explicit representatives, not only exactness classes.
+\item Generate possible factorizations and known derivative identities. For each candidate row, check $B_i\boldsymbol f-D b_i=0$ before adding it.
+\item Include known base primitives and any verified constant-linear relations. Solve $yB=\lambda$ for the target. If successful, return $F=y\boldsymbol b$ with the rows used.
+\item Where a proved reduction theorem applies, compute its normal form. For $We^P$, use Theorem~\ref{thm:expnormal}; return either a primitive or a nonzero canonical obstruction.
+\item Use structural scores only to prioritize additional candidates. A singular matrix, rising score, or unknown identity yields \UNRES, unless an independent applicable obstruction has been proved.
+\end{enumerate}
+
+\begin{proposition}[Soundness with a checked identity interface]\label{prop:algorithm}
+Assume every identity accepted by the verifier is valid under the declared assumptions. Then the certificate workflow never returns an incorrect primitive. It never returns an incorrect non-elementarity conclusion if that output is restricted to the proved obstruction tests and their stated domains. Over an effective constant field with decidable equality, the finite row-space subproblem terminates and is complete relative to the supplied rows.
+\end{proposition}
+\begin{proof}
+The first claim is Theorem~\ref{thm:row} and closure under the finite substitutions in Theorem~\ref{thm:blocks}. The second follows from the invoked obstruction theorem, rather than from the search path. The final claim is Gaussian elimination over the constant field. It decides membership in the finite row space and produces either $y$ or a separating kernel vector.
+\end{proof}
+
+For an $m\times n$ relation matrix, ordinary elimination requires $O(mn\min(m,n))$ field operations. This does not include expression generation, identity testing, coefficient growth, or the cost of finding useful rows. No global complexity claim for elementary integration follows from this bound. In implementations, an identity that a simplifier cannot establish is \emph{unknown}, not false and not accepted.
+
+The distinction between search and verification permits learning-based or language-model-assisted candidate generation without granting it logical authority. A proposed primitive, recurrence, or factorization must still pass the same exact checks. The current accompanying code is a reference implementation of the polynomial reducer and certificate checks, not a complete production solver.
+
+\section{Reproducibility, limitations, and conclusion}\label{sec:conclusion}
+The ancillary program \texttt{anc/verify.py} performs deterministic exact checks in SymPy. It verifies the explicit primitives, the tabular derivative identity on sample families, the cyclic relations, the polynomial-matrix right inverse (including nilpotent blocks), and canonical exponential reductions over rational polynomial inputs. It also checks the rational derivatives and pole profiles in Theorem~\ref{thm:indist}. The program does not ask a black-box integration routine to validate the claims by agreement with a returned antiderivative. Run details and assertion counts are recorded in \texttt{anc/verification.json}.
+
+These finite checks are regression tests; the proofs, not the number of tests, justify the universal statements. In particular, the proof of non-elementarity uses Liouville's theorem and pole comparisons; it is not established by a symbolic integration routine failing to find a result. No formalization in a proof assistant is claimed.
+
+Three limitations remain explicit. The finite certificate theorem is complete only for the relation set supplied to it. The search architecture has no completeness or termination guarantee for unrestricted elementary input. Finally, the known polynomial-exponential reduction does not by itself decide elementary integrability of arbitrary sums of unrelated transcendental terms. Each of these boundaries is a mathematical restriction, not a missing heuristic threshold.
+
+The resulting closure principle is therefore a sufficient, compositional one: nilpotent chains, solvable constant-linear cycles, and well-founded descent to verified bases produce finite certificates. Their failure need not indicate non-elementarity. A separate obstruction theorem is needed for that conclusion. In the polynomial-exponential class, a canonical remainder provides such a theorem; for the structural features in Theorem~\ref{thm:indist}, no refinement of the look-ahead window alone can do so.
+
+\paragraph{Tool-use disclosure.}
+ChatGPT was used in the restructuring of the manuscript, development and checking of arguments, drafting, and preparation of the \LaTeX{} source and verification code. SymPy was used for the exact computations described above. This assistance does not constitute independent peer review or formal proof verification.
+
+\appendix
+\section{A minimal polynomial-exponential reducer}\label{app:reducer}
+For clarity, the core reduction algorithm is reproduced below. Coefficients here lie in $\QQ$ so that every identity check is exact. The full ancillary script includes error checks and regression tests.
+\begin{lstlisting}[language=Python]
+def reduce_exp_polynomial(P, W, x):
+    P = Poly(P, x, domain=QQ)
+    R = Poly(W, x, domain=QQ)
+    if P.degree() < 1:
+        raise ValueError("P must be nonconstant")
+    derivative = P.diff()
+    degree = derivative.degree()
+    leading = derivative.LC()
+    Q = Poly(0, x, domain=QQ)
+    while not R.is_zero and R.degree() >= degree:
+        monomial = Poly(
+            (R.LC()/leading)*x**(R.degree()-degree),
+            x, domain=QQ)
+        Q += monomial
+        R -= monomial.diff() + derivative*monomial
+    return Q.as_expr(), R.as_expr()
+\end{lstlisting}
+The leading-term proof in Theorem~\ref{thm:expnormal} is also a termination proof for this loop. With nonzero $W$ of degree $n$, at most $\max(0,n-d+2)$ leading-term eliminations occur. This counts elimination iterations only, not bit complexity. For $d=1$, the loop reaches the zero polynomial.
+
+\section{Checking a finite relation certificate}\label{app:certificate}
+Given exact matrices $B$, $\lambda$, explicit functions $\boldsymbol f$, and primitive terms $\boldsymbol b$, a verifier needs only
+\begin{equation}\label{eq:verification}
+ B\boldsymbol f-D\boldsymbol b=0,\qquad yB-\lambda=0.
+\end{equation}
+Both are finite identity checks. A target lacking a certificate may be accompanied by
+\[
+ Bv=0,\qquad \lambda v\ne0.
+\]
+This witness has a deliberately limited meaning: no constant-linear combination of the supplied rows has the requested coefficient vector. It says nothing about identities not yet supplied.
+
+For example, a proposed certificate for $f_1=e^x\sin x$, $f_2=e^x\cos x$ can be checked using
+\[
+ B=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\quad
+ \boldsymbol b=\begin{pmatrix}f_1\\f_2\end{pmatrix},\quad
+ \lambda=(1,0),\quad y=(1/2,-1/2).
+\]
+Then $yB=\lambda$ and $D(y\boldsymbol b)=f_1$. This illustrates why a finite certificate can be considerably simpler to verify than it was to discover.
+
+\begin{thebibliography}{9}
+\bibitem{Risch1969}
+R. H. Risch, \emph{The problem of integration in finite terms}, Transactions of the American Mathematical Society \textbf{139} (1969), 167--189.
+
+\bibitem{Rosenlicht1972}
+M. Rosenlicht, \emph{Integration in finite terms}, American Mathematical Monthly \textbf{79}, no.~9 (1972), 963--972.
+\href{https://doi.org/10.1080/00029890.1972.11993166}{doi:10.1080/00029890.1972.11993166}.
+
+\bibitem{Bronstein2005}
+M. Bronstein, \emph{Symbolic Integration I: Transcendental Functions}, second edition, Algorithms and Computation in Mathematics, vol.~1, Springer, Berlin, 2005.
+\href{https://doi.org/10.1007/b138171}{doi:10.1007/b138171}.
+
+\bibitem{Bostan2013}
+A. Bostan, S. Chen, F. Chyzak, Z. Li, and G. Xin, \emph{Hermite reduction and creative telescoping for hyperexponential functions}, Proceedings of ISSAC~2013, ACM, 2013, 77--84.
+\href{https://doi.org/10.1145/2465506.2465946}{doi:10.1145/2465506.2465946}.
+\href{https://arxiv.org/abs/1301.5038}{arXiv:1301.5038}.
+
+\bibitem{Bostan2018}
+A. Bostan, F. Chyzak, P. Lairez, and B. Salvy, \emph{Generalized Hermite reduction, creative telescoping and definite integration of D-finite functions}, Proceedings of ISSAC~2018, ACM, 2018, 95--102.
+\href{https://doi.org/10.1145/3208976.3208992}{doi:10.1145/3208976.3208992}.
+\href{https://arxiv.org/abs/1805.03445}{arXiv:1805.03445}.
+
+\bibitem{Xu2021}
+R. Xu, L. Li, and B. Zhan, \emph{Verified interactive computation of definite integrals}, Automated Deduction---CADE~28, Lecture Notes in Computer Science, vol.~12699, Springer, 2021, 485--503.
+\href{https://doi.org/10.1007/978-3-030-79876-5_28}{doi:10.1007/978-3-030-79876-5\_28}.
+
+\bibitem{Stanley1980}
+R. P. Stanley, \emph{Differentiably finite power series}, European Journal of Combinatorics \textbf{1}, no.~2 (1980), 175--188.
+\end{thebibliography}
+\end{document}

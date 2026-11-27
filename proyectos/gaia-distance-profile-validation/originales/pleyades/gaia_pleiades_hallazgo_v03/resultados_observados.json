@@ -1,0 +1,49 @@
+{
+  "titulo": "Gaia DR3 / Pléyades: agrupamiento relacional cinemático (exploratorio)",
+  "fuentes": {
+    "gaia": "https://github.com/chihuanbin/Pleiades/blob/main/Pleiades_GAIA_ALL.csv",
+    "gaia_git_blob_sha": "b2bcf8784c2c6a9217522f8b9d7f5dd28080ab8a",
+    "probabilidades_fotometricas": "https://github.com/chihuanbin/Pleiades/blob/main/member.txt",
+    "probabilidades_git_blob_sha": "f615bd3887952b149cebea1c95bbf5dc70277cdc",
+    "liu_2025_doi": "10.3847/1538-3881/ada380",
+    "chi_wang_2026_doi": "10.3847/1538-4357/ae7bfb",
+    "wang_2026_doi": "10.3847/1538-4357/ae4a98"
+  },
+  "seleccion": {
+    "estrellas_cruzadas": 1143,
+    "estrellas_bp_rp_le_2": 319,
+    "ruwe_mayor_1_4": 63,
+    "gaia_nss_mayor_cero": 15,
+    "variables_distancia": ["parallax", "pmra_residual", "pmdec_residual"],
+    "etiquetas_excluidas_de_distancias": ["ruwe", "non_single_star", "Pb"],
+    "ajuste": "OLS de pmra y pmdec contra constante, (ra-56.6)*cos(24.11°), dec-24.11 y parallax-7.41; no es corrección física completa de perspectiva",
+    "medoides_congelados_descubrimiento": ["70125000491024128", "66788291938818304"]
+  },
+  "grupos_operador": {
+    "enriquecido": {"n":112,"ruwe_mayor_1_4":44,"gaia_nss":14,"ruwe_calidad_astrometrica_basica":34,"sin_nss_y_ruwe_alto_con_calidad_basica":23},
+    "resto": {"n":207,"ruwe_mayor_1_4":19,"gaia_nss":1,"ruwe_calidad_astrometrica_basica":15,"sin_nss_y_ruwe_alto_con_calidad_basica":14}
+  },
+  "grupos_distancias_originales_kmedoids": [{"n":148,"ruwe_mayor_1_4":30},{"n":171,"ruwe_mayor_1_4":33}],
+  "contrastes_descriptivos_no_confirmatorios": {
+    "ruwe_riesgo_relativo":4.280075187969924,
+    "ruwe_fisher_unilateral":3.2016380651546855e-10,
+    "nss_fisher_unilateral":2.5998777271123857e-6
+  },
+  "validacion_cruzada_interna_5_folds": {
+    "notas": "Tres reordenaciones 5-fold de las mismas 319 estrellas; transductivo y postselección de hipótesis. La etiqueta RUWE nunca entra a las distancias. El kNN usa las etiquetas RUWE de las estrellas de entrenamiento.",
+    "semillas": [20261020,20261021,20261022],
+    "modelo_original_kNN15": {"auc":[0.7606,0.7508,0.768],"brier":[0.1319,0.1349,0.1311]},
+    "modelo_operador_kNN15": {"auc":[0.7791,0.7728,0.7859],"brier":[0.1212,0.1218,0.1210]},
+    "original_kmedoids2": {"auc":[0.4304,0.4021,0.4766],"brier":[0.1597,0.1605,0.1589]},
+    "operador_kmedoids2": {"auc":[0.6721,0.7131,0.7051],"brier":[0.1415,0.1358,0.1385]},
+    "radial_clasico_en_dos_grupos": {"auc":[0.7109,0.7109,0.7205],"brier":[0.1329,0.1326,0.1324]}
+  },
+  "controles_negativos": {
+    "puntuacion_radio_cinematico_robusto_auc_ruwe_en_muestra_completa":0.8035714285714286,
+    "radio_original_vecino_15_auc_ruwe":0.7980530753968254,
+    "radio_operador_vecino_15_auc_ruwe":0.8032924107142857,
+    "importante":"Un detector clásico de atípicos también obtiene AUC de alrededor de 0.80; no existe superioridad general del operador demostrada."
+  },
+  "etiqueta_cientifica": "Subpoblación cinemática relacional candidata, no clase estelar nueva ni binariedad confirmada",
+  "restricciones": ["La muestra fue examinada y ajustada exploratoriamente: validación interna optimista.","RUWE elevado no certifica binariedad.","No se aplicó la corrección fotométrica completa C* ni un modelo dinámico físico de perspectiva.","Chi y Wang (2026) ya habían investigado vínculos entre binariedad y cinemática en las Pléyades."]
+}

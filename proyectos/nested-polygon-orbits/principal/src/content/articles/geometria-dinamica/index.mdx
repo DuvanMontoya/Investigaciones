@@ -1,0 +1,276 @@
+---
+title: 'Órbitas afines de polígonos anidados'
+subtitle: 'Una plantilla reproducible para experimentar con el operador de puntos medios'
+abstract: >-
+  Estudiamos el operador que reemplaza cada vértice de un polígono plano por el
+  punto medio del lado siguiente. Probamos su equivariancia afín, identificamos
+  la contracción exacta del área para triángulos y documentamos un experimento
+  computacional reproducible que permite explorar órbitas de polígonos generales.
+authors:
+  - robert-duan-montoya-cardona
+publishedAt: 2026-07-25
+updatedAt: 2026-07-25
+status: preprint
+version: 1.0.0
+language: es
+keywords:
+  - geometría afín
+  - sistemas dinámicos discretos
+  - polígonos
+  - operador de puntos medios
+msc2020:
+  - '51N10'
+  - '37E99'
+bibliography:
+  - references.bib
+pdf: /papers/orbitas-afines-poligonos-anidados.pdf
+license: CC-BY-4.0
+visibility: public
+kind: research-article
+draft: false
+featured: false
+topics:
+  - geometria-y-sistemas-dinamicos
+primaryTopic: geometria-y-sistemas-dinamicos
+featuredRank: 2
+cardVariant: standard
+related: []
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import Lemma from '../../../components/mathematics/Lemma.astro';
+import Theorem from '../../../components/mathematics/Theorem.astro';
+import Proposition from '../../../components/mathematics/Proposition.astro';
+import Corollary from '../../../components/mathematics/Corollary.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import Remark from '../../../components/mathematics/Remark.astro';
+import CrossReference from '../../../components/mathematics/CrossReference.astro';
+import SectionAnchor from '../../../components/mathematics/SectionAnchor.astro';
+import TikzFigure from '../../../components/figures/TikzFigure.astro';
+import InteractiveFigure from '../../../components/figures/InteractiveFigure.astro';
+import InteractiveGeometryBoard from '../../../components/interactive/InteractiveGeometryBoard.astro';
+import CodeResult from '../../../components/code/CodeResult.astro';
+
+## Introducción
+
+<SectionAnchor id="sec:introduccion" />
+
+Sea $P=(p_0,\ldots,p_{n-1})$ un polígono ordenado en el plano afín
+$\RR^2$. Una operación elemental —tomar los puntos medios de sus lados— genera
+un nuevo polígono. Al iterarla aparece una órbita discreta de figuras cada vez
+más pequeñas. Este ejemplo, clásico en geometría recreativa, sirve también como
+laboratorio para estudiar acciones lineales circulantes, modos de Fourier y
+cantidades invariantes; véanse [@coxeter1969; @davis1979].
+
+El propósito de esta nota es doble. Primero, fijar con precisión tres hechos que
+pueden verificarse sin hipótesis ocultas. Segundo, exhibir un artículo web cuyo
+texto, ecuaciones, bibliografía, figuras y programa de comprobación se compilan
+como una sola unidad científica.
+
+<Definition id="def:operador" title="Operador de puntos medios">
+Sea $P=(p_i)_{i\in\mathbb{Z}/n\mathbb{Z}}$ un polígono ordenado. Definimos
+$$
+\mathcal M(P)=\left(\frac{p_i+p_{i+1}}{2}\right)_{i\in\mathbb{Z}/n\mathbb{Z}}.
+\tag{1}\label{eq:operador}
+$$
+La órbita de $P$ es la sucesión $P,\mathcal M(P),\mathcal M^2(P),\ldots$.
+</Definition>
+
+La construcción de la <CrossReference to="def:operador" /> no depende de un
+sistema de coordenadas privilegiado. Ese hecho será la puerta de entrada a toda
+la discusión.
+
+## Equivarianza afín
+
+<SectionAnchor id="sec:equivarianza" />
+
+Recordemos que una transformación afín tiene la forma
+$A(x)=Lx+b$, donde $L$ es lineal y $b\in\RR^2$. Denotaremos por
+$\Aff(2)$ el conjunto de transformaciones afines invertibles del plano.
+
+<Lemma id="lem:baricentro" title="Conservación del baricentro">
+  Si $g(P)=n^{-1}\sum_{(i = 0)}^{n - 1}p_i$, entonces $g(\mathcal M(P))=g(P)$.
+</Lemma>
+
+<Proof>
+Al sumar los vértices nuevos, cada $p_i$ aparece exactamente dos veces y con
+coeficiente $1/2$. Por tanto,
+$$
+\begin{aligned}
+g(\mathcal M(P))
+  &= \frac1n\sum_{i=0}^{n-1}\frac{p_i+p_{i+1}}2 \\
+  &= \frac1n\sum_{i=0}^{n-1}p_i
+   = g(P).
+\end{aligned}
+\tag{2}\label{eq:baricentro}
+$$
+</Proof>
+
+<Theorem id="thm:equivarianza" title="Equivarianza del operador">
+Para toda transformación afín $A:\RR^2\to\RR^2$ y todo polígono ordenado
+$P$, se cumple
+$$
+\mathcal M(A(P))=A(\mathcal M(P)).
+\tag{3}\label{eq:equivarianza}
+$$
+</Theorem>
+
+<Proof>
+Para cada lado consecutivo usamos $A(x)=Lx+b$:
+$$
+\frac{A(p_i)+A(p_{i+1})}{2}
+=\frac{Lp_i+b+Lp_{i+1}+b}{2}
+=A\!\left(\frac{p_i+p_{i+1}}2\right).
+$$
+La igualdad coordenada a coordenada prueba la afirmación.
+</Proof>
+
+El <CrossReference to="thm:equivarianza" /> implica que cualquier fenómeno
+expresable mediante razones afines se transporta a toda la órbita. En particular,
+podemos normalizar tres vértices no colineales antes de calcular.
+
+<TikzFigure
+  id="fig:construccion"
+  src="/figures/generated/geometria-dinamica/nested-polygons.svg"
+  title="Polígono medial de una construcción pentagonal"
+  alt="Pentágono irregular y polígono interior formado por los puntos medios de sus lados"
+  caption="Una aplicación del operador de puntos medios. Los segmentos cian unen los puntos medios consecutivos."
+  description="El polígono exterior tiene cinco vértices en azul profundo; los cinco puntos medios determinan el pentágono cian interior."
+/>
+
+## El caso triangular
+
+<SectionAnchor id="sec:triangulos" />
+
+Para triángulos, el operador no solo conserva el centro: su efecto métrico puede
+calcularse de manera exacta.
+
+<Proposition id="prop:area" title="Contracción exacta del área">
+Si $T$ es un triángulo no degenerado, entonces
+$$
+\area(\mathcal M(T))=\frac14\,\area(T).
+\tag{4}\label{eq:area}
+$$
+Más generalmente, para todo $k\geq 0$,
+$$
+\area(\mathcal M^k(T))=4^{-k}\area(T).
+\tag{5}\label{eq:iterada}
+$$
+</Proposition>
+
+<Proof>
+  Por el <CrossReference to="thm:equivarianza" />, basta considerar el triángulo con vértices
+  $(0,0),(1,0),(0,1)$. Su triángulo medial tiene vértices $(1/2,0),(1/2,1/2),(0,1/2)$; sus catetos
+  miden $1/2$, así que su área es $1/8$, la cuarta parte de $1/2$. La segunda identidad sigue por
+  inducción.
+</Proof>
+
+<Corollary id="cor:convergencia" title="Convergencia en triángulos">
+  La órbita de todo triángulo converge a su baricentro en la distancia de Hausdorff.
+</Corollary>
+
+<Proof>
+  El <CrossReference to="lem:baricentro" /> fija el baricentro. Cada triángulo medial es homotético
+  al anterior con razón $1/2$, seguida de una rotación de $\pi$; por ello su diámetro es $2^{-k}
+  \operatorname{diam}(T)$, que tiende a cero.
+</Proof>
+
+La referencia ecuacional $\eqref{eq:iterada}$ cuantifica la pérdida de área,
+mientras el <CrossReference to="cor:convergencia" /> identifica el límite.
+
+<TikzFigure
+  id="fig:orbitas"
+  src="/figures/generated/geometria-dinamica/invariant-orbits.svg"
+  title="Convergencia de triángulos mediales"
+  alt="Cinco triángulos mediales anidados que convergen al baricentro"
+  caption="Primeras cinco iteraciones para un triángulo. El punto central permanece fijo."
+  description="Triángulos alternadamente orientados disminuyen hacia un punto cian que representa el baricentro común."
+/>
+
+## Polígonos generales y modos discretos
+
+<SectionAnchor id="sec:modos" />
+
+Al identificar $\RR^2\cong\CC$, el operador actúa en $\CC^n$ mediante una
+matriz circulante. Para $\omega=e^{2\pi i/n}$, los vectores
+$v_j=(1,\omega^j,\ldots,\omega^{(n-1)j})$ satisfacen
+
+$$
+\mathcal M v_j = \lambda_j v_j,
+\qquad
+\lambda_j=\frac{1+\omega^j}{2}
+=e^{\pi i j/n}\cos\!\left(\frac{\pi j}{n}\right).
+\tag{6}\label{eq:espectro}
+$$
+
+<Remark id="rem:modo">
+  El modo $j=0$ tiene autovalor $1$ y representa las traslaciones, de acuerdo con el{' '}
+  <CrossReference to="lem:baricentro" />. Todos los modos restantes, salvo la alternancia degenerada
+  cuando $n$ es par, tienen módulo estrictamente menor que uno.
+</Remark>
+
+La fórmula $\eqref{eq:espectro}$ explica por qué, después de recentrar y
+reescalar, emergen perfiles dominados por los primeros modos armónicos
+[@davis1979]. También muestra por qué una afirmación visual sobre la “forma
+límite” debe especificar normalización y paridad.
+
+<InteractiveFigure
+  id="fig:interactiva"
+  title="Explorador interactivo del operador de puntos medios"
+  caption="Explorador afín: mueva los vértices y observe cómo el polígono de puntos medios responde en tiempo real."
+  description="La construcción permite arrastrar los cinco vértices del polígono exterior y muestra de forma inmediata el polígono formado por los puntos medios de sus lados, con un control para restablecer la configuración inicial."
+>
+  <InteractiveGeometryBoard
+    id="midpoint-orbit-board"
+    label="Construcción interactiva de un pentágono y su polígono de puntos medios"
+  />
+</InteractiveFigure>
+
+## Verificación reproducible
+
+<SectionAnchor id="sec:codigo" />
+
+El siguiente programa genera polígonos pseudoaleatorios, aplica
+$\mathcal M$ y verifica numéricamente la conservación del baricentro. Para
+triángulos comprueba además la razón de áreas de la
+
+<CrossReference to="prop:area" />.
+
+<CodeResult title="verification.py · Python 3.11" download="/code/geometria-dinamica/verification.py">
+
+```python
+def midpoint_polygon(points):
+    return [
+        ((x0 + x1) / 2, (y0 + y1) / 2)
+        for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1])
+    ]
+
+def centroid(points):
+    n = len(points)
+    return tuple(sum(p[k] for p in points) / n for k in (0, 1))
+```
+
+```text
+24 polígonos verificados
+error máximo del baricentro: 2.220e-16
+razón de áreas triangular: 0.250000000000
+```
+
+</CodeResult>
+
+## Conclusiones
+
+<SectionAnchor id="sec:conclusiones" />
+
+El operador de puntos medios ofrece un ejemplo compacto en el que conviven
+geometría afín, dinámica discreta y álgebra lineal. La
+
+<CrossReference to="sec:equivarianza" /> establece el principio estructural; la
+<CrossReference to="sec:triangulos" /> obtiene una ley métrica exacta; y la
+<CrossReference to="sec:codigo" /> deja una comprobación independiente.
+
+La separación entre fuentes matemáticas, figuras, referencias y código hace que
+cada revisión sea auditable. Una referencia inexistente, una etiqueta repetida,
+un metadato inválido o un error de compilación gráfica detiene la publicación.
+
+## Referencias

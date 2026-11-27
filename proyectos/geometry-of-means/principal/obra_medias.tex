@@ -1,0 +1,1678 @@
+\documentclass[11pt,openany]{book}
+
+% ------------------------------------------------------------
+% Codificación, idioma y tipografía
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.55cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ------------------------------------------------------------
+% Matemáticas
+% ------------------------------------------------------------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\arcsenh}{arsenh}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\Tr}{Tr}
+
+% ------------------------------------------------------------
+% Tablas, listas, cajas y figuras
+% ------------------------------------------------------------
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,decorations.pathreplacing,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% ------------------------------------------------------------
+% Enlaces, encabezados y estilo
+% ------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={De la semicircunferencia al espacio de fases de las medias},
+  pdfauthor={Documento matemático autocontenido},
+  pdfsubject={Medias pitagóricas, geometría hiperbólica, teoría de medias},
+  pdfkeywords={media aritmética, media geométrica, media armónica, medias de potencia, Kubo-Ando}
+}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+
+% ------------------------------------------------------------
+% Colores y cajas didácticas
+% ------------------------------------------------------------
+\definecolor{azulprof}{RGB}{24,69,119}
+\definecolor{verdesuave}{RGB}{236,248,242}
+\definecolor{azulsuave}{RGB}{235,243,252}
+\definecolor{amarillosuave}{RGB}{255,248,225}
+\definecolor{rojito}{RGB}{126,35,42}
+
+\newtcolorbox{idea}[1][]{
+  enhanced, breakable,
+  colback=azulsuave, colframe=azulprof,
+  fonttitle=\bfseries, title=Idea clave,#1
+}
+\newtcolorbox{historica}[1][]{
+  enhanced, breakable,
+  colback=amarillosuave, colframe=orange!65!black,
+  fonttitle=\bfseries, title=Nota histórica,#1
+}
+\newtcolorbox{cuidado}[1][]{
+  enhanced, breakable,
+  colback=red!3!white, colframe=rojito,
+  fonttitle=\bfseries, title=Cuidado matemático,#1
+}
+\newtcolorbox{resultado}[1][]{
+  enhanced, breakable,
+  colback=verdesuave, colframe=green!45!black,
+  fonttitle=\bfseries, title=Resultado,#1
+}
+\newtcolorbox{ruta}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=azulprof,
+  borderline west={3pt}{0pt}{azulprof},
+  title=#1
+}
+
+% ------------------------------------------------------------
+% Teoremas
+% ------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}[chapter]
+\newtheorem{ejemplo}{Ejemplo}[chapter]
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{proposicion}{Proposición}[chapter]
+\newtheorem{corolario}{Corolario}[chapter]
+\newtheorem{lema}{Lema}[chapter]
+\theoremstyle{remark}
+\newtheorem{observacion}{Observación}[chapter]
+
+% ------------------------------------------------------------
+% Comandos
+% ------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\AM}{\operatorname{A}}
+\newcommand{\GM}{\operatorname{G}}
+\newcommand{\HM}{\operatorname{H}}
+\newcommand{\QM}{\operatorname{Q}}
+\newcommand{\CM}{\operatorname{K}}
+\newcommand{\LM}{\operatorname{L}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\paren}[1]{\left(#1\right)}
+\newcommand{\brac}[1]{\left[#1\right]}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\medio}{\frac12}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\sloppy
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Portada
+% ------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+{\Huge\bfseries De la semicircunferencia al espacio de fases de las medias\par}
+\vspace{0.35cm}
+{\Large Una obra didáctica sobre medias pitagóricas, geometría hiperbólica,\par}
+{\Large funciones generadoras y medias operatoriales\par}
+\vspace{1.2cm}
+\begin{tikzpicture}[scale=1.1]
+  \def\Rr{3.2}
+  \def\d{1.05}
+  \pgfmathsetmacro{\g}{sqrt(\Rr*\Rr-\d*\d)}
+  \coordinate (O) at (0,0);
+  \coordinate (L) at (-\Rr,0);
+  \coordinate (R) at (\Rr,0);
+  \coordinate (D) at (\d,0);
+  \coordinate (C) at (\d,\g);
+  \draw[thick,azulprof] (R) arc[start angle=0,end angle=180,radius=\Rr];
+  \draw[thick] (L)--(R);
+  \draw[thick,azulprof] (L)--(C)--(R);
+  \draw[very thick,green!45!black] (D)--(C) node[midway,right] {$G$};
+  \draw[very thick,blue!65!black] (O)--(C) node[midway,left] {$A$};
+  \path let \p1=($(O)!(D)!(C)$) in coordinate (E) at (\p1);
+  \draw[dashed,rojito] (D)--(E);
+  \draw[very thick,rojito] (C)--(E) node[midway,above right] {$H$};
+  \fill (O) circle(1.6pt) node[below] {$O$};
+  \fill (D) circle(1.6pt) node[below] {$D$};
+  \fill (C) circle(1.6pt) node[above] {$C$};
+  \fill (L) circle(1.4pt) node[below left] {$P$};
+  \fill (R) circle(1.4pt) node[below right] {$Q$};
+  \node at (-1.15,-0.35) {$a$};
+  \node at (2.05,-0.35) {$b$};
+\end{tikzpicture}
+\vspace{1.2cm}
+
+{\large Manuscrito autocontenido, explicativo y demostrativo\par}
+\vspace{0.35cm}
+{\large Desde la construcción clásica del triángulo rectángulo\par}
+{\large hasta la clasificación funcional de medias escalares\par}
+\vfill
+\begin{tcolorbox}[width=0.86\textwidth,colback=azulsuave,colframe=azulprof]
+\centering
+\textbf{Principio central}\par\medskip
+Una media de dos positivos no es solamente una fórmula: es una regla geométrica para desplazar el centro logarítmico
+\(G=\sqrt{ab}\) según la dispersión \(u=\frac12\ln(a/b)\).
+\end{tcolorbox}
+\vfill
+{\large \today\par}
+\end{titlepage}
+
+\frontmatter
+\chapter*{Prefacio}
+\addcontentsline{toc}{chapter}{Prefacio}
+
+Este texto nace de una observación elemental: en una semicircunferencia de diámetro \(a+b\), la media aritmética, la media geométrica y la media armónica aparecen como longitudes naturales. Esa observación, conocida en la geometría clásica, parece al principio una curiosidad. Sin embargo, si uno pregunta con suficiente paciencia \emph{qué estructura hace posible esa coincidencia}, la figura se abre en una teoría mucho más amplia.
+
+El camino será progresivo. Primero construiremos las tres medias pitagóricas en un triángulo rectángulo. Luego veremos que la misma figura contiene otras medias, como la cuadrática y la contraarmónica. Después introduciremos el parámetro normalizado
+\[
+ x=\frac{|a-b|}{a+b},
+\]
+que transforma el problema en el estudio de funciones de una sola variable. Finalmente llegaremos a la coordenada hiperbólica
+\[
+ u=\frac12\ln\frac{a}{b},
+\]
+y al teorema de representación
+\[
+ M(a,b)=\sqrt{ab}\,\exp\!\left(\eta\!\left(\frac12\ln\frac{a}{b}\right)\right).
+\]
+
+\begin{cuidado}
+Este manuscrito separa cuidadosamente dos niveles. Las afirmaciones de la teoría escalar elemental se demuestran aquí. Las afirmaciones avanzadas sobre medias operatoriales, funciones operator-monótonas y matrices positivas se presentan como contexto y se citan en la bibliografía, porque su demostración completa pertenece a la teoría de Löwner y Kubo-Ando.
+\end{cuidado}
+
+\tableofcontents
+
+\mainmatter
+
+% ============================================================
+\chapter{El problema inicial: ¿qué significa promediar?}
+% ============================================================
+
+\section{La pregunta antes de la fórmula}
+
+Cuando se nos dan dos números positivos \(a,b\), la media aritmética
+\[
+\frac{a+b}{2}
+\]
+parece tan natural que a veces olvidamos preguntar por qué ella, y no otra expresión, debe llamarse ``la'' media. Pero existen muchas maneras razonables de promediar:
+\[
+\sqrt{ab},\qquad \frac{2ab}{a+b},\qquad \sqrt{\frac{a^2+b^2}{2}},\qquad \frac{a-b}{\ln a-\ln b},\quad \ldots
+\]
+La pregunta correcta no es entonces: ``¿cuál es la media?'', sino:
+
+\begin{idea}
+¿Qué propiedades debe tener una operación para merecer el nombre de media?
+\end{idea}
+
+\section{Axiomas básicos de una media de dos positivos}
+
+\begin{definicion}[Media escalar de dos variables]
+Una función \(M:\Rpos^2\to\Rpos\) será llamada una \emph{media} si, según el nivel de exigencia, satisface algunas de las siguientes propiedades:
+\begin{enumerate}[label=\textbf{(M\arabic*)},leftmargin=1.5cm]
+\item \textbf{Idempotencia:} \(M(a,a)=a\).
+\item \textbf{Simetría:} \(M(a,b)=M(b,a)\).
+\item \textbf{Homogeneidad de grado uno:} \(M(\lambda a,\lambda b)=\lambda M(a,b)\), para \(\lambda>0\).
+\item \textbf{Internidad:} \(\min\{a,b\}\le M(a,b)\le \max\{a,b\}\).
+\item \textbf{Monotonía:} si se aumenta una variable y se deja fija la otra, la media no disminuye.
+\end{enumerate}
+\end{definicion}
+
+Estos axiomas no son decorativos. Cada uno elimina comportamientos extraños. La idempotencia dice que el promedio de dos cantidades iguales debe ser esa misma cantidad. La simetría dice que el orden de entrada no debe importar. La homogeneidad dice que cambiar la unidad de medida no debe alterar la forma del promedio. La internidad dice que la media no debe salirse del intervalo determinado por los datos. La monotonía dice que subir un dato no puede bajar el promedio.
+
+\section{Las tres medias pitagóricas}
+
+Para \(a,b>0\), las tres medias clásicas son:
+\begin{align*}
+\AM(a,b)&=\frac{a+b}{2},\\
+\GM(a,b)&=\sqrt{ab},\\
+\HM(a,b)&=\frac{2ab}{a+b}.
+\end{align*}
+
+\begin{historica}
+Las medias aritmética, geométrica y armónica suelen llamarse \emph{medias pitagóricas} por su papel en la teoría antigua de proporciones, geometría y música. La transmisión histórica es compleja: una parte importante de lo que conocemos procede de textos posteriores, como la \emph{Introducción a la aritmética} de Nicómaco de Gerasa, y de la tradición griega sobre proporciones. Por eso, en este texto hablaremos de ``tradición pitagórica'' sin afirmar que todas las formulaciones modernas aparezcan literalmente en fuentes tempranas.
+\end{historica}
+
+\section{La desigualdad clásica}
+
+\begin{teorema}[Desigualdad de las medias pitagóricas]
+Para \(a,b>0\),
+\[
+\HM(a,b)\le \GM(a,b)\le \AM(a,b),
+\]
+con igualdad si y solo si \(a=b\).
+\end{teorema}
+
+\begin{proof}
+La desigualdad \(\GM\le \AM\) equivale a
+\[
+\sqrt{ab}\le \frac{a+b}{2}.
+\]
+Como ambos lados son positivos, elevamos al cuadrado:
+\[
+ ab\le \frac{(a+b)^2}{4}.
+\]
+Esto equivale a
+\[
+4ab\le a^2+2ab+b^2,
+\]
+o sea,
+\[
+0\le a^2-2ab+b^2=(a-b)^2.
+\]
+La igualdad se da si y solo si \(a=b\).
+
+Ahora, para demostrar \(\HM\le \GM\), usamos
+\[
+\HM=\frac{2ab}{a+b}.
+\]
+La desigualdad \(\HM\le \GM\) es
+\[
+\frac{2ab}{a+b}\le \sqrt{ab}.
+\]
+Como \(ab>0\), dividimos por \(\sqrt{ab}\):
+\[
+\frac{2\sqrt{ab}}{a+b}\le 1,
+\]
+que es exactamente \(2\sqrt{ab}\le a+b\), ya demostrado. De nuevo, la igualdad ocurre si y solo si \(a=b\).
+\end{proof}
+
+\begin{idea}
+La desigualdad clásica nace de una sola cantidad: \((a-b)^2\). Toda la teoría posterior será una manera de medir, normalizar e interpretar esa diferencia.
+\end{idea}
+
+% ============================================================
+\chapter{La semicircunferencia: el nacimiento geométrico de \texorpdfstring{\(A,G,H\)}{A,G,H}}
+% ============================================================
+
+\section{La construcción canónica}
+
+Tomemos un segmento \(PQ\) de longitud \(a+b\). Sea \(D\) un punto del segmento tal que
+\[
+PD=a,\qquad DQ=b.
+\]
+Construimos la semicircunferencia de diámetro \(PQ\). Sea \(C\) el punto donde la perpendicular a \(PQ\) levantada por \(D\) corta la semicircunferencia.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \def\aa{5.0}
+  \def\bb{2.0}
+  \pgfmathsetmacro{\RR}{(\aa+\bb)/2}
+  \pgfmathsetmacro{\ddx}{(\aa-\bb)/2}
+  \pgfmathsetmacro{\GG}{sqrt(\aa*\bb)}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (-\RR,0);
+  \coordinate (Q) at (\RR,0);
+  \coordinate (D) at (\ddx,0);
+  \coordinate (C) at (\ddx,\GG);
+  \path let \p1=($(O)!(D)!(C)$) in coordinate (E) at (\p1);
+
+  \draw[thick,azulprof] (Q) arc[start angle=0,end angle=180,radius=\RR];
+  \draw[thick] (P)--(Q);
+  \draw[thick,gray!60] (P)--(C)--(Q);
+  \draw[very thick,blue!60!black] (O)--(C);
+  \draw[very thick,green!45!black] (D)--(C);
+  \draw[dashed,rojito] (D)--(E);
+  \draw[very thick,rojito] (C)--(E);
+
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (P) -- (D) node[midway,below=8pt] {$a$};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (D) -- (Q) node[midway,below=8pt] {$b$};
+  \node[blue!60!black] at ($(O)!0.48!(C)+(-0.25,0.1)$) {$A$};
+  \node[green!45!black,right] at ($(D)!0.5!(C)$) {$G$};
+  \node[rojito,above right] at ($(C)!0.55!(E)$) {$H$};
+
+  \fill (P) circle(1.4pt) node[below left] {$P$};
+  \fill (Q) circle(1.4pt) node[below right] {$Q$};
+  \fill (O) circle(1.6pt) node[below] {$O$};
+  \fill (D) circle(1.6pt) node[below] {$D$};
+  \fill (C) circle(1.6pt) node[above] {$C$};
+  \fill (E) circle(1.2pt) node[above left] {$E$};
+
+  \draw ($(D)+(0,0.18)$)--($(D)+(0.18,0.18)$)--($(D)+(0.18,0)$);
+\end{tikzpicture}
+\caption{La semicircunferencia de diámetro \(a+b\). El radio produce \(A\), la altura produce \(G\), y una proyección produce \(H\).}
+\end{figure}
+
+Por el teorema de Tales, el triángulo \(PCQ\) es rectángulo en \(C\). El segmento \(CD\) es la altura desde el ángulo recto a la hipotenusa \(PQ\).
+
+\section{La media aritmética como radio}
+
+El centro \(O\) de la circunferencia es el punto medio de \(PQ\). Por tanto, el radio mide
+\[
+OC=OP=OQ=\frac{a+b}{2}.
+\]
+Así,
+\[
+OC=\AM(a,b).
+\]
+
+\section{La media geométrica como altura}
+
+\begin{teorema}[Teorema de la altura]
+En un triángulo rectángulo, si la altura trazada desde el ángulo recto divide la hipotenusa en segmentos de longitudes \(a\) y \(b\), entonces la altura \(h\) satisface
+\[
+ h^2=ab.
+\]
+\end{teorema}
+
+\begin{proof}
+En el triángulo rectángulo \(PCQ\), la altura \(CD\) divide la hipotenusa en \(PD=a\) y \(DQ=b\). Los triángulos \(PCD\), \(DCQ\) y \(PCQ\) son semejantes, pues comparten ángulos agudos correspondientes. De la semejanza se obtiene la relación
+\[
+\frac{CD}{PD}=\frac{DQ}{CD}.
+\]
+Luego
+\[
+CD^2=PD\cdot DQ=ab.
+\]
+Como \(CD>0\),
+\[
+CD=\sqrt{ab}=\GM(a,b).
+\]
+\end{proof}
+
+\section{La media armónica como proyección}
+
+Ahora miramos el triángulo rectángulo \(ODC\), recto en \(D\). Su hipotenusa es \(OC\), y el cateto \(CD\) tiene longitud \(G\). Desde \(D\) trazamos la perpendicular a \(OC\), y llamamos \(E\) al pie de esa perpendicular.
+
+\begin{proposicion}
+El segmento \(CE\) mide la media armónica:
+\[
+CE=\HM(a,b)=\frac{2ab}{a+b}.
+\]
+\end{proposicion}
+
+\begin{proof}
+En un triángulo rectángulo, el cuadrado de un cateto es igual al producto de la hipotenusa por la proyección de ese cateto sobre la hipotenusa. Aplicado al triángulo \(ODC\), con hipotenusa \(OC\) y cateto \(CD\), se tiene
+\[
+CD^2=OC\cdot CE.
+\]
+Ya sabemos que
+\[
+CD^2=ab,
+\qquad
+OC=\frac{a+b}{2}.
+\]
+Por tanto,
+\[
+CE=\frac{CD^2}{OC}
+=\frac{ab}{(a+b)/2}
+=\frac{2ab}{a+b}.
+\]
+\end{proof}
+
+\section{La desigualdad vista en la figura}
+
+La figura contiene la desigualdad sin cálculo pesado:
+\[
+\HM\le \GM\le \AM.
+\]
+En el triángulo rectángulo \(CDE\), el segmento \(CD\) es hipotenusa y \(CE\) es cateto. Luego
+\[
+CE\le CD,
+\]
+es decir,
+\[
+H\le G.
+\]
+En el triángulo rectángulo \(ODC\), el segmento \(OC\) es hipotenusa y \(CD\) es cateto. Luego
+\[
+CD\le OC,
+\]
+es decir,
+\[
+G\le A.
+\]
+
+\begin{resultado}
+La geometría no solo representa las medias: demuestra su orden.
+\end{resultado}
+
+% ============================================================
+\chapter{La figura no termina en tres medias}
+% ============================================================
+
+\section{Centro, desviación y simetría}
+
+Definamos
+\[
+A=\frac{a+b}{2},\qquad d=\frac{a-b}{2}.
+\]
+Entonces
+\[
+ a=A+d,
+\qquad
+ b=A-d.
+\]
+Si \(a,b>0\), entonces \(|d|<A\). Además,
+\[
+ ab=(A+d)(A-d)=A^2-d^2.
+\]
+Por tanto,
+\[
+G=\sqrt{ab}=\sqrt{A^2-d^2}.
+\]
+
+\begin{idea}
+La media aritmética \(A\) es el centro aditivo. La cantidad \(d\) es la desviación respecto al centro. La media geométrica aparece cuando se resta el cuadrado de la desviación.
+\end{idea}
+
+\section{La media cuadrática y la contraarmónica}
+
+La media cuadrática, o raíz cuadrática media, es
+\[
+Q=\sqrt{\frac{a^2+b^2}{2}}.
+\]
+Usando \(a=A+d\) y \(b=A-d\):
+\begin{align*}
+\frac{a^2+b^2}{2}
+&=\frac{(A+d)^2+(A-d)^2}{2}\\
+&=\frac{2A^2+2d^2}{2}\\
+&=A^2+d^2.
+\end{align*}
+Luego
+\[
+Q=\sqrt{A^2+d^2}.
+\]
+
+La media contraarmónica se define por
+\[
+K=\frac{a^2+b^2}{a+b}.
+\]
+Como \(a+b=2A\) y \(a^2+b^2=2(A^2+d^2)\), resulta
+\[
+K=\frac{2(A^2+d^2)}{2A}=A+\frac{d^2}{A}.
+\]
+
+Compárese esto con la media armónica. Como
+\[
+H=\frac{G^2}{A}=\frac{A^2-d^2}{A}=A-\frac{d^2}{A},
+\]
+obtenemos la simetría exacta:
+\[
+\boxed{H=A-\frac{d^2}{A},\qquad K=A+\frac{d^2}{A}.}
+\]
+
+\begin{resultado}
+La media armónica y la contraarmónica son reflejos alrededor de la aritmética:
+\[
+A-H=K-A.
+\]
+\end{resultado}
+
+\section{La cadena ampliada}
+
+\begin{proposicion}
+Para \(a,b>0\), se tiene
+\[
+H\le G\le A\le Q\le K.
+\]
+La igualdad simultánea ocurre si y solo si \(a=b\).
+\end{proposicion}
+
+\begin{proof}
+Ya demostramos \(H\le G\le A\). Ahora,
+\[
+Q^2=A^2+d^2\ge A^2,
+\]
+luego \(Q\ge A\). Para demostrar \(Q\le K\), elevamos al cuadrado. Como ambos son positivos,
+\[
+Q\le K
+\quad\Longleftrightarrow\quad
+A^2+d^2\le \left(A+\frac{d^2}{A}\right)^2.
+\]
+El lado derecho es
+\[
+A^2+2d^2+\frac{d^4}{A^2},
+\]
+que supera al lado izquierdo porque
+\[
+A^2+2d^2+\frac{d^4}{A^2}-(A^2+d^2)=d^2+\frac{d^4}{A^2}\ge 0.
+\]
+La igualdad ocurre si y solo si \(d=0\), es decir, \(a=b\).
+\end{proof}
+
+\section{Una advertencia: estar dentro no es ser monótona}
+
+La media contraarmónica \(K\) siempre está entre \(a\) y \(b\). En efecto, si \(a\ge b\), entonces
+\[
+K=\frac{a^2+b^2}{a+b}\le a
+\]
+porque \(a^2+b^2\le a^2+ab\), equivalente a \(b\le a\). También
+\[
+K\ge b
+\]
+porque \(a^2+b^2\ge ab+b^2\), equivalente a \(a\ge b\).
+
+Pero \(K\) no es creciente en cada variable. Calculemos la derivada parcial respecto de \(a\):
+\[
+\frac{\partial}{\partial a}\frac{a^2+b^2}{a+b}
+=
+\frac{2a(a+b)-(a^2+b^2)}{(a+b)^2}
+=
+\frac{a^2+2ab-b^2}{(a+b)^2}.
+\]
+Esta expresión puede ser negativa si \(b\) es suficientemente mayor que \(a\). Por ejemplo, si \(b/a>1+\sqrt2\), entonces
+\[
+ a^2+2ab-b^2<0.
+\]
+
+\begin{cuidado}
+Una función puede estar siempre entre \(a\) y \(b\), y aun así no ser monótona en cada variable. Por eso conviene distinguir entre medias \emph{internas} y medias \emph{monótonas}.
+\end{cuidado}
+
+% ============================================================
+\chapter{La coordenada normalizada \texorpdfstring{\(x\)}{x}: el primer espacio de fases}
+% ============================================================
+
+\section{Normalizar la desviación}
+
+Definimos
+\[
+ x=\frac{|a-b|}{a+b}.
+\]
+Si suponemos, sin pérdida de generalidad, que \(a\ge b\), entonces
+\[
+ x=\frac{a-b}{a+b}=\frac{d}{A},
+\]
+y por tanto
+\[
+ a=A(1+x),\qquad b=A(1-x),\qquad 0\le x<1.
+\]
+
+\begin{idea}
+La cantidad \(A\) guarda la escala. La cantidad \(x\) guarda la forma relativa del par \((a,b)\). Por homogeneidad, una media simétrica solo necesita saber \(A\) y \(x\).
+\end{idea}
+
+\section{La representación \texorpdfstring{\(M=A\varphi(x)\)}{M=A phi(x)}}
+
+\begin{teorema}[Representación normalizada]
+Sea \(M:\Rpos^2\to\Rpos\) una función simétrica y homogénea de grado uno. Entonces existe una única función \(\varphi:[0,1)\to\Rpos\) tal que
+\[
+M(a,b)=A\,\varphi(x),
+\qquad
+A=\frac{a+b}{2},
+\qquad
+x=\frac{|a-b|}{a+b}.
+\]
+Si además \(M(a,a)=a\), entonces \(\varphi(0)=1\).
+\end{teorema}
+
+\begin{proof}
+Dado \(a,b>0\), escribimos, reordenando si es necesario,
+\[
+ a=A(1+x),\qquad b=A(1-x).
+\]
+Por homogeneidad,
+\[
+M(a,b)=M(A(1+x),A(1-x))=A\,M(1+x,1-x).
+\]
+Definimos
+\[
+\varphi(x)=M(1+x,1-x).
+\]
+Así obtenemos \(M(a,b)=A\varphi(x)\). La simetría garantiza que el uso de \(|a-b|\) no pierde información. La unicidad se deduce evaluando en los pares \((1+x,1-x)\). Finalmente, si \(M(a,a)=a\), entonces
+\[
+\varphi(0)=M(1,1)=1.
+\]
+\end{proof}
+
+\section{Condición de internidad}
+
+Si \(a=A(1+x)\) y \(b=A(1-x)\), entonces una media interna debe satisfacer
+\[
+A(1-x)\le A\varphi(x)\le A(1+x).
+\]
+Como \(A>0\), esto equivale a
+\[
+\boxed{1-x\le \varphi(x)\le 1+x.}
+\]
+
+\section{Las medias clásicas en coordenada \texorpdfstring{\(x\)}{x}}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Media & Fórmula & Función generadora \(\varphi(x)\) \\
+\midrule
+Armónica & \(H=\dfrac{2ab}{a+b}\) & \(1-x^2\) \\
+Geométrica & \(G=\sqrt{ab}\) & \(\sqrt{1-x^2}\) \\
+Aritmética & \(A=\dfrac{a+b}{2}\) & \(1\) \\
+Cuadrática & \(Q=\sqrt{\dfrac{a^2+b^2}{2}}\) & \(\sqrt{1+x^2}\) \\
+Contraarmónica & \(K=\dfrac{a^2+b^2}{a+b}\) & \(1+x^2\) \\
+Logarítmica & \(L=\dfrac{a-b}{\ln a-\ln b}\) & \(\dfrac{x}{\artanh x}\) \\
+Seiffert I & \(P=\dfrac{a-b}{2\arcsin\frac{a-b}{a+b}}\) & \(\dfrac{x}{\arcsin x}\) \\
+Seiffert II & \(T=\dfrac{a-b}{2\arctan\frac{a-b}{a+b}}\) & \(\dfrac{x}{\arctan x}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En las fórmulas con \(a-b\) se entiende \(a\ne b\); el valor en \(a=b\) se obtiene por límite y es igual a \(a\).
+
+\section{El parámetro \texorpdfstring{\(x\)}{x} como transformación de Möbius}
+
+Si \(t=a/b>0\), entonces, para \(a\ge b\),
+\[
+ x=\frac{a-b}{a+b}=\frac{t-1}{t+1}.
+\]
+Esta es una transformación fraccional lineal. Lleva el dominio multiplicativo \(t\in[1,\infty)\) al intervalo acotado \(x\in[0,1)\). Si no imponemos \(a\ge b\), aparece el valor absoluto:
+\[
+ x=\left|\frac{t-1}{t+1}\right|.
+\]
+
+\begin{idea}
+El parámetro \(x\) comprime una razón multiplicativa potencialmente infinita en un intervalo finito. Esa compresión es la primera señal de una geometría hiperbólica subyacente.
+\end{idea}
+
+% ============================================================
+\chapter{La coordenada hiperbólica \texorpdfstring{\(u\)}{u}: el centro multiplicativo}
+% ============================================================
+
+\section{Del centro aditivo al centro multiplicativo}
+
+La media aritmética \(A\) es el centro aditivo:
+\[
+A=\frac{a+b}{2}.
+\]
+La media geométrica \(G\) es el centro multiplicativo:
+\[
+G=\sqrt{ab}.
+\]
+Para ver la estructura profunda, escribimos
+\[
+ a=Ge^u,
+\qquad
+ b=Ge^{-u}.
+\]
+Entonces necesariamente
+\[
+ u=\frac12\ln\frac{a}{b}.
+\]
+Si intercambiamos \(a\) y \(b\), el parámetro \(u\) cambia de signo. Por eso, para medias simétricas, lo importante será \(|u|\).
+
+\section{Identidades hiperbólicas}
+
+Usando \(a=Ge^u\) y \(b=Ge^{-u}\), obtenemos
+\begin{align*}
+A&=\frac{a+b}{2}=G\frac{e^u+e^{-u}}{2}=G\cosh u,\\
+d&=\frac{a-b}{2}=G\frac{e^u-e^{-u}}{2}=G\sinh u.
+\end{align*}
+Así,
+\[
+A^2-d^2=G^2(\cosh^2u-\sinh^2u)=G^2.
+\]
+
+\begin{resultado}
+La relación \(G^2=A^2-d^2\) no es solo una identidad algebraica: es la ecuación de una hipérbola en las coordenadas \((d,A)\).
+\end{resultado}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (-3.7,0)--(3.7,0) node[right] {$d$};
+  \draw[->] (0,0)--(0,4.0) node[above] {$A$};
+  \draw[domain=-2.9:2.9,smooth,variable=\x,thick,azulprof] plot ({\x},{sqrt(1+\x*\x)});
+  \draw[dashed] (-3.2,3.2)--(3.2,3.2);
+  \node[azulprof] at (2.6,3.3) {$A^2-d^2=G^2$};
+  \draw[thick,green!45!black] (0,0)--(2,2.236);
+  \draw[dashed] (2,0)--(2,2.236);
+  \draw[dashed] (0,2.236)--(2,2.236);
+  \fill (2,2.236) circle(1.5pt) node[above right] {$(d,A)$};
+  \node at (1,-0.25) {$G\sinh u$};
+  \node[left] at (0,2.236) {$G\cosh u$};
+\end{tikzpicture}
+\caption{En el plano \((d,A)\), los pares de producto fijo \(ab=G^2\) viven en la hipérbola \(A^2-d^2=G^2\).}
+\end{figure}
+
+\section{Relación entre \texorpdfstring{\(x\)}{x} y \texorpdfstring{\(u\)}{u}}
+
+Como
+\[
+ x=\frac{a-b}{a+b},
+\]
+al sustituir \(a=Ge^u\), \(b=Ge^{-u}\), se obtiene
+\[
+ x=\frac{e^u-e^{-u}}{e^u+e^{-u}}=\tanh u.
+\]
+Por tanto,
+\[
+\boxed{x=\tanh u,\qquad u=\artanh x.}
+\]
+
+\section{Las medias como funciones radiales}
+
+Si \(M\) es homogénea y simétrica, podemos escribirla como
+\[
+M(a,b)=G\Psi(u),
+\]
+donde \(\Psi\) es par. Como \(G\) fija la escala multiplicativa y \(u\) mide la separación, \(\Psi\) describe cómo responde la media a la dispersión.
+
+Más natural todavía es escribir
+\[
+\Psi(u)=e^{\eta(u)},
+\]
+de modo que
+\[
+\boxed{M(a,b)=G e^{\eta(u)},\qquad u=\frac12\ln\frac{a}{b}.}
+\]
+La función \(\eta\) mide el desplazamiento logarítmico de la media respecto al centro geométrico.
+
+\section{Tabla hiperbólica de medias}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Media & \(M/G=\Psi(u)\) & \(\eta(u)=\ln(M/G)\) \\
+\midrule
+\(H\) & \(\sech u\) & \(-\ln(\cosh u)\) \\
+\(G\) & \(1\) & \(0\) \\
+\(L\) & \(\dfrac{\sinh u}{u}\) & \(\ln\dfrac{\sinh u}{u}\) \\
+\(A\) & \(\cosh u\) & \(\ln(\cosh u)\) \\
+\(Q\) & \(\sqrt{\cosh(2u)}\) & \(\dfrac12\ln(\cosh 2u)\) \\
+\(K\) & \(\dfrac{\cosh(2u)}{\cosh u}\) & \(\ln(\cosh 2u)-\ln(\cosh u)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La media logarítmica aparece porque
+\begin{align*}
+L(a,b)&=\frac{a-b}{\ln a-\ln b}\\
+&=\frac{G(e^u-e^{-u})}{2u}\\
+&=G\frac{\sinh u}{u}.
+\end{align*}
+
+% ============================================================
+\chapter{Teorema de clasificación escalar mediante \texorpdfstring{\(\eta\)}{eta}}
+% ============================================================
+
+\section{El teorema central}
+
+\begin{teorema}[Representación logarítmica de una media]
+Sea \(M:\Rpos^2\to\Rpos\) una función simétrica, homogénea de grado uno e idempotente. Entonces existe una única función par \(\eta:\R\to\R\), con \(\eta(0)=0\), tal que
+\[
+\boxed{
+M(a,b)=\sqrt{ab}\,\exp\!\left(\eta\!\left(\frac12\ln\frac{a}{b}\right)\right).
+}
+\]
+Además:
+\begin{enumerate}[label=\textbf{(\roman*)},leftmargin=1.5cm]
+\item \(M\) es interna si y solo si
+\[
+-|u|\le \eta(u)\le |u|.
+\]
+\item Si \(M\) es \(C^1\), entonces \(M\) es creciente en cada variable si y solo si
+\[
+|\eta'(u)|\le 1\qquad \text{para todo }u\in\R.
+\]
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Escribamos
+\[
+ a=e^{s+u},\qquad b=e^{s-u},
+\]
+donde
+\[
+ s=\frac{\ln a+\ln b}{2}=\ln\sqrt{ab},
+\qquad
+ u=\frac{\ln a-\ln b}{2}.
+\]
+Definimos
+\[
+F(\alpha,\beta)=\ln M(e^\alpha,e^\beta).
+\]
+La homogeneidad de \(M\) implica
+\[
+F(\alpha+c,\beta+c)=F(\alpha,\beta)+c.
+\]
+Por tanto, al poner \(\alpha=s+u\), \(\beta=s-u\), existe una función \(\eta\) tal que
+\[
+F(s+u,s-u)=s+\eta(u).
+\]
+Al exponentiar,
+\[
+M(e^{s+u},e^{s-u})=e^s e^{\eta(u)}.
+\]
+Como \(e^s=\sqrt{ab}=G\), se obtiene
+\[
+M(a,b)=G e^{\eta(u)}.
+\]
+La simetría de \(M\) cambia \(u\) por \(-u\), luego exige \(\eta(-u)=\eta(u)\). La idempotencia da, al tomar \(a=b\), es decir \(u=0\),
+\[
+M(a,a)=a=G e^{\eta(0)},
+\]
+por lo que \(e^{\eta(0)}=1\) y \(\eta(0)=0\).
+
+Ahora, si \(a\ge b\), entonces \(u\ge0\), y
+\[
+ a=Ge^u,
+\qquad
+ b=Ge^{-u}.
+\]
+La internidad equivale a
+\[
+Ge^{-u}\le G e^{\eta(u)}\le Ge^u.
+\]
+Cancelando \(G>0\) y tomando logaritmos,
+\[
+-u\le \eta(u)\le u.
+\]
+Por paridad, esto equivale a \(-|u|\le \eta(u)\le |u|\) para todo \(u\).
+
+Finalmente, supongamos que \(M\) es \(C^1\). Como
+\[
+\ln M=s+\eta(u),
+\]
+y
+\[
+ s=\frac{\ln a+\ln b}{2},
+\qquad
+ u=\frac{\ln a-\ln b}{2},
+\]
+obtenemos
+\[
+\frac{\partial}{\partial \ln a}\ln M
+=\frac12(1+\eta'(u)),
+\]
+y
+\[
+\frac{\partial}{\partial \ln b}\ln M
+=\frac12(1-\eta'(u)).
+\]
+Como \(M>0\), la monotonía de \(M\) en cada variable equivale a que ambas derivadas sean no negativas. Por tanto,
+\[
+1+\eta'(u)\ge0,
+\qquad
+1-\eta'(u)\ge0,
+\]
+es decir,
+\[
+|\eta'(u)|\le1.
+\]
+\end{proof}
+
+\section{Interpretación geométrica}
+
+La forma
+\[
+M=G e^{\eta(u)}
+\]
+dice que toda media homogénea y simétrica se obtiene así:
+
+\begin{enumerate}[leftmargin=1.5cm]
+\item tomar el centro multiplicativo \(G=\sqrt{ab}\);
+\item medir la separación logarítmica \(u=\frac12\ln(a/b)\);
+\item desplazar \(G\) en escala logarítmica por \(\eta(u)\).
+\end{enumerate}
+
+\begin{resultado}
+El ``ADN'' de una media escalar homogénea y simétrica es la función par \(\eta\). La escala está en \(G\); la forma de respuesta a la dispersión está en \(\eta\).
+\end{resultado}
+
+\section{Dualidad armónica}
+
+\begin{definicion}[Media dual]
+Dada una media \(M\), definimos su dual multiplicativa por
+\[
+M^\dagger(a,b)=\frac{ab}{M(a,b)}.
+\]
+\end{definicion}
+
+Si
+\[
+M(a,b)=G e^{\eta(u)},
+\]
+entonces, como \(ab=G^2\),
+\[
+M^\dagger(a,b)=\frac{G^2}{G e^{\eta(u)}}=G e^{-\eta(u)}.
+\]
+Por tanto:
+\[
+\boxed{\eta^\dagger(u)=-\eta(u).}
+\]
+
+Casos clásicos:
+\[
+A^\dagger=H,
+\qquad
+G^\dagger=G.
+\]
+La media aritmética y la armónica son duales; la geométrica es el punto fijo.
+
+\section{Curvatura local}
+
+Si \(\eta\) es analítica y par, entonces
+\[
+\eta(u)=\gamma u^2+\delta u^4+O(u^6).
+\]
+El coeficiente \(\gamma=\frac12\eta''(0)\) mide la respuesta de segundo orden de la media ante una pequeña dispersión multiplicativa.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Media & \(\eta(u)\) & \(\eta''(0)\) \\
+\midrule
+\(H\) & \(-\ln\cosh u\) & \(-1\) \\
+\(G\) & \(0\) & \(0\) \\
+\(L\) & \(\ln(\sinh u/u)\) & \(1/3\) \\
+\(A\) & \(\ln\cosh u\) & \(1\) \\
+\(Q\) & \(\frac12\ln\cosh 2u\) & \(2\) \\
+\(K\) & \(\ln\cosh 2u-\ln\cosh u\) & \(3\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{cuidado}
+En conversaciones informales a veces se habla del coeficiente \(c_2\) en la expansión de \(\Psi(u)=M/G\). Aquí usamos \(\eta(u)=\ln(M/G)\). Las curvaturas no son las mismas, aunque ambas contienen información local.
+\end{cuidado}
+
+% ============================================================
+\chapter{Familias infinitas de medias}
+% ============================================================
+
+\section{Medias de potencia}
+
+Para \(r\ne0\), la media de potencia de orden \(r\) es
+\[
+P_r(a,b)=\left(\frac{a^r+b^r}{2}\right)^{1/r}.
+\]
+Para \(r=0\), se define por límite:
+\[
+P_0(a,b)=\sqrt{ab}=G.
+\]
+
+\begin{proposicion}
+En coordenadas hiperbólicas,
+\[
+P_r(a,b)=G\,\bigl(\cosh(ru)\bigr)^{1/r},
+\qquad r\ne0.
+\]
+Por tanto,
+\[
+\eta_r(u)=\frac1r\ln(\cosh(ru)).
+\]
+\end{proposicion}
+
+\begin{proof}
+Como \(a=Ge^u\) y \(b=Ge^{-u}\), se tiene
+\[
+ a^r+b^r=G^r(e^{ru}+e^{-ru})=2G^r\cosh(ru).
+\]
+Entonces
+\[
+\frac{a^r+b^r}{2}=G^r\cosh(ru),
+\]
+y al elevar a la potencia \(1/r\),
+\[
+P_r=G(\cosh(ru))^{1/r}.
+\]
+Tomando logaritmo relativo a \(G\), resulta
+\[
+\eta_r(u)=\ln(P_r/G)=\frac1r\ln(\cosh(ru)).
+\]
+\end{proof}
+
+Casos importantes:
+\[
+P_{-1}=H,
+\qquad
+P_0=G,
+\qquad
+P_1=A,
+\qquad
+P_2=Q.
+\]
+
+La expansión local es
+\[
+\eta_r(u)=\frac{r}{2}u^2-\frac{r^3}{12}u^4+O(u^6).
+\]
+Así,
+\[
+\eta_r''(0)=r.
+\]
+
+\begin{idea}
+El parámetro \(r\) de las medias de potencia es literalmente la curvatura logarítmica local de la media en el punto de igualdad \(a=b\).
+\end{idea}
+
+\section{Medias de Lehmer}
+
+La media de Lehmer de parámetro \(r\) es
+\[
+\Lambda_r(a,b)=\frac{a^r+b^r}{a^{r-1}+b^{r-1}}.
+\]
+Puede escribirse como un promedio ponderado:
+\[
+\Lambda_r(a,b)=\frac{a^{r-1}a+b^{r-1}b}{a^{r-1}+b^{r-1}}.
+\]
+Por eso siempre queda entre \(a\) y \(b\). Sin embargo, no siempre es monótona en cada variable.
+
+\begin{proposicion}
+En coordenadas hiperbólicas,
+\[
+\Lambda_r(a,b)=G\frac{\cosh(ru)}{\cosh((r-1)u)}.
+\]
+Por tanto,
+\[
+\eta_r^{\mathrm{Lehmer}}(u)
+=\ln\cosh(ru)-\ln\cosh((r-1)u).
+\]
+\end{proposicion}
+
+\begin{proof}
+Sustituyendo \(a=Ge^u\) y \(b=Ge^{-u}\), obtenemos
+\[
+ a^r+b^r=2G^r\cosh(ru),
+\]
+y
+\[
+ a^{r-1}+b^{r-1}=2G^{r-1}\cosh((r-1)u).
+\]
+Al dividir,
+\[
+\Lambda_r=G\frac{\cosh(ru)}{\cosh((r-1)u)}.
+\]
+\end{proof}
+
+Casos:
+\[
+\Lambda_0=H,
+\qquad
+\Lambda_{1/2}=G,
+\qquad
+\Lambda_1=A,
+\qquad
+\Lambda_2=K.
+\]
+La curvatura inicial es
+\[
+(\eta_r^{\mathrm{Lehmer}})''(0)=r^2-(r-1)^2=2r-1.
+\]
+
+\section{Medias de Gini}
+
+Una familia de dos parámetros que contiene a las medias de potencia es la familia de Gini:
+\[
+G_{p,q}(a,b)=\left(\frac{a^p+b^p}{a^q+b^q}\right)^{1/(p-q)},
+\qquad p\ne q.
+\]
+En coordenadas hiperbólicas:
+\[
+G_{p,q}(a,b)
+=G\left(\frac{\cosh(pu)}{\cosh(qu)}\right)^{1/(p-q)}.
+\]
+Así,
+\[
+\eta_{p,q}(u)
+=\frac{\ln\cosh(pu)-\ln\cosh(qu)}{p-q}.
+\]
+
+\begin{observacion}
+Las medias de potencia aparecen cuando \(q=0\). Las medias de Lehmer aparecen, con cambio de notación, cuando se toma el cociente de potencias consecutivas.
+\end{observacion}
+
+\section{Medias de Stolarsky}
+
+Las medias de Stolarsky generalizan la media logarítmica. Para parámetros adecuados \(p,q\), una forma básica es
+\[
+S_{p,q}(a,b)
+=
+\left(
+\frac{q(a^p-b^p)}{p(a^q-b^q)}
+\right)^{1/(p-q)},
+\qquad p\ne q,
+\]
+con los casos límite definidos por continuidad.
+
+En coordenadas hiperbólicas,
+\[
+S_{p,q}(a,b)
+=G\left(
+\frac{q\sinh(pu)}{p\sinh(qu)}
+\right)^{1/(p-q)}.
+\]
+La media logarítmica se obtiene como caso límite. Por ejemplo, al tomar \(p=1\) y \(q\to0\):
+\[
+S_{1,0}(a,b)=G\frac{\sinh u}{u}=L(a,b).
+\]
+
+\begin{historica}
+Las generalizaciones de Stolarsky de la media logarítmica aparecen en un artículo de K. B. Stolarsky publicado en \emph{Mathematics Magazine} en 1975. La idea central es que la media logarítmica no es un objeto aislado, sino un caso límite dentro de una familia de medias de dos parámetros.
+\end{historica}
+
+\section{Medias de Seiffert}
+
+Las medias de Seiffert se expresan naturalmente con el parámetro
+\[
+ x=\frac{a-b}{a+b}.
+\]
+Dos ejemplos son
+\[
+P(a,b)=\frac{a-b}{2\arcsin\left(\frac{a-b}{a+b}\right)}=A\frac{x}{\arcsin x},
+\]
+y
+\[
+T(a,b)=\frac{a-b}{2\arctan\left(\frac{a-b}{a+b}\right)}=A\frac{x}{\arctan x}.
+\]
+Aquí aparecen funciones trigonométricas inversas porque ya no solo medimos alturas y proyecciones lineales, sino relaciones angulares.
+
+% ============================================================
+\chapter{Medias integrales y probabilidad}
+% ============================================================
+
+\section{Promediar sobre una geodésica multiplicativa}
+
+Entre \(a\) y \(b\) hay un camino multiplicativo natural:
+\[
+ a^\lambda b^{1-\lambda},
+\qquad 0\le \lambda\le1.
+\]
+Este camino va de \(b\) a \(a\) y pasa por \(G\) cuando \(\lambda=1/2\).
+
+Sea \(\rho\) una medida de probabilidad en \([0,1]\). Definimos
+\[
+M_\rho(a,b)=\int_0^1 a^\lambda b^{1-\lambda}\,d\rho(\lambda).
+\]
+Si \(\rho\) es simétrica respecto de \(1/2\), entonces \(M_\rho(a,b)=M_\rho(b,a)\).
+
+\section{La función generadora de cumulantes}
+
+Sustituyendo \(a=Ge^u\), \(b=Ge^{-u}\), obtenemos
+\[
+a^\lambda b^{1-\lambda}
+=G e^{(2\lambda-1)u}.
+\]
+Por tanto,
+\[
+M_\rho(a,b)=G\int_0^1 e^{(2\lambda-1)u}\,d\rho(\lambda).
+\]
+Así,
+\[
+\eta_\rho(u)=\ln\left(\int_0^1 e^{(2\lambda-1)u}\,d\rho(\lambda)\right).
+\]
+
+Si \(Y=2\lambda-1\), entonces \(Y\in[-1,1]\), y
+\[
+\eta_\rho(u)=\ln\mathbb{E}(e^{uY}).
+\]
+Es decir, \(\eta_\rho\) es la función generadora de cumulantes de una variable aleatoria acotada.
+
+\begin{resultado}
+Una gran clase de medias se obtiene promediando puntos del camino multiplicativo entre \(a\) y \(b\). En esa clase, \(\eta\) es una función log-momento.
+\end{resultado}
+
+\section{Ejemplos}
+
+\subsection{Media geométrica}
+
+Si \(\rho=\delta_{1/2}\), entonces
+\[
+M_\rho(a,b)=a^{1/2}b^{1/2}=G.
+\]
+
+\subsection{Media aritmética}
+
+Si
+\[
+\rho=\frac12\delta_0+\frac12\delta_1,
+\]
+entonces
+\[
+M_\rho(a,b)=\frac{a+b}{2}=A.
+\]
+En este caso
+\[
+\eta_A(u)=\ln\cosh u.
+\]
+
+\subsection{Media logarítmica}
+
+Si \(\rho\) es uniforme en \([0,1]\), entonces
+\[
+M_\rho(a,b)=\int_0^1 a^\lambda b^{1-\lambda}\,d\lambda.
+\]
+Calculamos:
+\begin{align*}
+\int_0^1 a^\lambda b^{1-\lambda}\,d\lambda
+&=b\int_0^1 \left(\frac{a}{b}\right)^\lambda d\lambda\\
+&=b\frac{(a/b)-1}{\ln(a/b)}\\
+&=\frac{a-b}{\ln a-\ln b}.
+\end{align*}
+Por tanto,
+\[
+M_\rho=L.
+\]
+
+\subsection{Media heroniana}
+
+Si
+\[
+\rho=\frac13\delta_0+\frac13\delta_{1/2}+\frac13\delta_1,
+\]
+entonces
+\[
+M_\rho(a,b)=\frac{a+\sqrt{ab}+b}{3}.
+\]
+Esta es la media heroniana de dos números.
+
+\section{Dualidad de Legendre: una ventana termodinámica}
+
+Cuando \(\eta\) es convexa, puede considerarse su transformada de Legendre:
+\[
+\eta^*(p)=\sup_u\{pu-\eta(u)\}.
+\]
+Para la media aritmética,
+\[
+\eta_A(u)=\ln\cosh u.
+\]
+El máximo de
+\[
+pu-\ln\cosh u
+\]
+ocurre cuando
+\[
+ p=\tanh u.
+\]
+Así,
+\[
+ u=\artanh p.
+\]
+Sustituyendo, se obtiene
+\[
+\eta_A^*(p)
+=\frac12(1+p)\ln(1+p)+\frac12(1-p)\ln(1-p),
+\]
+para \(|p|<1\). Esta expresión es, salvo constantes, la entropía binaria negativa.
+
+\begin{cuidado}
+La analogía con termodinámica y estadística es matemática: \(\eta\) se comporta como una función log-partición cuando proviene de una medida \(\rho\). No significa que toda media tenga automáticamente una interpretación física.
+\end{cuidado}
+
+% ============================================================
+\chapter{Asintótica, robustez y sensibilidad}
+% ============================================================
+
+\section{El límite degenerado}
+
+Una forma de medir la robustez de una media es estudiar qué ocurre cuando uno de los números tiende a cero. Fijemos \(a>0\) y hagamos \(b\to0^+\). Definimos, cuando existe,
+\[
+R_M=\lim_{b\to0^+}\frac{M(a,b)}{a}.
+\]
+Por homogeneidad, este número no depende de \(a\).
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Media & Límite \(b\to0^+\) & Índice \(R_M\) \\
+\midrule
+\(H\) & \(0\) & \(0\) \\
+\(G\) & \(0\) & \(0\) \\
+\(L\) & \(0\) & \(0\) \\
+\(A\) & \(a/2\) & \(1/2\) \\
+\(Q\) & \(a/\sqrt2\) & \(1/\sqrt2\) \\
+\(K\) & \(a\) & \(1\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Interpretación}
+
+Las medias \(H,G,L\) colapsan cuando un dato se acerca a cero. La media aritmética conserva la mitad del valor no nulo. La cuadrática conserva una fracción mayor. La contraarmónica tiende al valor no nulo.
+
+\begin{idea}
+La robustez asintótica no es lo mismo que la monotonía. La contraarmónica es muy robusta frente a ceros, pero no es monótona en cada variable.
+\end{idea}
+
+\section{Exponente hiperbólico}
+
+En la forma
+\[
+M=G e^{\eta(u)},
+\]
+cuando \(a/b\to\infty\), tenemos \(u\to\infty\). Si existe
+\[
+\alpha=\lim_{u\to\infty}\frac{\eta(u)}{u},
+\]
+entonces \(\alpha\in[-1,1]\) para medias internas. Este número mide la posición exponencial de la media entre el mínimo \(Ge^{-u}\) y el máximo \(Ge^u\).
+
+Por ejemplo:
+\[
+\eta_H(u)=-\ln\cosh u\sim -u+\ln2,
+\]
+por lo que \(\alpha=-1\). En cambio,
+\[
+\eta_A(u)=\ln\cosh u\sim u-
+\ln2,
+\]
+por lo que \(\alpha=1\). La constante multiplicativa, sin embargo, distingue entre tender a \(a\), tender a \(a/2\), etc.
+
+% ============================================================
+\chapter{Dinámica de medias e iteración aritmético-geométrica}
+% ============================================================
+
+\section{Iterar dos medias}
+
+Sean dos medias
+\[
+M_1(a,b)=G e^{\eta_1(u)},
+\qquad
+M_2(a,b)=G e^{\eta_2(u)}.
+\]
+Formamos la iteración
+\[
+(a,b)\longmapsto (M_1(a,b),M_2(a,b)).
+\]
+El nuevo centro geométrico es
+\[
+G_{\mathrm{nuevo}}
+=\sqrt{M_1M_2}
+=G e^{(\eta_1(u)+\eta_2(u))/2}.
+\]
+La nueva separación logarítmica es
+\[
+ u_{\mathrm{nuevo}}
+=\frac12\ln\frac{M_1}{M_2}
+=\frac{\eta_1(u)-\eta_2(u)}{2}.
+\]
+
+\begin{resultado}
+La dinámica de una iteración de medias se reduce a una dinámica unidimensional en \(u\):
+\[
+\boxed{u_{\mathrm{nuevo}}=\frac{\eta_1(u)-\eta_2(u)}{2}.}
+\]
+\end{resultado}
+
+\section{La iteración aritmético-geométrica}
+
+La iteración aritmético-geométrica clásica es
+\[
+(a_{n+1},b_{n+1})=\left(\frac{a_n+b_n}{2},\sqrt{a_nb_n}\right).
+\]
+Aquí
+\[
+\eta_A(u)=\ln\cosh u,
+\qquad
+\eta_G(u)=0.
+\]
+Luego
+\[
+ u_{n+1}=\frac12\ln\cosh u_n.
+\]
+Para \(u_n\) pequeño,
+\[
+\ln\cosh u_n=\frac{u_n^2}{2}+O(u_n^4),
+\]
+por tanto
+\[
+ u_{n+1}=\frac{u_n^2}{4}+O(u_n^4).
+\]
+
+\begin{idea}
+La convergencia rápida de la iteración aritmético-geométrica se explica porque la separación logarítmica se transforma cuadráticamente cerca de cero.
+\end{idea}
+
+\begin{historica}
+La media aritmético-geométrica fue estudiada de forma profunda en la tradición de Gauss y aparece conectada con integrales elípticas. En este manuscrito solo usamos su mecanismo elemental de iteración; su teoría clásica completa es mucho más amplia.
+\end{historica}
+
+% ============================================================
+\chapter{El portal operatorial: matrices positivas y Kubo-Ando}
+% ============================================================
+
+\section{Por qué las matrices cambian el juego}
+
+En escalares, \(ab=ba\). En matrices, por lo general,
+\[
+XY\ne YX.
+\]
+Esta no conmutatividad impide trasladar muchas fórmulas escalares de manera ingenua. Por eso, una media escalar puede ser razonable para números positivos pero no tener una extensión natural a matrices positivas.
+
+\section{Medias de matrices positivas}
+
+Sean \(X,Y\) matrices definidas positivas. La media aritmética se extiende como
+\[
+X\nabla Y=\frac{X+Y}{2}.
+\]
+La media armónica se extiende como
+\[
+X!Y=2(X^{-1}+Y^{-1})^{-1}.
+\]
+La media geométrica de dos matrices positivas se define por
+\[
+X\#Y
+= X^{1/2}\left(X^{-1/2}YX^{-1/2}\right)^{1/2}X^{1/2}.
+\]
+Si \(X\) y \(Y\) conmutan, esta expresión se reduce componente a componente a \(\sqrt{XY}\).
+
+\section{La forma de Kubo-Ando}
+
+La teoría de Kubo-Ando caracteriza una amplia clase de medias operatoriales por funciones \(f:(0,\infty)\to(0,\infty)\) operator-monótonas, normalizadas por \(f(1)=1\). La forma típica es
+\[
+M_f(X,Y)=X^{1/2}f(X^{-1/2}YX^{-1/2})X^{1/2}.
+\]
+La simetría corresponde a la condición
+\[
+ f(t)=t f(1/t).
+\]
+
+En escalares, si \(t=b/a=e^{-2u}\), entonces
+\[
+M_f(a,b)=a f(b/a)=Ge^u f(e^{-2u}).
+\]
+Por tanto,
+\[
+\Psi(u)=e^u f(e^{-2u}),
+\]
+y
+\[
+\eta(u)=u+\ln f(e^{-2u}).
+\]
+
+\begin{resultado}
+Toda media operatorial simétrica produce una función escalar \(\eta\), pero no toda función escalar \(\eta\) produce una media operatorial. La operator-monotonía es un filtro fuerte.
+\end{resultado}
+
+\section{Ejemplos de funciones representadoras}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Media operatorial & Función \(f(t)\) & Caso escalar \\
+\midrule
+Aritmética & \(\dfrac{1+t}{2}\) & \(\dfrac{a+b}{2}\) \\
+Geométrica & \(\sqrt t\) & \(\sqrt{ab}\) \\
+Armónica & \(\dfrac{2t}{1+t}\) & \(\dfrac{2ab}{a+b}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{cuidado}
+La contraarmónica \(K=(a^2+b^2)/(a+b)\) es interna en escalares, pero no es monótona en cada variable. Por tanto, no pertenece a la teoría operatorial de Kubo-Ando.
+\end{cuidado}
+
+\begin{historica}
+La teoría axiomática de medias de operadores positivos fue desarrollada por Fumio Kubo y Tsuyoshi Ando en un artículo de \emph{Mathematische Annalen} publicado en 1980. La media geométrica de matrices positivas aparece también en el trabajo de Pusz y Woronowicz de 1975. Las funciones operator-monótonas se relacionan con el teorema clásico de Löwner de 1934.
+\end{historica}
+
+% ============================================================
+\chapter{Síntesis: el mapa completo}
+% ============================================================
+
+\section{Las capas de la teoría}
+
+La historia empezó con una figura sencilla. Sin embargo, cada pregunta abrió una capa nueva:
+
+\begin{longtable}{p{0.27\textwidth}p{0.62\textwidth}}
+\toprule
+Capa & Objeto descubierto \\
+\midrule
+Semicircunferencia & \(A\), \(G\), \(H\) como radio, altura y proyección. \\
+Centro y desviación & \(A=(a+b)/2\), \(d=(a-b)/2\), \(G^2=A^2-d^2\). \\
+Coordenada \(x\) & Toda media homogénea y simétrica se escribe \(M=A\varphi(x)\). \\
+Coordenada \(u\) & \(x=\tanh u\), \(a=Ge^u\), \(b=Ge^{-u}\). \\
+Función \(\eta\) & Toda media homogénea, simétrica e idempotente se escribe \(M=Ge^{\eta(u)}\). \\
+Internidad & \(|\eta(u)|\le |u|\). \\
+Monotonía & \(|\eta'(u)|\le1\), bajo suavidad. \\
+Dualidad & \(M^\dagger=ab/M\) corresponde a \(\eta\mapsto-\eta\). \\
+Familias & Potencia, Lehmer, Gini, Stolarsky, Seiffert, integrales. \\
+Probabilidad & Algunas medias tienen \(\eta\) como generadora de cumulantes. \\
+Iteración & Dos medias producen una dinámica \(u\mapsto(\eta_1(u)-\eta_2(u))/2\). \\
+Matrices & Solo ciertas \(\eta\) sobreviven al filtro operator-monótono. \\
+\bottomrule
+\end{longtable}
+
+\section{El espacio de fases escalar}
+
+Podemos definir tres niveles:
+\[
+\mathcal M_{\mathrm{int}}
+=
+\left\{\eta:\eta(-u)=\eta(u),\;\eta(0)=0,\; |\eta(u)|\le |u|\right\}.
+\]
+Estas funciones producen medias internas.
+
+Si pedimos monotonía y suavidad:
+\[
+\mathcal M_{\mathrm{mon}}
+=
+\left\{\eta:\eta(-u)=\eta(u),\;\eta(0)=0,
+\; |\eta'(u)|\le1\right\}.
+\]
+Estas funciones producen medias monótonas en cada variable.
+
+El nivel operatorial es más restringido:
+\[
+\mathcal M_{\mathrm{op}}
+=
+\left\{\eta:\; e^{\eta(u)}=e^u f(e^{-2u}),\; f \text{ operator-monótona y simétrica}\right\}.
+\]
+De manera conceptual,
+\[
+\boxed{
+\mathcal M_{\mathrm{op}}\subsetneq \mathcal M_{\mathrm{mon}}\subsetneq \mathcal M_{\mathrm{int}}.
+}
+\]
+
+\section{La frase final}
+
+\begin{resultado}
+Una media de dos números positivos puede entenderse como una regla geométrica para elegir un punto entre dos extremos en la escala logarítmica. El centro natural es \(G=\sqrt{ab}\); la dispersión natural es \(u=\frac12\ln(a/b)\); y la identidad de la media está codificada por una función par \(\eta\).
+\end{resultado}
+
+La antigua semicircunferencia no era una simple ilustración de tres fórmulas. Era la primera sombra visible de un espacio funcional completo.
+
+% ============================================================
+\appendix
+\chapter{Tabla de fórmulas principales}
+
+\section{Coordenadas}
+
+\begin{align*}
+A&=\frac{a+b}{2},
+&d&=\frac{a-b}{2},
+&G&=\sqrt{ab},\\
+x&=\frac{|a-b|}{a+b},
+&u&=\frac12\ln\frac{a}{b},
+&x&=\tanh |u|.
+\end{align*}
+
+Si se toma \(a\ge b\), entonces
+\[
+a=A(1+x)=Ge^u,
+\qquad
+b=A(1-x)=Ge^{-u}.
+\]
+
+\section{Medias clásicas}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Media & Fórmula en \(a,b\) & Fórmula en \(A,x\) & Fórmula en \(G,u\) \\
+\midrule
+\(H\) & \(\dfrac{2ab}{a+b}\) & \(A(1-x^2)\) & \(G\sech u\) \\
+\(G\) & \(\sqrt{ab}\) & \(A\sqrt{1-x^2}\) & \(G\) \\
+\(L\) & \(\dfrac{a-b}{\ln a-\ln b}\) & \(A\dfrac{x}{\artanh x}\) & \(G\dfrac{\sinh u}{u}\) \\
+\(A\) & \(\dfrac{a+b}{2}\) & \(A\) & \(G\cosh u\) \\
+\(Q\) & \(\sqrt{\dfrac{a^2+b^2}{2}}\) & \(A\sqrt{1+x^2}\) & \(G\sqrt{\cosh 2u}\) \\
+\(K\) & \(\dfrac{a^2+b^2}{a+b}\) & \(A(1+x^2)\) & \(G\dfrac{\cosh 2u}{\cosh u}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\chapter{Preguntas guiadas para estudiar el tema}
+
+\begin{enumerate}[leftmargin=1.2cm]
+\item Si \(A\) mide la escala aditiva y \(G\) mide la escala multiplicativa, ¿qué clase de fenómenos modelaría mejor cada una?
+\item ¿Por qué el parámetro \(x=|a-b|/(a+b)\) queda siempre entre \(0\) y \(1\)?
+\item ¿Qué información se pierde si usamos solo \(A\) y no usamos \(x\)?
+\item ¿Por qué la simetría de una media obliga a que \(\eta(u)\) sea par?
+\item ¿Qué significa geométricamente que \(\eta(u)>0\)? ¿Y que \(\eta(u)<0\)?
+\item Si \(\eta'(u)\) supera \(1\) en algún punto, ¿qué variable deja de comportarse monótonamente?
+\item ¿Por qué la media geométrica es el punto fijo de la dualidad \(M\mapsto ab/M\)?
+\item ¿Cómo se ve la iteración aritmético-geométrica si solo miramos la variable \(u\)?
+\item ¿Qué propiedad adicional se exige para que una media escalar se convierta en una media de matrices positivas?
+\end{enumerate}
+
+\chapter{Bibliografía comentada}
+
+\begin{thebibliography}{99}
+
+\bibitem{nicomachus}
+Nicomachus of Gerasa. \emph{Introduction to Arithmetic}. Translated by Martin Luther D'Ooge. Macmillan, 1926. Fuente histórica clásica para la tradición aritmética neopitagórica.
+
+\bibitem{hardi}
+G. H. Hardy, J. E. Littlewood, and G. Pólya. \emph{Inequalities}. Cambridge University Press, 1934; segunda edición, 1952. Texto clásico para desigualdades entre medias y técnicas relacionadas.
+
+\bibitem{bullen}
+P. S. Bullen. \emph{Handbook of Means and Their Inequalities}. Springer, 2003. Referencia amplia sobre familias de medias y desigualdades.
+
+\bibitem{stolarsky}
+K. B. Stolarsky. ``Generalizations of the Logarithmic Mean.'' \emph{Mathematics Magazine}, 48(2), 87--92, 1975.
+
+\bibitem{loewner}
+K. Löwner. ``Über monotone Matrixfunktionen.'' \emph{Mathematische Zeitschrift}, 38, 177--216, 1934. Trabajo fundacional sobre funciones matrix-monótonas.
+
+\bibitem{pusz}
+W. Pusz and S. L. Woronowicz. ``Functional calculus for sesquilinear forms and the purification map.'' \emph{Reports on Mathematical Physics}, 8(2), 159--170, 1975.
+
+\bibitem{kuboando}
+F. Kubo and T. Ando. ``Means of positive linear operators.'' \emph{Mathematische Annalen}, 246, 205--224, 1980.
+
+\bibitem{bhatia}
+R. Bhatia. \emph{Positive Definite Matrices}. Princeton University Press, 2007. Referencia moderna para geometría y análisis de matrices positivas.
+
+\bibitem{seiffertlike}
+A. Witkowski. ``On Seiffert-like means.'' \emph{Journal of Mathematical Inequalities}, 9(4), 1075--1092, 2015. Referencia moderna sobre medias asociadas a funciones trigonométricas inversas y variantes.
+
+\end{thebibliography}
+
+\end{document}

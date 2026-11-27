@@ -1,0 +1,955 @@
+Sí. Pero antes de seguir, hay que hacer algo matemáticamente honesto: **corregir dos puntos** del bloque anterior para que el artículo no nazca con errores.
+
+Primero: con las coordenadas de Jacobi usadas,
+
+[
+v_0=(1,0)
+]
+
+**no es un triángulo equilátero**. Es una configuración colineal degenerada. Un triángulo equilátero orientado positivamente puede tomarse como
+
+[
+v_0=\frac{1}{\sqrt2}(1,-i).
+]
+
+Segundo: el kernel
+
+[
+\exp!\left(-\frac{d_{\mathrm{geo}}(x,y)^2}{2\sigma^2}\right)
+]
+
+sobre la esfera no siempre es automáticamente un kernel positivo definido. Para MMD conviene usar primero el kernel gaussiano extrínseco
+
+[
+k_\sigma(x,y)=\exp!\left(-\frac{|x-y|^2}{2\sigma^2}\right),
+]
+
+o bien un kernel de calor esférico. El MMD como prueba de dos muestras está bien fundamentado en la literatura de Gretton et al. ([JMLR][1])
+
+La base geométrica sí es sólida: Kendall introdujo los espacios de forma como cocientes métricos, y en dimensión plana el espacio de formas de (k) landmarks se identifica con espacios proyectivos complejos; para triángulos planos, (\mathbb{CP}^1), que es una esfera. ([SciSpace][2]) Además, no debemos afirmar que esto prueba patrones en (\pi): la normalidad de constantes específicas sigue siendo extremadamente difícil; Bailey recuerda que casi todos los números son normales, pero probarlo para constantes concretas como (\pi) o (\sqrt2) está fuera de alcance actualmente. 
+
+---
+
+# 1. Fórmula matricial exacta en coordenadas de Jacobi
+
+Tomamos un triángulo centrado
+
+[
+z_1+z_2+z_3=0.
+]
+
+Las coordenadas de Jacobi son
+
+[
+\xi_1=\frac{z_2-z_1}{\sqrt2},
+\qquad
+\xi_2=\frac{2z_3-z_1-z_2}{\sqrt6}.
+]
+
+Escribimos
+
+[
+v=
+\begin{pmatrix}
+\xi_1\
+\xi_2
+\end{pmatrix}.
+]
+
+Entonces los vértices se recuperan mediante
+
+[
+z_1=-\frac{\xi_1}{\sqrt2}-\frac{\xi_2}{\sqrt6},
+]
+
+[
+z_2=\frac{\xi_1}{\sqrt2}-\frac{\xi_2}{\sqrt6},
+]
+
+[
+z_3=\frac{2\xi_2}{\sqrt6}.
+]
+
+Ahora viene la forma compacta.
+
+Sea
+
+[
+r=e^{i\theta}.
+]
+
+La rotación local del vértice (k) alrededor del centroide induce en coordenadas de Jacobi una matriz
+
+[
+J_{k,\theta}
+============
+
+I_2+\frac{2}{3}(r-1)P_k,
+]
+
+donde (P_k) son tres proyecciones reales de rango uno:
+
+[
+P_1=
+\begin{pmatrix}
+\frac34 & \frac{\sqrt3}{4}\
+\frac{\sqrt3}{4} & \frac14
+\end{pmatrix},
+]
+
+[
+P_2=
+\begin{pmatrix}
+\frac34 & -\frac{\sqrt3}{4}\
+-\frac{\sqrt3}{4} & \frac14
+\end{pmatrix},
+]
+
+[
+P_3=
+\begin{pmatrix}
+0&0\
+0&1
+\end{pmatrix}.
+]
+
+Por tanto:
+
+[
+J_{1,\theta}
+============
+
+\begin{pmatrix}
+\frac{1+r}{2} & \frac{r-1}{2\sqrt3}[2mm]
+\frac{r-1}{2\sqrt3} & \frac{5+r}{6}
+\end{pmatrix},
+]
+
+[
+J_{2,\theta}
+============
+
+\begin{pmatrix}
+\frac{1+r}{2} & \frac{1-r}{2\sqrt3}[2mm]
+\frac{1-r}{2\sqrt3} & \frac{5+r}{6}
+\end{pmatrix},
+]
+
+[
+J_{3,\theta}
+============
+
+\begin{pmatrix}
+1&0\
+0&\frac{1+2r}{3}
+\end{pmatrix}.
+]
+
+Esta es una de las piezas más importantes del proyecto.
+
+¿Por qué? Porque ya no necesitamos rotar vértices, recentrar, normalizar y volver a calcular Jacobi en cada paso. Basta iterar
+
+[
+v_{n+1}
+=======
+
+J_{i_n,\theta_n}v_n,
+\qquad
+v_{n+1}\leftarrow \frac{v_{n+1}}{|v_{n+1}|}.
+]
+
+---
+
+# 2. Determinante, invertibilidad y carácter proyectivo
+
+Cada matriz tiene determinante
+
+[
+\det J_{k,\theta}
+=================
+
+\frac{1+2e^{i\theta}}{3}.
+]
+
+Como
+
+[
+|1+2e^{i\theta}|^2=5+4\cos\theta,
+]
+
+el mínimo ocurre en (\theta=\pi), donde
+
+[
+|1+2e^{i\pi}|=|-1|=1.
+]
+
+Así que
+
+[
+\det J_{k,\theta}\neq 0
+]
+
+para todo (\theta\in\mathbb R).
+
+Por lo tanto,
+
+[
+J_{k,\theta}\in GL(2,\mathbb C).
+]
+
+Al proyectivizar,
+
+[
+[v]\mapsto [J_{k,\theta}v],
+]
+
+obtenemos una transformación de
+
+[
+\mathbb{CP}^1.
+]
+
+Pero
+
+[
+\mathbb{CP}^1\cong S^2.
+]
+
+Entonces cada paso digital es una transformación de Möbius sobre la esfera de formas.
+
+---
+
+# 3. Teorema ancla, ya listo para el paper
+
+```latex
+\begin{theorem}[Rotaciones locales como transformaciones de Möbius]
+Sea
+\[
+H=\{(z_1,z_2,z_3)\in\mathbb C^3:\ z_1+z_2+z_3=0\}
+\]
+el espacio de configuraciones triangulares centradas. Para cada vértice
+\(k\in\{1,2,3\}\) y cada ángulo \(\theta\in\mathbb R\), la operación que rota
+localmente el vértice \(k\) alrededor del centroide, seguida de la eliminación
+de traslación, escala y rotación global, induce una transformación biholomorfa
+de la esfera de formas de Kendall. En particular, dicha transformación es una
+transformación de Möbius sobre
+\[
+\mathbb{CP}^1\cong S^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Identificamos el espacio centrado \(H\) con \(\mathbb C^2\) mediante las
+coordenadas de Jacobi
+\[
+\xi_1=\frac{z_2-z_1}{\sqrt2},
+\qquad
+\xi_2=\frac{2z_3-z_1-z_2}{\sqrt6}.
+\]
+Escribimos
+\[
+v=
+\begin{pmatrix}
+\xi_1\\
+\xi_2
+\end{pmatrix}.
+\]
+Sea \(r=e^{i\theta}\). La rotación local del vértice \(k\) alrededor del
+centroide induce una aplicación lineal compleja
+\[
+v\longmapsto J_{k,\theta}v,
+\]
+donde
+\[
+J_{k,\theta}=I_2+\frac{2}{3}(r-1)P_k,
+\]
+y \(P_k\) es una proyección real de rango uno. Explícitamente,
+\[
+P_1=
+\begin{pmatrix}
+\frac34 & \frac{\sqrt3}{4}\\
+\frac{\sqrt3}{4} & \frac14
+\end{pmatrix},
+\qquad
+P_2=
+\begin{pmatrix}
+\frac34 & -\frac{\sqrt3}{4}\\
+-\frac{\sqrt3}{4} & \frac14
+\end{pmatrix},
+\qquad
+P_3=
+\begin{pmatrix}
+0&0\\
+0&1
+\end{pmatrix}.
+\]
+Por tanto,
+\[
+\det J_{k,\theta}
+=
+\frac{1+2e^{i\theta}}{3}.
+\]
+Como
+\[
+|1+2e^{i\theta}|^2=5+4\cos\theta\geq 1,
+\]
+se tiene
+\[
+\det J_{k,\theta}\neq 0.
+\]
+Así,
+\[
+J_{k,\theta}\in GL(2,\mathbb C).
+\]
+Todo elemento de \(GL(2,\mathbb C)\) induce un automorfismo proyectivo de
+\[
+\mathbb P(\mathbb C^2)=\mathbb{CP}^1.
+\]
+Pero el espacio de formas de triángulos planos de Kendall se identifica con
+\[
+\mathbb{CP}^1\cong S^2.
+\]
+En consecuencia, cada rotación local proyectada actúa sobre la esfera de
+formas como una transformación de Möbius.
+\end{proof}
+```
+
+---
+
+# 4. Mapa de Hopf corregido
+
+Dado
+
+[
+v=(\xi_1,\xi_2),
+]
+
+definimos
+
+[
+\rho^2=|\xi_1|^2+|\xi_2|^2.
+]
+
+El mapa de Hopf es
+
+[
+X=\frac{2\operatorname{Re}(\xi_1\overline{\xi_2})}{\rho^2},
+]
+
+[
+Y=\frac{2\operatorname{Im}(\xi_1\overline{\xi_2})}{\rho^2},
+]
+
+[
+Z=\frac{|\xi_1|^2-|\xi_2|^2}{\rho^2}.
+]
+
+La coordenada (Y) es proporcional al área orientada del triángulo. Por eso:
+
+[
+Y=0
+]
+
+corresponde a triángulos colineales.
+
+Con esta convención, un equilátero positivo puede tomarse como
+
+[
+v_0=\frac{1}{\sqrt2}(1,-i),
+]
+
+pues entonces
+
+[
+(X,Y,Z)=(0,1,0).
+]
+
+Si queremos que el equilátero positivo sea el “polo norte” visual, basta usar la permutación de ejes
+
+[
+(X,Y,Z)\mapsto (X,Z,Y).
+]
+
+---
+
+# 5. Dinámica digital exacta
+
+Tomamos bloques decimales de dos dígitos:
+
+[
+q_n\in{0,1,\dots,99}.
+]
+
+Descartamos
+
+[
+q_n\geq 90.
+]
+
+Para los aceptados,
+
+[
+i_n=1+(q_n\bmod 3),
+]
+
+[
+j_n=\left\lfloor \frac{q_n}{3}\right\rfloor,
+]
+
+[
+\theta_n=\frac{2\pi(j_n+1/2)}{30}.
+]
+
+El sistema queda:
+
+[
+v_{n+1}
+=======
+
+J_{i_n,\theta_n}v_n,
+]
+
+[
+v_{n+1}\leftarrow \frac{v_{n+1}}{|v_{n+1}|},
+]
+
+[
+p_n=\operatorname{Hopf}(v_n)\in S^2.
+]
+
+La elección
+
+[
+\theta_n=\frac{2\pi(j_n+1/2)}{30}
+]
+
+evita (\theta=0). Eso es bueno, porque cada matriz tiene autovalores
+
+[
+1,
+\qquad
+\lambda(\theta)=\frac{1+2e^{i\theta}}{3}.
+]
+
+Para (\theta\not\equiv 0\pmod{2\pi}),
+
+[
+|\lambda(\theta)|<1.
+]
+
+Así cada paso es proyectivamente proximal: tiene una dirección dominante y una dirección contractiva. Esto hace que la medida estacionaria aleatoria no tenga por qué ser uniforme en la esfera.
+
+---
+
+# 6. Protocolo computacional definitivo
+
+## Fase A: validación geométrica
+
+Antes de usar (\pi), se deben validar cuatro cosas:
+
+| Prueba              | Debe ocurrir               |
+| ------------------- | -------------------------- |
+| (v_0=(1,-i)/\sqrt2) | cae en el polo equilátero  |
+| (v=(1,0))           | cae en el ecuador colineal |
+| (|p_n|)             | siempre vale (1)           |
+| (\det J_{k,\theta}) | nunca se anula             |
+
+## Fase B: fuente digital
+
+Para cada constante:
+
+[
+\alpha\in{\pi,e,\sqrt2,\log 2},
+]
+
+se extraen dígitos decimales:
+
+[
+d_1d_2d_3\dots d_M.
+]
+
+Luego se forman pares disjuntos:
+
+[
+q_n=10d_{2n-1}+d_{2n}.
+]
+
+Se descartan los (q_n\geq 90).
+
+## Fase C: órbita determinista
+
+Para cada constante se calcula
+
+[
+\mathcal O_\alpha
+=================
+
+{p_0^\alpha,p_1^\alpha,\dots,p_{N-1}^\alpha}.
+]
+
+No se debe guardar todo si (N) es enorme. Se recomienda guardar cada (K) pasos:
+
+[
+K=10,\ 50,\ 100.
+]
+
+Y calcular momentos de forma streaming.
+
+## Fase D: medida aleatoria de referencia
+
+Se genera una fuente iid uniforme sobre
+
+[
+\mathcal A={1,2,3}\times\Theta_{30}.
+]
+
+Se producen (B) órbitas aleatorias:
+
+[
+\mathcal O^{(1)}*{\mathrm{rand}},\dots,\mathcal O^{(B)}*{\mathrm{rand}}.
+]
+
+Valores razonables:
+
+[
+B=500 \text{ o } 1000.
+]
+
+Luego cada estadístico de (\pi) se compara contra la distribución empírica aleatoria.
+
+## Fase E: prueba estadística
+
+Para un estadístico (T), por ejemplo MMD,
+
+[
+T_\pi=T(\mathcal O_\pi,\mathcal O_{\mathrm{rand}}).
+]
+
+El valor (p) empírico es
+
+[
+p=
+\frac{1+#{b:T_b\geq T_\pi}}{B+1}.
+]
+
+Si (p) es muy pequeño, no se dice “(\pi) no es normal”. Se dice:
+
+> bajo este observable geométrico-dinámico, la órbita inducida por (\pi) se separa de la referencia iid más de lo esperado.
+
+Esa frase es científicamente correcta.
+
+---
+
+# 7. Estadísticos principales
+
+| Estadístico               |                        Fórmula | Detecta                           |                |                                      |
+| ------------------------- | -----------------------------: | --------------------------------- | -------------- | ------------------------------------ |
+| media esférica            |       (\bar p=\frac1N\sum p_n) | sesgo direccional                 |                |                                      |
+| matriz de segundo momento |       (M=\frac1N\sum p_np_n^T) | anisotropía                       |                |                                      |
+| área media                |                   (\frac1N\sum | Y_n                               | )              | tendencia a equiláteros o colineales |
+| visitas ecuatoriales      |                        (\mu_N( | Y                                 | <\varepsilon)) | degeneración                         |
+| MMD                       |               distancia kernel | diferencia global de distribución |                |                                      |
+| armónicos esféricos       |              (\hat a_{\ell m}) | patrones angulares finos          |                |                                      |
+| retornos                  | tiempos de regreso a casquetes | memoria dinámica                  |                |                                      |
+| Lyapunov                  |   (\frac1N\log|J_N\cdots J_1|) | expansión/contracción proyectiva  |                |                                      |
+
+El más robusto para empezar no es MMD. Es este trío:
+
+[
+\bar p_N,\qquad
+M_N,\qquad
+\mu_N(|Y|<\varepsilon).
+]
+
+¿Por qué? Porque son interpretables geométricamente. MMD es potente, pero menos explicativo.
+
+---
+
+# 8. Código base correcto en Python
+
+```python
+import numpy as np
+
+SQRT3 = np.sqrt(3.0)
+
+# Projection directions in Jacobi coordinates
+u1 = np.array([SQRT3 / 2.0,  1.0 / 2.0], dtype=np.complex128)
+u2 = np.array([SQRT3 / 2.0, -1.0 / 2.0], dtype=np.complex128)
+u3 = np.array([0.0, 1.0], dtype=np.complex128)
+
+PROJ = [
+    np.outer(u1, np.conjugate(u1)),
+    np.outer(u2, np.conjugate(u2)),
+    np.outer(u3, np.conjugate(u3)),
+]
+
+
+def J_matrix(vertex: int, theta: float) -> np.ndarray:
+    """
+    Matrix J_{k,theta} acting on Jacobi coordinates.
+    vertex is 0, 1, or 2 corresponding to mathematical vertices 1, 2, 3.
+    """
+    r = np.exp(1j * theta)
+    return np.eye(2, dtype=np.complex128) + (2.0 / 3.0) * (r - 1.0) * PROJ[vertex]
+
+
+def hopf(v: np.ndarray, area_as_vertical: bool = True) -> np.ndarray:
+    """
+    Hopf projection from CP^1 to S^2.
+    If area_as_vertical=True, returns (X, Z, Y), so positive equilateral is north pole.
+    """
+    a, b = v[0], v[1]
+    rho2 = np.abs(a)**2 + np.abs(b)**2
+
+    X = 2.0 * np.real(a * np.conjugate(b)) / rho2
+    Y = 2.0 * np.imag(a * np.conjugate(b)) / rho2
+    Z = (np.abs(a)**2 - np.abs(b)**2) / rho2
+
+    if area_as_vertical:
+        return np.array([X, Z, Y], dtype=np.float64)
+
+    return np.array([X, Y, Z], dtype=np.float64)
+
+
+def equilateral_positive() -> np.ndarray:
+    """
+    Positive oriented equilateral triangle in Jacobi coordinates.
+    """
+    return np.array([1.0, -1j], dtype=np.complex128) / np.sqrt(2.0)
+
+
+def encode_decimal_pairs(digit_string: str):
+    """
+    Reads disjoint decimal pairs.
+    Rejects q >= 90 to avoid modulo bias.
+    Yields (vertex, theta).
+    """
+    L = len(digit_string)
+
+    for i in range(0, L - 1, 2):
+        a = digit_string[i]
+        b = digit_string[i + 1]
+
+        if not (a.isdigit() and b.isdigit()):
+            continue
+
+        q = 10 * int(a) + int(b)
+
+        if q >= 90:
+            continue
+
+        vertex = q % 3
+        j = q // 3
+        theta = 2.0 * np.pi * (j + 0.5) / 30.0
+
+        yield vertex, theta
+
+
+def iterate_orbit_from_digits(
+    digit_string: str,
+    sample_every: int = 10,
+    max_accepted: int | None = None,
+    v0: np.ndarray | None = None,
+) -> np.ndarray:
+    """
+    Iterates the deterministic orbit induced by a digit string.
+    Returns sampled points on S^2.
+    """
+    if v0 is None:
+        v = equilateral_positive()
+    else:
+        v = np.array(v0, dtype=np.complex128)
+        v = v / np.linalg.norm(v)
+
+    points = []
+    accepted = 0
+
+    for vertex, theta in encode_decimal_pairs(digit_string):
+        J = J_matrix(vertex, theta)
+        v = J @ v
+        v = v / np.linalg.norm(v)
+
+        accepted += 1
+
+        if accepted % sample_every == 0:
+            points.append(hopf(v))
+
+        if max_accepted is not None and accepted >= max_accepted:
+            break
+
+    return np.array(points, dtype=np.float64)
+
+
+def random_orbit(
+    n_steps: int,
+    sample_every: int = 10,
+    seed: int = 12345,
+    v0: np.ndarray | None = None,
+) -> np.ndarray:
+    """
+    iid random reference orbit on the same alphabet.
+    """
+    rng = np.random.default_rng(seed)
+
+    if v0 is None:
+        v = equilateral_positive()
+    else:
+        v = np.array(v0, dtype=np.complex128)
+        v = v / np.linalg.norm(v)
+
+    points = []
+
+    for n in range(1, n_steps + 1):
+        vertex = rng.integers(0, 3)
+        j = rng.integers(0, 30)
+        theta = 2.0 * np.pi * (j + 0.5) / 30.0
+
+        v = J_matrix(vertex, theta) @ v
+        v = v / np.linalg.norm(v)
+
+        if n % sample_every == 0:
+            points.append(hopf(v))
+
+    return np.array(points, dtype=np.float64)
+
+
+def moment_statistics(points: np.ndarray) -> dict:
+    """
+    Basic geometric statistics on S^2.
+    """
+    mean = points.mean(axis=0)
+    second = points.T @ points / len(points)
+
+    # If area_as_vertical=True, vertical coordinate is index 2.
+    area_abs_mean = np.mean(np.abs(points[:, 2]))
+
+    return {
+        "mean": mean,
+        "mean_norm": np.linalg.norm(mean),
+        "second_moment": second,
+        "area_abs_mean": area_abs_mean,
+    }
+
+
+def gaussian_mmd2_unbiased(X: np.ndarray, Y: np.ndarray, sigma: float = 0.5) -> float:
+    """
+    Unbiased MMD^2 using the extrinsic Gaussian kernel on S^2:
+    k(x,y)=exp(-||x-y||^2/(2 sigma^2)).
+    Complexity: O(n^2).
+    Use only on subsamples for very large N.
+    """
+    n = len(X)
+    m = len(Y)
+
+    XX = X @ X.T
+    YY = Y @ Y.T
+    XY = X @ Y.T
+
+    # Since X,Y lie on S^2, ||x-y||^2 = 2 - 2<x,y>.
+    Kxx = np.exp(-(2.0 - 2.0 * XX) / (2.0 * sigma**2))
+    Kyy = np.exp(-(2.0 - 2.0 * YY) / (2.0 * sigma**2))
+    Kxy = np.exp(-(2.0 - 2.0 * XY) / (2.0 * sigma**2))
+
+    np.fill_diagonal(Kxx, 0.0)
+    np.fill_diagonal(Kyy, 0.0)
+
+    term_xx = Kxx.sum() / (n * (n - 1))
+    term_yy = Kyy.sum() / (m * (m - 1))
+    term_xy = 2.0 * Kxy.mean()
+
+    return float(term_xx + term_yy - term_xy)
+```
+
+---
+
+# 9. Campos vectoriales infinitesimales
+
+Aquí hay que distinguir con precisión:
+
+La familia finita
+
+[
+J_{k,\theta}
+]
+
+no es un grupo de un parámetro, porque generalmente
+
+[
+J_{k,\theta+\phi}\neq J_{k,\theta}J_{k,\phi}.
+]
+
+Pero sí podemos tomar el generador infinitesimal en (\theta=0):
+
+[
+A_k=
+\left.\frac{d}{d\theta}\right|*{\theta=0}J*{k,\theta}.
+]
+
+Como
+
+[
+J_{k,\theta}
+============
+
+I+\frac23(e^{i\theta}-1)P_k,
+]
+
+entonces
+
+[
+A_k=\frac{2i}{3}P_k.
+]
+
+Por tanto,
+
+[
+A_1
+===
+
+i
+\begin{pmatrix}
+\frac12 & \frac{1}{2\sqrt3}[1mm]
+\frac{1}{2\sqrt3} & \frac16
+\end{pmatrix},
+]
+
+[
+A_2
+===
+
+i
+\begin{pmatrix}
+\frac12 & -\frac{1}{2\sqrt3}[1mm]
+-\frac{1}{2\sqrt3} & \frac16
+\end{pmatrix},
+]
+
+[
+A_3
+===
+
+i
+\begin{pmatrix}
+0&0\
+0&\frac23
+\end{pmatrix}.
+]
+
+Además,
+
+[
+A_1+A_2+A_3=iI_2.
+]
+
+En el espacio proyectivo, (iI_2) es solo fase global, por lo que desaparece. Geométricamente:
+
+> rotar infinitesimalmente los tres vértices a la vez no cambia la forma.
+
+En la esfera de formas, los tres campos infinitesimales son rotaciones alrededor de tres ejes separados (120^\circ).
+
+Si usamos coordenadas ((X,Y,Z)), los ejes son
+
+[
+c_1=\left(\frac{\sqrt3}{2},0,\frac12\right),
+]
+
+[
+c_2=\left(-\frac{\sqrt3}{2},0,\frac12\right),
+]
+
+[
+c_3=(0,0,-1).
+]
+
+Y los campos son
+
+[
+V_k(p)=\frac23,c_k\times p.
+]
+
+Esto es elegantísimo: la versión continua pequeña-rotación es un sistema controlado por tres campos de Killing sobre la esfera.
+
+---
+
+# 10. La formulación fuerte del artículo
+
+El artículo no debe prometer “encontrar patrones en (\pi)”. Debe prometer algo más fino y defendible:
+
+[
+\boxed{
+\text{construir observables geométrico-dinámicos para comparar fuentes digitales deterministas contra fuentes iid.}
+}
+]
+
+La hipótesis nula es:
+
+[
+H_0:\quad
+\mu_N^\alpha \approx \mu_\ast.
+]
+
+La alternativa es:
+
+[
+H_1:\quad
+d(\mu_N^\alpha,\mu_\ast)
+\text{ excede las bandas aleatorias}.
+]
+
+Donde (d) puede ser MMD, discrepancia por particiones esféricas, armónicos esféricos o momentos geométricos.
+
+---
+
+# 11. Resultado matemático nuevo que conviene destacar
+
+Además del Teorema Ancla, hay un segundo resultado importante:
+
+**Proposición de proximalidad.**
+Si el conjunto de ángulos excluye (\theta=0), entonces cada transformación local (J_{k,\theta}) tiene dos autovalores
+
+[
+1,
+\qquad
+\lambda(\theta)=\frac{1+2e^{i\theta}}{3},
+]
+
+con
+
+[
+|\lambda(\theta)|<1.
+]
+
+Por tanto, cada paso digital tiene una dirección dominante en (\mathbb{CP}^1).
+
+Esto es clave porque explica por qué la medida estacionaria aleatoria puede concentrarse en regiones específicas de la esfera de formas. No estamos comparando contra una esfera uniforme; estamos comparando contra una **medida de Furstenberg inducida por el alfabeto geométrico**.
+
+---
+
+# 12. Siguiente pieza ya definida
+
+El proyecto queda ahora dividido en tres productos concretos:
+
+1. **Paper teórico:** espacio de Kendall, matrices (J_{k,\theta}), Möbius, proximalidad, campos infinitesimales.
+2. **Paper computacional/experimental:** órbitas de (\pi,e,\sqrt2,\log2), medidas empíricas, MMD, armónicos y pruebas de robustez.
+3. **Repositorio reproducible:** generador de dígitos, codificador, iterador proyectivo, estadísticos y figuras.
+
+La columna vertebral matemática ya está completa:
+
+[
+\text{dígitos}
+\longrightarrow
+(i_n,\theta_n)
+\longrightarrow
+J_{i_n,\theta_n}
+\longrightarrow
+[v_n]\in\mathbb{CP}^1
+\longrightarrow
+p_n\in S^2
+\longrightarrow
+\mu_N^\alpha.
+]
+
+Ese es el corazón formal del proyecto.
+
+[1]: https://jmlr.csail.mit.edu/papers/v13/gretton12a.html?utm_source=chatgpt.com "A Kernel Two-Sample Test"
+[2]: https://scispace.com/papers/shape-manifolds-procrustean-metrics-and-complex-projective-1sjgkp2ynn "(PDF) Shape manifolds, procrustean metrics, and complex projective spaces (1984) | David G. Kendall | 1616 Citations"

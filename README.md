@@ -1,0 +1,81 @@
+# Investigaciones científicas
+
+**Robert Duan Montoya Cardona**
+
+Estudiante de Estadística e investigador independiente. Mi trabajo se concentra en tres preguntas. Estudio cuándo es posible expresar un estimador en forma cerrada, cómo influyen las condiciones aritméticas locales en un conteo global y qué geometría conserva un operador al transformar una matriz de distancias.
+
+[Catálogo de trabajos](#investigaciones-con-manuscrito) · [Resultados reproducibles](docs/REPRODUCIBILIDAD.md) · [Cómo citar](#cómo-citar)
+
+## Tres líneas de investigación
+
+- **Inferencia matemática.** La binomial negativa y la beta-binomial ofrecen dos problemas distintos de inversión de la verosimilitud. El primero lleva a ecuaciones trascendentes y el segundo, en el caso de tres ensayos, a una ecuación algebraica de grado nueve. [Binomial negativa](proyectos/negative-binomial-mle/README.md) · [Beta-binomial](proyectos/beta-binomial-mle/README.md)
+- **Teoría de números.** El estudio de R² − c² conecta valuaciones p-ádicas, normas cuadráticas y conteo de representaciones. El artículo global v5 y la auditoría de otro manuscrito se conservan como trabajos diferenciados. [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md)
+- **Geometría métrica y computación.** La dinámica de perfiles de distancia enlaza un operador matemático con experimentos sobre redes ecológicas y datos astronómicos. [Operador y estudios relacionados](proyectos/distance-profile-dynamics/README.md)
+
+## Un resultado que se puede repetir
+
+En la familia binomial negativa con soporte empírico en 0, 1 y 2, el verificador calcula el parámetro de dispersión por bisección y por integración. Con media 1/2 y peso 1/5 en el valor 2, ambos procedimientos dan **r ≈ 0,81255418**. La reproducción local coincidió con los cinco casos archivados. [Resultados, código y condiciones de ejecución](proyectos/negative-binomial-mle/reproduccion_local/README.md)
+
+## Del modelo a los datos · Proyecto Galileo
+
+¿Qué ocurre si se predice el tiempo de rodadura **antes** de ajustar el modelo a los recorridos? En diez trayectorias de dos pelotas, el modelo ideal predice tiempos menores que los observados. La fase IV conserva las 149 observaciones a distancia positiva, separa los cinco recorridos de cada pelota y documenta qué parámetros del montaje se conocían de antemano.
+
+![Trayectorias de la pelota de béisbol y predicciones del estudio Galileo](proyectos/galileo-dynamics/principal/figuras/01_trayectoria_beisbol.png)
+
+[Leer el artículo](proyectos/galileo-dynamics/principal/articulo.pdf) · [Explorar las cuatro fases](proyectos/galileo-dynamics/README.md) · [Consultar los datos](proyectos/galileo-dynamics/principal/datos/sharma_2026_original_transcripcion.csv)
+
+## Investigaciones con manuscrito
+
+| Trabajo | Material principal |
+|---|---|
+| [Anclaje de valuaciones en R²−c²](proyectos/valuation-anchoring/README.md) | Manuscrito v5 |
+| [Rigidez inerte y espectros parabólicos](proyectos/inert-rigidity/README.md) | Monografía de investigación |
+| [La Ley de Resonancia de Paridad para twists de E](proyectos/parity-resonance/README.md) | Manuscrito con corrección en el PDF |
+| [Constantes espectrales de cribas sobre retículas cuadráticas imaginarias](proyectos/spectral-sieve-constants/README.md) | Borrador |
+| [Expresibilidad exacta del EMV de la binomial negativa](proyectos/negative-binomial-mle/README.md) | Manuscrito y verificador |
+| [Máxima verosimilitud beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Manuscrito |
+| [De la semicircunferencia al espacio de fases de las medias](proyectos/geometry-of-means/README.md) | Obra de estudio |
+| [De la conjugación armónica a una torre polar de medias](proyectos/polar-tower-of-means/README.md) | Manuscrito con auditoría |
+| [Transformaciones iteradas de perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Manuscrito v0.2 y código |
+| [Teoría del cierre certificado de la integración por partes tabularizada](proyectos/certified-integration-closure/README.md) | Manuscrito y verificador |
+| [Rotadores autogravitantes de baja compacticidad](proyectos/self-gravitating-rotators/README.md) | Manuscrito v3 |
+| [Proyecto Galileo: predicción dinámica sin ajuste](proyectos/galileo-dynamics/README.md) | Estudio experimental · fase IV |
+| [Desigualdad Algebraica de Independencia (DAOI)](proyectos/daoi-independence/README.md) | Manuscrito |
+| [Propagación de incertidumbre orbital para NEO](proyectos/neo-orbital-uncertainty/README.md) | Anteproyecto |
+| [Órbitas afines de polígonos anidados](proyectos/nested-polygon-orbits/README.md) | Prepublicación v1.0.0 |
+
+## Estudios con otros materiales
+
+| Trabajo | Material principal |
+|---|---|
+| [Observables geométrico-dinámicos en la esfera de formas de Kendall](proyectos/kendall-shape-dynamics/README.md) | Nota matemática en PDF |
+| [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Prototipo |
+| [Áreas máximas de polígonos primos y jerarquía espectral](proyectos/prime-polygon-geometry/README.md) | Notas matemáticas |
+| [Firma dinámica de distancias en redes ecológicas](proyectos/ecological-network-dynamics/README.md) | Informe con datos y cuadernos |
+| [Validación astronómica del operador de distancias](proyectos/gaia-distance-profile-validation/README.md) | Informe con datos |
+| [Histonúmeros: aritmética genealógica](proyectos/histonumbers/README.md) | Laboratorio computacional |
+| [Cálculo Residual de Escalas](proyectos/residual-scale-calculus/README.md) | Nota de trabajo |
+| [Espirales tautócronas en campos centrales](proyectos/tautochrone-spirals/README.md) | Nota de trabajo |
+
+## Trabajos complementarios
+
+| Trabajo | Material principal |
+|---|---|
+| [Teoría de Galois: fundamentos y frontera](complementarios/galois-theory/README.md) | Monografía académica |
+| [Evolución estelar End to End](complementarios/stellar-evolution/README.md) | Monografía académica |
+| [Medicina pública en Colombia: informe de datos](complementarios/public-medicine-colombia/README.md) | Informe de datos |
+| [Transporte intracelular: difusión y procesos estocásticos](complementarios/intracellular-transport/README.md) | Desarrollo experimental |
+| [Trazo Board: protocolo H0 AB](complementarios/trazo-board-protocol/README.md) | Protocolo experimental |
+| [Auditoría estadística de sorteos Baloto](complementarios/baloto-audit/README.md) | Auditoría de datos |
+
+## Alcance del catálogo
+
+Las fichas reúnen quince investigaciones con fuente LaTeX, ocho estudios con otros materiales y seis trabajos complementarios. Cada ficha indica la fecha de la versión seleccionada y enlaza sus fuentes. Los estudios en fase de diseño, las auditorías internas y los resultados reproducidos llevan su estado en la ficha. La publicación del repositorio permite consultar y citar estos materiales. La revisión por pares, cuando corresponda, requiere una referencia editorial propia.
+
+[Fuentes y versiones](docs/EDICION.md) · [Trabajos con documentación pendiente](docs/CONTINUIDAD.md) · [Índice interactivo para consulta sin conexión](docs/index.html)
+
+## Cómo citar
+
+Para citar un resultado, indica el autor que figura en el manuscrito, su título, su versión o fecha y el enlace permanente al archivo. En GitHub, abre el archivo y pulsa **Y** para fijar el enlace a esa revisión. Para citar la colección completa utiliza los metadatos del repositorio.
+
+[Citación del conjunto](CITATION.cff) · [Procedencia por archivo](archivo/PROCEDENCIA.csv)

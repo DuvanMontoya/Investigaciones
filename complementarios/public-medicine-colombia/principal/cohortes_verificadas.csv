@@ -1,0 +1,8 @@
+﻿institucion,periodo,tipo,inscritos,admitidos,cupos,denominador_condicional,fuente
+Universidad de Nariño,2022-1,inscritos_a_admitidos_programa,999,74,,,NARDATA
+Universidad de Nariño,2023-1,inscritos_a_admitidos_programa,862,63,,,NARDATA
+Universidad de Nariño,2024-1,inscritos_a_admitidos_programa,879,62,,,NARDATA
+Universidad del Atlántico,2025-1,inscritos_a_admitidos_programa,4242,50,,,ATLRES
+Universidad de Caldas,2026 primera aplicacion,cupos_frente_a_convocados_examen,,,60,370,CALEXAM
+Universidad Militar Nueva Granada,2026-2,admitidos_entre_finalizadores_premedico,,16,,156,UMPRE
+Universidad del Magdalena,2021-1,solo_inscritos,1174,,,,MAGI

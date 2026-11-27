@@ -1,0 +1,28 @@
+METADATOS PARA EL FORMULARIO DE ARXIV
+No subir este archivo como parte del artículo.
+
+Título
+Certified closure in integration by parts: Residual relations, singular cycles, and elementary obstructions
+
+Autor
+Robert Duan Montoya Cardona
+
+Afiliación en el artículo
+Independent researcher
+
+Resumen en inglés
+Repeated integration by parts is reformulated as the construction of verifiable differential identities, rather than as an autonomous dynamics of indefinite integrals. For a finite collection of residual identities, a target admits a constant-linear certificate precisely when its coefficient vector belongs to the row space of the relation matrix. This gives target-specific closure tests even for singular cyclic systems, together with dual witnesses for the limitations of a fixed certificate set. A well-founded block theorem combines nilpotent termination, solvable cycles, and reduction to known base cases. We also give an explicit polynomial right inverse for constant-matrix differential kernels, including a singular part and a sharp uniform coefficient-degree bound. Classical polynomial reduction for exponential weights is presented as a complementary, genuinely complete elementary-integrability test on its stated class. Finally, an elementary integrand and a non-elementarily integrable integrand are shown to have identical pole-order and family profiles at every step of the same tabular policy. Thus neither pole growth nor fixed-window structural scores can replace a certificate. Differential rank, exactness in a chosen library, elementary integrability, and successful certificate search are kept distinct throughout.
+
+Comentarios
+18 pages, 2 appendices. Exact verification code and regression-test output are included as ancillary files.
+
+Categoría primaria sugerida: cs.SC (Symbolic Computation).
+Posible clasificación secundaria: math.CA (Classical Analysis and ODEs).
+Estas son sugerencias editoriales; la decisión y la moderación no están automatizadas.
+
+Archivo principal: main.tex
+Procesador: PDFLaTeX
+Idioma: inglés
+
+Referencia de revista y DOI: dejar vacíos, salvo que existan datos reales.
+Licencia: debe elegirla personalmente el autor. No se ha seleccionado una licencia ni se ha realizado un envío.

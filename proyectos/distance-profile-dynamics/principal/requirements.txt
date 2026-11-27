@@ -1,0 +1,11 @@
+numpy>=2.0
+scipy>=1.13
+scikit-learn>=1.5
+numba>=0.60
+matplotlib>=3.8
+pandas>=2.0
+pytest>=8.0
+nbformat>=5.9
+nbclient>=0.10
+ipykernel>=6
+threadpoolctl>=3.4

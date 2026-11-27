@@ -1,0 +1,31 @@
+# Reproducir cuatro resultados
+
+El programa reúne siete verificadores originales de cuatro proyectos. Coteja cinco archivos JSON por su contenido, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+
+| Proyecto | Comprobación | Evidencia de referencia |
+|---|---|---|
+| Beta-binomial, tres ensayos | Cuatro programas comprueban eliminación, existencia y unicidad, especializaciones y monodromía. Se regeneran tres certificados JSON. | [Guía original y condiciones](../proyectos/beta-binomial-mle/principal/README.txt) |
+| Binomial negativa | Identidades simbólicas y cinco soluciones calculadas por dos métodos, con 80 dígitos solicitados. | [Resultados y precisiones](../proyectos/negative-binomial-mle/reproduccion_local/README.md) |
+| Perfiles de distancia | Cobertura de las 2 556 hojas del certificado racional de contracción en el régimen local de cuatro puntos. | [Verificador exacto](../proyectos/distance-profile-dynamics/principal/experiments/verificar_certificado_exacto.py) |
+| Órbitas de polígonos | Conservación numérica del baricentro en 24 polígonos y razón de áreas de 1/4 en el triángulo de prueba. | [Programa y semilla](../proyectos/nested-polygon-orbits/principal/src/content/articles/geometria-dinamica/code/verification.py) |
+
+## Ejecución
+
+Desde la raíz del repositorio, en un entorno Python 3.12 o posterior con su entorno virtual activo, ejecuta los siguientes comandos.
+
+```sh
+python -m pip install -r herramientas/requirements.txt
+python herramientas/reproducir.py
+```
+
+Los dos programas de geometría utilizan la biblioteca estándar. Los de inferencia utilizan SymPy 1.14.0 y mpmath 1.3.0. La generación del certificado de geometría y la verificación de un certificado ya generado son operaciones distintas. Esta ejecución realiza la segunda.
+
+## Integridad documental
+
+```sh
+python herramientas/verificar_edicion.py
+```
+
+Este segundo comando utiliza la biblioteca estándar. Comprueba las huellas de los materiales inventariados y los enlaces internos de la portada, las fichas y las guías editoriales. Cada uno de los cuatro controles científicos tiene el alcance indicado en la tabla. Los demás proyectos conservan sus pruebas, sus datos o sus limitaciones en su propia ficha.
+
+[Volver al catálogo](../README.md)

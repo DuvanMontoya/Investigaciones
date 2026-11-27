@@ -1,0 +1,333 @@
+% !TeX program = lualatex
+% Proyecto Galileo -- Fase IV. Fuente original, reproducible.
+% Compilar: lualatex articulo; biber articulo; lualatex articulo; lualatex articulo
+\documentclass[10pt,a4paper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\usepackage{mathtools}
+\usepackage{unicode-math}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmonofont{Libertinus Mono}[Scale=.85]
+\setmathfont{Libertinus Math}
+\usepackage[margin=21mm,top=23mm,bottom=21.5mm,headheight=15pt,headsep=8.5pt]{geometry}
+\usepackage{microtype,graphicx,amsthm,booktabs,tabularx,array,siunitx,xcolor,multirow,enumitem,caption,fancyhdr,titlesec,hyperref,bookmark,csquotes}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,babel}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=5]{biblatex}
+\addbibresource{referencias.bib}
+\definecolor{navy}{HTML}{182E42}
+\definecolor{teal}{HTML}{12818A}
+\definecolor{slate}{HTML}{546572}
+\definecolor{light}{HTML}{F3F7F8}
+\definecolor{border}{HTML}{D8E3E5}
+\definecolor{redmuted}{HTML}{9C5A49}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdftitle={Galileo IV: prediccion dinamica sin ajuste y prueba de identificabilidad},
+ pdfsubject={Prediccion fisica independiente y auditoria de rodadura},
+ pdfauthor={Proyecto Galileo -- Nota tecnica reproducible}}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\captionsetup{font=small,labelfont={bf,sf},justification=raggedright,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.19}
+\sisetup{output-decimal-marker={,},group-separator={\,}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{slate} PROYECTO GALILEO \quad / \quad FASE IV}
+\fancyhead[R]{\sffamily\footnotesize\color{slate} PREDICCIÓN SIN AJUSTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} 27 OCTUBRE 2026}
+\fancyfoot[R]{\sffamily\footnotesize\color{slate} \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtcolorbox{result}[1][]{enhanced,colback=light,colframe=border,boxrule=.6pt,arc=1mm,
+ left=3mm,right=3mm,top=2mm,bottom=2mm,#1}
+\newcommand{\eqtag}[1]{\textsf{\color{slate}\footnotesize #1}}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\mc}{\mathrm}
+\newcommand{\source}[1]{{\footnotesize\color{slate}#1}}
+\DeclareMathOperator{\RMSE}{RMSE}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{6mm}
+{\sffamily\bfseries\footnotesize\color{teal} NOTA TÉCNICA \quad / \quad VERSIÓN 4.0\hfill 27 OCT 2026}\par
+\vspace{10mm}
+{\sffamily\bfseries\color{navy}\fontsize{27}{32}\selectfont
+Predicción dinámica sin ajuste\par
+\vspace{2mm} y auditoría de la ley de Galileo\par}
+\vspace{5mm}
+{\sffamily\color{slate}\Large ¿Falla una predicción basada en la geometría medida al contrastarla con recorridos independientes?}\par
+\vspace{8mm}
+\noindent\textcolor{teal}{\rule{\linewidth}{2pt}}
+\vspace{8mm}
+\begin{result}
+{\sffamily\bfseries\color{navy} Resultado principal}\par
+Con la inclinación, el ancho de la canaleta y el tamaño de las pelotas descritos en un artículo experimental de 2026, un modelo ideal de rodadura predice tiempos de descenso mucho menores que los registrados en diez recorridos independientes. La discrepancia se reproduce entre repeticiones, pero desaparece en gran medida cuando se ajusta una única escala de aceleración. El resultado \emph{rechaza las hipótesis ideales concretas}, no demuestra una violación de las leyes de Newton. Los parámetros de contacto, inercia y disipación no están calibrados de forma independiente.
+\end{result}
+\vspace{6mm}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{navy}}p{34mm}X@{}}
+Pregunta & ¿Qué puede predecirse usando únicamente la información física publicada?\\
+Protocolo & Predicción física sin ajuste; cinco liberaciones por objeto; evaluación a 84 pulgadas y validación por recorridos.\\
+Datos & 160 filas en la fuente, una con tiempo ausente; 159 tiempos numéricos, 149 positivos y diez recorridos.\\
+Límites & La inercia y las pérdidas son supuestos, no mediciones directas; no hay nueva adquisición física.\\
+Material & \texttt{articulo.tex}, PDF de LuaLaTeX, datos, código Python, pruebas, tablas y figuras regenerables.\\
+\end{tabularx}
+\vfill
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+ \draw[very thick,navy] (0,0)--(9.1,2.25);
+ \draw[dashed,slate] (0,0)--(9.1,0);
+ \draw[<->,teal,thick] (9.35,0)--(9.35,2.25) node[midway,right,font=\sffamily\small] {$h=L\sin\theta$};
+ \draw[teal,thick] (1,0) arc(0:14:1);
+ \node[teal,font=\sffamily\small] at (1.72,.17) {$\theta$};
+ \fill[white,draw=navy,line width=1pt] (3,.965) circle(.25);
+ \fill[white,draw=navy,line width=1pt] (6.8,1.906) circle(.18);
+ \node[above,font=\sffamily\footnotesize,slate] at (3.8,1.6) {masa, geometría, contacto, rozamiento};
+ \node[below,font=\sffamily\footnotesize,slate] at (5.2,-.1) {magnitudes físicas medibles, no parámetros de ajuste};
+\end{tikzpicture}
+\end{center}
+\clearpage
+
+\section*{Resumen}
+Se ejecuta una prueba retrospectiva de predicción dinámica sin calibrar la aceleración con los tiempos de la muestra. Se utilizan datos públicos de cinco recorridos de béisbol y cinco de ping-pong sobre una canaleta de aluminio inclinada nominalmente $24^\circ$ \cite{sharma2026,sharmadata2026}. Para rodadura sin deslizamiento en dos apoyos simétricos, con momento de inercia ideal y disipación nula, se predicen aceleraciones $2{,}785$ y $2{,}112\,\mathrm{m/s^2}$. Las aceleraciones ajustadas retrospectivamente a los datos son $0{,}896$ y $0{,}807\,\mathrm{m/s^2}$. A $84$ pulgadas, donde hay cinco mediciones por objeto, el exceso temporal medio es $0{,}954$ y $0{,}892$ segundos; los intervalos bootstrap agrupados por liberación del 95\% excluyen cero. Sin embargo, una parábola con amplitud calibrada en otros ensayos predice mucho mejor: el RMSE cae de $717$ a $62$ ms en béisbol y de $672$ a $137$ ms en ping-pong. Demostramos que la inclinación efectiva, la inercia y una resistencia constante no son identificables separadamente mediante una sola curva temporal. Se audita también un estudio con 36 videos de calibración a $45^\circ$ \cite{lascaleia2014}: sus aceleraciones publicadas a $30^\circ$, $45^\circ$ y $60^\circ$ reproducen el mismo modelo, por lo que esa coincidencia no es validación independiente. Se propone un procedimiento experimental de calibración separada, mediciones cinemáticas y rotacionales y replicación entre instrumentos para distinguir una simple falla del modelo ideal de una anomalía genuina respecto de la mecánica clásica.
+
+\textbf{Palabras clave:} Galileo; predicción sin ajuste; rodadura; identificabilidad; aceleración; incertidumbre sistemática; física reproducible; mecánica newtoniana.
+\begin{result}
+\textbf{Distinción fundamental.} La prueba \emph{sí} demuestra que una predicción ideal concreta no concuerda con las observaciones disponibles. La prueba \emph{no} demuestra que exista una nueva fuerza o que la ley de Galileo sea falsa bajo sus hipótesis. Un modelo clásico con pérdidas no medidas o una discrepancia de calibración puede explicar el desacuerdo.
+\end{result}
+
+\section{Pregunta experimental y criterio de falsación}
+La ley escolar $s(t)=\tfrac12 at^2$ se deduce de las condiciones $\ddot s=a$ constante, $s(0)=0$ y $\dot s(0)=0$. Una esfera real, sobre una canaleta real, no satisface esas condiciones en virtud de su mera forma. No deben confundirse dos problemas:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Forma de la trayectoria:} ¿es aproximadamente $s\propto t^2$ a lo largo del recorrido?
+\item \textbf{Escala dinámica:} ¿es la aceleración predicha por la inclinación, la inercia, el contacto y las fuerzas realmente presentes?
+\end{enumerate}
+Un exponente cercano a $2$ puede coexistir con una aceleración prevista incorrecta por un factor de tres. A la inversa, la presencia de rozamiento dependiente de velocidad puede cambiar el exponente local sin vulnerar la mecánica newtoniana. Por eso se define antes de analizar los tiempos una predicción con \emph{parámetros físicos publicados}, y se la contrasta con \emph{liberaciones independientes} del mismo artículo. Como la evaluación es retrospectiva y no hubo un registro prospectivo previo, la prueba es exploratoria.
+
+\section{Conjunto de datos y auditoría de procedencia}
+Los autores \cite{sharma2026} describen una rampa de aluminio en U, ancho interior $20$ mm, inclinación nominal $24^\circ$ medida con transportador, y recorrido de $90$ pulgadas ($2{,}286$ m). Una pelota de béisbol ($m=0{,}143$ kg, diámetro $73$ mm) y una de ping-pong ($m=0{,}0018$ kg, diámetro $40$ mm) fueron liberadas del reposo cinco veces cada una. El registro de video se hizo a 60 fotogramas por segundo y los puntos se extrajeron mediante Tracker. Los CSV originales se depositaron públicamente \cite{sharmadata2026}.
+
+El archivo fuente tiene 160 filas, una de ellas con tiempo no disponible (NA). La transcripción analítica conserva las 159 filas de tiempo numérico, incluidas diez filas de origen $s=t=0$; hay 149 pares válidos con $s>0$. Falta el tiempo de ping-pong a $90$ pulgadas en el ensayo 1. Ocho pasos de tiempo en ping-pong disminuyen al aumentar la distancia dentro del mismo ensayo, señal de errores de seguimiento, etiquetado o temporización. No se imputan valores ni se corrigen esos datos sin evidencia.
+
+\begin{table}[h!]
+\caption{Parámetros de entrada de la predicción. \emph{Publicado} significa declarado en el artículo; \emph{hipótesis} significa añadido para definir un modelo ideal, nunca medido directamente.}
+\small\centering
+\begin{tabular}{@{}p{50mm}p{40mm}p{53mm}@{}}\toprule
+Magnitud & Béisbol & Ping-pong\\\midrule
+Masa \emph{(publicada)} & $0{,}143$ kg & $0{,}0018$ kg\\
+Diámetro \emph{(publicado)} & $73$ mm & $40$ mm\\
+Ángulo \emph{(publicado)} & $24^\circ$ & $24^\circ$\\
+Ancho interior \emph{(publicado)} & $20$ mm & $20$ mm\\
+$I/(mR^2)$ \emph{(hipótesis)} & $2/5$ (esfera sólida) & $2/3$ (cáscara delgada)\\
+Contacto \emph{(hipótesis)} & Dos bordes simétricos & Dos bordes simétricos\\
+Pérdidas \emph{(hipótesis)} & Cero & Cero\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Predicción ideal deducida antes de ajustar trayectorias}
+\subsection{Deducción mediante la energía}
+Para una esfera de radio $R$ sostenida por dos bordes separados transversalmente por $w$, su radio efectivo de rodadura es
+\begin{equation}
+ r_c=\sqrt{R^2-(w/2)^2},\qquad v=r_c\omega.
+ \label{eq:rc}
+\end{equation}
+La hipótesis de dos apoyos es una geometrización plausible de la canaleta, \emph{no} una inspección de las normales de contacto reales. Si $I=\kappa_m mR^2$ es el momento de inercia sobre el eje de giro, el balance gravitatorio sin pérdidas, con salida desde reposo, es
+\begin{equation}
+ mg s\sin\theta=\tfrac12mv^2+\tfrac12I\omega^2
+ =\tfrac12m(1+\kappa)v^2,\qquad
+ \kappa=\frac{I}{mr_c^2}.
+\end{equation}
+De aquí, $v^2=2as$ y
+\begin{equation}
+ \boxed{a_{\mathrm{ideal}}=\frac{g\sin\theta}{1+\kappa},\qquad
+ t_{\mathrm{ideal}}(s)=\sqrt{\frac{2s}{a_{\mathrm{ideal}}}}.}
+ \label{eq:pred}
+\end{equation}
+Usamos $g=9{,}80665\,\mathrm{m/s^2}$ como gravedad convencional de referencia, no como gravimetría local realizada en el experimento. La masa desaparece de la fórmula ideal. Al aplicar \eqref{eq:rc} a las dimensiones documentadas, $\kappa_{\rm béisbol}=0{,}43246$ y $\kappa_{\rm ping}=0{,}88889$. Se predicen $a_{\rm béisbol}=2{,}7845$ y $a_{\rm ping}=2{,}1117\,\mathrm{m/s^2}$, respectivamente. Estos números son \emph{predicciones condicionadas}, no aceleraciones calibradas experimentalmente.
+
+\subsection{Rango geométrico y riesgo de deslizamiento}
+Si el contacto efectivo fuera sobre un fondo plano, el cociente inercial sería $\kappa_m$ en lugar de $\kappa$. El modelo entre contacto plano y dos bordes predice aceleraciones de $2{,}785$--$2{,}850\,\mathrm{m/s^2}$ para béisbol y $2{,}112$--$2{,}394\,\mathrm{m/s^2}$ para una esfera hueca de ping-pong: una variación pequeña comparada con el desacuerdo observado. No obstante, sin registrar simultáneamente $v$ y $\omega$ no es posible confirmar rodadura pura. La fricción estática mínima ideal requerida en dos apoyos es $\mu_s\geq\tfrac{\kappa}{1+\kappa}\tan\theta$, aproximadamente $0{,}135$ (béisbol) y $0{,}209$ (ping-pong); los coeficientes estáticos reales no fueron publicados. La transición entre rodar y deslizar es un mecanismo clásico importante \cite{cross2021,mungan2021}.
+
+\section{Contraste con las diez trayectorias reales}
+Se emplea $s=84$ pulgadas ($2{,}1336$ m) como distancia primaria preespecificada para el reanálisis, porque tiene cinco tiempos de cada objeto. Las cifras a $90$ pulgadas son secundarias; ping-pong cuenta allí solo con cuatro tiempos válidos.
+
+\begin{table}[h!]
+\caption{Predicción sin ajuste en la distancia primaria. El intervalo es bootstrap percentil del 95\%, remuestreando \emph{ensayos completos} 20\,000 veces; no incluye sesgos de calibración.}
+\small\centering
+\begin{tabular}{@{}p{26mm}rrrr@{}}\toprule
+Objeto & $t_{\rm ideal}$ (s) & $\overline{t}_{\rm obs}$ (s) & $\overline\Delta$ (s) & IC bootstrap (s)\\\midrule
+Béisbol, $n=5$ & 1,238 & 2,192 & $+0{,}954$ & $[0{,}934;\,0{,}974]$\\
+Ping-pong, $n=5$ & 1,422 & 2,314 & $+0{,}892$ & $[0{,}810;\,0{,}976]$\\\bottomrule
+\end{tabular}
+\end{table}
+
+En las diez liberaciones la diferencia a $84$ pulgadas es positiva y superior a $0{,}75$ s. La repetición prueba estabilidad \emph{dentro de esos montajes}, no independencia de sus errores instrumentales. Los puntos de una misma liberación son dependientes; por ello ningún tamaño muestral inflado de 149 observaciones se usa para construir esos intervalos.
+
+\begin{figure}[ht!]
+ \centering\includegraphics[width=.49\linewidth]{figuras/01_trayectoria_beisbol.pdf}\hfill
+ \includegraphics[width=.49\linewidth]{figuras/01_trayectoria_pingpong.pdf}
+ \caption{Tiempos medios publicados y desvíos estándar entre recorridos frente a la predicción ideal (continua) y a una parábola cuya escala se calibra a los mismos datos (discontinua). La segunda curva se muestra solo como diagnóstico de forma, no como validación externa.}
+\end{figure}
+
+\begin{figure}[ht!]
+ \centering\includegraphics[width=.77\linewidth]{figuras/02_residuos_por_distancia.pdf}
+ \caption{El error frente a la predicción geométrica aumenta a lo largo del recorrido. No se explica mediante la simple adición de un retardo constante al reloj; esto no descarta otros errores de tiempo o escala.}
+\end{figure}
+
+\section{Separar fallo de escala y fallo de la parábola}
+Una predicción con datos físicos externos solo resulta concluyente si \emph{todos} los parámetros relevantes están medidos independientemente. Aquí no ocurre así. Para aislar cuánto del fallo procede simplemente de la escala, se utiliza el modelo de comparación
+\begin{equation}
+ t(s)=C\sqrt s,\qquad \widehat C=\frac{\sum_{j\in\mathrm{train}}\sqrt{s_j}t_j}{\sum_{j\in\mathrm{train}}s_j}.
+ \label{eq:cal}
+\end{equation}
+Para cada liberación, $C$ se ajusta a los otros cuatro ensayos del mismo tipo de pelota; no se modifica utilizando el ensayo retenido. Se calculan los errores agregados por observación retenida: $\RMSE=[n^{-1}\sum(t-\hat t)^2]^{1/2}$.
+\begin{table}[ht!]
+\caption{Diferencia entre modelo físico ideal sin calibración temporal y predicción calibrada con otros recorridos. RMSE global por pelota, en milisegundos.}
+\centering
+\begin{tabular}{@{}p{43mm}rrr@{}}\toprule
+Objeto & Física sin ajuste & Galileo $C$ con CV & Reducción relativa\\\midrule
+Béisbol & 716,5 & 62,3 & 91,3\%\\
+Ping-pong & 671,6 & 136,5 & 79,7\%\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht!]
+ \centering\includegraphics[width=.88\linewidth]{figuras/03_errores_ensayo.pdf}
+ \caption{Errores de predicción por liberación. La mejora masiva proviene de calibrar la magnitud de la aceleración, no de introducir una función no cuadrática. La curva calibrada \emph{no} satisface el requisito de parámetros físicos medidos externamente.}
+\end{figure}
+
+Ajustando $C$ a todos los recorridos de cada tipo solo para identificar la magnitud observada, $a_{\rm obs}=2/C^2$ vale $0{,}8959$ y $0{,}8070\,\mathrm{m/s^2}$. Por tanto, los cocientes $a_{\rm obs}/a_{\rm ideal}$ son aproximadamente $0{,}322$ y $0{,}382$. \textbf{Un desacuerdo grande en la aceleración no equivale a una desviación significativa del exponente temporal 2.}
+
+\section{¿Ángulo, pérdidas o inercia? Un problema de no identificabilidad}
+\subsection{Una equivalencia exacta de modelos}
+Agreguemos una pérdida tangencial constante $F_{\ell}=\mu_{\rm eq}mg\cos\theta$ (una \emph{parametrización equivalente}, no una identificación de rozamiento real). Bajo hipótesis de inercia constante y rodadura pura,
+\begin{equation}
+ a=\frac{g\,[\sin\theta-\mu_{\rm eq}\cos\theta]}{1+\kappa}.
+ \label{eq:comp}
+\end{equation}
+\begin{result}
+\textbf{Proposición de identificabilidad.} Para un único objeto sobre rampa recta, todas las observaciones ideales $t(s_j)$ dependen de $\theta$, $\mu_{\rm eq}$ y $\kappa$ solo mediante la combinación escalar $a$. Por consiguiente, cualquier cantidad de observaciones perfectas del mismo recorrido identifica, a lo sumo, $a$; no permite identificar por separado los tres parámetros. La matriz jacobiana respecto de $(\theta,\mu_{\rm eq},\kappa)$ tiene rango a lo sumo uno.
+\end{result}
+\textit{Demostración.} Para cada posición positiva, $t(s_j)=\sqrt{2s_j}\,a(\theta,\mu,\kappa)^{-1/2}$. Al derivar respecto de los parámetros, cada columna de la jacobiana es proporcional al vector fijo $(\sqrt{s_1},\ldots,\sqrt{s_n})$. Su rango no puede superar uno. En otras palabras, una familia infinita de ternas $(\theta,\mu,\kappa)$ produce exactamente la misma trayectoria parabólica. \hfill\emph{c.q.d.}
+
+Si suponemos $\theta=24^\circ$ y $\kappa$ como en el modelo de dos apoyos, la pérdida equivalente necesaria para obtener $a_{\rm obs}$ es $\mu_{\rm eq}=0{,}302$ (béisbol) o $0{,}275$ (ping-pong). Si suponemos $\mu_{\rm eq}=0$ y la misma $\kappa$, el ángulo equivalente sería $7{,}52^\circ$ u $8{,}94^\circ$, respectivamente. \textbf{Ni estos coeficientes ni esos ángulos se midieron: son soluciones inversas alternativas}, útiles para diseñar una prueba discriminante.
+
+\begin{figure}[ht!]
+ \centering\includegraphics[width=.76\linewidth]{figuras/04_no_identificabilidad.pdf}
+ \caption{Curvas de indistinguibilidad de los datos de aceleración. El mismo tiempo experimental puede explicarse por multitud de pares de ángulo y pérdida equivalente. El ángulo publicado $24^\circ$ no ha sido recalibrado independientemente en este estudio.}
+\end{figure}
+
+\subsection{La medición que resolvería más fácilmente la ambigüedad}
+Para $L=2{,}286$ m, el ángulo declarado implica una caída vertical $\Delta h=L\sin24^\circ\approx0{,}930$ m. Los ángulos equivalentes de $7{,}52^\circ$ y $8{,}94^\circ$ implicarían caídas de aproximadamente $0{,}299$ y $0{,}355$ m. \emph{Bastaría medir de modo trazable la altura de ambos extremos del recorrido para discriminar gran parte de la hipótesis geométrica.} Esta comparación no prueba que el artículo midiera mal su inclinación: describe una auditoría física que todavía falta ejecutar.
+
+Un ensayo adicional muestra la limitación de transferir una sola calibración. Si el ángulo equivalente se estima usando exclusivamente béisbol ($7{,}52^\circ$) y se impone a ping-pong con el modelo de cáscara hueca, la predicción es $a=0{,}6794\,\mathrm{m/s^2}$ y $t(84\,\mathrm{in})=2{,}506$ s, frente a $2{,}314$ s observados. Aun esa calibración cruzada conserva incertidumbre sobre la inercia y los contactos de ambos objetos: \emph{no es una prueba independiente definitiva}. La combinación $\mu_{\rm eq}$ no debería confundirse con el coeficiente de fricción estática que transmite torque sin disipar energía.
+
+\section{Verificación de una calibración previa realmente separada: estudio de 2014}
+La Scaleia, Lacquaniti y Zago \cite{lascaleia2014} describen una esfera de goma de masa $m=0{,}0302$ kg y radio $R=0{,}045$ m, rodando sobre una pista con ángulos $30^\circ$, $45^\circ$ y $60^\circ$. Los autores obtuvieron $\beta=1{,}77\times10^{-5}\,\mathrm{kg/s}$ y una longitud de resistencia a la rodadura $\mu_b=2{,}2\times10^{-3}$ m a partir de 36 videos de calibración tomados a $45^\circ$. Su dinámica publicada es
+\begin{equation}
+ \frac{m}{k}\ddot s=-\beta\dot s+mg\left(\sin\theta-\frac{\mu_b}{R}\cos\theta\right),\qquad k=\frac57.
+ \label{eq:plos}
+\end{equation}
+En $t=0$ y velocidad nula, se predice
+\begin{equation}
+ a_0(\theta)=k g\left(\sin\theta-\frac{\mu_b}{R}\cos\theta\right).
+\end{equation}
+Aplicando las constantes publicadas sin recalibrar, se obtienen los siguientes valores:
+\begin{table}[ht!]
+\caption{Prueba de implementación algebraica del modelo publicado en 2014. La aceleración que figura en la columna derecha del artículo se calculó con este marco de calibración: su coincidencia \emph{no} es una validación empírica independiente.}
+\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+Ángulo & Predicción $a_0$ & Valor publicado & Desacuerdo\\\midrule
+$30^\circ$ & $3{,}2058$ & $3{,}21$ & $-0{,}0042$\\
+$45^\circ$ & $4{,}7110$ & $4{,}71$ & $+0{,}0010$\\
+$60^\circ$ & $5{,}8951$ & $5{,}90$ & $-0{,}0049$\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht!]
+ \centering\includegraphics[width=.67\linewidth]{figuras/05_calibracion_2014.pdf}
+ \caption{Se reproduce la relación publicada entre aceleración y ángulo a partir de parámetros estimados en videos a $45^\circ$. Es una comprobación de consistencia del cálculo, \emph{no} tres observaciones ajenas al modelo.}
+\end{figure}
+
+El punto metodológico es que una calibración con videos distintos de los de prueba \emph{puede} proporcionar predicciones independientes, pero solo si conservamos tiempos observados realmente nuevos de las condiciones $30^\circ$ y $60^\circ$ y distinguimos esos tiempos de valores generados por la ecuación. Los datos brutos de los 36 videos de calibración y de las marcas temporales con láser no pudieron reconstruirse aquí con la precisión necesaria para ejecutar esa prueba separada. Por tanto, esta fuente verifica la derivación y documenta un camino experimental, pero \emph{no cierra} la validación externa solicitada.
+
+\section{Una formulación dinámica más general, sin abandonar la mecánica clásica}
+La forma cuadrática es el caso particular de aceleración constante, no una condición exigida por las leyes de Newton. Para una coordenada generalizada $s$ que respete la relación cinemática de rodadura (cuando esta exista), podemos escribir
+\begin{equation}
+ \boxed{E(s,v)=\frac12M(s)v^2+U(s),\qquad \frac{\dd E}{\dd s}=-D(s,v),\quad D\geq0.}
+ \label{eq:energy}
+\end{equation}
+La masa efectiva $M(s)$ sintetiza la traslación y rotación sobre una geometría especificada; $U$ codifica la altura; $D$ expresa fuerzas que disipan energía por unidad de distancia. Con $q(s)=v(s)^2$, la ecuación toma la forma de primer orden
+\begin{equation}
+ \frac{\dd q}{\dd s}+\frac{M'(s)}{M(s)}q(s)=-\frac{2}{M(s)}\bigl[U'(s)+D(s,\sqrt q)\bigr],\qquad t(s)=\int_0^s\frac{\dd u}{\sqrt{q(u)}}.
+\end{equation}
+Las magnitudes $M,U,D$ deben especificarse a partir de medidas \emph{fuera} de la trayectoria utilizada para evaluar la predicción. Si $M$ y la fuerza tangencial son constantes y $D=0$, aparece de inmediato $q=2as$ y $s=at^2/2$. Si existen fuerzas medidas lineales o cuadráticas en $v$, surgen soluciones exponenciales o hiperbólicas ya conocidas. La formulación es una \textbf{síntesis operativa newtoniana, no una nueva teoría fundamental}.
+
+Para desplazamiento descendente pasivo, desde reposo, con fuerzas que solo disipan, también existe una cota física útil para la traslación sobre rampa uniforme:
+\begin{equation}
+ 0\leq\frac12mv^2\leq mgs\sin\theta
+ \quad\Longrightarrow\quad
+ t(s)\geq\sqrt{\frac{2s}{g\sin\theta}}.
+\end{equation}
+Las observaciones de Sharma \emph{no} violan esa cota: son mucho más lentas que la cota inferior de caída sin rotación ni pérdidas. Por ello el fallo de la predicción ideal no es un fallo de la conservación de energía.
+
+\section{Cómo efectuar la prueba completa sin circularidad}
+La prueba decisiva debe fijar \emph{antes de ver las nuevas trayectorias} el modelo y la calibración:
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+\item \textbf{Geometría medida externamente.} Longitud, altura real, perfil de pista y distancias entre puntos de contacto, sin inferir el ángulo usando los tiempos de caída. El control más simple consiste en medir $\Delta h$ para verificar si $\theta=\arcsin(\Delta h/L)$ es compatible con el ángulo publicado.
+\item \textbf{Inercia y régimen de contacto.} Medir $I$ mediante un ensayo torsional o bifilar independiente, y registrar de manera sincronizada $v$ y $\omega$ en la rampa. Un residuo $v-r_c\omega\ne0$ exige considerar deslizamiento. No estimar $I$ exclusivamente con los tiempos a explicar.
+\item \textbf{Pérdidas físicas independientes.} Medir desaceleración sobre pista horizontal a varias velocidades y, si se requiere, coeficiente aerodinámico por un ensayo aparte. Distinguir fricción estática (transferencia de energía de traslación a rotación) de fuerzas que disipan energía.
+\item \textbf{Predicción congelada.} Con $\theta, I, r_c$, pérdidas y condiciones iniciales medidas, integrar la ecuación antes de observar los tiempos de prueba. Registrar versión del código y huella digital (SHA-256); no reajustar tras ver resultados.
+\item \textbf{Prueba ciega.} Medir nuevas posiciones con al menos dos relojes independientes (por ejemplo, barreras ópticas y video de alta velocidad con calibración temporal separada), aleatorizar orden de condiciones y mantener fuera de la calibración algunas inclinaciones, superficies y sesiones enteras.
+\item \textbf{Réplica.} Repetir el protocolo con otra pista, operadores y dispositivos, reportando todos los recorridos y las condiciones descartadas. Estimar incertidumbre de calibración y de ensayo mediante propagación o inferencia jerárquica.
+\end{enumerate}
+Los artículos de Cross (2021) y Mungan (2021) documentan por qué la medición conjunta de traslación y giro ayuda a identificar la transición de rodadura a deslizamiento \cite{cross2021,mungan2021}. Qian, Jung y Mahadevan (2025) evidencian que la geometría irregular genera umbrales e histéresis aun bajo mecánica clásica \cite{qian2025}; sus ángulos críticos del registro experimental fueron \emph{ajustados} por corrida, por lo que no deben presentarse como parámetros externamente medidos \cite{qiandata2025}.
+
+\subsection{Criterios de decisión preregistrables}
+Los resultados finales deberían organizarse en dos contrastes anidados. $H_{0,G}$ sostiene aceleración constante; puede rechazarse cuando hay resistencia dependiente de $v$. $H_{0,N}$ reúne un conjunto \emph{especificado antes de la prueba} de fuerzas clásicas calibradas independientemente. Solo si los residuos sobrepasan las bandas predictivas, se mantienen al cambiar de cronómetro, pista y objeto, y no desaparecen tras resolver las incertidumbres instrumentales, habría fundamento para considerar un mecanismo no explicado. Ni siquiera ese hallazgo por sí solo demostraría una teoría alternativa: exigiría una ley nueva, con parámetros medibles y predicciones novedosas bajo condiciones distintas.
+
+No se recomienda fijar un umbral numérico universal sin una fase piloto de incertidumbre: la potencia depende de la dispersión real, del sesgo instrumental y de la correlación entre mediciones. Un diseño inicial útil contempla tres ángulos, dos objetos, dos superficies y 30 liberaciones por condición ($360$ recorridos por aparato); su tamaño definitivo se revisará con un cálculo de potencia previo al estudio confirmatorio.
+
+\section{Estado de la afirmación científica y límites}
+\begin{result}
+\textbf{Verificado con datos accesibles:} el modelo ideal de dos apoyos, inercia maciza/hueca y sin pérdidas, con inclinación nominal $24^\circ$, subestima de forma reproducible los tiempos registrados; la amplitud temporal calibrada en otras liberaciones reduce considerablemente el error. \textbf{Aún no verificado:} valores reales de $I$, perfil y normales de contacto, fricción de rodadura y arrastre del montaje, ángulo recalibrado, exactitud del reloj, y la existencia de una desviación persistente respecto de una predicción newtoniana completamente parametrizada externamente.
+\end{result}
+Este conjunto fue elegido \emph{después} de conocer que existía una discrepancia; no es una muestra aleatoria de todos los montajes publicados. Además, las dos pelotas comparten pista y cronómetro: la concordancia entre sus fallos no constituye una réplica de laboratorio independiente. Los intervalos bootstrap cuantifican variación entre liberaciones condicionada a un montaje fijo, \emph{no} la incertidumbre total de la teoría, sus parámetros físicos ni la calibración.
+
+\section{Conclusiones}
+La investigación consiguió una predicción numérica que no se ajustó a los tiempos analizados y demostró que, bajo sus supuestos ideales, falla en diez recorridos publicados. El resultado es informativo y reproducible. Su interpretación más sólida, sin embargo, no es la aparición de una nueva interacción, sino la \textbf{falta de identificación independiente de parámetros dinámicos}. El contraste con una parábola cuya escala se calibra en otros recorridos muestra que la forma $s\propto t^2$ sigue siendo una aproximación útil. Para avanzar a una teoría mejorada debemos exigir que cada nueva función tenga un mecanismo físico, que sus parámetros se midan fuera del ensayo y que prediga datos nuevos de forma más precisa, no solo que ajuste observaciones conocidas.
+
+\clearpage
+\section*{Apéndice A. Comprobaciones y reproducibilidad}
+Todo resultado numérico se genera con \texttt{src/analisis\_fase4.py} sin llamadas a internet, usando solo \texttt{numpy}, \texttt{pandas}, \texttt{scipy} y \texttt{matplotlib}. El archivo \texttt{datos/sharma\_2026\_original\_transcripcion.csv} contiene 159 filas con tiempo numérico de las 160 filas del repositorio original; la fila con NA fue excluida, sin imputación; incluye diez orígenes; el cálculo estadístico usa 149 tiempos válidos de desplazamiento positivo. La suma de cuadrados del comparador galileano se calcula con otras cuatro liberaciones para predecir la quinta, y se repite diez veces. Para los intervalos de la diferencia media a 84 pulgadas se utilizan 20\,000 remuestreos independientes por pelota, con semillas reproducibles.
+
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small}p{91mm}X@{}}\toprule
+Archivo & Contenido\\\midrule
+\detokenize{articulo.tex} & Fuente del PDF en LuaLaTeX.\\
+\detokenize{referencias.bib} & Bibliografía científica verificable.\\
+\detokenize{src/analisis_fase4.py} & Cálculos, intervalos y figuras.\\
+\detokenize{datos/sharma_2026_original_transcripcion.csv} & Datos públicos de los diez ensayos.\\
+\detokenize{tablas/resumen_modelos.csv} & Aceleraciones, tiempos y errores.\\
+\detokenize{tablas/residuos_por_recorrido.csv} & Auditoría individual de la predicción sin ajuste.\\
+\detokenize{tablas/plos2014_comprobacion_no_independiente.csv} & Verificación de la ecuación del modelo de 2014.\\\bottomrule
+\end{tabularx}
+
+\subsection*{Comprobación algebraica del problema inverso}
+A partir de la aceleración ajustada $a_\mathrm{obs}$, la familia de valores equivalentes para ángulo $\theta$ y pérdida constante es
+\begin{equation*}
+ \mu_{\rm eq}(\theta)=\frac{\sin\theta-(1+\kappa)a_{\rm obs}/g}{\cos\theta},
+ \quad\cos\theta\neq0.
+\end{equation*}
+Una condición de pasividad $\mu_{\rm eq}\geq0$ restringe la familia pero no la hace única. La medición independiente de uno o varios parámetros rompe la ambigüedad; una mayor cantidad de puntos $t(s)$ sobre la \emph{misma} parábola no la rompe.
+
+\subsection*{Cota del reloj y advertencia estadística}
+Una grabación a 60 fotogramas por segundo tiene intervalo nominal de $1/60\,\mathrm{s}\approx16{,}7$ ms, pero ese dato \emph{no} basta para definir la incertidumbre total de cada tiempo: puede existir desplazamiento de origen, interpolación de cuadros, errores de identificación de la pelota y calibración espacial. Por tanto, no se convirtió la diferencia de casi un segundo en un resultado de «$\sigma$ veces» usando únicamente la frecuencia nominal de video. La decisión sobre nuevas fuerzas deberá utilizar un presupuesto de incertidumbre real.
+
+\subsection*{Fuentes y alcance de citas}
+Los datos de la rampa moderna pertenecen a sus autores \cite{sharma2026,sharmadata2026}. Las aceleraciones del modelo de 2014 se reproducen para detectar circularidad, no como una validación independiente \cite{lascaleia2014}. Las discusiones de deslizamiento y geometría irregular son antecedentes de mecánica clásica, no evidencia original de este proyecto \cite{cross2021,mungan2021,qian2025}.
+
+\clearpage
+\printbibliography[title={Referencias}]
+\end{document}

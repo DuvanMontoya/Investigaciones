@@ -1,0 +1,16 @@
+leave_one_network_out
+nulo 0.1363 -0.19
+basico 0.1157 0.143
+basico_firma 0.1055 0.288
+estatico 0.0998 0.363
+estatico_firma 0.0986 0.377
+firma_sola 0.1174 0.117
+{'basico_firma_vs_basico': {'mean_mse_reduction': 0.0022558935300246302, 'site_bootstrap_95pct_ci': [-0.001264921839585295, 0.006366765610997027]}, 'estatico_firma_vs_estatico': {'mean_mse_reduction': 0.00022736622365864063, 'site_bootstrap_95pct_ci': [-0.0018133625537757336, 0.0025285303438631456]}}
+leave_one_habitat_out
+nulo 0.137 -0.201
+basico 0.1123 0.193
+basico_firma 0.1053 0.29
+estatico 0.0981 0.384
+estatico_firma 0.0996 0.365
+firma_sola 0.1179 0.111
+{'basico_firma_vs_basico': {'mean_mse_reduction': 0.001520030321830048, 'site_bootstrap_95pct_ci': [-0.0012745179576238608, 0.004374609567082615]}, 'estatico_firma_vs_estatico': {'mean_mse_reduction': -0.00029242363848196016, 'site_bootstrap_95pct_ci': [-0.0018332664475082215, 0.0010447039778835679]}}

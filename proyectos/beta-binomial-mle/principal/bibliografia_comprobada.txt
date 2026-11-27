@@ -1,0 +1,266 @@
+BIBLIOGRAFÍA COMPROBADA SOBRE EL EMV BETA-BINOMIAL
+Revisión realizada hasta el 20 de octubre de 2026
+
+ALCANCE Y CRITERIO DE VERIFICACIÓN
+
+Este catálogo reúne las referencias examinadas durante la investigación del estimador de máxima verosimilitud de los parámetros de la distribución beta-binomial, con especial atención al caso de tres ensayos por observación, la eliminación algebraica, los grupos de Galois y las representaciones mediante funciones especiales.
+
+Se distingue entre lectura del texto original, lectura de determinadas secciones, comprobación del resumen y verificación exclusivamente bibliográfica. Que una referencia aparezca en este catálogo no significa que se haya leído íntegramente ni que contenga una solución del problema planteado. Las expresiones «no se localizó» o «no se encontró» describen el resultado de esta revisión, no la inexistencia de una fuente o resultado.
+
+El catálogo NO garantiza exhaustividad ni prioridad científica. No se dispuso de una revisión completa de MathSciNet o zbMATH. Las búsquedas dirigidas sobre el caso m=3, una eliminación de grado nueve, el grupo S9, la superficie cúbica de probabilidades y la subfamilia simétrica no identificaron un antecedente específico; esto no demuestra originalidad. En particular, siguen pendientes los textos completos de Bertoli-Barsotti y Paroli (1991), Bertoli-Barsotti (1994) y el manuscrito reciente anunciado por Berend, Chernyavsky y Sapir.
+
+REFERENCIAS
+
+1. Griffiths, D. A. (1973).
+   Maximum Likelihood Estimation for the Beta-Binomial Distribution and an Application to the Household Distribution of the Total Number of Cases of a Disease.
+   Biometrics, 29(4), 637–648.
+   DOI: https://doi.org/10.2307/2529131
+   PubMed: https://pubmed.ncbi.nlm.nih.gov/4785230/
+   JSTOR: https://www.jstor.org/stable/2529131
+
+   Verificación: autores, título, fecha, volumen y páginas contrastados mediante PubMed y el índice de la revista. No se consiguió leer el texto original completo.
+   Alcance: antecedente clásico directamente dedicado al EMV beta-binomial. Tripathi, Gupta y Gurland (referencia 4) describen su procedimiento iterativo para ecuaciones no lineales sin recurrir a funciones digamma. Esa descripción secundaria no sustituye la comprobación de los teoremas originales ni demuestra imposibilidad de una fórmula cerrada.
+
+2. Smith, D. M. (1983).
+   Algorithm AS 189: Maximum Likelihood Estimation of the Parameters of the Beta Binomial Distribution.
+   Applied Statistics / Journal of the Royal Statistical Society, Series C, 32(2), 196–204.
+   DOI: https://doi.org/10.2307/2347299
+   Editorial: https://academic.oup.com/jrsssc/article/32/2/196/6985066
+   Implementación posterior: https://people.math.sc.edu/Burkardt/f_src/asa189/asa189.f90
+
+   Verificación: metadatos editoriales comprobados; el texto editorial original no fue accesible. Se leyó la implementación Fortran90 de John Burkardt, atribuida al código Fortran77 de Smith.
+   Alcance: la implementación usa media mu=alpha/(alpha+beta), concentración inversa theta=1/(alpha+beta), inicio por momentos, Newton–Raphson amortiguado y pasos de gradiente. Contempla theta=0 como límite binomial. La existencia de este algoritmo no constituye un teorema de imposibilidad de expresiones exactas.
+
+3. Smith, D. M., y Ridout, M. S. (1995).
+   Remark AS R93: A Remark on Algorithm AS 189: Maximum Likelihood Estimation of the Parameters of the Beta Binomial Distribution.
+   Journal of the Royal Statistical Society, Series C, 44(4), 545–547.
+   DOI: https://doi.org/10.2307/2986145
+   Editorial: https://academic.oup.com/jrsssc/article/44/4/545/6990355
+
+   Verificación: metadatos editoriales; texto completo no accesible. El año del volumen y del artículo es 1995, aunque la página registra una publicación digital posterior.
+   Alcance: corrección o comentario directamente relacionado con AS 189. No se atribuyen aquí detalles técnicos de la modificación porque no se comprobó el texto original.
+
+4. Tripathi, R. C., Gupta, R. C., y Gurland, J. (1994).
+   Estimation of parameters in the beta binomial model.
+   Annals of the Institute of Statistical Mathematics, 46, 317–331.
+   DOI: https://doi.org/10.1007/BF01720588
+   Original: https://www.ism.ac.jp/editsec/aism/pdf/046_2_0317.pdf
+   Resumen institucional: https://www.ism.ac.jp/editsec/aism/46/24.html
+
+   Verificación: original completo disponible; leídas las secciones pertinentes sobre parametrización, estimadores y antecedentes.
+   Alcance: presenta estimadores basados en momentos, media y proporción de ceros, media y razón entre unos y ceros, y chi-cuadrado mínimo; los compara con el EMV mediante eficiencia relativa asintótica. Sus fórmulas explícitas no son una solución general del EMV. La masa beta-binomial, los momentos factoriales y las razones de probabilidades consecutivas proporcionan antecedentes claros para las transformaciones algebraicas elementales.
+
+5. Wilcox, R. R. (1979).
+   Estimating the Parameters of the Beta-Binomial Distribution.
+   Educational and Psychological Measurement, 39, 527–535.
+   DOI: https://doi.org/10.1177/001316447903900302
+   Editorial: https://journals.sagepub.com/doi/10.1177/001316447903900302
+
+   Verificación: resumen y metadatos editoriales; no se leyó el texto completo.
+   Alcance: compara por simulación procedimientos de estimación, incluido Newton–Raphson para el EMV. No se verificó un resultado sobre fórmulas exactas, existencia global o unicidad.
+
+6. Minka, T. P. (2000; revisiones de 2003, 2009 y 2012).
+   Estimating a Dirichlet distribution.
+   Informe técnico.
+   Página del autor: https://tminka.github.io/papers/dirichlet/
+   Original: https://tminka.github.io/papers/dirichlet/minka-dirichlet.pdf
+   DOI: no localizado.
+
+   Verificación: texto primario consultado en las partes pertinentes a las distribuciones Dirichlet-multinomial y Pólya.
+   Alcance: desarrolla procedimientos de punto fijo y Newton para estimación. La beta-binomial es un caso de dos categorías del modelo Dirichlet-multinomial. Una afirmación informal sobre ausencia de forma cerrada en este contexto no equivale a un teorema de Galois ni excluye subfamilias resolubles.
+
+7. NIST, Dataplot.
+   Beta-Binomial Probability Mass Function: documentación de BBPDF.
+   Documentación técnica de software, sin fecha de publicación única identificada; consultada en 2026.
+   URL: https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/bbnpdf.htm
+   DOI: no corresponde.
+
+   Verificación: documentación primaria consultada.
+   Alcance: documenta AS 189 y la parametrización mediante media y concentración inversa. Recoge nombres alternativos de la distribución, útiles para búsquedas bibliográficas: Pólya, inverse hypergeometric, hypergeometric waiting time, Markov–Pólya y generalized hypergeometric. Las convenciones de alpha y beta deben cotejarse con la función de masa concreta; no todas las fuentes asignan esos nombres a los mismos factores.
+
+8. Catanese, F., Hoşten, S., Khetan, A., y Sturmfels, B. (2006; prepublicación de 2004).
+   The Maximum Likelihood Degree.
+   American Journal of Mathematics, 128, 671–697.
+   DOI: https://doi.org/10.1353/ajm.2006.0019
+   Prepublicación: https://arxiv.org/abs/math/0406533
+   Original accesible: https://arxiv.org/pdf/math/0406533
+
+   Verificación: original examinado para su marco algebraico; datos bibliográficos y DOI contrastados con la lista de publicaciones del autor.
+   Alcance: desarrolla el grado de máxima verosimilitud y el tratamiento algebraico de sistemas críticos asociados con productos de polinomios. No se identificó una solución específica del caso beta-binomial m=3. La aplicación de sus resultados generales exige comprobar las hipótesis y tratar correctamente singularidades, factores excluidos y dependencias entre exponentes.
+
+9. Huh, J. (2013).
+   The maximum likelihood degree of a very affine variety.
+   Compositio Mathematica, 149(8), 1245–1266.
+   DOI: https://doi.org/10.1112/S0010437X13007057
+   Original del autor: https://web.math.princeton.edu/~huh/MLDegree.pdf
+
+   Verificación: texto original y Teorema 1 consultados.
+   Alcance: relaciona, bajo suavidad y genericidad adecuadas, el número de puntos críticos de una función de verosimilitud con la característica de Euler con signo de una variedad muy afín. No puede aplicarse mecánicamente ignorando puntos base, singularidades o restricciones entre pesos de una parametrización beta-binomial.
+
+10. Iannario, M., y Simone, R. (2017).
+    Mixture models for rating data: the method of moments via Gröbner basis.
+    Journal of Algebraic Statistics, 8(2), 1–28.
+    Original institucional: https://repository.iit.edu/islandora/object/islandora:1007799/datastream/OBJ/download/Mixture_models_for_rating_data__the_method_of_moments_via_Groebner_bases.pdf
+    DOI: no comprobado.
+
+    Verificación: original consultado en resumen, introducción y método.
+    Alcance: emplea bases de Gröbner para estimación por momentos en modelos de mezcla CUB/CUBE, que pueden incorporar una componente beta-binomial. No resuelve el EMV exacto general de una beta-binomial pura. Debe distinguirse la eliminación de ecuaciones de momentos de la eliminación de las ecuaciones de máxima verosimilitud.
+
+11. Sturmfels, B. (2000; versión de conferencia de 1996).
+    Solving algebraic equations in terms of A-hypergeometric series.
+    Discrete Mathematics, 210(1–3), 171–181.
+    DOI: https://doi.org/10.1016/S0012-365X(99)00126-0
+    Editorial: https://www.sciencedirect.com/science/article/pii/S0012365X99001260
+    Original FPSAC96: https://fpsac-archive.github.io/FPSAC96/ARTICLES/44Sturmfels.pdf
+
+    Verificación: leídos en el original de conferencia los apartados 2 y 3, la Proposición 2.1, el Teorema 3.2 y sus demostraciones. Se contrastaron los datos de la posterior publicación en revista.
+    Alcance: las raíces de un polinomio general satisfacen un sistema A-hipergeométrico. El Teorema 3.2 construye ramas mediante combinaciones lineales finitas de series Gamma canónicas GKZ, con dominios de convergencia asociados a triangulaciones. Cada serie es infinita. Es una vía legítima hacia representaciones por funciones especiales establecidas si se explicitan la clase de funciones admitida, la convergencia, las ramas y la continuación analítica. No selecciona por sí sola el máximo global de la verosimilitud.
+
+12. Khovanskii, A. (2014).
+    Topological Galois Theory: Solvability and Unsolvability of Equations in Finite Terms.
+    Springer Monographs in Mathematics, XVIII + 307 páginas.
+    DOI: https://doi.org/10.1007/978-3-642-38871-2
+    Editorial: https://link.springer.com/book/10.1007/978-3-642-38871-2
+
+    Verificación: metadatos e índice editoriales; no se leyó el libro completo.
+    Alcance: fuente especializada sobre obstrucciones por monodromía a representaciones mediante radicales, funciones elementales y cuadraturas. Para ampliar una imposibilidad por radicales a otra clase funcional se requiere un teorema preciso y comprobar sus hipótesis; no basta citar el libro o exhibir un grupo aritmético S9 de una especialización racional.
+
+13. Khovanskii, A. (2019).
+    One dimensional topological Galois theory.
+    arXiv:1904.03341.
+    Original: https://arxiv.org/pdf/1904.03341
+    Registro: https://arxiv.org/abs/1904.03341
+    Y: Multidimensional topological Galois theory.
+    arXiv:1904.07228.
+    Original: https://arxiv.org/pdf/1904.07228
+    Registro: https://arxiv.org/abs/1904.07228
+
+    Verificación: ambos originales consultados en las definiciones y teoremas pertinentes. Los textos se presentan como exposiciones sin las pruebas completas y remiten al libro de 2014.
+    Alcance: el Corolario 7 del primer texto y el Teorema 8 del segundo establecen una obstrucción por monodromía no resoluble para representar funciones algebraicas por cuadraturas. Aplicarlos a esta familia exige demostrar monodromía geométrica no resoluble sobre un cuerpo de funciones complejo. La expresión «generalized elementary functions» usada en estas fuentes permite resolver ecuaciones algebraicas arbitrarias y no equivale a las funciones elementales ordinarias.
+
+14. Marinov, M., y Veselinov, N. (2026).
+    Solvability of meromorphic equations in elementary functions.
+    arXiv:2602.09253.
+    DOI de la prepublicación: https://doi.org/10.48550/arXiv.2602.09253
+    Registro: https://arxiv.org/abs/2602.09253
+
+    Verificación: resumen y metadatos de los autores; no se leyó el texto completo ni se comprobó una publicación revisada por pares.
+    Alcance: estudia inversas de funciones meromorfas y obstrucciones relacionadas con valores críticos. No se verificó un teorema directamente aplicable al polinomio beta-binomial de grado nueve. Se incluye como referencia reciente pertinente al alcance de las clases elementales, no como fundamento de una imposibilidad demostrada en este informe.
+
+15. Bertoli-Barsotti, L., y Paroli, R. (1991).
+    On the maximum likelihood estimates of the parameters of the Beta-Binomial family.
+    Statistica Applicata, 3(4), 603–617. ISSN 1125-1964.
+    Catálogo institucional: https://aisberg.unibg.it/handle/10446/29124
+    Índice editorial del número: https://www.sa-ijas.org/ojs/index.php/sa-ijas/issue/view/79
+    CV del autor: https://www.unibg.it/sites/default/files/cv/27-12-2020/curriculum_per_sito_2020.pdf
+    DOI: no localizado.
+
+    Verificación: autoría, título, año, revista, volumen y páginas contrastados con el catálogo institucional, el índice editorial y el CV. El catálogo indica que no hay archivos adjuntos. No se consiguió el texto completo.
+    Alcance: antecedente directamente pertinente al problema estudiado. No se conocen aquí sus teoremas exactos. Debe consultarse antes de reivindicar originalidad de resultados sobre existencia, unicidad o fórmulas del EMV. La fecha digital de 2020 del índice archivado no cambia la fecha original de 1991.
+
+16. Bertoli-Barsotti, L. (1994).
+    Maximum Likelihood Estimation with the Beta-Binomial Model.
+    Technical Report, Serie E.P., No.61, Istituto di Statistica, Università Cattolica del S. Cuore, Milano.
+    CV que documenta el informe: https://www.unibg.it/sites/default/files/cv/27-12-2020/curriculum_per_sito_2020.pdf
+    Referencia posterior comprobada: https://onlinelibrary.wiley.com/doi/10.1002/bimj.201700246
+    DOI: no localizado.
+
+    Verificación: datos bibliográficos en el CV y cita en Gravestock y Held, referencia 18. No se localizó copia pública accesible del original.
+    Alcance: Gravestock y Held lo citan expresamente como fuente de condiciones de existencia del EMV beta-binomial. No se verificaron sus condiciones exactas ni su posible relación con la caracterización particular para m=3. Es una laguna documental sustantiva para cualquier discusión de prioridad.
+
+17. Bertoli-Barsotti, L. (1994).
+    Sull’esistenza della stima di massima verosimiglianza per distribuzioni di tipo beta-binomiale.
+    Atti XXXVII Riunione Scientifica SIS, San Remo, 6–8 aprile 1994, vol.2, pp.271–277. CISU, Roma.
+    Catálogo institucional: https://aisberg.unibg.it/handle/10446/29156
+    CV del autor: https://www.unibg.it/sites/default/files/cv/27-12-2020/curriculum_per_sito_2020.pdf
+    DOI: no localizado.
+
+    Verificación: datos contrastados con catálogo y CV; el catálogo no adjunta el original. Texto no leído.
+    Alcance: trabajo directamente relacionado con existencia del EMV. Podría compartir resultados con el informe No.61, pero no se comprobó identidad de contenido y no se los trata como documentos equivalentes.
+
+18. Gravestock, I., y Held, L. (2019; publicación en línea de 2018).
+    Power priors based on multiple historical studies for binary outcomes.
+    Biometrical Journal, 61(5), 1201–1218.
+    DOI: https://doi.org/10.1002/bimj.201700246
+    Editorial: https://onlinelibrary.wiley.com/doi/10.1002/bimj.201700246
+    Prepublicación de los autores: https://arxiv.org/html/1708.08239v3
+    Registro: https://arxiv.org/abs/1708.08239
+
+    Verificación: leídos el apartado 2.3 y las referencias pertinentes de la prepublicación; metadatos contrastados con la editorial.
+    Alcance: cita a Bertoli-Barsotti (1994) para las condiciones de existencia del EMV y examina el límite de concentración infinita al ajustar una sola observación binomial. No reproduce las condiciones generales de aquel informe ni demuestra la caracterización para m=3. Su afirmación informal sobre ausencia de forma analítica no es un teorema de imposibilidad.
+
+19. Krumm, D., y Sutherland, N. (2021; prepublicación de 2017, revisión de 2019).
+    Galois groups over rational function fields and explicit Hilbert irreducibility.
+    Journal of Symbolic Computation, 103, 108–126.
+    DOI: https://doi.org/10.1016/j.jsc.2019.11.003
+    Registro: https://arxiv.org/abs/1708.04932
+    Original: https://arxiv.org/pdf/1708.04932
+
+    Verificación: Proposición 2.3 y su demostración leídas en el original; volumen, año y páginas contrastados con la editorial y un catálogo institucional.
+    Alcance: en característica cero, si una especialización conserva el grado y tiene discriminante no nulo, su grupo de Galois se identifica, con la acción sobre raíces, con un subgrupo de descomposición del grupo genérico. La prueba emplea localización, reducción de raíces distintas e inercia trivial. Justifica inferir el grupo genérico aritmético S9 a partir de una buena especialización S9 de una familia de grado nueve; no autoriza afirmar que toda especialización preserva el grupo.
+
+20. Passare, M., y Tsikh, A. (2004).
+    Algebraic Equations and Hypergeometric Series.
+    En The Legacy of Niels Henrik Abel, pp.653–672.
+    DOI: https://doi.org/10.1007/978-3-642-18908-1_21
+    Editorial: https://link.springer.com/chapter/10.1007/978-3-642-18908-1_21
+
+    Verificación: resumen y metadatos editoriales; no se consiguió leer el texto completo.
+    Alcance: estudia series hipergeométricas para ecuaciones algebraicas y sus dominios de convergencia mediante amebas de discriminantes y parametrización de Horn–Kapranov. Es una referencia complementaria a Sturmfels; no se atribuyen teoremas específicos cuya demostración no fue consultada.
+
+21. Khovanskii, A. G. (2007).
+    Variations on the Theme of Solvability by Radicals.
+    Proceedings of the Steklov Institute of Mathematics, 259, 82–100.
+    DOI: https://doi.org/10.1134/S0081543807040074
+    Original del autor: https://www.math.utoronto.ca/askold/eKhov-trudy-steklov.pdf
+
+    Verificación: leídos la introducción y los apartados 8 y 9 del original.
+    Alcance: expone obstrucciones por grupos de Galois y monodromía para clases explícitas de representaciones. Remite, entre otros, a dos trabajos anteriores de Khovanskii: Topological Obstructions to the Representability of Functions by Quadratures, Journal of Dynamical and Control Systems 1(1), 91–123 (1995), y On Solvability and Unsolvability of Equations in Explicit Form, Russian Mathematical Surveys 59, 661–736 (2004). En la etapa inicial no se consultaron estos dos originales; la adenda registra su consulta posterior. La distinción entre grupo aritmético y monodromía geométrica sigue siendo necesaria para cualquier extensión más allá de radicales.
+
+22. Khovanskii, A. G. (2003).
+    On the Nonrepresentability of Functions of Several Variables by Quadratures.
+    Functional Analysis and Its Applications, 37(4), 302–310.
+    Original ruso: Funktsional’nyi Analiz i Ego Prilozheniya, 37(4), 74–85.
+    DOI de la traducción inglesa: https://doi.org/10.1023/B:FAIA.0000015580.92172.6c
+    DOI del original ruso: https://doi.org/10.4213/faa169
+    Editorial: https://link.springer.com/article/10.1023/B:FAIA.0000015580.92172.6c
+    Versión inglesa del autor: https://www.math.toronto.edu/askold/english_nepred.pdf
+
+    Verificación: metadatos contrastados con la editorial y Math-Net.Ru. Leídos los apartados 1, 3 y 5 del original inglés del autor, incluidas definiciones, teorema principal y prueba del resultado sobre cuadraturas. Esa copia usa la variante «in Quadratures» del título y paginación provisional; se cita el título y la paginación definitivos de la editorial.
+    Alcance: el resultado «A result about quadratures», apartado 5, afirma que el grupo de monodromía de un germen representable por cuadraturas es resoluble. El apartado 1 define estas operaciones mediante constantes, aritmética, primitivas de formas diferenciales cerradas y exponenciación de primitivas; la clase contiene radicales, exponenciales, logaritmos, funciones trigonométricas e inversas y es cerrada por composición. El apartado 3 proporciona la clase de gérmenes en la que se prueba el teorema y comprende los gérmenes algebraicos. Su contrarrecíproco se aplica una vez establecida monodromía geométrica no resoluble.
+
+EVIDENCIA PÚBLICA RECIENTE ADICIONAL: MANUSCRITO ANUNCIADO PARA m=2
+
+Berend, Daniel; Chernyavsky, Yuri; Sapir, Luba.
+On the MLE for the Beta-Binomial Distribution.
+Manuscrito anunciado en un repositorio público, creado en 2025 y actualizado en 2026.
+Repositorio: https://github.com/berend256/beta-binomial-MLE-nov25
+README: https://github.com/berend256/beta-binomial-MLE-nov25/blob/main/README.md
+Código: https://github.com/berend256/beta-binomial-MLE-nov25/blob/main/resultant_computation.py
+Versión consultada: commit 123fbaddce9c7c77c2e9f7f420236fb7ac31cd7a.
+DOI, registro arXiv y texto completo del manuscrito: no localizados.
+
+Se leyeron el README y el código de resultantes. El README anuncia una fórmula cerrada para dos ensayos por observación, m=2, y la atribuye al Teorema 2 del manuscrito. El código forma ecuaciones polinómicas, elimina denominadores y calcula resultantes para ese caso. Esta evidencia no permite tratar el manuscrito como artículo revisado ni reconstruir teoremas cuyo texto no se ha visto. Sí obliga a reconocer un antecedente directo reciente para m=2 y para el uso de resultantes en este problema.
+
+LÍMITES Y REVISIÓN ADICIONAL NECESARIA
+
+Antes de proponer una reivindicación de novedad, se necesita obtener los textos de las referencias 15–17 y el manuscrito anunciado en el repositorio anterior. También conviene completar la búsqueda en bases bibliográficas especializadas y contrastar los resultados con especialistas en estadística algebraica.
+
+Las búsquedas deben distinguir el EMV de los estimadores por momentos; el modelo marginal beta-binomial de la conjugación beta-binomial bayesiana; y esta distribución de los «beta-models» o «beta-stochastic blockmodels» de grafos. Una fórmula cerrada para la función de verosimilitud o para su gradiente no es una fórmula cerrada para su máximo. Un procedimiento numérico publicado tampoco demuestra que las expresiones exactas sean imposibles.
+
+La revisión respalda el interés de estudiar la eliminación de grado nueve y sus grupos de Galois, pero no establece prioridad. La obstrucción por radicales y las posibles extensiones a funciones elementales o especiales deben enunciarse por separado, con la clase de expresiones y las hipótesis correspondientes.
+
+ADENDA: COMPROBACIÓN FINAL DE LA OBSTRUCCIÓN FUNCIONAL
+
+En la fase final se localizó y examinó la fuente publicada multidimensional de 2003, incorporada como referencia 22. También se consultaron las secciones pertinentes de los originales de 1995 y 2004 antes mencionados:
+
+— Khovanskii (1995), DOI https://doi.org/10.1007/BF02254657; original: https://www.math.toronto.edu/askold/1995-J-Dyn-Cont-Syst-1.pdf. Apartados 4 y 5: teorema principal y obstrucciones unidimensionales.
+— Khovanskii (2004), DOI https://doi.org/10.1070/RM2004v059n04ABEH000759; original: https://www.math.utoronto.ca/askold/N759.PDF. Apartados 1.2 y 2.1: clases funcionales; apartado 5: prueba de la teoría unidimensional; Corolario 6.24: aplicación a ecuaciones algebraicas con monodromía no resoluble.
+
+En la etapa bibliográfica inicial, la ampliación desde radicales hacia funciones elementales estaba condicionada a una prueba geométrica adicional. El informe final aporta esa demostración para la rama algebraica considerada y aplica el teorema publicado de 2003. La actualización no se basa en el grupo de Galois aritmético de un número aislado. Se trata de una obstrucción FUNCIONAL para gérmenes analíticos en un abierto de pesos reales o frecuencias normalizadas, después de su complejificación.
+
+El alcance debe mantenerse preciso. Una fórmula finita construida con constantes, coordenadas, aritmética, radicales, exponenciales, logaritmos y funciones trigonométricas e inversas pertenece a la clase excluida. No se concluye que un valor algebraico aislado no pueda coincidir con alguna expresión trascendente. Tampoco se demuestra una imposibilidad para una identidad exigida únicamente sobre una retícula discreta de frecuencias, sin extensión analítica.
+
+No se emplea aquí «cuadraturas generalizadas» como sinónimo de cuadraturas: esa clase permite resolver ecuaciones algebraicas arbitrarias y, por ello, ya contiene todas las funciones algebraicas. Además, las primitivas de formas cerradas admitidas por el teorema no equivalen a permitir cualquier integral paramétrica o de contorno. La representación exacta por residuos o por series hipergeométricas no queda descartada por este corolario.
+
+Se realizó una búsqueda adicional específicamente dirigida a «beta-binomial monodromy», «beta-binomial elementary functions», «beta-binomial quadratures», «beta-binomial Galois likelihood» y variantes con «beta binomial», «maximum likelihood» y «closed form». No se identificó una fuente primaria que estableciera este corolario funcional concreto. Los resultados sobre cuadratura numérica de probabilidades o mezclas no son antecedentes de una obstrucción por monodromía. Esta búsqueda adicional tampoco garantiza originalidad: siguen vigentes las lagunas documentales y la necesidad de revisión especializada indicadas anteriormente.

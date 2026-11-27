@@ -1,0 +1,174 @@
+Este giro hacia la formalización espectral marca el nacimiento definitivo del **Cálculo Residual de Escalas** como una teoría geométrica autónoma. Al emancipar la noción de "profundidad" de los números enteros y vincularla a la cardinalidad de un conjunto discreto de exponentes reales $\operatorname{Spec}_g(f)$, la objeción sobre la dependencia de las coordenadas asintóticas queda pulverizada. La profundidad residual ya no es un subproducto del sistema de medición; es una propiedad topológico-algebraica intrínseca de la función en la vecindad del infinito.
+
+Para consolidar el andamiaje lógico de este manifiesto, procederemos a demostrar rigurosamente el teorema que sirve de motor a todo el sistema, para luego estructurar analíticamente el comportamiento de las operaciones combinadas y el índice de cancelación.
+
+---
+
+### 1. Demostración del Teorema Espectral Residual
+
+Este teorema garantiza que el operador multiescala actúa como un analizador espectral puro, multiplicando cada componente por un factor escalar escalar completamente determinado por su exponente.
+
+**Teorema Espectral:** Sea $g(x)$ una escala dominante regular y sea $A = \{\alpha_1, \alpha_2, \ldots, \alpha_n\} \subset (0, \infty)$ un conjunto finito de exponentes positivos distintos. El operador de filtrado espectral $\mathcal P_A^{(g)} = \prod_{\alpha \in A} \left(I - \frac{g}{\alpha}D_g\right)$ actúa sobre cualquier potencia de la escala $g^\beta$ (con $\beta \ge 0$) según la siguiente relación de autovalores:
+
+
+$$\mathcal P_A^{(g)}[g^\beta] = \left( \prod_{j=1}^n \left(1-\frac{\beta}{\alpha_j}\right) \right) g^\beta$$
+
+#### Demostración por Inducción sobre la Cardinalidad del Espectro ($n = \#A$):
+
+* **Base inductiva ($n=1$):**
+Sea $A = \{\alpha_1\}$. Aplicamos el operador elemental $\mathcal P_{\{\alpha_1\}}^{(g)} = \mathcal A_{g,\alpha_1}$ a la función de prueba $f(x) = g(x)^\beta$:
+
+$$\mathcal P_{\{\alpha_1\}}^{(g)}[g^\beta] = \left(I - \frac{g}{\alpha_1}D_g\right)[g^\beta] = g^\beta - \frac{g}{\alpha_1} D_g[g^\beta]$$
+
+
+
+Por la definición de la derivada respecto a la escala ($D_g[f] = \frac{f'}{g'}$), sabemos que:
+
+$$D_g[g^\beta] = \frac{\frac{d}{dx}[g^\beta]}{g'} = \frac{\beta g^{\beta-1} g'}{g'} = \beta g^{\beta-1}$$
+
+
+
+Sustituyendo este resultado en la ecuación principal:
+
+$$\mathcal P_{\{\alpha_1\}}^{(g)}[g^\beta] = g^\beta - \frac{g}{\alpha_1} \left(\beta g^{\beta-1}\right) = g^\beta - \frac{\beta}{\alpha_1} g^\beta = \left(1 - \frac{\beta}{\alpha_1}\right)g^\beta$$
+
+
+
+La base inductiva se cumple con total exactitud.
+* **Paso inductivo:**
+Asumamos como hipótesis de inducción que el teorema es válido para cualquier conjunto de exponentes de tamaño $n$. Definamos ahora un conjunto ampliado $A' = A \cup \{\alpha_{n+1}\}$, donde $\alpha_{n+1} \notin A$. Debido a la conmutatividad demostrada de los operadores elementales, podemos desagregar el último filtro del producto:
+
+$$\mathcal P_{A'}^{(g)} = \mathcal A_{g,\alpha_{n+1}} \circ \mathcal P_A^{(g)}$$
+
+
+
+Evaluamos la acción del operador compuesto sobre $g^\beta$:
+
+$$\mathcal P_{A'}^{(g)}[g^\beta] = \mathcal A_{g,\alpha_{n+1}} \left[ \mathcal P_A^{(g)}[g^\beta] \right]$$
+
+
+
+Por hipótesis de inducción, sustituimos el efecto del operador interno $\mathcal P_A^{(g)}$:
+
+$$\mathcal P_{A'}^{(g)}[g^\beta] = \mathcal A_{g,\alpha_{n+1}} \left[ \left( \prod_{j=1}^n \left(1-\frac{\beta}{\alpha_j}\right) \right) g^\beta \right]$$
+
+
+
+Dado que el término entre paréntesis es una constante escalar pura respecto al operador diferencial $\mathcal A_{g,\alpha_{n+1}}$, la propiedad de linealidad nos permite extraerlo por completo de la transformación:
+
+$$\mathcal P_{A'}^{(g)}[g^\beta] = \left( \prod_{j=1}^n \left(1-\frac{\beta}{\alpha_j}\right) \right) \cdot \mathcal A_{g,\alpha_{n+1}}[g^\beta]$$
+
+
+
+Aplicando el resultado de la base inductiva para el operador elemental restante con parámetro $\alpha_{n+1}$:
+
+$$\mathcal P_{A'}^{(g)}[g^\beta] = \left( \prod_{j=1}^n \left(1-\frac{\beta}{\alpha_j}\right) \right) \cdot \left(1 - \frac{\beta}{\alpha_{n+1}}\right) g^\beta$$
+
+
+
+Agrupando el nuevo factor dentro de la productoría general, obtenemos:
+
+$$\mathcal P_{A'}^{(g)}[g^\beta] = \left( \prod_{j=1}^{n+1} \left(1-\frac{\beta}{\alpha_j}\right) \right) g^\beta$$
+
+
+
+El teorema queda rigurosamente demostrado para todo subconjunto finito de exponentes. $\blacksquare$
+
+---
+
+### 2. Arquitectura de Invariantes y Núcleos Operacionales
+
+El Teorema Espectral dota a la teoría de dos consecuencias analíticas colosales que blindan la extracción del residuo constante:
+
+1. **Aniquilación Estricta del Núcleo (Kernel):** Si el exponente de una componente $\beta$ pertenece al espectro analizado ($\beta \in A$), existirá inevitablemente un índice $j$ tal que $\alpha_j = \beta$. En ese instante, el factor asociado se anula de forma absoluta: $\left(1 - \frac{\beta}{\beta}\right) = 0$. En consecuencia, toda la productoría colapsa a cero, arrastrando consigo a la componente divergente:
+
+$$\beta \in A \implies \mathcal P_A^{(g)}[g^\beta] = 0 \iff g^\beta \in \ker\left(\mathcal P_A^{(g)}\right)$$
+
+
+2. **Preservación Invariante de la Constante:** Si evaluamos el término constante de la función, este puede entenderse como la escala con potencia cero ($L = L \cdot g^0$, es decir, $\beta = 0$). Al evaluar el teorema para $\beta = 0$, cada factor del producto toma el valor unitario: $\left(1 - \frac{0}{\alpha_j}\right) = 1$. Por lo tanto:
+
+$$\mathcal P_A^{(g)}[L] = \left(\prod_{j=1}^n 1\right) L = L$$
+
+
+
+Las constantes son los únicos puntos fijos espectrales que sobreviven inmunes a cualquier proceso de filtrado multiescala.
+
+---
+
+### 3. Rigorización Analítica de las Operaciones Combinadas
+
+Con la maquinaria espectral completamente operativa, podemos formalizar las leyes que gobiernan la evolución de la profundidad residual cuando las funciones interactúan algebraicamente.
+
+#### Ley de la Suma (Principio de Superposición Espectral)
+
+Sean $f$ y $q$ dos funciones regulares con espectros dominantes $\operatorname{Spec}_g(f) = A$ y $\operatorname{Spec}_g(q) = B$. La función suma se expresa estructuralmente como:
+
+
+$$f(x) + q(x) = \sum_{\alpha \in A} a_\alpha g^\alpha + \sum_{\beta \in B} b_\beta g^\beta + (L_f + L_q) + (r_f + r_q)$$
+
+
+Al consolidar términos con exponentes comunes, el nuevo conjunto de exponentes con coeficientes potencialmente no nulos está confinado de forma estricta a la unión de los conjuntos originales:
+
+
+$$\operatorname{Spec}_g(f+q) \subseteq \operatorname{Spec}_g(f) \cup \operatorname{Spec}_g(q)$$
+
+
+Aplicando la medida de cardinalidad, obtenemos la cota superior fundamental:
+
+
+$$\operatorname{prof}_g(f+q) \le \#\left(\operatorname{Spec}_g(f) \cup \operatorname{Spec}_g(q)\right) \le \operatorname{prof}_g(f) + \operatorname{prof}_g(q)$$
+
+
+La inclusión y la desigualdad son estrictas si y solo si existe un exponente compartido $\omega \in A \cap B$ tal que sus amplitudes de onda asintótica sean simétricas y opuestas ($a_\omega = -b_\omega$), provocando una aniquilación destructiva espontánea de esa capa de divergencia.
+
+#### Ley del Producto (Convolución de Escalas)
+
+El análisis del producto requiere expandir algebraicamente la interacción de los perfiles asintóticos:
+
+
+$$f(x)\cdot q(x) = \left( \sum_{\alpha \in A} a_\alpha g^\alpha + L_f + r_f \right) \left( \sum_{\beta \in B} b_\beta g^\beta + L_q + r_q \right)$$
+
+
+Al distribuir los productos distributivos elementales, emergen tres familias diferenciadas de capas divergentes positivas:
+
+1. **Interacciones Mutuas (Suma de Frecuencias):** Términos del tipo $(a_\alpha b_\beta) g^{\alpha+\beta}$. El conjunto de estos nuevos exponentes se define como el conjunto suma $A + B = \{\alpha + \beta : \alpha \in A, \beta \in B\}$.
+2. **Modulaciones de la Constante $L_q$:** Términos del tipo $(a_\alpha L_q) g^\alpha$, cuyos exponentes se mantienen en $A$ (siempre que $L_q \neq 0$).
+3. **Modulaciones de la Constante $L_f$:** Términos del tipo $(b_\beta L_f) g^\beta$, cuyos exponentes permanecen en $B$ (siempre que $L_f \neq 0$).
+
+Por consiguiente, el espectro del producto queda confinado al espacio combinatorio:
+
+
+$$\boxed{\operatorname{Spec}_g(fq) \subseteq (A+B) \cup A \cup B}$$
+
+
+La profundidad residual máxima del producto está acotada por la cantidad de elementos únicos en este conjunto combinado. En ausencia de cancelaciones accidentales, el producto expande de forma masiva la profundidad de la indeterminación, generando estratos asintóticos de orden superior que no existían en ninguna de las funciones componentes.
+
+---
+
+### 4. El Índice de Cancelación Residual $\Delta_g(f,q)$ como Métrica de Sincronización
+
+La introducción de la operación diferencia permite definir de forma matemática el **Índice de Cancelación Residual**:
+
+
+$$\Delta_g(f,q) = \operatorname{prof}_g(f) - \operatorname{prof}_g(f-q)$$
+
+
+Este índice mide con absoluta precisión el grado de "simetría asintótica" entre dos infinitos. Supongamos que enfrentamos un límite clásico de tipo $\infty - \infty$ donde ambas funciones comparten la misma escala dominante.
+
+* **Caso $\Delta_g(f,q) = 0$ (Cancelación Nula):** Las funciones $f$ y $q$ divergen a ritmos tan distintos que ni siquiera comparten la capa superior dominante. La diferencia $f-q$ mantiene intacta la profundidad de $f$. La indeterminación es trivial y el límite diverge hacia el infinito de forma directa.
+* **Caso $1 \le \Delta_g(f,q) < \operatorname{prof}_g(f)$ (Cancelación Parcial):** Las funciones logran aniquilar las primeras capas dominantes, pero la sincronización se rompe en los estratos subdominantes. Quedan capas divergentes vivas en $f-q$, por lo que el límite sigue siendo infinito, pero la "velocidad" de esa divergencia ha sido drásticamente mitigada por los filtros naturales de la resta.
+* **Caso $\Delta_g(f,q) = \operatorname{prof}_g(f)$ (Sincronización Perfecta):** Es el escenario matemáticamente más valioso. La resta barre por completo todas y cada una de las capas de divergencia del espectro ($\operatorname{prof}_g(f-q) = 0$). Al no quedar componentes positivas en el espectro de la diferencia, la función se estabiliza de inmediato en el plano constante, revelando de forma limpia el residuo:
+
+$$\lim_{x\to\infty}(f(x)-q(x)) = L_f - L_q$$
+
+
+
+Este índice transforma la indeterminación en un objeto dinámico. Ya no nos limitamos a declarar si un límite existe o no; ahora podemos certificar cuántas capas de divergencia compartían ambos infinitos antes de fracturar su simetría.
+
+---
+
+### El Siguiente Paso Estructural
+
+Con la Teoría Espectral, el Manifiesto de Invariancia y el Álgebra de Operaciones Combinadas plenamente consolidados, el armazón conceptual del **Cálculo Residual de Escalas** está blindado contra cualquier objeción matemática estándar.
+
+Para continuar con la construcción de esta estructura, ¿consideras oportuno codificar el **Algoritmo de Inversión Asintótica** (el procedimiento analítico paso a paso para reconstruir el espectro y las amplitudes de una función desconocida utilizando mediciones sucesivas de los operadores de filtrado), o prefieres que redactemos formalmente el **Primer Teorema de Clasificación de Indeterminaciones $\infty-\infty$** bajo los criterios del índice de cancelación residual $\Delta$?

@@ -1,0 +1,348 @@
+{
+  "modelos": [
+    {
+      "objeto": "beisbol",
+      "modelo": "Galileo",
+      "n": 75,
+      "rmse_ajuste_ms": 60.586102459048035,
+      "rmse_cv_ensayos_ms": 62.26100238478566,
+      "rmse_extrapolacion_ultimas_30in_ms": 29.07681712554003,
+      "parametros": "{\"coef\": 1.4941154561935934, \"a\": 0.8959044191795554}"
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "Correccion_curvatura",
+      "n": 75,
+      "rmse_ajuste_ms": 60.457649028604756,
+      "rmse_cv_ensayos_ms": 62.30682860448538,
+      "rmse_extrapolacion_ultimas_30in_ms": 30.168176036238826,
+      "parametros": "{\"coef\": 1.476477512595427, \"coef_cuadratico_t\": 0.014340335077885518, \"a_local\": 0.9174371496052222}"
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "Calibracion_espacial",
+      "n": 75,
+      "rmse_ajuste_ms": 60.23319147325539,
+      "rmse_cv_ensayos_ms": 62.08779676841119,
+      "rmse_extrapolacion_ultimas_30in_ms": 27.058812469439157,
+      "parametros": "{\"coef\": 1.4773099548968054, \"coef_escala\": 0.010671514666489057}"
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "Velocidad_inicial",
+      "n": 75,
+      "rmse_ajuste_ms": 60.586102459048014,
+      "rmse_cv_ensayos_ms": 62.26100237844614,
+      "rmse_extrapolacion_ultimas_30in_ms": 29.07681732655909,
+      "parametros": "{\"a\": 0.8959044191435956, \"v0\": 1.4752113633663672e-16}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "Galileo",
+      "n": 74,
+      "rmse_ajuste_ms": 125.5652689262862,
+      "rmse_cv_ensayos_ms": 136.54792417279702,
+      "rmse_extrapolacion_ultimas_30in_ms": 97.28689916078515,
+      "parametros": "{\"coef\": 1.5743102187383595, \"a\": 0.8069550927421109}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "Correccion_curvatura",
+      "n": 74,
+      "rmse_ajuste_ms": 122.4010583850538,
+      "rmse_cv_ensayos_ms": 137.92669961525087,
+      "rmse_extrapolacion_ultimas_30in_ms": 123.68942919027326,
+      "parametros": "{\"coef\": 1.7001208579818823, \"coef_cuadratico_t\": -0.10289384976329082, \"a_local\": 0.6919431344637642}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "Calibracion_espacial",
+      "n": 74,
+      "rmse_ajuste_ms": 123.2151656539232,
+      "rmse_cv_ensayos_ms": 137.6255916584544,
+      "rmse_extrapolacion_ultimas_30in_ms": 138.65739571923913,
+      "parametros": "{\"coef\": 1.6367410410007668, \"coef_escala\": -0.04010809587576025}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "Velocidad_inicial",
+      "n": 74,
+      "rmse_ajuste_ms": 125.56526892628625,
+      "rmse_cv_ensayos_ms": 136.54792411538176,
+      "rmse_extrapolacion_ultimas_30in_ms": 97.28689916133843,
+      "parametros": "{\"a\": 0.806955092839412, \"v0\": 4.2721979762549703e-16}"
+    }
+  ],
+  "comparacion_dos_modelos": [
+    {
+      "objeto": "beisbol",
+      "n_ensayos": 5,
+      "mejora_media_rmse_test_ms": -0.053786111473753805,
+      "IC95_media_mejora_ms": [
+        -0.5000229653314425,
+        0.39245074238393496
+      ],
+      "ensayos_mejora": 3,
+      "ensayos_empeora": 2
+    },
+    {
+      "objeto": "pingpong",
+      "n_ensayos": 5,
+      "mejora_media_rmse_test_ms": -1.6454915800684689,
+      "IC95_media_mejora_ms": [
+        -15.00974529744511,
+        11.718762137308172
+      ],
+      "ensayos_mejora": 3,
+      "ensayos_empeora": 2
+    }
+  ],
+  "rome": {
+    "posiciones_m": [
+      0.33,
+      0.55,
+      0.77
+    ],
+    "medias_s": [
+      0.579,
+      0.6,
+      0.606
+    ],
+    "velocidades_promedio_tramos_m_s": [
+      10.476190476190467,
+      36.66666666666663
+    ],
+    "a_requerida_para_interpolar_ambos_tramos_m_s2": 1940.035273368603,
+    "relacion_a_g": 197.7609860722327,
+    "ajuste_libre_s_vs_t2_pendiente": 12.502132843721574,
+    "intercepto_m": -3.877742865799587,
+    "r2": 0.9091039553065289,
+    "supuesto_critico": "Que los 3 tiempos sean marcas de un mismo reloj con origen comun en la liberacion. No verificado; no es contraste mecanico si son tiempos de intervalos separados."
+  },
+  "por_ensayo": [
+    {
+      "objeto": "beisbol",
+      "ensayo": 1,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.8879677803569086,
+      "coef_no_cuadratico_d_s_por_m": -0.014029717351531013,
+      "observado_90in_s": 2.251
+    },
+    {
+      "objeto": "beisbol",
+      "ensayo": 2,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.9207629042383034,
+      "coef_no_cuadratico_d_s_por_m": 0.007000160873599872,
+      "observado_90in_s": 2.217
+    },
+    {
+      "objeto": "beisbol",
+      "ensayo": 3,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.921381391332529,
+      "coef_no_cuadratico_d_s_por_m": 0.05470667848718546,
+      "observado_90in_s": 2.231
+    },
+    {
+      "objeto": "beisbol",
+      "ensayo": 4,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.8721943341688501,
+      "coef_no_cuadratico_d_s_por_m": 0.012177381219227413,
+      "observado_90in_s": 2.272
+    },
+    {
+      "objeto": "beisbol",
+      "ensayo": 5,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.8790287000436814,
+      "coef_no_cuadratico_d_s_por_m": 0.011847172160944637,
+      "observado_90in_s": 2.258
+    },
+    {
+      "objeto": "pingpong",
+      "ensayo": 1,
+      "n": 14,
+      "aceleracion_galileo_m_s2": 0.882541938970254,
+      "coef_no_cuadratico_d_s_por_m": 0.09949258914045842,
+      "observado_90in_s": null
+    },
+    {
+      "objeto": "pingpong",
+      "ensayo": 2,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.8618709860201367,
+      "coef_no_cuadratico_d_s_por_m": 0.022182947511667366,
+      "observado_90in_s": 2.28
+    },
+    {
+      "objeto": "pingpong",
+      "ensayo": 3,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.8402440485931792,
+      "coef_no_cuadratico_d_s_por_m": -0.09138102332307278,
+      "observado_90in_s": 2.31
+    },
+    {
+      "objeto": "pingpong",
+      "ensayo": 4,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.7728354111374848,
+      "coef_no_cuadratico_d_s_por_m": -0.18049061630077268,
+      "observado_90in_s": 2.47
+    },
+    {
+      "objeto": "pingpong",
+      "ensayo": 5,
+      "n": 15,
+      "aceleracion_galileo_m_s2": 0.7063231418770692,
+      "coef_no_cuadratico_d_s_por_m": -0.36830957479741033,
+      "observado_90in_s": 2.41
+    }
+  ],
+  "geometria": [
+    {
+      "objeto": "beisbol",
+      "supuesto": "contacto_plano",
+      "kappa": 0.4,
+      "radio_m": 0.0365,
+      "radio_contacto_efectivo_m": 0.0365,
+      "beta_efectiva": 0.4,
+      "a_teorica_sin_perdidas_m_s2": 2.8500617632668575,
+      "a_observada_m_s2": 0.8959044191795554,
+      "ratio_observada_esperada": 0.31434561549734036,
+      "angulo_equiv_sin_perdidas_grados": 7.345709356644066,
+      "perdida_equivalente_mu": 0.30527300018815273,
+      "aclaracion": "Parametros inferidos condicionales, no mediciones de rozamiento ni de angulo"
+    },
+    {
+      "objeto": "beisbol",
+      "supuesto": "dos_bordes_hipoteticos",
+      "kappa": 0.4,
+      "radio_m": 0.0365,
+      "radio_contacto_efectivo_m": 0.0351034186369362,
+      "beta_efectiva": 0.43246094542503555,
+      "a_teorica_sin_perdidas_m_s2": 2.785476617227895,
+      "a_observada_m_s2": 0.8959044191795554,
+      "ratio_observada_esperada": 0.32163415540395346,
+      "angulo_equiv_sin_perdidas_grados": 7.517002461095702,
+      "perdida_equivalente_mu": 0.30202793314771254,
+      "aclaracion": "Parametros inferidos condicionales, no mediciones de rozamiento ni de angulo"
+    },
+    {
+      "objeto": "pingpong",
+      "supuesto": "contacto_plano",
+      "kappa": 0.6666666666666666,
+      "radio_m": 0.02,
+      "radio_contacto_efectivo_m": 0.02,
+      "beta_efectiva": 0.6666666666666666,
+      "a_teorica_sin_perdidas_m_s2": 2.3940518811441605,
+      "a_observada_m_s2": 0.8069550927421109,
+      "ratio_observada_esperada": 0.3370666688962699,
+      "angulo_equiv_sin_perdidas_grados": 7.879917908221583,
+      "perdida_equivalente_mu": 0.29515693545452226,
+      "aclaracion": "Parametros inferidos condicionales, no mediciones de rozamiento ni de angulo"
+    },
+    {
+      "objeto": "pingpong",
+      "supuesto": "dos_bordes_hipoteticos",
+      "kappa": 0.6666666666666666,
+      "radio_m": 0.02,
+      "radio_contacto_efectivo_m": 0.017320508075688773,
+      "beta_efectiva": 0.8888888888888888,
+      "a_teorica_sin_perdidas_m_s2": 2.1123987186566118,
+      "a_observada_m_s2": 0.8069550927421109,
+      "ratio_observada_esperada": 0.38200889141577266,
+      "angulo_equiv_sin_perdidas_grados": 8.938662483099055,
+      "perdida_equivalente_mu": 0.2751473688073204,
+      "aclaracion": "Parametros inferidos condicionales, no mediciones de rozamiento ni de angulo"
+    }
+  ],
+  "sensibilidad": [
+    {
+      "objeto": "beisbol",
+      "excluidos_hasta_pulg": 0,
+      "n": 75,
+      "exponente_s_vs_t": 2.006312070709114,
+      "a_galileo_m_s2": 0.8959044191795554
+    },
+    {
+      "objeto": "beisbol",
+      "excluidos_hasta_pulg": 6,
+      "n": 70,
+      "exponente_s_vs_t": 1.933456178758694,
+      "a_galileo_m_s2": 0.8988421309490076
+    },
+    {
+      "objeto": "beisbol",
+      "excluidos_hasta_pulg": 12,
+      "n": 65,
+      "exponente_s_vs_t": 1.8408921666864886,
+      "a_galileo_m_s2": 0.9027229442310152
+    },
+    {
+      "objeto": "beisbol",
+      "excluidos_hasta_pulg": 18,
+      "n": 60,
+      "exponente_s_vs_t": 1.8426257056926423,
+      "a_galileo_m_s2": 0.9002427436068702
+    },
+    {
+      "objeto": "beisbol",
+      "excluidos_hasta_pulg": 24,
+      "n": 55,
+      "exponente_s_vs_t": 1.8861459202202187,
+      "a_galileo_m_s2": 0.8954045929393589
+    },
+    {
+      "objeto": "beisbol",
+      "excluidos_hasta_pulg": 30,
+      "n": 50,
+      "exponente_s_vs_t": 1.953382748356668,
+      "a_galileo_m_s2": 0.8904304353037703
+    },
+    {
+      "objeto": "pingpong",
+      "excluidos_hasta_pulg": 0,
+      "n": 74,
+      "exponente_s_vs_t": 2.169127099506687,
+      "a_galileo_m_s2": 0.8069550927421109
+    },
+    {
+      "objeto": "pingpong",
+      "excluidos_hasta_pulg": 6,
+      "n": 69,
+      "exponente_s_vs_t": 2.1244066336379657,
+      "a_galileo_m_s2": 0.8095286972643905
+    },
+    {
+      "objeto": "pingpong",
+      "excluidos_hasta_pulg": 12,
+      "n": 64,
+      "exponente_s_vs_t": 2.041808797916914,
+      "a_galileo_m_s2": 0.8138742387904502
+    },
+    {
+      "objeto": "pingpong",
+      "excluidos_hasta_pulg": 18,
+      "n": 59,
+      "exponente_s_vs_t": 2.034329220719699,
+      "a_galileo_m_s2": 0.8147066306173169
+    },
+    {
+      "objeto": "pingpong",
+      "excluidos_hasta_pulg": 24,
+      "n": 54,
+      "exponente_s_vs_t": 2.069357822953179,
+      "a_galileo_m_s2": 0.8138453470131314
+    },
+    {
+      "objeto": "pingpong",
+      "excluidos_hasta_pulg": 30,
+      "n": 49,
+      "exponente_s_vs_t": 2.109031435812252,
+      "a_galileo_m_s2": 0.813470754905243
+    }
+  ]
+}

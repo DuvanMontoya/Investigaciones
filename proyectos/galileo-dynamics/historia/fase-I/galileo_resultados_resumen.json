@@ -1,0 +1,270 @@
+{
+  "n_moderno_total_con_ceros": 159,
+  "n_moderno_no_cero": 149,
+  "inconsistencias_monotonia": 8,
+  "inconsistencias_detalle": [
+    {
+      "tipo": "pingpong",
+      "ensayo": 1,
+      "desde_pulg": 48.0,
+      "hasta_pulg": 54.0,
+      "t_inicial_s": 1.87,
+      "t_final_s": 1.78,
+      "retroceso_s": 0.09000000000000008
+    },
+    {
+      "tipo": "pingpong",
+      "ensayo": 1,
+      "desde_pulg": 72.0,
+      "hasta_pulg": 78.0,
+      "t_inicial_s": 2.16,
+      "t_final_s": 2.0,
+      "retroceso_s": 0.16000000000000014
+    },
+    {
+      "tipo": "pingpong",
+      "ensayo": 2,
+      "desde_pulg": 12.0,
+      "hasta_pulg": 18.0,
+      "t_inicial_s": 0.93,
+      "t_final_s": 0.9,
+      "retroceso_s": 0.030000000000000027
+    },
+    {
+      "tipo": "pingpong",
+      "ensayo": 3,
+      "desde_pulg": 54.0,
+      "hasta_pulg": 60.0,
+      "t_inicial_s": 1.84,
+      "t_final_s": 1.75,
+      "retroceso_s": 0.09000000000000008
+    },
+    {
+      "tipo": "pingpong",
+      "ensayo": 4,
+      "desde_pulg": 72.0,
+      "hasta_pulg": 78.0,
+      "t_inicial_s": 2.15,
+      "t_final_s": 2.13,
+      "retroceso_s": 0.020000000000000018
+    },
+    {
+      "tipo": "pingpong",
+      "ensayo": 5,
+      "desde_pulg": 18.0,
+      "hasta_pulg": 24.0,
+      "t_inicial_s": 1.34,
+      "t_final_s": 1.22,
+      "retroceso_s": 0.1200000000000001
+    },
+    {
+      "tipo": "pingpong",
+      "ensayo": 5,
+      "desde_pulg": 66.0,
+      "hasta_pulg": 72.0,
+      "t_inicial_s": 2.19,
+      "t_final_s": 2.15,
+      "retroceso_s": 0.040000000000000036
+    },
+    {
+      "tipo": "pingpong",
+      "ensayo": 5,
+      "desde_pulg": 84.0,
+      "hasta_pulg": 90.0,
+      "t_inicial_s": 2.47,
+      "t_final_s": 2.41,
+      "retroceso_s": 0.06000000000000005
+    }
+  ],
+  "aceleracion_ideal_esfera_maciza_24_grados_m_s2": 2.8500617632668575,
+  "tiempos_90_pulg_por_objeto": {
+    "beisbol": {
+      "mean": 2.2458,
+      "count": 5,
+      "std": 0.021856349191939493
+    },
+    "pingpong": {
+      "mean": 2.3675,
+      "count": 4,
+      "std": 0.0880814017448255
+    }
+  },
+  "modern_models": [
+    {
+      "tipo": "beisbol",
+      "modelo": "Galileo",
+      "n_obs": 75,
+      "parametros": "{\"a_m_s2\": 0.8959044191795554}",
+      "rmse_ajuste_s": 0.06058610245904801,
+      "rmse_cv_ensayos_s": 0.062261002384785685,
+      "rmse_extrap_66_90_in_s": 0.02907681712553993,
+      "numero_parametros": 1
+    },
+    {
+      "tipo": "beisbol",
+      "modelo": "Galileo + desfase",
+      "n_obs": 75,
+      "parametros": "{\"tau_s\": 0.030584356348332713, \"a_m_s2\": 0.9284504309761719}",
+      "rmse_ajuste_s": 0.05988624791698643,
+      "rmse_cv_ensayos_s": 0.06175418360978099,
+      "rmse_extrap_66_90_in_s": 0.05537976536034954,
+      "numero_parametros": 2
+    },
+    {
+      "tipo": "beisbol",
+      "modelo": "Potencia libre",
+      "n_obs": 75,
+      "parametros": "{\"coef_c\": 1.4949660417392014, \"exponente_t_s\": 0.49842701233997416, \"exponente_s_t\": 2.006311807430505}",
+      "rmse_ajuste_s": 0.06057328888095767,
+      "rmse_cv_ensayos_s": 0.06242449972195842,
+      "rmse_extrap_66_90_in_s": 0.0467490641774337,
+      "numero_parametros": 2
+    },
+    {
+      "tipo": "beisbol",
+      "modelo": "Arrastre lineal",
+      "n_obs": 75,
+      "parametros": "{\"a0_m_s2\": 0.9178769458402719, \"lambda_s_inv\": 0.03977585327378988}",
+      "rmse_ajuste_s": 0.06045393540292018,
+      "rmse_cv_ensayos_s": 0.06230812019592906,
+      "rmse_extrap_66_90_in_s": 0.029076818404331812,
+      "numero_parametros": 2
+    },
+    {
+      "tipo": "beisbol",
+      "modelo": "Cosh",
+      "n_obs": 75,
+      "parametros": "{\"a0_m_s2\": 0.8959284339411105, \"k_s_inv\": 0.0015819102780810573}",
+      "rmse_ajuste_s": 0.06058612965795463,
+      "rmse_cv_ensayos_s": 0.062263718016347315,
+      "rmse_extrap_66_90_in_s": 0.02907833318737095,
+      "numero_parametros": 2
+    },
+    {
+      "tipo": "beisbol",
+      "modelo": "Arrastre + desfase",
+      "n_obs": 75,
+      "parametros": "{\"tau_s\": 0.24030795072502814, \"a0_m_s2\": 1.9252696194596732, \"lambda_s_inv\": 0.9984762719424952}",
+      "rmse_ajuste_s": 0.051346911988223706,
+      "rmse_cv_ensayos_s": 0.053621041441899504,
+      "rmse_extrap_66_90_in_s": 0.1907224881842454,
+      "numero_parametros": 3
+    },
+    {
+      "tipo": "pingpong",
+      "modelo": "Galileo",
+      "n_obs": 74,
+      "parametros": "{\"a_m_s2\": 0.8069550927421111}",
+      "rmse_ajuste_s": 0.1255652689262862,
+      "rmse_cv_ensayos_s": 0.136547924172797,
+      "rmse_extrap_66_90_in_s": 0.09728689916078503,
+      "numero_parametros": 1
+    },
+    {
+      "tipo": "pingpong",
+      "modelo": "Galileo + desfase",
+      "n_obs": 74,
+      "parametros": "{\"tau_s\": 0.12473425519909014, \"a_m_s2\": 0.9307148900111415}",
+      "rmse_ajuste_s": 0.11985619902798075,
+      "rmse_cv_ensayos_s": 0.1386803836639551,
+      "rmse_extrap_66_90_in_s": 0.09990165070506409,
+      "numero_parametros": 2
+    },
+    {
+      "tipo": "pingpong",
+      "modelo": "Potencia libre",
+      "n_obs": 74,
+      "parametros": "{\"coef_c\": 1.595644853537628, \"exponente_t_s\": 0.46101488649648603, \"exponente_s_t\": 2.1691273520461953}",
+      "rmse_ajuste_s": 0.12112877440546649,
+      "rmse_cv_ensayos_s": 0.13852983419685086,
+      "rmse_extrap_66_90_in_s": 0.10991394856306286,
+      "numero_parametros": 2
+    },
+    {
+      "tipo": "pingpong",
+      "modelo": "Arrastre lineal",
+      "n_obs": 74,
+      "parametros": "{\"a0_m_s2\": 0.807076614501738, \"lambda_s_inv\": 0.00018926020938201394}",
+      "rmse_ajuste_s": 0.12557002030792067,
+      "rmse_cv_ensayos_s": 0.1365495691076434,
+      "rmse_extrap_66_90_in_s": 0.09728689915404404,
+      "numero_parametros": 2
+    },
+    {
+      "tipo": "pingpong",
+      "modelo": "Cosh",
+      "n_obs": 74,
+      "parametros": "{\"a0_m_s2\": 0.7367741706213187, \"k_s_inv\": 0.5382429930701443}",
+      "rmse_ajuste_s": 0.12301662031336727,
+      "rmse_cv_ensayos_s": 0.13823025599683536,
+      "rmse_extrap_66_90_in_s": 0.12894717948502027,
+      "numero_parametros": 2
+    },
+    {
+      "tipo": "pingpong",
+      "modelo": "Arrastre + desfase",
+      "n_obs": 74,
+      "parametros": "{\"tau_s\": 0.2493404206823111, \"a0_m_s2\": 1.4126849797117917, \"lambda_s_inv\": 0.5089457378540853}",
+      "rmse_ajuste_s": 0.11865217189204447,
+      "rmse_cv_ensayos_s": 0.13925611809737426,
+      "rmse_extrap_66_90_in_s": 0.09161935484236625,
+      "numero_parametros": 3
+    }
+  ],
+  "historic_models": [
+    {
+      "configuracion": "plataforma",
+      "modelo": "Raiz de altura",
+      "parametros": "[np.float64(47.085767804013386)]",
+      "rmse_punti": 13.760081696418858,
+      "rmse_cv_LOO_punti": 16.924829364612815
+    },
+    {
+      "configuracion": "plataforma",
+      "modelo": "Raiz + intercepto",
+      "parametros": "[48.06324690713297, -26.42615985369084]",
+      "rmse_punti": 12.852015710676442,
+      "rmse_cv_LOO_punti": 23.273256330181276
+    },
+    {
+      "configuracion": "plataforma",
+      "modelo": "Potencia libre",
+      "parametros": "[43.76059024366651, 0.511056012677948]",
+      "rmse_punti": 13.000645395819719,
+      "rmse_cv_LOO_punti": 22.07914878353747
+    },
+    {
+      "configuracion": "sin_plataforma",
+      "modelo": "Raiz de altura",
+      "parametros": "[np.float64(20.015443829053506)]",
+      "rmse_punti": 43.72303858986212,
+      "rmse_cv_LOO_punti": 51.920865665824515
+    },
+    {
+      "configuracion": "sin_plataforma",
+      "modelo": "Raiz + intercepto",
+      "parametros": "[14.515031801745785, 129.0230236870497]",
+      "rmse_punti": 13.263705888591945,
+      "rmse_cv_LOO_punti": 21.519973557063068
+    },
+    {
+      "configuracion": "sin_plataforma",
+      "modelo": "Potencia libre",
+      "parametros": "[56.04731556389141, 0.33842244858612297]",
+      "rmse_punti": 7.894392640544215,
+      "rmse_cv_LOO_punti": 12.183279442282114
+    },
+    {
+      "configuracion": "sin_plataforma",
+      "modelo": "Rampa geometrica",
+      "parametros": "[0.0010907402320259525, 0.0011264788966315546]",
+      "rmse_punti": 2.1797172499634816,
+      "rmse_cv_LOO_punti": 3.1490522914377213
+    }
+  ],
+  "rome_s_div_t2": [
+    0.9843664706882513,
+    1.527777777777778,
+    2.0967443278981364
+  ]
+}

@@ -1,0 +1,15 @@
+--- "InvestigacionCompleta (1).tex"	2026-08-29 11:10:03.356554612 +0000
++++ InvestigacionCompleta_solo_parche_compilacion.tex	2026-08-29 11:29:28.668163217 +0000
+@@ -38,10 +38,10 @@
+ 
+ \newcommand{\incfig}[2][]{%
+     \ifthenelse{\boolean{draftfigs}}%
+-    {\fbox{\begin{minipage}{0.8\linewidth}\centering\texttt{FIGURA NO ENCONTRADA: #2}\\ \small(Modo Draft Activado)\end{minipage}}}%
++    {\fbox{\begin{minipage}{0.8\linewidth}\centering\texttt{\detokenize{FIGURA NO ENCONTRADA: #2}}\\ \small(Modo Draft Activado)\end{minipage}}}%
+     {\IfFileExists{#2}%
+         {\includegraphics[#1]{#2}}%
+-        {\fbox{\begin{minipage}{0.8\linewidth}\centering\texttt{ARCHIVO FALTANTE: #2}\end{minipage}}}%
++        {\fbox{\begin{minipage}{0.8\linewidth}\centering\texttt{\detokenize{ARCHIVO FALTANTE: #2}}\end{minipage}}}%
+     }%
+ }
+ \usepackage{subcaption}

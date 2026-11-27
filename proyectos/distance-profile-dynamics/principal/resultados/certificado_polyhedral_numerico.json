@@ -1,0 +1,36 @@
+{
+  "layer0": {
+    "states": 1,
+    "max_Y": 2.0
+  },
+  "layer1": {
+    "candidate_cells": 36,
+    "feasible_cells": 36,
+    "pruned_cells": 12,
+    "retained_cells": 24,
+    "max_Y": 2.0,
+    "seconds_elapsed": 0.07
+  },
+  "layer2": {
+    "candidate_cells": 864,
+    "feasible_cells": 864,
+    "pruned_cells": 816,
+    "retained_cells": 48,
+    "max_Y": 2.0,
+    "seconds_elapsed": 1.74
+  },
+  "layer3": {
+    "candidate_cells": 1728,
+    "feasible_cells": 1728,
+    "pruned_cells": 1728,
+    "retained_cells": 0,
+    "max_Y": 1.0,
+    "seconds_elapsed": 5.11
+  },
+  "conclusion": {
+    "maximum_Y3_lp": 1.0,
+    "target_Y0/2": 1.0,
+    "numerically_verified": true,
+    "method": "floating-point LP enumeration; proof would require rational certificate"
+  }
+}

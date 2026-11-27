@@ -1,0 +1,1235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[provide=*,spanish]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.25cm,headheight=15pt]{geometry}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!45!black,
+ pdftitle={EMV beta-binomial con tres ensayos: grado nueve, Galois y monodromia},
+ pdfauthor={Informe de investigacion preparado para Robert Duan Montoya Cardona}}
+\definecolor{azul}{HTML}{153B59}
+\definecolor{gris}{HTML}{55616B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{gris}Beta-binomial: inferencia y estructura algebraica}
+\fancyhead[R]{\small\color{gris}Informe de investigación}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{corollary}[theorem]{Corolario}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definición}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Observación}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\BB}{\operatorname{BetaBinomial}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\archivo}[1]{\texttt{\detokenize{#1}}}
+\newtcolorbox{resultado}{colback=blue!3!white,colframe=azul,boxrule=.65pt,arc=1mm,
+ left=3mm,right=3mm,top=2mm,bottom=2mm,breakable}
+
+\begin{document}
+\thispagestyle{empty}
+{\color{azul}\LARGE\bfseries Máxima verosimilitud beta-binomial\par}
+\vspace{3pt}
+{\Large Tres ensayos, eliminación de grado nueve\par}
+{\Large y obstrucciones de Galois y monodromía\par}
+\vspace{10pt}
+{\color{gris}Informe científico y manuscrito de trabajo\par}
+{Preparado para Robert Duan Montoya Cardona\par}
+{20 de octubre de 2026\par}
+\vspace{10pt}
+\begin{abstract}
+Se estudia el estimador de máxima verosimilitud de los dos parámetros positivos de la
+distribución beta-binomial cuando cada observación comprende tres ensayos. Se deriva una
+reducción algebraica exacta a un polinomio de grado nueve en la concentración, con
+recuperación racional de ambos parámetros y sin raíces positivas espurias. Se demuestra
+una clasificación completa de existencia, unicidad y límites mediante una prueba analítica
+con certificados de positividad polinómica exactos. Para la muestra de frecuencias
+$(3,1,2,5)$ se certifica un grupo de Galois $S_9$, lo que excluye expresiones por radicales
+para ambos estimadores individuales; la especialización certifica también $S_9$ para la
+familia genérica. La incidencia de verosimilitud demuestra irreducibilidad geométrica y
+monodromía no resoluble; un certificado adicional de discriminante determina el grupo
+geométrico $S_9$. Un teorema de Khovanskii excluye además fórmulas funcionales
+por cuadraturas en abiertos de frecuencias normalizadas, con una clase explícita de operaciones.
+Se obtienen fórmulas racionales para muestras simétricas y para una
+subfamilia asimétrica definida por una condición cúbica de compatibilidad. Se presentan
+representaciones convergentes mediante series e integrales y se delimitan sus diferencias
+respecto de una fórmula finita. Los antecedentes localizados impiden reivindicar novedad
+sin una revisión adicional de trabajos de 1991, 1994 y un manuscrito reciente anunciado
+por sus autores. Se adjuntan verificadores reproducibles; no se afirma formalización en Lean.
+\end{abstract}
+
+\begin{resultado}
+\textbf{Resultado principal.} Para $N>0$, defina
+\[
+ h=n_1+n_2,\qquad t=n_1+2n_2+3n_3,\qquad
+ \Delta=3N(n_2+3n_3)-t^2.
+\]
+Si $h>0$, el EMV finito existe y es único si y solo si $\Delta>0$.
+En ese caso es algebraico de grado nueve en la situación genérica y no admite una
+fórmula general por radicales sobre el cuerpo racional de los datos. Como función analítica
+de frecuencias normalizadas, tampoco es representable por las cuadraturas especificadas
+en la Sección~8, que incluyen exponenciales, logaritmos y funciones trigonométricas.
+Existen subfamilias no triviales con EMV racional exacto.
+\end{resultado}
+
+\textbf{Estatus.} Este documento contiene demostraciones independientes, algunas asistidas
+por aritmética simbólica exacta. La corrección matemática y la originalidad bibliográfica son
+cuestiones distintas. No se presenta como artículo publicado ni como descubrimiento cuya
+prioridad esté establecida. La búsqueda no incluyó acceso completo a MathSciNet o zbMATH.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Problema, alcance y significado de forma cerrada}
+
+Sean $X_1,\ldots,X_N$ observaciones independientes, con
+\[
+ X_i\sim\BB(m,\alpha,\beta),\qquad \alpha,\beta>0,
+\]
+y masa
+\begin{equation}
+ q_x(\alpha,\beta)=\binom mx
+ \frac{B(x+\alpha,m-x+\beta)}{B(\alpha,\beta)}.
+\end{equation}
+El número $m$ es conocido y común a todas las observaciones. Se estiman ambos parámetros
+de la distribución marginal; no se trata de estimar la probabilidad de una sola binomial
+con una prior beta fijada.
+
+Para $m=3$ escribimos $n_x=\#\{i:X_i=x\}$ y $N=\sum_{x=0}^3n_x$. Se permiten frecuencias
+nulas. Se distinguen cuatro clases de respuesta:
+\begin{enumerate}
+\item \textbf{Fórmula racional o por radicales:} expresión finita obtenida de las frecuencias
+ mediante operaciones de cuerpo y extracción de raíces. El cuerpo base genérico es
+ $\Q(n_0,n_1,n_2,n_3)$.
+\item \textbf{Representación algebraica exacta:} polinomio explícito, aislamiento de la raíz
+ y recuperación racional. Es exacta, pero no se confunde con una fórmula finita por radicales.
+\item \textbf{Funciones especiales:} se admiten únicamente familias previamente establecidas,
+ con parámetros, ramas y condiciones especificadas. Las funciones GKZ son una clase pertinente.
+\item \textbf{Series o integrales exactas:} pueden resolver el valor matemáticamente,
+ pero no son por ese solo hecho expresiones finitas elementales.
+\end{enumerate}
+No se introduce una función nueva cuyo único significado sea ``resolver nuestras ecuaciones''.
+Se distinguen dos teoremas negativos: el aritmético, sobre radicales para muestras
+concretas, y el geométrico, sobre gérmenes analíticos en abiertos de frecuencias.
+El segundo exige una demostración adicional de monodromía y una clase de cuadraturas
+precisa; no es una consecuencia automática del primero. No se excluyen todas las funciones
+especiales ni toda representación posible de un número aislado.
+
+\section{Antecedentes y comprobación bibliográfica}
+
+La estimación beta-binomial tiene una historia extensa. Griffiths \cite{griffiths} estudió
+máxima verosimilitud en 1973; Smith \cite{smith} publicó el algoritmo AS~189 en 1983,
+con una observación posterior de Smith y Ridout \cite{smithridout}. El artículo original
+abierto de Tripathi, Gupta y Gurland \cite{tripathi} distingue los procedimientos de
+máxima verosimilitud de estimadores explícitos basados en momentos y otras relaciones.
+Por tanto, ni la existencia de fórmulas de momentos ni el uso habitual de iteraciones
+resuelven la pregunta algebraica de este informe.
+
+La beta-binomial es el caso bidimensional del modelo Dirichlet-multinomial o de Pólya.
+Minka \cite{minka} desarrolla procedimientos de punto fijo y Newton para estas familias.
+Sus expresiones no proporcionan un teorema de imposibilidad por radicales para nuestro
+caso. Las afirmaciones informales de ausencia de forma cerrada deben separarse de una
+obstrucción de Galois con una clase funcional definida.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.39\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}@{}}
+\toprule
+Antecedente & Qué se comprobó & Límite de lo comprobado\\\midrule
+\endfirsthead
+\toprule Antecedente & Qué se comprobó & Límite de lo comprobado\\\midrule\endhead
+Griffiths (1973) & Metadatos primarios y referencia en Tripathi et al.; EMV beta-binomial. & No se obtuvo el texto íntegro para auditar todos sus teoremas.\\
+Smith (1983); Smith--Ridout (1995) & Metadatos editoriales; implementación pública de AS~189 atribuida al algoritmo original. & El código iterativo no demuestra imposibilidad de una fórmula exacta.\\
+Tripathi--Gupta--Gurland (1994) & Texto original: fórmulas de momentos y comparación de eficiencia con el EMV. & No son fórmulas generales de EMV.\\
+Bertoli-Barsotti--Paroli (1991) & Registro institucional de un artículo sobre EMV de la familia beta-binomial. & Sin texto adjunto; antecedente prioritario pendiente.\\
+Bertoli-Barsotti (1994) & Registro institucional sobre existencia y referencia al informe técnico en literatura posterior. & No se obtuvo el informe original. No puede atribuirse ni descartarse una coincidencia con nuestro criterio.\\
+Berend--Chernyavsky--Sapir (2025--2026) & README y código público: resultantes y fórmula cerrada para $m=2$, vinculados a un teorema anunciado. & No se localizó el manuscrito ni DOI. No es evidencia de revisión por pares.\\
+Catanese et al. (2006); Huh (2013) & Textos originales sobre grado de verosimilitud y geometría de variedades muy afines. & No aplicar fórmulas genéricas a pesos beta-binomiales ligados sin comprobar hipótesis.\\
+Sturmfels (1996/2000) & Texto original de conferencia: raíces algebraicas y series $A$-hipergeométricas. & Las ramas y el máximo estadístico necesitan selección adicional.\\
+Krumm--Sutherland (2021) & Proposición 2.3 y demostración de especialización de grupos de Galois. & Se deben conservar grado y separabilidad.\\\bottomrule
+\end{longtable}
+
+Para la extensión funcional se leyó también el artículo original de Khovanskii de 2003
+\cite{khov2003}, en particular las definiciones de la Sección~1 y el resultado sobre
+cuadraturas de la Sección~5. Su teorema requiere monodromía no resoluble; verificamos
+esa hipótesis geométrica mediante la incidencia de verosimilitud, separadamente del
+certificado aritmético. La exposición de 2019 \cite{khov2019} contiene una formulación
+explícita para funciones algebraicas multivariantes, pero declara no presentar las pruebas
+completas; por eso se usa también el original publicado.
+
+El repositorio de Berend, Chernyavsky y Sapir \cite{berend} es especialmente pertinente:
+anuncia el trabajo \emph{On the MLE for the Beta-Binomial Distribution} y contiene
+código para $m=2$. Fue leído, no simplemente localizado en un índice. Impide presentar
+como nuevo el uso de resultantes o la solución de dos ensayos.
+
+También se localizaron el artículo de Bertoli-Barsotti y Paroli de 1991
+\cite{barsottiparoli}, una comunicación de 1994 sobre existencia \cite{barsotti94},
+y la cita de un informe técnico de 1994 en Gravestock y Held \cite{gravestock}.
+Sus textos originales no estuvieron disponibles. Esta laguna afecta cualquier
+reivindicación de originalidad de la clasificación estadística.
+
+Se realizaron dos ciclos de búsqueda, incluyendo consultas dirigidas a grado nueve,
+grupo $S_9$, muestras simétricas, superficie cúbica, variedades de momentos beta,
+resultantes y grado de verosimilitud de Pólya. No se localizó un antecedente que
+contuviera explícitamente el polinomio y el certificado $S_9$ aquí presentados.
+\textbf{Ese resultado de búsqueda no demuestra ausencia de antecedentes.}
+
+\section{Verosimilitud y ecuaciones exactas}
+
+Use el factorial creciente $(z)_k=z(z+1)\cdots(z+k-1)$. La identidad de la función gamma da
+\[
+ \frac{B(x+\alpha,m-x+\beta)}{B(\alpha,\beta)}
+ =\frac{(\alpha)_x(\beta)_{m-x}}{(\alpha+\beta)_m}.
+\]
+Así, para $m$ entero conocido, las masas son racionales en los parámetros.
+Defina $s=\alpha+\beta$ y $D(s)=s(s+1)(s+2)$. Para $m=3$,
+\begin{equation}\label{eq:prob}
+ (q_0,q_1,q_2,q_3)=\frac1{D(s)}
+ \bigl(\beta(\beta+1)(\beta+2),\;3\alpha\beta(\beta+1),\;
+ 3\alpha(\alpha+1)\beta,\;\alpha(\alpha+1)(\alpha+2)\bigr).
+\end{equation}
+
+La verosimilitud de la muestra ordenada es $L=\prod q_x^{n_x}$. Si se modelan las
+frecuencias, se multiplica por $N!/\prod n_x!$, constante respecto de los parámetros.
+Agrupando cada factor lineal,
+\begin{equation}\label{eq:L}
+ L=3^{n_1+n_2}
+ \frac{\alpha^{N-n_0}(\alpha+1)^{n_2+n_3}(\alpha+2)^{n_3}
+ \beta^{N-n_3}(\beta+1)^{n_0+n_1}(\beta+2)^{n_0}}{D(s)^N}.
+\end{equation}
+Por tanto,
+\begin{align}
+ \ell={}&(n_1+n_2)\log3+(N-n_0)\log\alpha+(n_2+n_3)\log(\alpha+1)
+ +n_3\log(\alpha+2)\notag\\
+ &+(N-n_3)\log\beta+(n_0+n_1)\log(\beta+1)+n_0\log(\beta+2)
+ -N\sum_{j=0}^2\log(s+j).
+\end{align}
+Como $\partial s/\partial\alpha=\partial s/\partial\beta=1$, las ecuaciones de primer orden son
+\begin{align}
+ \ell_\alpha&=\frac{N-n_0}{\alpha}+\frac{n_2+n_3}{\alpha+1}
+ +\frac{n_3}{\alpha+2}-N\sum_{j=0}^2\frac1{s+j}=0,\label{eq:scorea}\\
+ \ell_\beta&=\frac{N-n_3}{\beta}+\frac{n_0+n_1}{\beta+1}
+ +\frac{n_0}{\beta+2}-N\sum_{j=0}^2\frac1{s+j}=0.\label{eq:scoreb}
+\end{align}
+No quedan digamma, trigamma ni aproximaciones.
+
+Para abreviar la eliminación, utilizaremos exclusivamente
+\begin{equation}\label{eq:stats}
+ t=n_1+2n_2+3n_3,\qquad h=n_1+n_2,\qquad u=N-n_0,
+ \qquad \Delta=3N(t-h)-t^2.
+\end{equation}
+Obsérvese que $t-h=n_2+3n_3$. En particular, $u$ no representa el segundo momento.
+
+\section{Identificabilidad, cierre y máximo global}\label{sec:stats}
+
+\subsection{Identificabilidad y todas las fronteras}
+
+Introduzca
+\[
+ p=\frac\alpha{\alpha+\beta},\qquad \rho=\frac1{\alpha+\beta+1},\qquad
+ \alpha=\frac{p(1-\rho)}\rho,\quad
+ \beta=\frac{(1-p)(1-\rho)}\rho.
+\]
+La identidad de momentos factoriales, obtenida integrando una binomial respecto de
+una beta, es
+\[
+ \frac{\mathbb E[X]}m=p,\qquad
+ \frac{\mathbb E[X(X-1)]}{m(m-1)}=p^2+\rho p(1-p).
+\]
+Para $m\ge2$ estos dos momentos recuperan $p$ y $\rho$ de manera única en el dominio
+interior. Para $m=1$ solo se identifica $p$: la concentración $s$ no es identificable.
+
+En el caso $m=3$, las masas se extienden continuamente a $[0,1]^2$ mediante
+\begin{align}
+ q_0&=\frac{(1-p)(1-p+p\rho)(1-p+(1+p)\rho)}{1+\rho},\notag\\
+ q_1&=\frac{3p(1-p)(1-\rho)(1-p+p\rho)}{1+\rho},\notag\\
+ q_2&=\frac{3p(1-p)(1-\rho)(p+(1-p)\rho)}{1+\rho},\notag\\
+ q_3&=\frac{p(p+(1-p)\rho)(p+(2-p)\rho)}{1+\rho}.\label{eq:compact}
+\end{align}
+La imagen de este cuadrado compacto es exactamente el cierre del modelo. Para frecuencias
+nulas se usa la convención $q_x^0=1$, que mantiene continua la verosimilitud. Sus bordes son:
+\begin{center}
+\begin{tabular}{lll}\toprule
+Borde & Distribución límite & Interpretación\\\midrule
+$\rho=0$ & $\operatorname{Binomial}(3,p)$ & $s\to\infty$\\
+$\rho=1$ & $(1-p,0,0,p)$ & $s\to0$\\
+$p=0$ & $\delta_0$ & Masa en cero\\
+$p=1$ & $\delta_3$ & Masa en tres\\\bottomrule
+\end{tabular}
+\end{center}
+No hay otros límites: cualquier sucesión de parámetros transformados tiene una subsucesión
+convergente en el cuadrado; recíprocamente, todos sus puntos son límites de puntos interiores.
+
+\begin{theorem}[Existencia, unicidad y casos degenerados]\label{thm:global}
+Para frecuencias no negativas y $N>0$:
+\begin{enumerate}
+\item Si $h>0$ y $\Delta>0$, existe un único punto estacionario interior. Es el EMV global
+ único y su Hessiana de log-verosimilitud es negativa definida.
+\item Si $h>0$ y $\Delta\le0$, no existe un EMV finito en $\alpha,\beta>0$. El supremo
+ corresponde al único vector binomial con $p=t/(3N)$.
+\item Si $h=0$ y $n_0n_3>0$, el supremo corresponde a
+ $(n_0/N,0,0,n_3/N)$ y solo se alcanza como límite.
+\item Si toda la muestra es cero o toda es tres, el supremo de la verosimilitud ordenada
+ es $1$ y la distribución límite es, respectivamente, $\delta_0$ o $\delta_3$.
+\end{enumerate}
+Si $N=0$, la verosimilitud vale $1$ para todo parámetro y no hay unicidad.
+\end{theorem}
+
+La condición estadística es una sobre-dispersión estricta. Con
+$\bar p=t/(3N)$ y $V_N=N^{-1}\sum_i(X_i-\bar X)^2$,
+\begin{equation}
+ V_N-3\bar p(1-\bar p)=\frac{2\Delta}{3N^2}.
+\end{equation}
+El divisor aquí es $N$, no $N-1$.
+
+\subsection{Prueba de unicidad mediante un certificado finito}
+
+Para $\rho$ fijo, cada $\log q_x$ en \eqref{eq:compact} es suma de logaritmos
+de factores afines positivos en $p$, más constantes. Cada segunda derivada respecto
+de $p$ es estrictamente negativa en $(0,1)$. Cuando $h>0$, $\ell$ tiende a
+$-\infty$ en ambos extremos $p=0,1$. Existe, pues, un único $p_*(\rho)$, analítico,
+y se define el perfil
+\[
+ g(\rho)=\ell(p_*(\rho),\rho).
+\]
+La concavidad en $p$ no basta por sí sola para probar la unicidad conjunta. El siguiente
+lema aporta el paso adicional.
+
+\begin{lemma}\label{lem:hessian}
+Toda solución interior de \eqref{eq:scorea}--\eqref{eq:scoreb}, con frecuencias no negativas
+y $N>0$, tiene Hessiana negativa definida.
+\end{lemma}
+
+\begin{proof}
+Fije $x=\alpha>0$, $y=\beta>0$, y escriba
+$a_i=\partial_x\log q_i$, $b_i=\partial_y\log q_i$. Las frecuencias normalizadas
+$f_i=n_i/N$ que hacen estacionario este parámetro satisfacen
+\begin{equation}\label{eq:fiber}
+ \sum_i f_i=1,\qquad \sum_i f_i a_i=0,\qquad \sum_i f_i b_i=0.
+\end{equation}
+La matriz de estas tres ecuaciones tiene rango tres. Por ejemplo, el menor de las
+columnas $1,2,3$ es
+\[
+ -\frac{x+y+2}{y(x+1)(x+2)(y+1)}\ne0.
+\]
+La fibra es una recta afín. Su intersección con el simplex es un segmento no degenerado,
+porque contiene el vector estrictamente positivo $f=q(x,y)$. Cada extremo tiene alguna
+frecuencia cero. La Hessiana $H(f)=\sum_i f_i\nabla^2\log q_i$ es afín en $f$; basta
+comprobar negatividad definida en los extremos, pues este cono de matrices es convexo.
+La reflexión $x\leftrightarrow y$, $i\leftrightarrow3-i$ reduce los casos a $f_0=0$ y $f_1=0$.
+
+Defina
+\[
+ C(x,y)=3x^3+3x^2-(3y^2+5y+2)x-4y^2-6y-2.
+\]
+Como polinomio en $x$, tiene exactamente una raíz positiva por la regla de Descartes,
+su término constante negativo y su coeficiente principal positivo. Además,
+\[
+ C(y+\tfrac12,y)=-\frac{3(2y+1)(4y+5)}8<0,
+ \qquad C(y+1,y)=2(y+1)>0.
+\]
+Su raíz positiva está estrictamente entre $y+1/2$ y $y+1$.
+
+\textbf{Cara $f_0=0$.} Si $D=(x+y)(x+y+1)(x+y+2)$, resolver \eqref{eq:fiber} da
+\begin{align*}
+ f_1&=\frac{y(y+1)(3x^2+3xy+4x+2y+2)}{xD},\\
+ f_2&=\frac{yC(x,y)}{xD},\\
+ f_3&=\frac{(x+2)(x^3+x^2+y^3+y^2)}{xD}.
+\end{align*}
+La factibilidad implica $C(x,y)\ge0$, luego $x>y+1/2$.
+El numerador de $-H_{xx}$ tiene coeficientes estrictamente positivos, con denominador
+positivo. Sea $P_0$ el numerador de $\det H$ tras la cancelación racional descrita en
+el verificador. Su denominador es positivo y el polinomio
+$P_0(y+1/2+z,y)$ tiene todos sus coeficientes positivos. Para $y,z>0$ se concluye
+$H_{xx}<0$ y $\det H>0$.
+
+\textbf{Cara $f_1=0$.} Escriba $E=3xy+4x+2y+2$. La solución es
+\begin{align*}
+ f_0&=\frac{y(y+1)(y+2)(3x^2+3xy+4x+2y+2)}{DE},\\
+ f_2&=\frac{3xy(3x^2y+4x^2+3xy^2+10xy+8x+4y^2+8y+4)}{DE},\\
+ f_3&=-\frac{x(x+2)C(y,x)}{DE}.
+\end{align*}
+La factibilidad exige $C(y,x)\le0$, de donde $y<x+1$.
+De nuevo $H_{xx}<0$ por coeficientes. Si $P_1$ es el numerador de $\det H$, con
+denominador positivo, los certificados exactos son
+\[
+ P_1(y+z,y)>0\quad(y>0,z\ge0),\qquad
+ (1+w)^8P_1\left(x,x+\frac1{1+w}\right)>0\quad(x,w>0).
+\]
+En ambos casos las expresiones expandidas tienen coeficientes positivos. El primero
+cubre $x\ge y$; el segundo, $x<y<x+1$.
+
+Estos son certificados finitos de polinomios, no comprobaciones en una malla numérica.
+El apéndice describe su generación exacta; el archivo adjunto contiene cada monomio.
+Las dos caras reflejadas completan los extremos y la convexidad completa la fibra.
+\end{proof}
+
+En un punto estacionario, el cambio regular de coordenadas a $(p,\rho)$ transforma
+la Hessiana por congruencia. El lema implica, por complemento de Schur,
+\begin{equation}
+ g''(\rho)=\ell_{\rho\rho}-\frac{\ell_{p\rho}^2}{\ell_{pp}}<0
+ \quad\text{cuando }g'(\rho)=0.
+\end{equation}
+Por tanto, cada cero de $g'$ es simple y cruza de positivo a negativo. No puede haber
+dos: entre dos cruces descendentes tendría que existir un cruce de signo contrario.
+Rigurosamente, en un intervalo compacto interior los ceros son finitos por simplicidad,
+y los signos entre ceros consecutivos producen la contradicción. Hay a lo sumo un crítico.
+
+\subsection{Prueba de existencia y de los límites del teorema}
+
+En $\rho=0$, el máximo respecto de $p$ se encuentra en $\bar p=t/(3N)$.
+Como $\ell_{pp}(\bar p,0)=-3N/[\bar p(1-\bar p)]<0$, el teorema de la función implícita
+extiende analíticamente $p_*(\rho)$ y el perfil hasta esa frontera. La derivación
+directa de \eqref{eq:compact} da
+\begin{equation}\label{eq:boundaryscore}
+ g'(0)=\frac{3N\Delta}{t(3N-t)}
+ =\frac{N\{V_N-3\bar p(1-\bar p)\}}{2\bar p(1-\bar p)}.
+\end{equation}
+Si $\Delta>0$, la frontera binomial no maximiza. Los otros bordes tienen verosimilitud
+cero cuando $h>0$. La continuidad en el cierre compacto obliga a un máximo interior,
+que es único por el argumento anterior.
+
+Si $\Delta<0$, $g'$ empieza negativo. No puede encontrar un cero descendente sin
+haber cruzado antes de negativo a positivo. En consecuencia, $g'<0$ en todo $(0,1)$
+y el supremo corresponde a $\rho=0$.
+
+Cuando $\Delta=0$, normalice $N=1$ y denote $d=f_3$, $p=\bar p$. Las frecuencias tienen forma
+\[
+ f=(1-3p+3p^2-d,\;3p-6p^2+3d,\;3p^2-3d,\;d).
+\]
+La sustitución da $\ell_{p\rho}(p,0)=0$. Las segundas derivadas individuales de
+$\log q_x$ respecto de $\rho$, en cero, son
+\begin{equation}
+ -\frac{p(p+4)}{(1-p)^2},\quad
+ -\frac{p^2}{(1-p)^2},\quad
+ -\frac{(1-p)^2}{p^2},\quad
+ -\frac{(1-p)(5-p)}{p^2}.
+\end{equation}
+Son todas negativas. Luego $g''(0)<0$, el perfil empieza decreciendo y tampoco puede
+tener un crítico interior. Esto cubre la igualdad, que no debe tratarse como un máximo
+finito de concentración muy grande.
+
+Si $h=0$, la cota multinomial para $q_0^{n_0}q_3^{n_3}$ se alcanza en
+$q_0=n_0/N$, $q_3=n_3/N$, $q_1=q_2=0$. Es un punto de la frontera $\rho=1$;
+todo parámetro positivo tiene $q_1,q_2>0$. Los casos de una sola masa y de muestra vacía
+son inmediatos. Queda probado el Teorema~\ref{thm:global}.
+
+\section{Eliminación exacta y recuperación racional}
+
+Ponga $x=\alpha$, $y=s-x=\beta$ y $J(s)=3s^2+6s+2=D'(s)$.
+Al multiplicar \eqref{eq:scorea} por $D(s)x(x+1)(x+2)$, el numerador resultante es
+\begin{equation}\label{eq:F}
+ F=D(s)\{t x^2+(2t+h)x+2u\}-NJ(s)x(x+1)(x+2).
+\end{equation}
+Por ejemplo, el numerador de los tres términos positivos del score se obtiene sumando
+$(N-n_0)(x+1)(x+2)+(n_2+n_3)x(x+2)+n_3x(x+1)$; sus coeficientes son exactamente
+$t$, $2t+h$, $2u$.
+Análogamente,
+\begin{equation}\label{eq:G}
+ G=D(s)\{(3N-t)y^2+[2(3N-t)+h]y+2(N-u+h)\}
+ -NJ(s)y(y+1)(y+2).
+\end{equation}
+Todos los denominadores eliminados son positivos en el dominio estadístico.
+Se verifica por expansión la identidad
+\begin{equation}\label{eq:K}
+ F+G=(s+2)^2K,\quad
+ K=-3N(2s+1)x^2+s[3Ns+2t(s+1)]x-s(s+1)(ts-h).
+\end{equation}
+Una ecuación cúbica y otra cuadrática sustituyen así a las dos cúbicas.
+
+Defina las siguientes dos quinticas explícitas:
+\begin{align}
+ A(s)={}&9Nt s^5+(72Nt-9Nh-3t^2)s^4\notag\\
+ &+(141Nt-72Nh+72Nu-5t^2+3th)s^3\notag\\
+ &+(90Nt-141Nh+216Nu-2t^2+5th)s^2\notag\\
+ &+(18Nt-90Nh+162Nu+2th)s+36Nu-18Nh,\label{eq:A}\\
+ B(s)={}&27N^2s^5+(189N^2+18Nt-18Nh-6t^2)s^4\notag\\
+ &+(450N^2+30Nt-63Nh-10t^2)s^3\notag\\
+ &+(468N^2+12Nt-51Nh-4t^2)s^2\notag\\
+ &+(216N^2-12Nh)s+36N^2.\label{eq:B}
+\end{align}
+La división euclídea exacta respecto de $x$ da
+\begin{equation}\label{eq:remainder}
+ \operatorname{rem}_x(F,K)
+ =-\frac{s+1}{9N(2s+1)^2}\,[B(s)x-sA(s)].
+\end{equation}
+Esta identidad puede comprobarse sin un algoritmo de raíces: se multiplica por el
+denominador y se comparan coeficientes polinómicos.
+
+\begin{lemma}[Ausencia de polos en la recuperación]
+Si $N>0$ y $0<t<3N$, entonces $A(s)>0$ y $B(s)-A(s)>0$ para todo $s>0$.
+\end{lemma}
+\begin{proof}
+Las frecuencias implican $0\le h\le t\le3N$ y $h\le u$.
+Los coeficientes de $s^5,s^4,s^3,s^2,s$ en $A$ tienen las cotas inferiores positivas
+$9Nt,54Nt,126Nt,84Nt,18Nt$, respectivamente. El término constante es
+$18N(2u-h)>0$ si $t>0$. La reflexión de frecuencias sustituye
+$t\mapsto3N-t$, $u\mapsto N-u+h$ y deja $N,h$ fijos. Denote la quintica reflejada por
+$A^*$. La expansión da $B=A+A^*$. Como $3N-t>0$, también $A^*>0$.
+\end{proof}
+
+Defina el polinomio por el siguiente cociente \emph{exactamente divisible}:
+\begin{equation}\label{eq:Q}
+ Q(s)=\frac{3N(2s+1)sA(s)^2-s[3Ns+2t(s+1)]A(s)B(s)
+ +(s+1)(ts-h)B(s)^2}{9N(2s+1)^2}.
+\end{equation}
+La división polinómica tiene resto cero; el resultado tiene grado a lo sumo nueve.
+Este formato compacto especifica todos sus coeficientes y evita una expansión extensa
+en cuatro frecuencias. Independientemente, el determinante de Sylvester verifica
+\begin{equation}\label{eq:resultant}
+ \Res_x(F,G)=N^2s(s+1)^2(s+2)^6J(s)Q(s).
+\end{equation}
+Los coeficientes extremos son
+\begin{equation}\label{eq:ends}
+ [s^9]Q=3t(3N-t)\Delta,\qquad Q(0)=-144N^3h.
+\end{equation}
+Ambas identidades y la divisibilidad se verifican simbólicamente en los programas adjuntos.
+
+\begin{theorem}[Reducción algebraica completa en el dominio positivo]\label{thm:recovery}
+Para $N>0$ y $0<t<3N$, las raíces positivas de $Q$ corresponden biyectivamente a los
+puntos estacionarios interiores mediante
+\begin{equation}\label{eq:recover}
+ \alpha=s\frac{A(s)}{B(s)},\qquad
+ \beta=s\frac{B(s)-A(s)}{B(s)}.
+\end{equation}
+En particular, si $h>0$ y $\Delta>0$, $Q$ tiene una única raíz positiva y
+\eqref{eq:recover} da el EMV global único.
+\end{theorem}
+\begin{proof}
+Si $F=G=0$, entonces $K=0$, y \eqref{eq:remainder} obliga a \eqref{eq:recover}.
+Recíprocamente, la sustitución en $K$ da
+\[
+ K\left(s\frac AB,s\right)
+ =-\frac{9Ns(2s+1)^2}{B(s)^2}Q(s).
+\]
+Así, una raíz positiva de $Q$ da $K=0$ y resto cero en \eqref{eq:remainder}, luego $F=0$;
+la identidad \eqref{eq:K} implica $G=0$. La positividad anterior garantiza $0<\alpha<s$.
+Todos los divisores usados y todos los factores retirados en \eqref{eq:resultant} son
+no nulos para $s>0$. El Teorema~\ref{thm:global} completa la selección del máximo.
+\end{proof}
+
+Esta es una representación algebraica exacta general, no una fórmula por radicales.
+El grado cae cuando se anula el coeficiente principal, en particular en $\Delta=0$.
+También puede haber factorizaciones en especializaciones sin que caiga el grado total.
+
+\section{Un ejemplo con grupo de Galois \texorpdfstring{$S_9$}{S9}}
+
+Considere la muestra entera
+\[
+ (n_0,n_1,n_2,n_3)=(3,1,2,5),\quad
+ (N,t,h,u)=(11,20,3,8),\quad\Delta=161.
+\]
+El teorema de existencia garantiza un máximo interior único. El polinomio es
+\begin{align}
+ Q_*(s)={}&125580s^9+1661867s^8+8376364s^7+20608520s^6\notag\\
+ &+26313868s^5+14880677s^4-1955936s^3\notag\\
+ &-7277952s^2-3558852s-574992.\label{eq:example}
+\end{align}
+Tiene una sola variación de signos, término constante negativo y término principal
+positivo. Por Descartes y continuidad, tiene exactamente una raíz positiva $s_*$.
+Un aislamiento racional exacto es
+\begin{equation}
+ \frac{617985048}{10^9}<s_*<\frac{617985049}{10^9}.
+\end{equation}
+Las quinticas se especializan a
+\begin{align*}
+ A_*={}&1980s^5+14343s^4+33160s^3+33655s^2+15366s+2574,\\
+ B_*={}&3267s^5+23835s^4+54971s^3+55985s^2+25740s+4356.
+\end{align*}
+Los coeficientes de $A_*$ y $B_*-A_*$ son positivos.
+
+\subsection{Certificado modular reproducible}
+
+Las siguientes son factorizaciones de la reducción \emph{mónica} de $Q_*$.
+Todos los factores indicados son irreducibles sobre su cuerpo finito y las reducciones
+son libres de cuadrados:
+\begin{align}
+\bmod31:\quad & (s^2+8s-14)\notag\\
+&\quad\cdot(s^7+4s^6+4s^5-6s^4-3s^3+7s^2-14s+13),\label{eq:mod31}\\
+\bmod61:\quad &(s+22)\notag\\
+&\quad\cdot(s^8+11s^7+7s^6-5s^5-2s^4+7s^3+5s^2+11s-21),\\
+\bmod67:\quad &s^9+3s^8-5s^7+30s^6+7s^5+2s^4
+ +15s^3+30s^2-28s-6.
+\end{align}
+El verificador no depende únicamente de una llamada a ``factorizar'': para cada factor
+mónico $f$ de grado $d$ en $\mathbb F_p[s]$ comprueba el criterio de Rabin
+\begin{equation}\label{eq:rabin}
+ s^{p^d}\equiv s\pmod f,\qquad
+ \gcd(f,s^{p^{d/r}}-s)=1\quad\text{para cada primo }r\mid d.
+\end{equation}
+Se usa exponenciación modular binaria con enteros. Los residuos y los máximos comunes
+divisores quedan guardados en el certificado adjunto. También se verifica la multiplicación
+de factores y $\gcd(Q_*\bmod p,Q_*'\bmod p)=1$.
+
+\begin{theorem}[Obstrucción por radicales]\label{thm:galois}
+El grupo de Galois de $Q_*$ sobre $\Q$ es $S_9$. Ninguno de los dos estimadores
+$\widehat\alpha$, $\widehat\beta$ para la muestra $(3,1,2,5)$ es expresable por radicales
+sobre $\Q$. El polinomio genérico $Q$ tiene grupo $S_9$ sobre
+$\Q(n_0,n_1,n_2,n_3)$.
+\end{theorem}
+\begin{proof}
+La irreducibilidad módulo $67$ implica irreducibilidad de grado nueve sobre $\Q$.
+El grupo $G\le S_9$ es transitivo. Las factorizaciones libres de cuadrados producen,
+por el teorema de factorización y Frobenius, elementos con tipos de ciclo $(1,8)$ y $(2,7)$.
+El ciclo de longitud ocho fija un punto y es transitivo sobre los otros ocho. Como $G$
+es transitivo, es doblemente transitivo. La séptima potencia del elemento de tipo $(2,7)$
+es una transposición. Por doble transitividad, conjugando esta transposición se obtienen
+todas las transposiciones. Estas generan $S_9$, luego $G=S_9$.
+
+El grupo $S_9$ no es resoluble. Si una raíz de un polinomio irreducible estuviera en una
+extensión por radicales, la clausura normal de su cuerpo tendría grupo resoluble.
+La clausura normal de $\Q(s_*)$ es el cuerpo de descomposición de $Q_*$, cuyo grupo es
+$S_9$. Por tanto $s_*$ no es expresable por radicales.
+
+Para excluir también cada parámetro individual, use que el estabilizador de una raíz,
+$S_8$, es maximal en $S_9$. El cuerpo $K=\Q(s_*)$ no tiene cuerpos intermedios propios.
+Ahora $\widehat\alpha=s_*A_*(s_*)/B_*(s_*)\in K$. No puede ser racional: si fuera $c\in\Q$,
+el polinomio irreducible de grado nueve $Q_*$ dividiría
+$sA_*(s)-cB_*(s)$, que tiene grado seis y no es cero. La misma razón aplica a
+$\widehat\beta=s_*(B_*(s_*)-A_*(s_*))/B_*(s_*)$.
+Así $\Q(\widehat\alpha)=\Q(\widehat\beta)=K$, y ambos tienen clausura normal no resoluble.
+
+Finalmente, el polinomio genérico tiene grado nueve y una especialización separable de
+grado nueve en $(3,1,2,5)$. El teorema de especialización de grupos de Galois, aplicado
+sucesivamente a las frecuencias, inserta el grupo especializado $S_9$ en el grupo genérico
+como grupo de permutaciones de raíces \cite[Proposición 2.3]{krumm}. El coeficiente principal
+y el discriminante no se anulan en la especialización, como certifican el grado y la reducción
+libre de cuadrados. El grupo genérico es un subgrupo de $S_9$ que contiene $S_9$; es $S_9$.
+En particular, el polinomio genérico es irreducible.
+\end{proof}
+
+La irreducibilidad genérica de $Q$, de grado nueve, implica que es coprimo con $B$,
+con $s,s+1,s+2,2s+1,J(s)$ y con los numeradores
+$sA+kB$ y $s(B-A)+kB$ para $k=0,1,2$: estos últimos tienen grado a lo sumo seis y
+no son polinomios nulos. Por ello las nueve raíces genéricas simples de $Q$ producen
+nueve críticos complejos admisibles del modelo racional. La inversa racional de la
+Sección~7.2 prueba que la parametrización es birracional en un abierto denso.
+Los puntos lisos del complemento no aportan críticos para datos genéricos: en cada
+punto liso las dos ecuaciones de score son dos condiciones lineales independientes
+sobre los datos, mientras que el complemento tiene dimensión a lo sumo uno.
+Su incidencia tiene, por tanto, dimensión menor que el espacio de datos.
+El grado genérico de verosimilitud es nueve. No se está deduciendo irresolubilidad
+del solo hecho de que nueve sea mayor que cuatro; el certificado de grupo es la parte decisiva.
+
+Como orientación numérica, sin usarla como prueba,
+\begin{align*}
+ s_*&=0.61798504858078763191669716040233\ldots,\\
+ \widehat\alpha&=0.37064727786371452602484796013994\ldots,\\
+ \widehat\beta&=0.24733777071707310589184920026238\ldots.
+\end{align*}
+La sustitución exacta de las funciones racionales en $F,G$ deja resto cero módulo $Q_*$.
+Una comprobación separada con precisión arbitraria verifica los scores originales.
+
+\section{Fórmulas racionales exactas y subfamilias}
+
+\subsection{Todas las muestras simétricas}
+
+Suponga $n_0=n_3=a$, $n_1=n_2=b$. La simetría y la concavidad estricta respecto de $p$
+obligan a $p_*(\rho)=1/2$; no se ha impuesto artificialmente $\alpha=\beta$.
+Entonces
+\[
+ q_0=q_3=\frac{1+3\rho}{8},\qquad q_1=q_2=\frac{3(1-\rho)}8.
+\]
+El score escalar es $6a/(1+3\rho)-2b/(1-\rho)=0$, de donde
+\begin{equation}\label{eq:symmetric}
+ \boxed{\quad\widehat\alpha=\widehat\beta=\frac{2b}{3a-b},\qquad
+ \widehat\rho=\frac{3a-b}{3(a+b)}\quad}
+ \qquad(b>0,\ 3a>b).
+\end{equation}
+Las probabilidades son exactamente $(a,b,b,a)/(2a+2b)$, lo que prueba el máximo multinomial
+y, por identificabilidad, el máximo beta-binomial único. Por ejemplo, $(3,2,2,3)$ da
+$\widehat\alpha=\widehat\beta=4/7$.
+
+La eliminación proporciona una comprobación independiente:
+\begin{equation}
+ Q(s)=(a+b)[(3a-b)s-4b]W(s)^2,
+\end{equation}
+donde
+\[
+ W(s)=9(a+b)s^4+(63a+57b)s^3+(126a+108b)s^2
+ +(96a+88b)s+24(a+b).
+\]
+La cuártica es positiva para $s>0$ si la muestra no es vacía. Los ocho grados restantes
+no aportan raíces positivas. Si $b>0$ y $3a\le b$, el máximo solo se alcanza en el límite
+binomial; si $b=0<a$, en la mezcla de extremos.
+
+\subsection{Una subfamilia asimétrica definida por una cúbica}
+
+La imagen del modelo en probabilidades satisface
+\begin{equation}\label{eq:cubic}
+ \mathcal C(q)=(q_1-q_2)(9q_0q_3+q_1q_2)
+ +6(q_1^2q_3-q_0q_2^2)=0.
+\end{equation}
+Para $q_x>0$, $\sum q_x=1$, defina $D_q=9q_0q_3-q_1q_2$.
+Si $\mathcal C(q)=0$ y $D_q>0$, el inverso racional es
+\begin{equation}\label{eq:cubicinverse}
+ \alpha=\frac{2q_1(q_2+3q_3)}{D_q},\qquad
+ \beta=\frac{2q_2(3q_0+q_1)}{D_q}.
+\end{equation}
+La prueba se obtiene de
+\[
+ \frac{3q_0}{q_1}=\frac{\beta+2}{\alpha},\qquad
+ \frac{3q_3}{q_2}=\frac{\alpha+2}{\beta}.
+\]
+Estas son dos ecuaciones lineales en $\alpha,\beta$ una vez fijados los cocientes.
+La condición cúbica equivale al cociente restante
+$q_2/q_1=(\alpha+1)/(\beta+1)$. Los tres cocientes adyacentes y la normalización
+determinan el vector de masas. Recíprocamente, en el modelo
+$D_q=18\alpha\beta(\alpha+1)(\beta+1)(s+2)/D(s)^2>0$.
+
+\begin{corollary}[EMV racional en una subfamilia asimétrica]
+Si todas las frecuencias son positivas y
+\[
+ (n_1-n_2)(9n_0n_3+n_1n_2)+6(n_1^2n_3-n_0n_2^2)=0,
+ \qquad D_n=9n_0n_3-n_1n_2>0,
+\]
+entonces
+\begin{equation}
+ \boxed{\widehat\alpha=\frac{2n_1(n_2+3n_3)}{D_n},\qquad
+ \widehat\beta=\frac{2n_2(3n_0+n_1)}{D_n}.}
+\end{equation}
+\end{corollary}
+\begin{proof}
+El parámetro de \eqref{eq:cubicinverse} reproduce $q_x=n_x/N$. Este vector es el máximo
+único de la verosimilitud multinomial sobre el simplex. Pertenece al modelo beta-binomial,
+y la identificabilidad da unicidad de los parámetros.
+\end{proof}
+Las muestras $(4,3,2,1)$ y $(1,2,3,4)$ dan respectivamente $(1,2)$ y $(2,1)$.
+Hay infinitas muestras enteras de este tipo: parámetros racionales positivos producen
+probabilidades racionales, y basta elegir un múltiplo común de sus denominadores.
+El principio de ajustar exactamente una distribución empírica dentro del modelo es conocido;
+su aplicación no se presenta por sí sola como un descubrimiento.
+
+\subsection{Frecuencias nulas y reducción de grado}
+
+El polinomio universal puede factorizarse al desaparecer frecuencias; los factores que
+subsisten en el resultante pueden reflejar denominadores innecesarios en esa especialización.
+La equivalencia positiva del Teorema~\ref{thm:recovery} permanece válida. Por ejemplo,
+para $(n_0,n_1,n_2,n_3)=(3,0,2,0)$, con $\Delta=14$, se obtiene exactamente
+\begin{align*}
+ Q(s)={}&4(s+1)(2s^3+24s^2+67s+30)\\
+ &\cdot(231s^5+499s^4-224s^3-1396s^2-1200s-300).
+\end{align*}
+Los primeros dos factores son positivos en $s>0$. La quintica tiene una sola variación
+de signos y una única raíz positiva, que corresponde al EMV interior. Aquí el factor
+relevante cae de grado nueve a cinco. No se concluye que sea resoluble o irresoluble por
+radicales sin un análisis de Galois propio. No se completó una clasificación de todas
+las relaciones entre frecuencias que causan factorización o reducción de grado.
+
+\section{Funciones especiales, series e integrales}
+
+\subsection{Irreducibilidad geométrica y monodromía}
+
+El certificado aritmético $S_9$ no basta por sí solo para excluir exponenciales o
+logaritmos. Se necesita estudiar el cuerpo de funciones con constantes complejas.
+
+\begin{theorem}[Grupo geométrico]\label{thm:geometric}
+El polinomio $Q$ es irreducible sobre $\C(n_0,n_1,n_2,n_3)$.
+Su grupo de Galois geométrico es $S_9$ y, en particular, no es resoluble.
+Cada función algebraica $\alpha$ y $\beta$ recuperada por \eqref{eq:recover} genera
+el mismo cuerpo de grado nueve que $s$ y tiene el mismo grupo geométrico de clausura normal.
+\end{theorem}
+\begin{proof}
+Sea $U\subset\mathbb A^2_{\C}$ el abierto donde
+\[
+ \alpha(\alpha+1)(\alpha+2)\beta(\beta+1)(\beta+2)
+ s(s+1)(s+2)\ne0,\qquad s=\alpha+\beta.
+\]
+Las cuatro masas son no nulas y los scores están definidos.
+La matriz de dos filas $M=(\partial_\alpha\log q_i;\partial_\beta\log q_i)$ tiene
+rango dos en todo $U$: el menor de la matriz aumentada por la fila $(1,1,1,1)$,
+calculado en la prueba del Lema~\ref{lem:hessian}, no se anula en $U$.
+En consecuencia, la incidencia
+\[
+ \mathcal I=\{(\alpha,\beta,n)\in U\times\mathbb A^4_{\C}:M(\alpha,\beta)n=0\}
+\]
+es un fibrado vectorial de rango dos sobre el abierto irreducible $U$.
+Es irreducible de dimensión cuatro; no se han omitido componentes sobre caídas de rango.
+
+La eliminación y la recuperación racional identifican genéricamente esta incidencia
+con $Q(s;n)=0$. Para justificar también esta afirmación después de extender constantes,
+use las coprimalidades sobre $\Q(n)$ establecidas tras el Teorema~\ref{thm:galois}:
+$Q$ es coprimo con $B$, los factores de polo en $s$ y los numeradores
+$sA+jB$, $s(B-A)+jB$, para $j=0,1,2$. Las identidades de Bézout correspondientes
+siguen siendo válidas sobre $\C(n)$. Ninguna componente geométrica genérica puede
+quedar atrapada en los denominadores excluidos. Todas corresponden a $\mathcal I$;
+por su irreducibilidad, $Q$ es geométricamente irreducible.
+
+El grupo geométrico es un subgrupo normal del grupo aritmético $S_9$: es el núcleo
+de la acción sobre la extensión algebraica del cuerpo de constantes en el cuerpo de
+descomposición. La irreducibilidad geométrica lo hace transitivo en las nueve raíces.
+Los únicos subgrupos normales de $S_9$ son $1,A_9,S_9$; el trivial no es transitivo.
+Así, el grupo geométrico es $A_9$ o $S_9$, ambos no resolubles.
+
+Para decidir entre ambos, restrinja los datos a $(3,1,2,z)$ y denote por $Q_z(s)$
+el polinomio especializado. Su coeficiente principal es
+$39(3z+5)(30z+11)$; su grupo aritmético sobre $\Q(z)$ es $S_9$ por la especialización
+buena $z=5$. Escriba $\delta(z)=\operatorname{Disc}_s Q_z\in\mathbb Z[z]$.
+El verificador adjunto calcula exactamente su reducción módulo $109$ y certifica
+\begin{equation}\label{eq:discmod}
+ \overline\delta(43)=0,\qquad
+ \overline\delta'(43)=86\ne0,\qquad
+ \operatorname{lc}_s\overline Q_{43}=42\ne0\pmod{109}.
+\end{equation}
+La reducción del discriminante tiene grado $48$; no se necesita afirmar aquí el grado
+del discriminante sobre $\mathbb Z$. Una comprobación local independiente da
+\begin{align*}
+ \overline Q_{43}(s)={}&42(s+7)(s+52)^2(s^2+34s+6)\\
+ &\hspace{12mm}\cdot(s^4+27s^3+24s^2-45s-45),\\
+ \gcd(\overline Q_{43},\partial_s\overline Q_{43})={}&s+52,\qquad
+ \partial_s^2\overline Q_{43}(57)=62,\qquad
+ \partial_z\overline Q_z(57)\big|_{z=43}=47.
+\end{align*}
+Los $49$ coeficientes completos del discriminante modular están incluidos en el certificado.
+
+La raíz simple de \eqref{eq:discmod} prueba que $\delta$ no es un cuadrado en
+$\C(z)$. En efecto, si lo fuera, cada factor irreducible racional de $\delta$ tendría
+exponente par, y el lema de Gauss daría $\delta=cH^2$ con $H\in\mathbb Z[z]$
+primitivo y $c\in\mathbb Z\setminus\{0\}$. Su reducción no nula módulo $109$
+sería un múltiplo no nulo de un cuadrado, incompatible con una raíz simple.
+El criterio del discriminante implica que el grupo geométrico de $Q_z$ contiene
+una permutación impar. Al ser normal en el grupo aritmético $S_9$, es necesariamente
+$S_9$. Especializando las tres primeras frecuencias sobre $\C$, este grupo se inserta
+en el grupo geométrico genérico; por tanto este también es $S_9$.
+
+Ponga $K=\C(n)$ y $L=K(s)$. En la acción natural de $S_9$, el
+estabilizador $S_8$ es maximal, de modo que $L/K$ no tiene subcuerpos
+intermedios propios. Si $\alpha\in K$, entonces $Q$ dividiría
+$sA-\alpha B$, polinomio no nulo de grado seis; es imposible. Para $\beta$ se usa
+$s(B-A)-\beta B$, también de grado seis. Por tanto $K(\alpha)=K(\beta)=L$.
+\end{proof}
+
+Normalizar las frecuencias no cambia esta conclusión. En efecto, $A$ y $B$ son
+homogéneos de grado dos en los datos, y $Q$ de grado cuatro. Con $n_i=Nf_i$,
+$\sum f_i=1$, la ecuación es $Q(s;n)=N^4Q(s;f)$; añadir la variable trascendente
+$N$ no altera el grupo. También se puede trabajar directamente con la incidencia
+normalizada, un fibrado afín de rectas con sección $f=q(\alpha,\beta)$.
+
+También las parametrizaciones $p=A/B$ y $\rho=1/(s+1)$ tienen grupo geométrico
+genérico $S_9$. La segunda recupera $s$ racionalmente. Si $p\in K$, la irreducibilidad
+de $Q$ obligaría a que $A-pB$ fuera el polinomio cero, pues su grado es a lo sumo cinco.
+Pero los cocientes entre coeficientes principales y constantes de $A,B$ son
+$t/(3N)$ y $(2u-h)/(2N)$, distintos genéricamente porque
+$2t-3(2u-h)=n_2-n_1$ no es idénticamente cero. La maximalidad anterior completa el argumento.
+
+\subsection{Una imposibilidad funcional más amplia}
+
+Definimos la clase funcional antes de enunciar la obstrucción. Se permiten gérmenes
+de constantes complejas y funciones coordenadas, operaciones aritméticas y composición,
+raíces, exponenciales, logaritmos, funciones trigonométricas e inversas. La clase de
+cuadraturas de Khovanskii permite además primitivas de formas diferenciales cerradas
+y exponenciación de esas primitivas; es estable bajo las composiciones pertinentes.
+\emph{No} se incluye la operación de resolver ecuaciones algebraicas arbitrarias.
+
+El resultado publicado de Khovanskii \cite[Sección~5, resultado sobre cuadraturas]{khov2003}
+establece que un germen representable en esa clase tiene grupo de monodromía resoluble.
+Los gérmenes algebraicos son gérmenes SC en su terminología, por los resultados de
+su Sección~3. Para una ecuación algebraica irreducible sobre $\C(f)$, la monodromía
+de las ramas es el grupo de Galois geométrico. La formulación algebraica multivariante
+también aparece en \cite[Sección~10, Teorema~8]{khov2019}.
+
+\begin{corollary}[No representabilidad funcional]\label{cor:elementary}
+En ningún abierto no vacío de frecuencias normalizadas reales de dimensión tres,
+contenido en $f_i>0$ y $\Delta>0$, puede representarse $\widehat\alpha$ ni
+$\widehat\beta$, como germen analítico, mediante las cuadraturas recién definidas.
+En particular, no existe allí una fórmula finita construida con aritmética, radicales,
+exponenciales, logaritmos, funciones trigonométricas e inversas y composición.
+La misma conclusión funcional vale para la media $\widehat p$ y la sobredispersión
+$\widehat\rho$ genéricas.
+\end{corollary}
+\begin{proof}
+La Hessiana negativa definida permite aplicar el teorema de la función implícita a
+los scores: el EMV interior es una rama analítica local de la cubierta algebraica.
+Por el Teorema~\ref{thm:geometric}, cada parámetro tiene monodromía no resoluble.
+El teorema de Khovanskii excluye su representación por las cuadraturas definidas.
+Una identidad analítica en un abierto real se complejifica localmente; la selección
+de la raíz positiva no modifica la monodromía de su continuación algebraica.
+\end{proof}
+
+\textbf{Alcance preciso.} El corolario es funcional, en un abierto de pesos o frecuencias
+normalizadas. No afirma que un valor algebraico aislado carezca de una expresión con
+exponenciales o logaritmos; para la muestra $(3,1,2,5)$ la imposibilidad numérica
+demostrada sigue siendo la de radicales sobre $\Q$. Tampoco excluye automáticamente
+expresiones que solo deban acertar sobre la retícula de conteos enteros y no coincidan
+analíticamente fuera de ella: la anulación de $\sin(\pi n)$ en enteros ilustra por qué
+esa igualdad no basta. Si la fórmula se da como germen analítico de frecuencias
+normalizadas y funciona para todas las frecuencias racionales admisibles, la densidad
+de estas sí obliga a la identidad analítica excluida.
+
+Hay incluso una subfamilia uniparamétrica explícita con la obstrucción: para
+$(3,1,2,z)$, $z>0$, se tiene $h=3$ y $\Delta=30z+11>0$.
+Sus EMV son únicos y sus funciones de $z$ tienen monodromía $S_9$ por el certificado
+anterior. Tampoco admiten una representación por esas cuadraturas en un intervalo
+abierto no vacío de $z>0$.
+
+No se debe reemplazar esta clase por ``cuadraturas generalizadas'' ni por una noción
+de extensión elemental que admita adjunciones algebraicas arbitrarias: esas convenciones
+ya incluyen todas las raíces algebraicas. Tampoco hay contradicción con la integral de
+contorno de la Sección~8.5: allí se representa un valor aislado mediante una integral
+definida; las integrales definidas dependientes de parámetros no son la operación de
+primitiva de una forma cerrada en el espacio de datos que define la clase anterior.
+
+\subsection{Funciones hipergeométricas previamente establecidas}
+
+Sturmfels \cite{sturmfels} muestra que las raíces de un polinomio general de grado $d$
+son funciones $A$-hipergeométricas, con
+\[
+ A=\begin{pmatrix}0&1&\cdots&d\\1&1&\cdots&1\end{pmatrix},
+ \qquad \text{parámetro }(-1,0).
+\]
+Su construcción usa series gamma asociadas a triangulaciones, con dominios de convergencia
+y continuación analítica. Si se permite la clase de funciones GKZ multivariantes, existen
+representaciones en esa clase. Esto no produce automáticamente una expresión elemental
+ni identifica la rama que maximiza una verosimilitud. Para nuestro modelo, la unicidad de la
+raíz positiva suministra precisamente esa selección estadística.
+
+El Corolario~\ref{cor:elementary} no prohíbe estas funciones especiales.
+No se ha obtenido una reducción particular a funciones elípticas ni se demuestra
+que sea imposible. Se mantienen separados el problema de una función de los datos
+y el de un valor numérico aislado.
+
+\subsection{Una serie explícita con convergencia demostrada}
+
+Para el polinomio concreto $Q_*$ de \eqref{eq:example}, tome
+\[
+ c=\frac{31}{50},\qquad r=\frac1{100},\qquad
+ q_j=\frac{Q_*^{(j)}(c)}{j!},\quad
+ a_0=-\frac{q_0}{q_1},\quad a_j=-\frac{q_j}{q_1}\ (2\le j\le9).
+\]
+Todos estos números son racionales explícitos; en particular,
+\[
+ a_0=-\frac{4412540888160623051}{2209594575924502719700}.
+\]
+La aritmética exacta da
+\begin{equation}\label{eq:rouche}
+ |q_1|r-|q_0|-\sum_{j=2}^9|q_j|r^j
+ =\frac{80079981725446103859}{312500000000000}>0.
+\end{equation}
+Por Rouché, $Q_*$ tiene exactamente una raíz, contada con multiplicidad, en
+$|z-c|<r$. Como los coeficientes son reales y la raíz es única, es real; el disco está
+en el semiplano de parte real positiva. Es $s_*$.
+
+La ecuación para $v=s_*-c$ es $v=a_0+\sum_{j=2}^9a_jv^j$.
+La inversión de Lagrange y la expansión multinomial dan
+\begin{equation}\label{eq:series}
+ s_*=c+a_0\sum_{k_2,\ldots,k_9\ge0}
+ \frac{\bigl(\sum_{j=2}^9jk_j\bigr)!}
+ {\bigl(1+\sum_{j=2}^9(j-1)k_j\bigr)!\prod_{j=2}^9k_j!}
+ \prod_{j=2}^9\bigl(a_ja_0^{j-1}\bigr)^{k_j}.
+\end{equation}
+Para comprobar el coeficiente, introduzca $v=a_0+w$ y un parámetro $\lambda$:
+$w=\lambda\sum_j a_j(a_0+w)^j$. Si $K=\sum k_j$ y $J=\sum jk_j$, Lagrange aporta
+$K^{-1}[w^{K-1}](\sum_j a_j(a_0+w)^j)^K$.
+El coeficiente multinomial es
+$J!a_0^{J-K+1}/((J-K+1)!\prod k_j!)$, exactamente \eqref{eq:series}.
+El término $K=0$ es $a_0$.
+
+También se verifica la desigualdad más fuerte
+\[
+ |a_0|+10\sum_{j=2}^9|a_j|r^j<r.
+\]
+Rouché da una raíz simple única para todo $|\lambda|\le10$; la dependencia es holomorfa.
+La ecuación mayorante con $|a_0|,|a_j|$ tiene coeficientes de Lagrange no negativos,
+por lo que domina la suma de valores absolutos de \eqref{eq:series}.
+Se obtiene convergencia absoluta en $\lambda=1$. Si se trunca por grado total $K$,
+la cota de Cauchy proporciona para la cola
+\begin{equation}
+ |\text{cola después de }K|\le
+ \frac{(1/100)10^{-K-1}}{1-1/10}.
+\end{equation}
+Esta es una representación infinita exacta, de tipo hipergeométrico multivariante,
+con rama y error controlados. No se la denomina fórmula finita por radicales.
+
+\subsection{Representación por un contorno especificado}
+
+El mismo certificado de Rouché fija el contorno sin ambigüedad:
+\begin{equation}
+ s_*=\frac1{2\pi i}\oint_{|z-31/50|=1/100}
+ z\,\frac{Q_*'(z)}{Q_*(z)}\dd z,
+\end{equation}
+con orientación positiva. La función integranda tiene un único polo interior, simple,
+con residuo $s_*$; la igualdad sigue del teorema de residuos. En el contorno el denominador
+no se anula por \eqref{eq:rouche}. Es una integral completamente especificada de funciones
+racionales. Aporta una representación independiente y certificada de la rama, pero no
+una fórmula elemental finita ni una novedad general sobre resolución de polinomios.
+
+\section{Dos ensayos y exploración de valores mayores}
+
+Con $m=2$, el modelo tiene dos parámetros y el simplex de probabilidades tiene dimensión
+dos. Si $\mu=(n_1+2n_2)/(2N)$ y $v=n_2/N$, y $\mu^2<v<\mu$, entonces
+\[
+ \widehat\alpha=\frac{\mu(\mu-v)}{v-\mu^2},\qquad
+ \widehat\beta=\frac{(1-\mu)(\mu-v)}{v-\mu^2}
+\]
+reproducen las tres probabilidades empíricas y son EMV. Su existencia interior equivale
+a $n_1>0$ y $n_1^2<4n_0n_2$. Esta geometría explica por qué $m=3$, con una restricción
+cúbica dentro de un simplex tridimensional, es un primer caso mucho más sustancial.
+El caso $m=2$ tiene además el antecedente directo \cite{berend}.
+
+Para cualquier $m$ fijo, si
+$c_j=\sum_{x=j+1}^m n_x$ y $d_j=\sum_{x=0}^{m-j-1}n_x$, los scores son racionales:
+\[
+ \ell_\alpha=\sum_{j=0}^{m-1}\frac{c_j}{\alpha+j}
+ -N\sum_{j=0}^{m-1}\frac1{\alpha+\beta+j},\qquad
+ \ell_\beta=\sum_{j=0}^{m-1}\frac{d_j}{\beta+j}
+ -N\sum_{j=0}^{m-1}\frac1{\alpha+\beta+j}.
+\]
+Esto abre la eliminación exacta para $m\ge4$, pero no determina por sí solo el grado ni
+el grupo de Galois. Se calcularon resultantes exactos para estas especializaciones:
+\begin{center}
+\begin{tabular}{clc}\toprule
+$m$ & Frecuencias & Grado del factor residual observado\\\midrule
+2 & $(3,1,5)$ & 1\\
+3 & $(3,1,2,5)$ & 9\\
+4 & $(2,3,1,4,5)$; $(3,1,2,5,4)$ & 22 en ambos casos\\
+5 & $(2,3,1,4,5,2)$; $(3,1,2,5,4,3)$ & 40 en ambos casos\\\bottomrule
+\end{tabular}
+\end{center}
+Los números $1,9,22,40$ coinciden con $m(5m-9)/2$.
+\textbf{Esta fórmula es una conjetura de grado, no un teorema de este informe.}
+Para $m\ge4$ no se demostró que los grados observados sean genéricos, no se completó
+una saturación geométrica uniforme ni se certificaron grupos de Galois.
+
+Una posible ruta usa el arreglo de rectas $\alpha=-j$, $\beta=-j$ y
+$\alpha+\beta=-j$. Los pesos de la función de verosimilitud están relacionados;
+hay resonancias persistentes. Aplicar directamente un resultado para pesos independientes
+de arreglos o variedades muy afines \cite{chks,huh} sería insuficiente. Se requiere resolver
+los puntos base y comprobar las hipótesis antes de extrapolar un patrón.
+
+\section{Verificación, intentos descartados y estatus científico}
+
+\subsection{Qué se ejecutó y qué demuestra}
+
+Se organizaron tres agentes reales con tareas de bibliografía, álgebra y estadística crítica,
+además de la integración y certificación principal. Compartieron fórmulas y revisaron
+independientemente la prueba de Hessianas y los tipos de factorización modular.
+Se ejecutaron cálculos con SymPy~1.14 y mpmath~1.3; no se ejecutaron Lean, Mathematica,
+Maple, SageMath o PARI/GP.
+
+\begin{enumerate}
+\item Se comprobaron con aritmética exacta la identidad $F+G$, la división por $K$,
+ la divisibilidad que define $Q$, la reflexión $B=A+A^*$ y el resultante genérico.
+\item Se sustituyeron las recuperaciones racionales en los scores polinómicos originales;
+ los numeradores tienen resto cero módulo $Q_*$.
+\item Se certificaron las factorizaciones sobre cuerpos finitos, incluidos irreducibilidad,
+ ausencia de factores repetidos y mantenimiento del grado.
+\item Se generaron todos los coeficientes de los certificados de Hessiana y se verificó
+ su signo exacto; un segundo agente reprodujo los tres certificados decisivos.
+\item Se comprobaron cuatro ejemplos racionales por sustitución exacta y se evaluó el
+ ejemplo no resoluble a 90 cifras de precisión de trabajo, con residuos de score menores
+ que $10^{-80}$.
+\item Se realizó un barrido de 14\,520 frecuencias con $0\le n_i\le10$, $h>0$, y una
+ exploración numérica independiente de 12\,000 vectores de frecuencias normalizadas.
+ Estas exploraciones guiaron la investigación y no forman parte de la demostración.
+\end{enumerate}
+
+\subsection{Registro de enfoques y obstáculos}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.39\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}@{}}
+\toprule Enfoque & Resultado & Interpretación\\\midrule\endfirsthead
+\toprule Enfoque & Resultado & Interpretación\\\midrule\endhead
+Scores con beta/digamma & Productos crecientes los convierten en funciones racionales. & Reducción exacta clásica, no novedad por sí sola.\\
+Eliminación directa en $\alpha,\beta$ & Factores de polos y polinomio de grado nueve. & El grado solo no prueba imposibilidad.\\
+Concentración $s$ y suma $F+G$ & Cuadrática $K$, recuperación racional, nonica exacta. & Reduce el sistema a una ecuación univariada.\\
+Concavidad respecto de $p$ & Máximo condicional único. & Insuficiente para unicidad conjunta; se completó con Hessianas críticas.\\
+Signos de coeficientes de $Q$ & Barridos favorables; cotas coeficiente a coeficiente incompletas en los términos mayores. & Limitación del intento, no teorema negativo.\\
+Fibra de frecuencias estacionarias & Segmento; extremos con una frecuencia cero; certificados positivos. & Prueba completa de unicidad para $m=3$.\\
+Galois por reducción modular & Tipos $(9)$, $(1,8)$, $(2,7)$. & Certifica $S_9$ y la obstrucción por radicales.\\
+Incidencia y monodromía & Irreducibilidad geométrica; discriminante modular y grupo $S_9$; aplicación de Khovanskii. & Excluye fórmulas funcionales en la clase definida de cuadraturas.\\
+Series GKZ/Lagrange y residuos & Representaciones exactas, ramas controladas. & No equivalen a una fórmula elemental finita.\\
+Grados en $m=4,5$ & Factores residuales de grados 22 y 40. & Evidencia de patrón; falta teorema general.\\\bottomrule
+\end{longtable}
+
+\subsection{Clasificación de las conclusiones}
+
+\begin{resultado}
+\textbf{Demostrado en este informe:} clasificación completa de existencia y unicidad para
+$m=3$; reducción nonica con recuperación racional positiva; grupo genérico $S_9$;
+contraejemplo entero que impide radicales para ambos parámetros; subfamilias racionales;
+convergencia y rama de la serie e integral concretas; irreducibilidad geométrica y
+no representabilidad funcional por las cuadraturas especificadas.
+
+\textbf{Demostración asistida por cálculo simbólico exacto:} las identidades de eliminación
+y los certificados de Hessiana. Son verificables con los programas adjuntos; no se
+presentan como prueba formal comprobada por un asistente lógico.
+
+\textbf{Conjeturado:} grado genérico $m(5m-9)/2$ para $m\ge2$.
+
+\textbf{Pendiente:} originalidad; textos de Bertoli-Barsotti y del manuscrito anunciado
+por Berend et al.; grupos de Galois para $m\ge4$; clasificación completa de todas las
+especializaciones resolubles; otras clases
+de funciones especiales y representaciones no radicales de valores aislados.
+\end{resultado}
+
+\section{Valoración para un posible artículo}
+
+El conjunto con mayor contenido para un artículo es la conexión entre la eliminación
+exacta de grado nueve, la selección global de su única raíz positiva y el certificado
+genérico $S_9$. Una nota exclusivamente basada en reescribir la verosimilitud o en
+observar que un programa obtiene un polinomio de grado alto sería insuficiente.
+
+La demostración de unicidad, si ya estuviera en los trabajos de 1991 o 1994, debería citarse
+como antecedente y presentarse aquí únicamente como prueba alternativa o como apoyo a
+la parte algebraica. El caso $m=2$ y el uso de resultantes tienen un antecedente directo
+reciente y no deben reivindicarse como nuevos.
+
+Antes de proponer publicación se requiere: obtener esos textos originales; consultar
+a especialistas en estadística algebraica y estimación beta-binomial; hacer una búsqueda
+completa en bases bibliográficas; revisar de forma externa los certificados de positividad;
+y reconstruir la eliminación y los grupos en un segundo sistema independiente si se
+busca una auditoría computacional más fuerte. Las dos ejecuciones de SymPy son independientes
+en la derivación, pero comparten el mismo sistema de álgebra y no sustituyen esa auditoría.
+
+La imposibilidad por radicales es un resultado bien delimitado. La obstrucción funcional
+por monodromía amplía la conclusión para una clase definida de fórmulas analíticas en
+frecuencias normalizadas; no se extrapola a clases que ya incluyen toda función algebraica.
+La originalidad de la aplicación beta-binomial no está establecida. Las subfamilias
+racionales y las dos obstrucciones demostradas satisfacen los criterios constructivo
+y negativo planteados, dentro de sus respectivos dominios.
+
+\appendix
+\section{Certificados exactos de positividad y reproducción}
+
+El programa \archivo{verificar_existencia_unicidad.py} construye las cuatro masas
+racionales, deriva scores y Hessianas, y resuelve las tres ecuaciones lineales de
+\eqref{eq:fiber} para las caras $f_0=0$ y $f_1=0$. Usa cancelación y factorización sobre
+$\Q(x,y)$. No hay tolerancias numéricas en esta parte.
+
+Los denominadores de $H_{xx}$ y $\det H$ se comprueban positivos mediante expansión
+con coeficientes positivos. Los numeradores transformados decisivos tienen:
+\begin{center}
+\begin{tabular}{p{.56\textwidth}rr}\toprule
+Certificado & Monomios & Menor coeficiente\\\midrule
+$P_0(y+1/2+z,y)$ &45&9\\
+$P_1(y+z,y)$ &60&135\\
+$(1+w)^8P_1(x,x+1/(1+w))$ &99&192\\\bottomrule
+\end{tabular}
+\end{center}
+La identidad de cada polinomio y todos sus coeficientes están en
+\archivo{estadistica_certificates.json}; los conteos no reemplazan las listas completas.
+La prueba especifica tanto la construcción de los polinomios como el dominio que hace
+válida cada sustitución. El script exige positividad de cada coeficiente presente y
+comprueba las identidades de factibilidad mediante $C(x,y)$.
+
+El archivo principal \archivo{verificar_beta_binomial.py} vuelve a construir $F,K,A,B,Q$,
+verifica la recuperación y el ejemplo, implementa el criterio de Rabin y certifica Rouché.
+El programa independiente \archivo{algebra_certificates.py} verifica además el resultante
+genérico y la cúbica. \archivo{verificar_monodromia.py} reproduce el discriminante
+módulo $109$, su raíz simple y el cálculo local de la raíz doble, con salida en
+\archivo{certificados_monodromia.json}. \archivo{algebra_higher_m.py} conserva los cálculos exploratorios
+para $m=2,4,5$.
+
+\begin{minipage}{\linewidth}
+\textbf{Ejecución mínima:}
+\begin{verbatim}
+python -m pip install sympy==1.14.0 mpmath==1.3.0
+python verificar_beta_binomial.py
+python verificar_existencia_unicidad.py
+python algebra_certificates.py
+python verificar_monodromia.py
+python algebra_higher_m.py
+pdflatex beta_binomial_m3_investigacion.tex
+pdflatex beta_binomial_m3_investigacion.tex
+\end{verbatim}
+\end{minipage}
+Los scripts escriben los certificados junto al programa; el paquete incluye los resultados
+obtenidos en esta ejecución. No se requiere conexión a internet para ejecutar las pruebas
+una vez instaladas las dependencias. Los cálculos numéricos son comprobaciones adicionales;
+las conclusiones de Galois y las identidades no dependen de ellos.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{griffiths} D. A. Griffiths (1973).
+\emph{Maximum Likelihood Estimation for the Beta-Binomial Distribution and an Application
+to the Household Distribution of the Total Number of Cases of a Disease}.
+Biometrics 29(4), 637--648. \href{https://doi.org/10.2307/2529131}{doi:10.2307/2529131}.
+Metadatos: \url{https://pubmed.ncbi.nlm.nih.gov/4785230/}.
+
+\bibitem{smith} D. M. Smith (1983).
+\emph{Algorithm AS 189: Maximum Likelihood Estimation of the Parameters of the Beta
+Binomial Distribution}. Applied Statistics 32(2), 196--204.
+\href{https://doi.org/10.2307/2347299}{doi:10.2307/2347299}.
+
+\bibitem{smithridout} D. M. Smith y M. S. Ridout (1995).
+\emph{Remark AS R93: A Remark on Algorithm AS 189: Maximum Likelihood Estimation of the
+Parameters of the Beta Binomial Distribution}. Applied Statistics 44(4), 545--547.
+\href{https://doi.org/10.2307/2986145}{doi:10.2307/2986145}.
+
+\bibitem{tripathi} R. C. Tripathi, R. C. Gupta y J. Gurland (1994).
+\emph{Estimation of parameters in the beta binomial model}.
+Annals of the Institute of Statistical Mathematics 46, 317--331.
+\href{https://doi.org/10.1007/BF01720588}{doi:10.1007/BF01720588}.
+Texto: \url{https://www.ism.ac.jp/editsec/aism/pdf/046_2_0317.pdf}.
+
+\bibitem{minka} T. P. Minka (2000; revisiones 2003, 2009, 2012).
+\emph{Estimating a Dirichlet distribution}. Informe técnico.
+\url{https://tminka.github.io/papers/dirichlet/minka-dirichlet.pdf}.
+
+\bibitem{barsottiparoli} L. Bertoli-Barsotti y R. Paroli (1991).
+\emph{On the maximum likelihood estimates of the parameters of the Beta-Binomial family}.
+Statistica Applicata 3, 603--617. Registro institucional sin texto adjunto:
+\url{https://aisberg.unibg.it/handle/10446/29124}. DOI no comprobado.
+
+\bibitem{barsotti94} L. Bertoli-Barsotti (1994).
+\emph{Sull'esistenza della stima di massima verosimiglianza per distribuzioni di tipo
+beta-binomiale}. Actas de la XXXVII reunión científica SIS, vol.~2, 271--277.
+Registro: \url{https://aisberg.unibg.it/handle/10446/29156}. Texto original no obtenido.
+Existe además el informe \emph{Maximum likelihood estimation with the beta-binomial model},
+Università Cattolica del S. Cuore, citado en \cite{gravestock}; no se obtuvo su texto.
+
+\bibitem{gravestock} I. Gravestock y L. Held (2019; publicación electrónica 2018).
+\emph{Power priors based on multiple historical studies for binary outcomes}.
+Biometrical Journal 61(5), 1201--1218.
+\href{https://doi.org/10.1002/bimj.201700246}{doi:10.1002/bimj.201700246}.
+
+\bibitem{berend} D. Berend, Y. Chernyavsky y L. Sapir (repositorio 2025--2026).
+\emph{Beta-Binomial MLE: Symbolic Computation with SymPy}.
+\url{https://github.com/berend256/beta-binomial-MLE-nov25}.
+El repositorio anuncia \emph{On the MLE for the Beta-Binomial Distribution}, sin DOI
+o texto del manuscrito localizados. Código leído para $m=2$; consulta: 20/10/2026.
+
+\bibitem{chks} F. Catanese, S. Hoşten, A. Khetan y B. Sturmfels (2006; preprint 2004).
+\emph{The Maximum Likelihood Degree}. American Journal of Mathematics 128, 671--697.
+\href{https://doi.org/10.1353/ajm.2006.0019}{doi:10.1353/ajm.2006.0019}.
+Texto original: \url{https://arxiv.org/abs/math/0406533}.
+
+\bibitem{huh} J. Huh (2013).
+\emph{The maximum likelihood degree of a very affine variety}.
+Compositio Mathematica 149(8), 1245--1266.
+\href{https://doi.org/10.1112/S0010437X13007057}{doi:10.1112/S0010437X13007057}.
+\url{https://web.math.princeton.edu/~huh/MLDegree.pdf}.
+
+\bibitem{sturmfels} B. Sturmfels (2000; versión de conferencia 1996).
+\emph{Solving algebraic equations in terms of A-hypergeometric series}.
+Discrete Mathematics 210, 171--181.
+\href{https://doi.org/10.1016/S0012-365X(99)00126-0}{doi:10.1016/S0012-365X(99)00126-0}.
+Texto consultado: \url{https://fpsac-archive.github.io/FPSAC96/ARTICLES/44Sturmfels.pdf}.
+
+\bibitem{krumm} D. Krumm y N. Sutherland (2021; preprint revisado 2019).
+\emph{Galois groups over rational function fields and explicit Hilbert irreducibility}.
+Journal of Symbolic Computation 103, 108--126.
+\href{https://doi.org/10.1016/j.jsc.2019.11.003}{doi:10.1016/j.jsc.2019.11.003}.
+Texto y Proposición 2.3: \url{https://arxiv.org/abs/1708.04932}.
+
+\bibitem{khov2003} A. G. Khovanskii (2003).
+\emph{On the Nonrepresentability of Functions of Several Variables by Quadratures}.
+Functional Analysis and Its Applications 37(4), 302--310.
+\href{https://doi.org/10.1023/B:FAIA.0000015580.92172.6c}{doi:10.1023/B:FAIA.0000015580.92172.6c}.
+Original consultado: \url{https://www.math.toronto.edu/askold/english_nepred.pdf}.
+
+\bibitem{khov2019} A. Khovanskii (2019).
+\emph{Multidimensional topological Galois theory}. arXiv:1904.07228.
+\url{https://arxiv.org/abs/1904.07228}. Exposición, Secciones~4 y~10;
+remite al libro \emph{Topological Galois Theory}, Springer (2014),
+\href{https://doi.org/10.1007/978-3-642-38871-2}{doi:10.1007/978-3-642-38871-2}.
+\end{thebibliography}
+\endgroup
+\end{document}

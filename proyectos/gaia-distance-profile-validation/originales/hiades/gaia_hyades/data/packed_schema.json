@@ -1,0 +1,53 @@
+{
+  "n": 158,
+  "fields": [
+    "ra",
+    "dec",
+    "parallax",
+    "pmra",
+    "pmdec",
+    "radial_velocity",
+    "ruwe",
+    "bp_rp",
+    "phot_g_mean_mag"
+  ],
+  "record_bytes": 26,
+  "encoding": "uint64 little endian source_id, followed by uint16 little endian per field; 65535 signifies null; otherwise min+q/65534*(max-min)",
+  "source_commit": "d389585ca9df95900c57159a77739924022971c8",
+  "source_blob_sha": "030f1b42ff5bee2473d2e72a604b0d58fa983940",
+  "source_path": "dev/pasantia/analisis_detallado_hyades.csv",
+  "selection": "probabilidad >= 0.8, bp_rp<=2, parallax>0, valid astrometry, photometry, ruwe",
+  "min": [
+    60.91324437950776,
+    10.751718973253958,
+    16.97797729222924,
+    69.76552076562123,
+    -46.63900490521837,
+    12.248959,
+    0.86649096,
+    -0.3913021,
+    3.2804532
+  ],
+  "max": [
+    74.9350682786819,
+    23.28448451126817,
+    24.13445982542496,
+    125.17305802663108,
+    -10.06363019801935,
+    61.926704,
+    34.355576,
+    1.9788427,
+    16.6356
+  ],
+  "max_quantization_error": [
+    0.00010602873105369781,
+    9.489336330936737e-05,
+    5.4193029658478054e-05,
+    0.0004190082395751915,
+    0.00027889205496478553,
+    0.0003771628315121234,
+    0.0002537732609031451,
+    1.8072676778446706e-05,
+    0.00010182909634792736
+  ]
+}

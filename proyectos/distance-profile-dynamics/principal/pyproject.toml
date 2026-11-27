@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distprofile-research"
+version = "0.2.0"
+description = "Research implementation of an iterated leave-two-out distance profile transformation"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.13"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "numba>=0.60"]
+experiments = ["scikit-learn>=1.5", "matplotlib>=3.8", "threadpoolctl>=3.4", "numba>=0.60", "nbformat>=5.9", "nbclient>=0.10", "ipykernel>=6"]
+
+[tool.setuptools]
+packages = ["distprofile"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

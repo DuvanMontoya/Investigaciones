@@ -1,0 +1,7 @@
+# Preservar los bytes con los que se calcularon las huellas de los originales.
+* -text
+*.pdf binary
+*.png binary
+*.gz binary
+*.npz binary
+*.zip binary

@@ -1,0 +1,378 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Lato}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.2cm,headheight=15pt]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{16394A}
+\definecolor{accent}{HTML}{126C76}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small BINOMIAL NEGATIVA / NOTA DE INVESTIGACIÓN}
+\fancyhead[R]{\sffamily\small 20.10.2026}
+\fancyfoot[L]{\sffamily\footnotesize Representación exacta; reducción finita pendiente}
+\fancyfoot[R]{\sffamily\small\thepage}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\usepackage{microtype}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\theoremstyle{remark}\newtheorem*{remark}{Alcance}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\RR}{\mathbb R}\newcommand{\CC}{\mathbb C}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator{\Res}{Res}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\small\color{accent} ESTADÍSTICA MATEMÁTICA / ANÁLISIS COMPLEJO}
+\vspace{9mm}
+
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont Binomial negativa\\[2mm] Una cuadratura global explícita}
+
+\vspace{4mm}
+{\large Contorno determinado por los datos, certificación racional y una obstrucción a la reducción algebraica directa a Lambert}
+
+\vspace{5mm}
+Documento de trabajo para Robert Duan Montoya Cardona\\
+20 de octubre de 2026
+
+\vspace{4mm}\hrule\vspace{4mm}
+\textbf{Estado del objetivo.} Esta nota no obtiene la expresión finita buscada mediante exponenciales, logaritmos, trigonométricas o una colección previamente establecida de funciones especiales. Tampoco demuestra que toda reducción a funciones especiales sea imposible. Presenta una representación por \emph{una sola integral} para cualquier muestra entera sobredispersa, sin aislar raíces auxiliares, y un resultado de no-reducción para una clase bien delimitada de transformaciones.
+
+\textbf{Procedencia.} Del PDF de partida se conservan el score, las cotas racionales y la simplicidad de sus raíces. La unicidad general se toma del resultado clásico de Simonsen, recogido en \cite{yang}. Las identidades de momentos de contorno son clásicas. Se derivan aquí la elección global de la altura, la obstrucción de la sección~\ref{sec:obstruction} y las comprobaciones reproducibles. No se reivindican prioridad bibliográfica, revisión por pares ni verificación formal por un asistente de pruebas.
+
+\section{El problema que se mantiene}
+Sean $x_1,\dots,x_n$ enteros no negativos, no todos nulos, y
+\[
+ \Pr(X=x)=\frac{\Gamma(r+x)}{\Gamma(r)x!}p^r(1-p)^x,
+ \qquad r>0,\quad 0<p<1.
+\]
+Se definen
+\[
+ K=\max_i x_i,\quad \mu=\frac1n\sum_i x_i,\quad
+ v=\frac1n\sum_i(x_i-\mu)^2,\quad
+ a_j=\frac{\#\{i:x_i>j\}}n\quad(0\le j<K).
+\]
+En particular, $a_j>0$ y $\sum_j a_j=\mu$. Perfilar $p$ da $p(r)=r/(r+\mu)$ y
+\begin{align}
+ S(r)&=\sum_{j=0}^{K-1}\frac{a_j}{r+j}-\log\left(1+\frac\mu r\right),\label{eq:score}\\
+ D(r)=S'(r)&=-\sum_{j=0}^{K-1}\frac{a_j}{(r+j)^2}
+                  +\frac1r-\frac1{r+\mu}.\label{eq:D}
+\end{align}
+La derivada de la log-verosimilitud perfilada es $nS(r)$.
+
+\section{Hipótesis y extremos explícitos}
+De aquí en adelante se supone sobredispersión empírica:
+\[
+ \Delta=\frac{v-\mu}{2}=\sum_jj a_j-\frac{\mu^2}{2}>0,
+ \qquad C_2=\sum_j a_jj^2.
+\]
+Se usan los extremos racionales
+\begin{equation}
+ L=\frac{a_0^2}{4\mu},\qquad U=\frac{2C_2}{\Delta}.\label{eq:bracket}
+\end{equation}
+El PDF de partida establece $S>0$ en $(0,L]$ y $S<0$ en $[U,\infty)$. Para comprobarlo directamente, $\log(1+t)\le\sqrt t$ da la primera afirmación. Para la segunda se utiliza
+\[
+ r^2S(r)=-\Delta+\sum_j\frac{a_jj^2}{r+j}
+                    -\int_0^\mu\frac{t^2}{r+t}\dd t
+          \le-\Delta+\frac{C_2}{r}.
+\]
+Así, todas las raíces positivas están en $(L,U)$.
+
+El teorema clásico de existencia y unicidad garantiza una única raíz positiva cuando $v>\mu$ \cite[teorema 2.1]{yang}. Con los signos anteriores, es el máximo global del perfil. Si $v\le\mu$, no hay EMV finito en $r$; el supremo corresponde a la frontera de Poisson. Si todos los conteos son cero, se trata del caso degenerado, no de un $r$ identificable.
+
+\subsection{Ausencia de ceros comunes de $S$ y $D$}
+Toda raíz positiva de $S$ es trascendente: si $r$ fuera algebraico, $A=\sum_j a_j/(r+j)>0$ sería algebraico y $e^A=1+\mu/r$ contradiría Hermite--Lindemann. En cambio, $D$ es una función racional no nula con coeficientes racionales; sus ceros son algebraicos. Por tanto
+\begin{equation}
+ S(x)^2+x^2D(x)^2>0\qquad(x>0).\label{eq:nojoint}
+\end{equation}
+Esta propiedad, ya demostrada por separado en el documento original, permite atravesar los puntos donde $D$ se anula sin dividir el intervalo.
+
+\section{Una cota de curvatura que aprovecha las cancelaciones}
+Extendemos \eqref{eq:score} al semiplano $\Re z>0$ con el logaritmo principal. Esta continuación es holomorfa, pues $\Re(1+\mu/z)>1$.
+
+Para $x>0$ ponemos
+\begin{align}
+ B_0(x)&=2\sum_j\frac{a_j}{(x+j)^3}+\frac1{x^2}-\frac1{(x+\mu)^2},\\
+ B_2(x)&=\frac{6\Delta}{x^4}
+       +\frac{12(C_2+\mu^3/3)}{x^5},\\
+ B(x)&=\frac{2B_0(x)B_2(x)}{B_0(x)+B_2(x)}.\label{eq:B}
+\end{align}
+Todas estas funciones son racionales y positivas.
+
+\begin{lemma}
+Para todo $x>0$ y todo $y\in\RR$ se tiene
+\begin{equation}
+ |S''(x+\ii y)|\le B(x).\label{eq:curvature}
+\end{equation}
+\end{lemma}
+\begin{proof}
+La representación
+\[
+ S''(z)=2\sum_j\frac{a_j}{(z+j)^3}
+          -2\int_0^\mu\frac{\dd t}{(z+t)^3}
+\]
+y $|x+\ii y+t|\ge x+t$ prueban la cota $B_0$.
+
+Para la segunda cota, se desarrolla $f(t)=2/(z+t)^3$ respecto del desplazamiento real $t\ge0$:
+\[
+ f(t)=\frac2{z^3}-\frac{6t}{z^4}+R(t,z),
+ \qquad |R(t,z)|\le\frac{12t^2}{x^5}.
+\]
+La desigualdad resulta de Taylor con resto integral y
+$|f''(t)|=|24/(z+t)^5|\le24/x^5$. Las masas constantes se cancelan porque $\sum_j a_j=\mu$. Los términos lineales producen $-6\Delta/z^4$. Por tanto
+\[
+ |S''(x+\ii y)|\le\frac{6\Delta}{x^4}
+       +\frac{12}{x^5}\left(\sum_j a_jj^2+\int_0^\mu t^2\dd t\right)=B_2(x).
+\]
+Finalmente, $\min(B_0,B_2)\le 2B_0B_2/(B_0+B_2)=B$. Se conserva una cota válida y suave, comparable con la mejor de las dos.
+\end{proof}
+
+\section{La lente global, sin aislar puntos críticos}
+Para $L\le x\le U$ definimos
+\begin{align}
+ t(x)&=\frac{\log(x/L)}{\log(U/L)},&
+ w(x)&=4t(x)(1-t(x)),\\
+ A(x)&=\sqrt{S(x)^2+x^2D(x)^2},&
+ h(x)&=\frac{x\,w(x)A(x)}{A(x)+x^2B(x)}.\label{eq:h}
+\end{align}
+La raíz cuadrada es positiva por \eqref{eq:nojoint}. No aparece $\hat r$ en estas definiciones. Se tiene $h(L)=h(U)=0$ y
+\[
+ 0<h(x)<x\qquad(L<x<U).
+\]
+La ventana logarítmica distribuye la altura por escala multiplicativa. No es una selección de una rama desconocida ni un ajuste basado en el valor del estimador.
+
+\begin{lemma}[Ausencia de ceros no reales]
+Si $L<x<U$ y $0<|y|\le h(x)$, entonces $S(x+\ii y)\ne0$.
+\end{lemma}
+\begin{proof}
+Taylor en el segmento vertical y \eqref{eq:curvature} dan
+\[
+ S(x+\ii y)=S(x)+\ii yD(x)+R,\qquad |R|\le\tfrac12B(x)y^2.
+\]
+Como $S(x)$ y $D(x)$ son reales y $|y|\le x$,
+\[
+ |S(x)+\ii yD(x)|
+ =\sqrt{S(x)^2+y^2D(x)^2}
+ \ge\frac{|y|}{x}\sqrt{S(x)^2+x^2D(x)^2}
+ =\frac{|y|}{x}A(x).
+\]
+Por la definición de $h$,
+\[
+ xB(x)|y|\le xB(x)h(x)
+ =\frac{x^2B(x)w(x)A(x)}{A(x)+x^2B(x)}<A(x).
+\]
+El resto tiene módulo menor que $|y|A(x)/(2x)$. Por la desigualdad triangular,
+\begin{equation}
+ |S(x+\ii y)|>\frac{|y|A(x)}{2x}>0.\label{eq:nonzero}
+\end{equation}
+No se ha supuesto que $D$ tenga signo constante. En particular, la prueba sigue siendo válida en los puntos críticos del score.
+\end{proof}
+
+\section{Representación por una única integral}
+\begin{theorem}[Cuadratura global explícita]
+Para toda muestra entera no negativa con $\mu>0$ y $v>\mu$, sean $L,U,B,A,h$ las funciones anteriores. Poniendo $z(x)=x+\ii h(x)$, se tiene
+\begin{equation}
+ \boxed{\displaystyle
+ \hat r=-\frac1\pi\int_L^U
+ \Im\!\left[z(x)\frac{D(z(x))}{S(z(x))}
+                \bigl(1+\ii h'(x)\bigr)\right]\dd x.}
+ \label{eq:main}
+\end{equation}
+Además,
+\begin{equation}
+ -\frac1\pi\int_L^U
+ \Im\!\left[\frac{D(z(x))}{S(z(x))}\bigl(1+\ii h'(x)\bigr)\right]\dd x=1,
+ \qquad \hat p=\frac{\hat r}{\hat r+\mu}.\label{eq:i0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+La región
+\[
+ \Omega=\{x+\ii y:L<x<U,\ |y|<h(x)\}
+\]
+es una lente con frontera simple y regular a trozos. Su interior está en el semiplano derecho. No contiene ceros no reales por el lema anterior. En el eje real contiene la única raíz positiva $\hat r$, que es simple. Tampoco hay ceros en la frontera: el lema excluye las partes no reales y los signos estrictos excluyen $L,U$.
+
+Los residuos de $D/S$ y $zD/S$ en el único cero son $1$ y $\hat r$, respectivamente. Entonces
+\[
+ \frac{1}{2\pi\ii}\oint_{\partial\Omega}\frac{D(z)}{S(z)}\dd z=1,
+ \qquad
+ \frac{1}{2\pi\ii}\oint_{\partial\Omega}z\frac{D(z)}{S(z)}\dd z=\hat r.
+\]
+La orientación positiva recorre la curva inferior de $L$ a $U$ y la superior de $U$ a $L$. Si $J$ es la integral sobre la curva superior de $L$ a $U$, la integral cerrada es $\overline J-J=-2\ii\Im J$. Esto demuestra \eqref{eq:main} y \eqref{eq:i0}.
+\end{proof}
+
+\begin{remark}
+La fórmula de residuos para recuperar ceros no es nueva: pertenece a los métodos de momentos de contorno, tratados, por ejemplo, en \cite{austin}. La modificación específica aquí es una altura explícita que evita el aislamiento de los ceros de $D$ del PDF original. Esto no demuestra originalidad histórica de la construcción ni superioridad computacional.
+\end{remark}
+
+\subsection{Qué se elimina y qué permanece}
+Se elimina el cálculo previo de raíces de un polinomio de grado hasta $2K-2$, la clasificación de intervalos por puntos críticos y la integración separada en esos intervalos. La unicidad global sustituye la comparación de candidatos interiores. La fórmula contiene únicamente datos, sumas finitas, operaciones elementales y una integral definida.
+
+\textbf{La integral permanece.} Por tanto, no se ha obtenido una expresión finita en funciones especiales ya establecidas. Una representación exacta, un algoritmo para sus decimales y la reducción simbólica finita son problemas distintos.
+
+\section{Obstrucción a una reducción algebraica directa a Lambert}\label{sec:obstruction}
+Las familias de Mező--Baricz y la extensión mediante potencias de factores lineales considerada por Castle invierten funciones de la forma
+\begin{equation}
+ C e^{\alpha w}\prod_{\ell=1}^{m}(w-b_\ell)^{\gamma_\ell},\label{eq:lambertclass}
+\end{equation}
+con ramas especificadas localmente \cite{mezo,castle}. Para estudiar una reducción directa, escribimos
+\[
+ E(r)=\sum_j\frac{a_j}{r+j},\quad T(r)=1+\frac\mu r,
+ \quad\mathcal F(r)=T(r)e^{-E(r)}.
+\]
+La ecuación del EMV equivale a $\mathcal F(r)=1$.
+
+\begin{proposition}
+Si $K\ge2$, no existe una función algebraica no constante $r=R(w)$ que haga de $\mathcal F(R(w))$ una identidad del tipo \eqref{eq:lambertclass}, con $C\ne0$. La afirmación permite factores con exponentes complejos constantes y una elección local de sus ramas.
+\end{proposition}
+\begin{proof}
+Se supone tal identidad. Trabajamos en la superficie compacta normalizada de la relación algebraica entre $r$ y $w$. Las funciones $E(r)$, $T(r)$ y $w$ son meromorfas en ella. La derivada logarítmica de la identidad da
+\[
+ \frac{\dd T(r)}{T(r)}-\dd E(r)
+ =\alpha\dd w+\sum_\ell\gamma_\ell\frac{\dd(w-b_\ell)}{w-b_\ell}.
+\]
+Por tanto
+\[
+ \dd\bigl(E(r)+\alpha w\bigr)
+ =\frac{\dd T(r)}{T(r)}-
+       \sum_\ell\gamma_\ell\frac{\dd(w-b_\ell)}{w-b_\ell}.
+\]
+La derecha tiene a lo sumo polos simples, incluso en los puntos ramificados y sobre el infinito. Pero la diferencial de una función meromorfa que tiene un polo de orden $m\ge1$ tiene allí un polo de orden $m+1$. Luego $E(r)+\alpha w$ no tiene polos y es constante en la superficie compacta.
+
+Si $\alpha=0$, esto hace $E(r)$ constante y, como $E$ es racional no constante, también hace $r$ constante; contradicción. Así, $\alpha\ne0$ y $w$ es una transformación afín de $E(r)$.
+
+Pongamos $u=T(r)$, de donde $r=\mu/(u-1)$. Se obtiene
+\[
+ \Phi(u)=E\left(\frac\mu{u-1}\right)
+ =\frac{a_0}{\mu}(u-1)
+  +\sum_{j=1}^{K-1}\frac{a_j(u-1)}{\mu+j(u-1)}.
+\]
+Esta función racional tiene grado $K$: sus $K-1$ polos finitos son distintos y no se cancelan, y presenta un polo simple en el infinito. Además,
+\begin{equation}
+ \Phi(u)=\frac{a_0}{\mu}u+O(1)\qquad(u\longrightarrow\infty),\label{eq:linearPhi}
+\end{equation}
+con $a_0/\mu\ne0$. Como $w$ es afín en $\Phi(u)$,
+$[\CC(u):\CC(w)]=K$.
+
+Cancelando ahora los términos exponenciales en la identidad inicial se obtiene
+\[
+ \frac{1}{u}\frac{\dd u}{\dd w}
+ =\sum_\ell\frac{\gamma_\ell}{w-b_\ell}\in\CC(w).
+\]
+Cada conjugado algebraico $u_i$ de $u$ sobre $\CC(w)$ satisface la misma ecuación diferencial logarítmica. Por tanto $(u_i/u)'=0$ y $u_i=\kappa_i u$ para una constante $\kappa_i\in\CC^\times$. Aquí se usa que una extensión algebraica de $\CC(w)$ tiene campo de constantes $\CC$.
+
+Todos los conjugados pertenecen entonces a $\CC(u)$ y la extensión es normal y separable. Como su grado es $K\ge2$, existe un automorfismo no trivial que envía $u$ a $\kappa u$ con $\kappa\ne1$ y fija $w$. Eso exige $\Phi(\kappa u)=\Phi(u)$. La expansión \eqref{eq:linearPhi} obliga, sin embargo, a que $\kappa=1$. Contradicción.
+\end{proof}
+
+\textbf{Límite lógico.} Esta proposición trata una identidad de la función completa tras un cambio algebraico. No excluye composiciones anidadas de $W$, transformaciones trascendentes, reformulaciones que sólo preserven un conjunto de soluciones, otras funciones especiales o expresiones para muestras particulares. No es una prueba general de ausencia de forma cerrada.
+
+La obstrucción no liouvilliana del archivo previo es distinta: estudia la dependencia funcional del EMV respecto de los pesos y aplica Rosenlicht \cite{rosenlicht}. Su argumento no se encontró contradicho en la revisión, pero tampoco se ha formalizado en un asistente de pruebas. No autoriza a descartar todas las funciones especiales no liouvillianas.
+
+\section{Evaluación independiente y certificación racional}
+Se evaluó \eqref{eq:main} con \texttt{mpmath} y se comparó con bisección independiente. Para la construcción del contorno no se proporciona ningún estimador preliminar ni ninguna raíz de $D$. Se integró con el cambio $x=L\exp(t\log(U/L))$, usando 64 paneles fijos en $t\in[0,1]$, 65 dígitos internos y cuadratura de Gauss--Legendre adaptativa dentro de cada panel.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Muestra o histograma & $\hat r$ aproximado\\\midrule
+$(0,0,2)$ & $0.736130895424028001$\\
+$(0,0,0,0,1,2)$ & $1.695097650884043523$\\
+$(0,0,0,1,1,1,3)$ & $5.859920313272081878$\\
+$(0,1,7)$ & $0.642812588848339078$\\
+$(2,2,10)$ & $2.447156649504985953$\\
+49 ceros y un 2 & $0.016530051703268258$\\
+$n_0=5801,n_1=2398,n_2=1801$ & $1079.633353293044804072$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La discrepancia $|I_1-r_{\rm bis}|/\max(1,|r_{\rm bis}|)$ fue menor que $5.7\times10^{-33}$ en los siete casos. El ejemplo cercano a Poisson había dado una discrepancia de aproximadamente $1.27\times10^{-7}$ con 16 paneles y 45 dígitos internos. Ambos ensayos se conservan: el refinamiento no convierte la cuadratura en una certificación de error.
+
+\subsection{Un control exacto distinto de comparar decimales}
+Para $z>0$ racional se escribe $t=z/(2+z)\in(0,1)$ y
+\begin{equation}
+ 2\sum_{k=0}^{N-1}\frac{t^{2k+1}}{2k+1}
+ <\log(1+z)
+ <2\sum_{k=0}^{N-1}\frac{t^{2k+1}}{2k+1}
+   +\frac{2t^{2N+1}}{(2N+1)(1-t^2)}.\label{eq:logbounds}
+\end{equation}
+En efecto, $\log(1+z)=2\operatorname{arctanh}t$ y su resto positivo se acota sustituyendo cada denominador de la cola por $2N+1$ y sumando una serie geométrica. Ambos extremos de \eqref{eq:logbounds} son racionales exactos.
+
+Para un $r>0$ racional, la parte $\sum_j a_j/(r+j)$ del score es también racional. Se comparó con los extremos de \eqref{eq:logbounds}, usando $z=\mu/r$, y se obtuvieron signos estrictos por operaciones con enteros y fracciones exactas. De este modo se certificaron intervalos de longitud $10^{-28}$ para los siete ejemplos. Por ejemplo, para $(0,0,2)$:
+\begin{align*}
+ 0.7361308954240280009367195956
+ &<\hat r\\
+ &<0.7361308954240280009367195957.
+\end{align*}
+Y para $(0,1,7)$:
+\begin{align*}
+ 0.6428125888483390783577903960
+ &<\hat r\\
+ &<0.6428125888483390783577903961.
+\end{align*}
+Los decimales de la integral sólo proponen el intervalo. El programa lo acepta únicamente si los signos exactos prueban $S(r_-) >0>S(r_+)$. La unicidad ya conocida garantiza que en él está el EMV.
+
+\textbf{Qué se certifica.} Se certifica el encierro de esos siete valores matemáticos mediante un algoritmo racional demostrado. No se certifican todos los dígitos de la cuadratura, el rendimiento para cualquier muestra, la implementación del intérprete Python ni las demostraciones mediante verificación formal.
+
+\section{Fórmulas de implementación}
+Para derivar la altura sin diferenciación numérica se usan
+\begin{align*}
+ A'&=\frac{SD+xD^2+x^2DS''}{A},\\
+ w'&=\frac{4(1-2t)}{x\log(U/L)},\\
+ V&=A+x^2B,\qquad V'=A'+2xB+x^2B',\\
+ h'&=(w+xw')\frac{A}{V}+xw\frac{A'V-AV'}{V^2}.
+\end{align*}
+Además,
+\begin{align*}
+ B_0'&=-6\sum_j\frac{a_j}{(x+j)^4}-\frac2{x^3}+\frac2{(x+\mu)^3},\\
+ B_2'&=-\frac{24\Delta}{x^5}-\frac{60(C_2+\mu^3/3)}{x^6},\\
+ B'&=B\left(\frac{B_0'}{B_0}+\frac{B_2'}{B_2}
+                    -\frac{B_0'+B_2'}{B_0+B_2}\right).
+\end{align*}
+Las identidades de la derivada de $h$ se contrastaron simbólicamente con SymPy. Se realizaron asimismo barridos numéricos de las cotas y comparaciones de $h'$ con diferenciación de alta precisión. Estos barridos son controles finitos, no la prueba general.
+
+\subsection{Forma enteramente real del integrando}
+Poniendo $y=h(x)$, escribamos $S(x+\ii y)=u+\ii v$ y $D(x+\ii y)=c+\ii d$. Sus partes se calculan con
+\begin{align*}
+ u&=\sum_j\frac{a_j(x+j)}{(x+j)^2+y^2}
+       -\frac12\log\frac{(x+\mu)^2+y^2}{x^2+y^2},\\
+ v&=-\sum_j\frac{a_jy}{(x+j)^2+y^2}
+       -\arctan\frac{y}{x+\mu}+\arctan\frac yx,\\
+ c&=-\sum_j\frac{a_j((x+j)^2-y^2)}{((x+j)^2+y^2)^2}
+       +\frac{x}{x^2+y^2}-\frac{x+\mu}{(x+\mu)^2+y^2},\\
+ d&=\sum_j\frac{2a_jy(x+j)}{((x+j)^2+y^2)^2}
+       -\frac{y}{x^2+y^2}+\frac{y}{(x+\mu)^2+y^2}.
+\end{align*}
+Definamos $P=(cu+dv)/(u^2+v^2)$ y $Q=(du-cv)/(u^2+v^2)$. Entonces el integrando de \eqref{eq:main}, antes del factor $-1/\pi$, es
+\[
+ (x-yh')Q+(y+xh')P.
+\]
+Las letras locales $u,v,c,d$ de esta subsección no representan datos ni parámetros poblacionales. El denominador $u^2+v^2$ no se anula sobre la curva.
+
+\section{Reproducibilidad y conclusión}
+Los archivos de código son \texttt{emv\_global.py}, \texttt{certificar.py} y \texttt{comprobaciones.py}. El primero construye el contorno y calcula los momentos; el segundo certifica signos mediante fracciones exactas; el tercero comprueba identidades y realiza barridos finitos. El archivo \texttt{LEEME.md} contiene los comandos y las limitaciones.
+
+\textbf{Balance.} La representación general del PDF original se ha sustituido por una sola integral con una construcción explícita más directa. Se ha demostrado una obstrucción a convertir toda la función en una de las formas exponencial-producto mediante sustituciones algebraicas, y se han certificado siete intervalos numéricos. Ninguno de estos resultados es una reducción finita del EMV a funciones especiales convencionales. El paso pendiente sigue siendo una transformación válida fuera de la clase excluida, o una identidad no tautológica que elimine la cuadratura.
+
+\begin{thebibliography}{9}\small
+\bibitem{base} \emph{Binomial negativa: del dato a la inversión exacta}. Documento de investigación aportado en la conversación, 17 de octubre de 2026, 46 páginas. Capítulos 5--8, 17--21.
+\bibitem{previous} \emph{Binomial negativa: una obstrucción a la forma cerrada elemental}. Nota de trabajo del archivo \texttt{avance\_emv\_no\_liouvilliano.zip}, 19 de octubre de 2026. Resultado previo de esta investigación, sin prioridad verificada.
+\bibitem{yang} Yang y colaboradores. \emph{From Poisson Observations to Fitted Negative Binomial Distribution}. Versión arXiv:2404.07457v3, teorema 2.1. Recoge el resultado de Simonsen (1976, 1980). \url{https://arxiv.org/html/2404.07457v3}
+\bibitem{rosenlicht} M. Rosenlicht. \emph{On the explicit solvability of certain transcendental equations}. Publications Mathématiques de l'IHÉS, 36 (1969), 15--22. Proposición, p. 21; observación sobre funciones algebraicas, p. 22. \url{https://www.numdam.org/item/PMIHES_1969__36__15_0.pdf}
+\bibitem{mezo} I. Mező y Á. Baricz. \emph{On the generalization of the Lambert W function}. arXiv:1408.3999v2. Sección 2, definición mediante exponencial y cociente de productos lineales. \url{https://arxiv.org/html/1408.3999v2}
+\bibitem{castle} P. Castle. \emph{Taylor series for generalized Lambert W functions}. arXiv:1801.09904v1 (2018). Inversa de exponencial por producto de potencias de factores lineales. \url{https://arxiv.org/html/1801.09904v1}
+\bibitem{austin} A. P. Austin, P. Kravanja y L. N. Trefethen. \emph{Numerical Algorithms Based on Analytic Function Values at Roots of Unity}. SIAM Journal on Numerical Analysis 52(4) (2014), 1795--1821. Métodos de ceros por integración compleja y antecedentes de Delves--Lyness. \url{https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_148.pdf}
+\end{thebibliography}
+\end{document}

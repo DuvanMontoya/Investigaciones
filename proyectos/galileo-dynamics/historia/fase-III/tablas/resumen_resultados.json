@@ -1,0 +1,256 @@
+{
+  "fuentes": {
+    "primario_2026": "https://doi.org/10.64804/yzsmqz88",
+    "setttle_tabla_harvard": "https://files.eric.ed.gov/fulltext/ED071886.pdf#page=61",
+    "satta_medias": "https://doi.org/10.21014/actaimeko.v15i3.2316",
+    "PNAS_2025": "https://doi.org/10.1073/pnas.2417161122"
+  },
+  "n_primario_mediciones": 149,
+  "n_primario_recorridos": 10,
+  "n_monotonicidad_fallida": 8,
+  "modelos": [
+    {
+      "objeto": "beisbol",
+      "modelo": "galileo",
+      "n_mediciones": 75,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 60.586102459048035,
+      "rmse_cv_ensayos_ms": 62.26100238478566,
+      "rmse_ultima_tercera_parte_ms": 29.07681712554003,
+      "parametros_json": "{\"C\": 1.4941154561935934, \"a0\": 0.8959044191795554}"
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "reloj",
+      "n_mediciones": 75,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 59.8862479169864,
+      "rmse_cv_ensayos_ms": 61.754183609780995,
+      "rmse_ultima_tercera_parte_ms": 55.37976536034962,
+      "parametros_json": "{\"C\": 1.4676943985605466, \"t0\": 0.03058435634833329, \"a0\": 0.9284504309761721}"
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "potencia",
+      "n_mediciones": 75,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 60.573288880936765,
+      "rmse_cv_ensayos_ms": 62.42450847602202,
+      "rmse_ultima_tercera_parte_ms": 46.74952698490054,
+      "parametros_json": "{\"C\": 1.4949660757284429, \"q_in_t_x\": 0.4984269494602126, \"p_in_x_t\": 2.006312060539628}"
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "lineal",
+      "n_mediciones": 75,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 60.453935353571666,
+      "rmse_cv_ensayos_ms": 62.307905501172876,
+      "rmse_ultima_tercera_parte_ms": 29.07681712554003,
+      "parametros_json": "{\"C\": 1.476134736996186, \"eta_1_per_m\": 0.0017215963574223321, \"a0\": 0.9178632781600454, \"b_1_per_s\": 0.039751604700842644}"
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "cuadratico",
+      "n_mediciones": 75,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 60.23257061320229,
+      "rmse_cv_ensayos_ms": 62.08743575438419,
+      "rmse_ultima_tercera_parte_ms": 27.27835063664297,
+      "parametros_json": "{\"C\": 1.4773169541175981, \"eta_1_per_m\": 0.04316331941983168, \"a0\": 0.9163948329485553, \"c_1_per_m\": 0.04316331941983168}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "galileo",
+      "n_mediciones": 74,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 125.5652689262862,
+      "rmse_cv_ensayos_ms": 136.54792417279702,
+      "rmse_ultima_tercera_parte_ms": 97.28689916078515,
+      "parametros_json": "{\"C\": 1.5743102187383595, \"a0\": 0.8069550927421109}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "reloj",
+      "n_mediciones": 74,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 119.85619902798075,
+      "rmse_cv_ensayos_ms": 138.68038366395538,
+      "rmse_ultima_tercera_parte_ms": 99.90165070506454,
+      "parametros_json": "{\"C\": 1.465907837549178, \"t0\": 0.12473425519909055, \"a0\": 0.9307148900111416}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "potencia",
+      "n_mediciones": 74,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 121.12877440545111,
+      "rmse_cv_ensayos_ms": 138.52983932487976,
+      "rmse_ultima_tercera_parte_ms": 109.91409621722185,
+      "parametros_json": "{\"C\": 1.595644892505497, \"q_in_t_x\": 0.46101481277515416, \"p_in_x_t\": 2.1691276989134822}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "lineal",
+      "n_mediciones": 74,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 125.5652689262862,
+      "rmse_cv_ensayos_ms": 136.54792417279702,
+      "rmse_ultima_tercera_parte_ms": 97.28689916078515,
+      "parametros_json": "{\"C\": 1.5743102187383595, \"eta_1_per_m\": 0.0, \"a0\": 0.8069550927421109, \"b_1_per_s\": 0.0}"
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "cuadratico",
+      "n_mediciones": 74,
+      "n_ensayos": 5,
+      "rmse_ajuste_ms": 125.5652689262862,
+      "rmse_cv_ensayos_ms": 136.5479245869764,
+      "rmse_ultima_tercera_parte_ms": 97.28689916078515,
+      "parametros_json": "{\"C\": 1.5743102187383595, \"eta_1_per_m\": 0.0, \"a0\": 0.8069550927421109, \"c_1_per_m\": 0.0}"
+    }
+  ],
+  "historico": [
+    {
+      "modelo": "galileo",
+      "rmse_ajuste_ml": 0.6003355295576766,
+      "rmse_loocv_ml": 0.727943565486983,
+      "parametros_json": "[23.189128671422367]",
+      "expo_d_vs_V": 2.0
+    },
+    {
+      "modelo": "potencia",
+      "rmse_ajuste_ml": 0.5981358560090088,
+      "rmse_loocv_ml": 0.7627560833680346,
+      "parametros_json": "[23.265544116527572, 0.49854314194552835]",
+      "expo_d_vs_V": 2.0058444613189796
+    },
+    {
+      "modelo": "correccion",
+      "rmse_ajuste_ml": 0.5999116055274258,
+      "rmse_loocv_ml": 0.7669430510468319,
+      "parametros_json": "[23.225784828268885, -0.011475872305119036]",
+      "expo_d_vs_V": null
+    }
+  ],
+  "incertidumbre": [
+    {
+      "objeto": "beisbol",
+      "modelo": "reloj",
+      "mejora_RMSE_ms": 0.5068187750046776,
+      "IC95_exploratorio_low": -0.36115082283216804,
+      "IC95_exploratorio_high": 1.2726953083916497,
+      "ensayos_gana": 4,
+      "ensayos_pierde": 1
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "potencia",
+      "mejora_RMSE_ms": -0.16350609123634563,
+      "IC95_exploratorio_low": -0.44970709528356634,
+      "IC95_exploratorio_high": 0.023510073168503398,
+      "ensayos_gana": 2,
+      "ensayos_pierde": 3
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "lineal",
+      "mejora_RMSE_ms": -0.046903116387213284,
+      "IC95_exploratorio_low": -0.375157194056612,
+      "IC95_exploratorio_high": 0.17688060050685683,
+      "ensayos_gana": 3,
+      "ensayos_pierde": 2
+    },
+    {
+      "objeto": "beisbol",
+      "modelo": "cuadratico",
+      "mejora_RMSE_ms": 0.17356663040148101,
+      "IC95_exploratorio_low": -0.3271107005166517,
+      "IC95_exploratorio_high": 0.633936925528801,
+      "ensayos_gana": 4,
+      "ensayos_pierde": 1
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "reloj",
+      "mejora_RMSE_ms": -2.4933717995166416,
+      "IC95_exploratorio_low": -17.66820008361317,
+      "IC95_exploratorio_high": 8.40925063052833,
+      "ensayos_gana": 3,
+      "ensayos_pierde": 2
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "potencia",
+      "mejora_RMSE_ms": -2.281633848210063,
+      "IC95_exploratorio_low": -15.385396936371947,
+      "IC95_exploratorio_high": 6.7936003584916085,
+      "ensayos_gana": 3,
+      "ensayos_pierde": 2
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "lineal",
+      "mejora_RMSE_ms": 0.0,
+      "IC95_exploratorio_low": 0.0,
+      "IC95_exploratorio_high": 0.0,
+      "ensayos_gana": 0,
+      "ensayos_pierde": 0
+    },
+    {
+      "objeto": "pingpong",
+      "modelo": "cuadratico",
+      "mejora_RMSE_ms": -4.2372097497356265e-07,
+      "IC95_exploratorio_low": -7.924291778316217e-07,
+      "IC95_exploratorio_high": 0.0,
+      "ensayos_gana": 0,
+      "ensayos_pierde": 2
+    }
+  ],
+  "cv_por_objeto": {
+    "beisbol": {
+      "galileo": {
+        "rmse_cv_ensayos_ms": 62.26100238478566,
+        "rmse_ultima_tercera_parte_ms": 29.07681712554003
+      },
+      "reloj": {
+        "rmse_cv_ensayos_ms": 61.754183609780995,
+        "rmse_ultima_tercera_parte_ms": 55.37976536034962
+      },
+      "potencia": {
+        "rmse_cv_ensayos_ms": 62.42450847602202,
+        "rmse_ultima_tercera_parte_ms": 46.74952698490054
+      },
+      "lineal": {
+        "rmse_cv_ensayos_ms": 62.307905501172876,
+        "rmse_ultima_tercera_parte_ms": 29.07681712554003
+      },
+      "cuadratico": {
+        "rmse_cv_ensayos_ms": 62.08743575438419,
+        "rmse_ultima_tercera_parte_ms": 27.27835063664297
+      }
+    },
+    "pingpong": {
+      "galileo": {
+        "rmse_cv_ensayos_ms": 136.54792417279702,
+        "rmse_ultima_tercera_parte_ms": 97.28689916078515
+      },
+      "reloj": {
+        "rmse_cv_ensayos_ms": 138.68038366395538,
+        "rmse_ultima_tercera_parte_ms": 99.90165070506454
+      },
+      "potencia": {
+        "rmse_cv_ensayos_ms": 138.52983932487976,
+        "rmse_ultima_tercera_parte_ms": 109.91409621722185
+      },
+      "lineal": {
+        "rmse_cv_ensayos_ms": 136.54792417279702,
+        "rmse_ultima_tercera_parte_ms": 97.28689916078515
+      },
+      "cuadratico": {
+        "rmse_cv_ensayos_ms": 136.5479245869764,
+        "rmse_ultima_tercera_parte_ms": 97.28689916078515
+      }
+    }
+  }
+}
