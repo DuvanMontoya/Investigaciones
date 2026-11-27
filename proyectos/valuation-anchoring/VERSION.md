@@ -14,3 +14,7 @@ Los archivos de origen no se editaron; esta ficha es una nueva nota de organizac
 - [Maestro modular](modular_incompleto/investigación.tex). Invoca 16 archivos de secciones aún pendientes. La fecha de descarga no permite fechar la revisión.
 
 Las rutas de las figuras y secciones faltantes figuran en CONTROL_LATEX.csv.
+
+## Revisión de los momentos globales
+
+[Edición revisada](revision/anclaje_valuaciones.pdf) · [Texto LaTeX](revision/anclaje_valuaciones.tex). La fuente comparte la bibliografía de la carpeta principal. Desde la carpeta de revisión, la secuencia de compilación es pdfLaTeX, Biber y dos pasadas de pdfLaTeX.

@@ -4,6 +4,18 @@ Teoría de números · Manuscrito v5
 
 ¿Cuándo puede R² − c² representarse como norma en un campo cuadrático? El artículo distingue las condiciones locales, la estructura del grupo de clases y el problema de contar soluciones globales.
 
+## Resultados demostrados y comprobados
+
+El artículo formula el primer y el segundo momento del número de normas de ideales para un discriminante fundamental fijo. La revisión desarrolla una consecuencia más fuerte del primer momento. Si su constante es AΔ y la del segundo momento es VΔ, entonces **VΔ ≥ 4AΔ²/3**. La prueba aplica sumación parcial al peso R antes de usar Cauchy–Schwarz. El factor 4/3 mejora la cota anterior AΔ².
+
+Se revisaron el paso de los truncamientos al segundo momento y las hipótesis del resultado de Loughran y Matthiesen que interviene en las correlaciones. Se ejecutaron los cinco programas de auditoría de la v5. Las once tablas regeneradas distinguen identidades simbólicas, conteos finitos y aproximaciones a densidades locales.
+
+[Artículo revisado](revision/anclaje_valuaciones.pdf) · [Fuente LaTeX](revision/anclaje_valuaciones.tex) · [Tablas de la nueva ejecución](revision/resultados/README.md)
+
+## Cuestiones abiertas
+
+El primer momento determina la nueva cota inferior, pero la varianza respecto del modelo local requiere además un momento mixto. Tampoco se obtiene uniformidad en el discriminante ni una evaluación efectiva del valor exacto de VΔ. La revisión de esta edición se concentró en los momentos globales. El historial incluye la auditoría de un manuscrito anterior y sus conclusiones se aplican a esa versión.
+
 ## Lectura científica
 
 La v5 distingue las normas de ideales de las normas de elementos. Para leer los resultados asintóticos, conviene empezar por las hipótesis de cada afirmación. El momento mixto necesario para justificar concentración alrededor del modelo local sigue abierto.

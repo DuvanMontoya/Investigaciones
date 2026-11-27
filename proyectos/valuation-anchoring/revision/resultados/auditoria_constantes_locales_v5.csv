@@ -1,0 +1,14 @@
+kind,p,mean_H_factor_num,mean_H_factor_den,mean_H2_factor_num,mean_H2_factor_den
+odd_inert,3,5,4,22,13
+odd_inert,5,13,12,149,124
+odd_inert,11,61,60,3446,3325
+two_inert,2,7,6,39,28
+odd_ramified,3,3,4,9,13
+odd_ramified,7,7,8,49,57
+odd_ramified,11,11,12,121,133
+odd_ramified,19,19,20,361,381
+odd_ramified,43,43,44,1849,1893
+odd_ramified,67,67,68,4489,4557
+odd_ramified,163,163,164,26569,26733
+gaussian_2,2,2,3,4,7
+minus8_2,2,1,1,8,7

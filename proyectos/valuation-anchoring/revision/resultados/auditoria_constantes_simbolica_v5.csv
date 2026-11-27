@@ -1,0 +1,22 @@
+category,name,derived,expected,verified,decimal_if_numeric
+local_mean,odd_inert_M1,(p**2 + 1)/((p - 1)*(p + 1)),(p**2 + 1)/((p - 1)*(p + 1)),True,
+local_mean_square,odd_inert_M2,(p**4 - p**3 + 4*p**2 - p + 1)/((p - 1)**2*(p**2 + p + 1)),(p**4 - p**3 + 4*p**2 - p + 1)/((p - 1)**2*(p**2 + p + 1)),True,
+local_mean,odd_ramified_M1,p/(p + 1),p/(p + 1),True,
+local_mean_square,odd_ramified_M2,p**2/(p**2 + p + 1),p**2/(p**2 + p + 1),True,
+local_mean,two_inert_M1,7/6,7/6,True,1.16666666667
+local_mean_square,two_inert_M2,39/28,39/28,True,1.39285714286
+local_mean,gaussian_M1,2/3,2/3,True,0.666666666667
+local_mean_square,gaussian_M2,4/7,4/7,True,0.571428571429
+local_mean,minus8_M1,1,1,True,1
+local_mean_square,minus8_M2,8/7,8/7,True,1.14285714286
+cancellation,odd_inert_factor_cancellation,1,1,True,1
+cancellation,odd_ramified_factor_ratio,(p + 1)/(p - 1),(p + 1)/(p - 1),True,
+class_one_constant,C_Delta_-3,4*sqrt(3)/9,4*sqrt(3)/9,True,0.76980035892
+class_one_constant,C_Delta_-4,3/4,3/4,True,0.75
+class_one_constant,C_Delta_-7,4*sqrt(7)/21,4*sqrt(7)/21,True,0.503952630679
+class_one_constant,C_Delta_-8,sqrt(2)/2,sqrt(2)/2,True,0.707106781187
+class_one_constant,C_Delta_-11,12*sqrt(11)/55,12*sqrt(11)/55,True,0.723627226987
+class_one_constant,C_Delta_-19,20*sqrt(19)/171,20*sqrt(19)/171,True,0.509812741935
+class_one_constant,C_Delta_-43,44*sqrt(43)/903,44*sqrt(43)/903,True,0.31952081403
+class_one_constant,C_Delta_-67,68*sqrt(67)/2211,68*sqrt(67)/2211,True,0.251743097461
+class_one_constant,C_Delta_-163,164*sqrt(163)/13203,164*sqrt(163)/13203,True,0.158586066417
