@@ -25,6 +25,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Cierre certificado](proyectos/certified-integration-closure/README.md) | Reducción para pesos racionales y prueba de no elementalidad de la primitiva de exp(x²) cos(2x). |
 | [Órbitas de polígonos](proyectos/nested-polygon-orbits/README.md) | Tasa óptima cos(π/n), área orientada y límites normalizados por fase. |
 | [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Fuerza normal por apoyo corregida, intervalo exacto de remuestreo y condiciones de identificación para dos ángulos. |
+| [Rigidez inerte](proyectos/inert-rigidity/README.md) | Clasificación completa del espectro normalizado y resto de orden X^{2/3} log(2X) para la suma de complejidades. |
 
 ## Un resultado que se puede repetir
 
