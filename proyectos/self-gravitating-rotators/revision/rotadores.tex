@@ -1,0 +1,1071 @@
+% !TEX TS-program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.35cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\sisetup{detect-all=true,output-decimal-marker={.},scientific-notation=true}
+\graphicspath{{../principal/figures/}}
+\setlength{\headheight}{14pt}
+\setlength{\cftsecnumwidth}{2.8em}
+\setlength{\cftsubsecnumwidth}{3.5em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!55!black,
+  pdftitle={Rotadores autogravitantes de baja compacticidad: version corregida},
+  pdfauthor={Robert D. M. Cardona},
+  pdfsubject={Figuras de equilibrio, rotacion diferencial, morfologia astrofisica},
+  pdfkeywords={Maclaurin, Jacobi, polytropes, self-consistent field, differential rotation, synestia, Haumea}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Rotadores autogravitantes de baja compacticidad}
+\fancyhead[R]{Revisión 2026}
+\fancyfoot[C]{\thepage}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Ccomp}{\mathcal C}
+\newcommand{\RABC}{\mathrm{RABC}}
+\newcommand{\tauhat}{\widehat{\tau}}
+\newcommand{\EOS}{\mathrm{EOS}}
+\newcommand{\CoRoL}{\mathrm{CoRoL}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\diag}{diag}
+
+\newtheorem{definition}{Definición}
+\newtheorem{principle}{Principio}
+\newtheorem{proposition}{Proposición}
+\newtheorem{remark}{Observación}
+\newtheorem{warning}{Advertencia}
+
+\lstdefinestyle{pycode}{
+  language=Python,
+  basicstyle=\scriptsize\ttfamily,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  backgroundcolor=\color{black!2},
+  keywordstyle=\color{blue!55!black},
+  commentstyle=\color{green!35!black},
+  stringstyle=\color{red!45!black},
+  showstringspaces=false,
+  tabsize=2
+}
+
+\title{\bfseries Rotadores autogravitantes de baja compacticidad:\\[1mm]
+figuras de equilibrio, eventos críticos y atlas fenomenológico revisado}
+\author{Robert D. M. Cardona\\
+\small Manuscrito autocontenido corregido, auditado y reproducible}
+\date{27 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se presenta una versión corregida, autocontenida y metodológicamente prudente de un marco para clasificar cuerpos autogravitantes rotantes de baja compacticidad. La tesis central no es que exista una nueva solución exacta de Euler--Poisson, sino que la morfología observable de muchos rotadores puede organizarse por el primer umbral físico alcanzado a lo largo de una rama de equilibrio o de evolución cuasiestática. Para evitar sobreinterpretaciones se distinguen cuatro capas: teoría clásica establecida, definiciones nuevas de organización, validación observacional con radios declarados y un atlas fenomenológico no-SCF destinado a especificar una futura campaña numérica. Se corrigen ambigüedades del manuscrito inicial: el uso de $q/3$ como proxy de $\beta$, la convención de radio en la compacticidad, la separación entre inestabilidad secular y dinámica, la condición insuficiente de corrotación y el caso de Haumea como objeto Jacobi-like, no Jacobi exacto. Se genera una validación computacional reproducible con Python: datos observacionales corregidos, compacticidad ecuatorial y volumétrica, factores politrópicos de Lane--Emden y un atlas $(n,s)$ de prueba de concepto.
+\end{abstract}
+
+\begin{center}
+\begin{tcolorbox}[width=0.94\linewidth,colback=blue!3,colframe=blue!45!black,title=Lectura honesta del resultado]
+Este documento debe leerse como un \emph{preprint teórico y computacional de arquitectura}. No afirma haber descubierto una nueva rama de equilibrio ni reemplaza a una malla SCF real. La contribución corregida es más precisa: define un lenguaje común para comparar rutas morfológicas, expone qué afirmaciones son clásicas, cuáles son hipótesis y qué partes son meramente fenomenológicas. La pregunta directriz no es: ``¿qué forma tiene el objeto?'', sino: ``¿qué evento crítico tocó primero su trayectoria física?''
+\end{tcolorbox}
+\end{center}
+
+\begin{center}
+\textbf{Abstract in English}
+\end{center}
+\selectlanguage{english}
+\noindent This corrected manuscript develops a self-contained and cautious framework for classifying low-compactness rotating self-gravitating bodies. The central claim is not a new exact Euler--Poisson solution, but an organizing principle: morphology can often be interpreted as the first physical threshold reached along an equilibrium branch or quasi-static evolutionary path. We separate four layers: established classical theory, new definitions, observational validation with declared radius conventions, and a deliberately phenomenological non-SCF event atlas. We correct several ambiguities in the initial draft: the use of $q/3$ as a proxy for $\beta$, radius conventions in compactness, the distinction between secular and dynamical instabilities, the insufficiency of the corotation condition alone, and Haumea's status as a Jacobi-like rather than exact Jacobi object. A reproducible Python validation is included.
+\selectlanguage{spanish}
+
+\vspace{0.7em}
+{\setlength{\cftbeforesecskip}{3pt}\tableofcontents}
+\newpage
+
+\section{Qué se corrigió y por qué importa}
+
+Antes de extender el manuscrito conviene preguntar: ¿cuál era el peligro principal de la primera versión? No era la intuición física, que es fértil, sino el riesgo de confundir una arquitectura heurística con un resultado numérico. Por eso la versión corregida separa explícitamente cuatro capas:
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Capa clásica:} teoría de Maclaurin, Jacobi, Poincaré, Chandrasekhar, politropos y métodos SCF.
+\item \textbf{Capa definicional:} noción de rotador autogravitante de baja compacticidad y principio de primer cruce crítico.
+\item \textbf{Capa observacional:} valores de $q$, $\Ccomp_e$ y $\Ccomp_V$ calculados con una convención de radio declarada.
+\item \textbf{Capa fenomenológica:} atlas $(n,s)$ que sólo sirve como prototipo de software y no como solución física.
+\end{enumerate}
+
+\begin{longtable}{p{0.24\linewidth}p{0.35\linewidth}p{0.32\linewidth}}
+\caption{Correcciones estructurales incorporadas.}\label{tab:correcciones}\\
+\toprule
+Tema & Riesgo en el borrador inicial & Corrección incorporada \\
+\midrule
+\endfirsthead
+\toprule
+Tema & Riesgo en el borrador inicial & Corrección incorporada \\
+\midrule
+\endhead
+$\beta\simeq q/3$ & Podía parecer estimador universal de energía rotacional global & Se relega a proxy homogéneo y se calcula la corrección politrópica por Lane--Emden. \\
+Compacticidad & Mezcla implícita entre radio ecuatorial y radio medio & Se separan $\Ccomp_e=GM/(R_ec^2)$ y $\Ccomp_V=GM/(R_Vc^2)$. \\
+Haumea & Podía leerse como elipsoide de Jacobi exacto & Se clasifica como Jacobi-like con contraste de los semiejes nominales con el modelo homogéneo. \\
+$E_J$ & Mezcla entre inestabilidad secular y dinámica & Se separan $E_J^{\rm sec}$ y $E_J^{\rm dyn}$. \\
+$E_{\rm corot}$ & Igualdad de corrotación tratada como inestabilidad & Se exige modo propio inestable y análisis lineal. \\
+Atlas $(n,s)$ & Funciones smoothstep podían parecer cálculo SCF & Se renombran como scores sintéticos $\tauhat_i\in[0,1]$ sin interpretación de $\beta$. \\
+\bottomrule
+\end{longtable}
+
+\section{Motivación: de la esfera perfecta al objeto límite}
+
+La pregunta elemental es: ¿por qué ningún planeta ni el Sol son esferas matemáticas perfectas? Una primera respuesta diría: por rotación. Pero esa respuesta es incompleta. La rotación no sólo achata; también puede romper simetrías, producir triaxialidad, abrir cúspides ecuatoriales, formar discos, desplazar máximos de densidad fuera del eje o conducir a fragmentación.
+
+Para una superficie casi esférica puede escribirse
+\begin{equation}
+ r(\theta,\phi,t)=R_0+\sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}a_{\ell m}(t)Y_{\ell m}(\theta,\phi).
+ \label{eq:harmonics}
+\end{equation}
+El modo $\ell=2,m=0$ captura el achatamiento axial; los modos $m=2$ capturan triaxialidad; modos altos codifican topografía, convección o irregularidad. Sin embargo, la ecuación~\eqref{eq:harmonics} deja de ser suficiente cuando la superficie no es radialmente univaluada o cambia de topología. Para sinestias, toroides o configuraciones núcleo-disco es más correcto usar superficies de nivel,
+\begin{equation}
+ F(\mathbf x,t)=0,\qquad \rho(\mathbf x,t)=\rho_*,\qquad H(\mathbf x,t)=H_*.
+ \label{eq:levelsets}
+\end{equation}
+Esta distinción evita un error conceptual: no toda morfología puede proyectarse sobre una esfera de referencia.
+
+La analogía con Michell y el radio $2GM/c^2$ es pedagógica pero no ontológica. El cálculo newtoniano
+\begin{equation}
+ v_{\rm esc}=\sqrt{\frac{2GM}{R}},\qquad v_{\rm esc}=c\quad\Rightarrow\quad R=\frac{2GM}{c^2}
+ \label{eq:michell}
+\end{equation}
+no deriva un horizonte relativista; sólo identifica un límite donde el paradigma newtoniano exige reemplazo. De modo análogo, $g_{\rm eff}=0$ en el ecuador no es por sí solo una teoría de discos: señala el punto donde la hipótesis de figura hidrostática cerrada empieza a fallar.
+
+\section{Ecuaciones básicas: qué problema físico se está resolviendo}
+
+El laboratorio matemático mínimo es un fluido newtoniano autogravitante, barotrópico y rotante. En equilibrio estacionario, con velocidad
+\begin{equation}
+ \mathbf v=\Omega(\varpi)\,\varpi\,\mathbf e_\phi,
+\end{equation}
+la ecuación de Euler toma la forma
+\begin{equation}
+ \frac{1}{\rho}\nabla P + \nabla\Phi - \Omega^2(\varpi)\varpi\,\mathbf e_\varpi=0,
+ \label{eq:euler}
+\end{equation}
+acoplada a Poisson,
+\begin{equation}
+ \nabla^2\Phi=4\pi G\rho.
+ \label{eq:poisson}
+\end{equation}
+Si la ecuación de estado es barotrópica, $P=P(\rho)$, se define la entalpía específica
+\begin{equation}
+ H(\rho)=\int_0^P \frac{\dd P'}{\rho(P')},
+\end{equation}
+y si la ley de rotación es cilíndrica, la fuerza centrífuga admite potencial rotacional
+\begin{equation}
+ \Psi(\varpi)=-\int_0^\varpi\Omega^2(\varpi')\varpi'\dd\varpi'.
+ \label{eq:rotpot_general}
+\end{equation}
+Entonces el equilibrio integrado es
+\begin{equation}
+ H+\Phi+\Psi=C_B.
+ \label{eq:bernoulli}
+\end{equation}
+
+El problema de figuras de equilibrio no consiste en dibujar formas arbitrarias. Consiste en encontrar tripletes $(\rho,\Phi,H)$ que satisfacen simultáneamente \eqref{eq:poisson} y \eqref{eq:bernoulli}, con condiciones de frontera $H=0$ en la superficie. Por eso los coeficientes $a_{\ell m}$ de \eqref{eq:harmonics} no son grados de libertad independientes: Poisson y Euler los acoplan.
+
+\section{Parámetros adimensionales y convenciones}
+
+\subsection{Rotación local: \texorpdfstring{$q$}{q}}
+
+El parámetro local de rotación ecuatorial es
+\begin{equation}
+ q=\frac{\omega^2R_e^3}{GM}.
+ \label{eq:q}
+\end{equation}
+Compara la aceleración centrífuga ecuatorial $\omega^2R_e$ con la gravedad newtoniana $GM/R_e^2$. En el límite de partícula de prueba,
+\begin{equation}
+ g_{\rm eff}(R_e)=\frac{GM}{R_e^2}-\omega^2R_e=0
+ \quad\Rightarrow\quad
+ \omega_K=\sqrt{\frac{GM}{R_e^3}},
+\end{equation}
+de modo que $q\simeq1$ es un indicador local de desprendimiento. Pero un fluido autogravitante real puede alcanzar otros límites antes de $q=1$.
+
+\subsection{Rotación global: \texorpdfstring{$\beta$}{beta}}
+
+La razón energética
+\begin{equation}
+ \beta=\frac{T}{|W|}
+ \label{eq:beta}
+\end{equation}
+usa
+\begin{equation}
+ T=\frac12\int \rho\Omega^2\varpi^2\dd V,
+ \qquad
+ W=\frac12\int\rho\Phi\dd V.
+ \label{eq:TW_integral}
+\end{equation}
+Si se aproxima
+\begin{equation}
+ I=kMR^2,
+ \qquad |W|\simeq\alpha\frac{GM^2}{R},
+\end{equation}
+se obtiene
+\begin{equation}
+ \beta\simeq\frac{k}{2\alpha}q.
+ \label{eq:beta_q_general}
+\end{equation}
+Para una esfera homogénea, $k=2/5$ y $\alpha=3/5$, luego
+\begin{equation}
+ \beta\simeq\frac{q}{3}.
+ \label{eq:proxy}
+\end{equation}
+La ecuación~\eqref{eq:proxy} es útil para enseñar, pero peligrosa para diagnosticar planetas o estrellas. La sección~\ref{sec:laneemden} cuantifica el error.
+
+\subsection{Compacticidad: dos radios, dos usos}
+
+La compacticidad relativista se escribe
+\begin{equation}
+ \Ccomp=\frac{GM}{Rc^2}.
+ \label{eq:C}
+\end{equation}
+La letra $R$ no es inocente. Para un rotador oblato o triaxial distinguimos
+\begin{equation}
+ \Ccomp_e=\frac{GM}{R_ec^2},
+ \qquad
+ \Ccomp_V=\frac{GM}{R_Vc^2},
+ \qquad
+ R_V=\left(\frac{3V}{4\pi}\right)^{1/3}.
+ \label{eq:CeCV}
+\end{equation}
+$\Ccomp_e$ controla estimaciones locales ecuatoriales; $\Ccomp_V$ resume escala global. Esta distinción corrige la ambigüedad más importante de la tabla observacional inicial.
+
+\subsection{Termodinámica y rotación diferencial}
+
+Para objetos post-impacto se introduce
+\begin{equation}
+ \Theta=\frac{U_{\rm th}}{|W|},
+ \label{eq:theta}
+\end{equation}
+que mide soporte térmico frente a ligadura gravitatoria. Para rotación diferencial se usa como caso base la ley tipo Komatsu--Eriguchi--Hachisu,
+\begin{equation}
+ \Omega(\varpi)=\frac{\Omega_c}{1+(\varpi/A)^2},
+ \label{eq:keh}
+\end{equation}
+con
+\begin{equation}
+ \mathcal D=\frac{R_e}{A},
+ \qquad
+ s=1-\frac{\Omega_e}{\Omega_c}=\frac{\mathcal D^2}{1+\mathcal D^2}.
+ \label{eq:s}
+\end{equation}
+Integrando \eqref{eq:rotpot_general} se obtiene exactamente
+\begin{equation}
+ \Psi(\varpi)=-\frac{A^2\Omega_c^2}{2}
+ \left[1-\frac{1}{1+(\varpi/A)^2}\right],
+ \label{eq:psi_keh}
+\end{equation}
+y al derivar se recupera
+\begin{equation}
+ \frac{\dd\Psi}{\dd\varpi}=-\Omega^2(\varpi)\varpi.
+\end{equation}
+
+\section{Teoría clásica: Maclaurin, Jacobi y politropos}
+
+La secuencia de Maclaurin describe esferoides oblatos homogéneos en rotación uniforme. Al crecer la rotación aparece una bifurcación secular hacia elipsoides triaxiales de Jacobi. Para el fluido incompresible newtoniano, el umbral secular está cerca de
+\begin{equation}
+ \beta_J^{\rm sec}\simeq0.1375,
+ \label{eq:betaJ}
+\end{equation}
+y la inestabilidad dinámica de barra aparece mucho más tarde, alrededor de
+\begin{equation}
+ \beta_J^{\rm dyn}\simeq0.2738.
+ \label{eq:betaDyn}
+\end{equation}
+Estos valores no son constantes universales; pertenecen a un modelo idealizado.
+
+Para compresibilidad se usa la ecuación de estado politrópica
+\begin{equation}
+ P=K\rho^{1+1/n}.
+ \label{eq:polytrope}
+\end{equation}
+En rotación uniforme newtoniana, la bifurcación tipo Jacobi existe antes del mass shedding sólo para politropos suficientemente rígidos. La frontera clásica se localiza cerca de
+\begin{equation}
+ n_{\rm crit}\simeq0.808.
+ \label{eq:ncrit}
+\end{equation}
+La frase correcta es más estrecha que en el borrador inicial: \emph{$n_{\rm crit}\simeq0.808$ vale para politropos newtonianos, fríos, uniformemente rotantes y dentro de las hipótesis de la teoría clásica}. Su extrapolación a $s>0$ no es un hecho; es precisamente una hipótesis que una malla SCF debe verificar.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{fig01_hierarchy.png}
+\caption{Jerarquía morfológica conceptual. La secuencia no debe leerse como evolución universal, sino como mapa de rutas posibles cuando cambian los parámetros de control.}
+\label{fig:hierarchy}
+\end{figure}
+
+\section{El principio corregido: primer cruce de hipersuperficies}
+
+\begin{definition}[Trayectoria física]
+Una trayectoria física $X(\tau)$ es una familia de configuraciones, de equilibrio o de evolución cuasiestática, parametrizada por una variable monótona $\tau$. Puede representar $J/M^{5/3}$, $r_p/r_e$, entalpía central, momento angular total, entropía o cualquier parámetro que ordene la ruta física real.
+\end{definition}
+
+El borrador inicial escribía un $\argmin$ de eventos. La forma matemáticamente más limpia es definir para cada evento un funcional de llegada $\mathcal F_i[X]$ y el tiempo/parámetro de primer cruce:
+\begin{equation}
+ \tau_i=\inf\{\tau\ge0:\mathcal F_i[X(\tau)]=0\}.
+ \label{eq:tau_i}
+\end{equation}
+Para fijar la orientación del cruce se adopta la convención $\mathcal F_i[X(\tau)]>0$ antes del umbral y $\mathcal F_i[X(\tau_i)]=0$ en el contacto. Si dos o más ínfimos coinciden, el resultado no se fuerza artificialmente: se registra como empate crítico o punto multicrítico.
+
+Entonces
+\begin{equation}
+ \tau_*=\min_i\tau_i,
+ \qquad
+ E_1=\{E_i:\tau_i=\tau_*<\infty\}.
+ \label{eq:E1_corrected}
+\end{equation}
+
+\begin{principle}[Primer cruce crítico]
+La morfología inicial de salida de un rotador autogravitante está determinada por el primer cruce de una hipersuperficie crítica en el espacio de configuraciones, siempre que la trayectoria $X(\tau)$ sea físicamente especificada y $\tau$ sea monótona sobre la rama considerada.
+\end{principle}
+
+Tomamos $\inf\varnothing=+\infty$. Si ningún evento aparece en el tramo recorrido, $E_1$ es vacío. Un contacto tangente puede desaparecer bajo una perturbación arbitrariamente pequeña. Por ejemplo $(t-1)^2+\varepsilon$ pierde el cero para $\varepsilon>0$.
+
+\begin{proposition}[Estabilidad de una primera llegada]
+Sea $f(t)=\mathcal F_i[X(t)]$ continua en un tramo cerrado que empieza en $0$, con primer cero interior $t_0$. Supóngase que $f>0$ antes de él y $f'\le-m<0$ en $[t_0-h,t_0+h]$. Si $\widetilde f$ es continua y $\|\widetilde f-f\|_\infty\le\varepsilon<\min\{mh,\min_{[0,t_0-h]} f\}$, su primer cero $\widetilde t$ existe y $|\widetilde t-t_0|\le\varepsilon/m$.
+\end{proposition}
+\begin{proof}
+Antes de $t_0-h$ se conserva la positividad. Entre $t_0-h$ y $t_0-\varepsilon/m$ se tiene $f(t)\ge m(t_0-t)$, con positividad estricta de $\widetilde f$ en el intervalo abierto. En $t_0+\varepsilon/m$ se tiene $\widetilde f\le0$. La continuidad y compacidad dan la primera llegada en el intervalo indicado.
+\end{proof}
+Con varios candidatos que satisfacen estas condiciones, una ventaja mayor que la suma de las cotas de error del ganador y del competidor preserva ese orden. Los eventos ausentes requieren por separado un margen positivo en el tramo comparado.
+
+\section{Eventos críticos: definiciones refinadas}
+
+Los eventos corregidos son los siguientes.
+
+\subsection{\texorpdfstring{$E_J^{\rm sec}$}{EJ sec}: bifurcación triaxial secular}
+
+El evento secular de Jacobi ocurre cuando la segunda variación de la energía deja de ser positiva en un subespacio de perturbaciones $m=2$:
+\begin{equation}
+ \delta^2\mathcal H[X(\tau_J)](\xi_{m=2},\xi_{m=2})=0.
+ \label{eq:EJsec}
+\end{equation}
+En términos modales, es un modo neutro de deformación triaxial en el sistema rotante. Más rigurosamente, el Hessiano debe tomarse sobre el funcional restringido
+\begin{equation}
+ \mathcal H_{\rm con}=E-\Omega J-\sum_a\lambda_a C_a,
+ \qquad
+ \delta^2\mathcal H_{\rm con}=0,
+ \label{eq:constrained_hessian}
+\end{equation}
+donde $C_a$ representa invariantes fijadas por la ruta: masa, circulación, entropía, composición u otras restricciones. Su crecimiento físico exige disipación o un mecanismo secular. Por ello debe añadirse una escala temporal: si $t_{\rm sec}\sim R^2/\nu$ o la escala radiativa relevante supera la edad del objeto, el cruce $E_J^{\rm sec}$ puede existir matemáticamente pero ser observacionalmente inactivo.
+
+\subsection{\texorpdfstring{$E_J^{\rm dyn}$}{EJ dyn}: barra dinámica}
+
+La barra dinámica no es la misma frontera. Es el punto donde la frecuencia cuadrada de un modo se vuelve negativa, o equivalentemente donde aparece crecimiento en escala dinámica:
+\begin{equation}
+ \Im(\sigma_{m=2})>0.
+ \label{eq:EJdyn}
+\end{equation}
+En el modelo incompresible clásico se asocia a $\beta\simeq0.2738$, no a $\beta\simeq0.1375$.
+
+\subsection{\texorpdfstring{$E_K$}{EK}: cúspide ecuatorial o mass shedding}
+
+El mass shedding no es sólo $q=1$. Para una configuración fluida se detecta cuando la superficie $H=0$ desarrolla una cúspide ecuatorial. No debe escribirse como $\partial_\varpi(H+\Phi+\Psi)=0$, porque $H+\Phi+\Psi=C_B$ ya es constante dentro del fluido barotrópico. El criterio operativo es
+\begin{equation}
+ H(R_e,0)=0,
+ \qquad
+ \left.\partial_\varpi H\right|_{(R_e,0)}=0,
+ \label{eq:EK}
+\end{equation}
+o, de manera equivalente por Bernoulli,
+\begin{equation}
+ \left.\partial_\varpi(\Phi+\Psi)\right|_{(R_e,0)}=0.
+ \label{eq:EK_equiv}
+\end{equation}
+En una malla SCF se diagnostica geométricamente por la pérdida de suavidad de la superficie ecuatorial y por el acercamiento de $|\nabla H|$ a cero en el borde ecuatorial.
+
+\subsection{\texorpdfstring{$E_{\rm corot}$}{E corot}: inestabilidad asociada a corrotación}
+
+La condición
+\begin{equation}
+ \exists\,\varpi_c:\quad \Omega(\varpi_c)=\frac{\Re(\omega)}{m}
+ \label{eq:corot_cond}
+\end{equation}
+es necesaria para una resonancia de corrotación, pero no suficiente para una inestabilidad. La definición corregida exige, además, un modo propio no axisimétrico con crecimiento:
+\begin{equation}
+ \Im(\omega)>0,
+ \qquad
+ \Omega(\varpi_c)=\frac{\Re(\omega)}{m},
+ \qquad
+ \varpi_c\in\mathrm{fluido}.
+ \label{eq:Ecorot}
+\end{equation}
+En implementaciones reales debe evaluarse mediante análisis lineal de perturbaciones.
+
+\subsection{\texorpdfstring{$E_{\rm tor}$}{E tor}: toroidalización}
+
+La toroidalización es geométrica, no necesariamente inestable:
+\begin{equation}
+ \varpi_{\rho_{\max}}>0.
+ \label{eq:Etor}
+\end{equation}
+El máximo de densidad abandona el eje y las superficies de isodensidad interiores cambian de centro. Esto puede ocurrir suavemente a lo largo de una rama diferencialmente rotante.
+
+\subsection{\texorpdfstring{$E_{\rm frag}$}{E frag}: fragmentación no lineal}
+
+La fragmentación no puede determinarse sólo con equilibrio. Se define operativamente como la evolución hidrodinámica hacia dos o más condensaciones ligadas:
+\begin{equation}
+ X(\tau)\longrightarrow\{X_1,X_2,\ldots,X_N\},\qquad N\ge2,
+\end{equation}
+con núcleos separados por superficies de baja densidad y energía orbital ligada. Su detección exige simulación temporal.
+
+\begin{remark}[Equilibrio no es estabilidad]
+SCF construye configuraciones. No garantiza estabilidad. $E_K$ y $E_{\rm tor}$ pueden verse sobre la rama de equilibrio; $E_J^{\rm sec}$, $E_J^{\rm dyn}$ y $E_{\rm corot}$ requieren modos; $E_{\rm frag}$ requiere hidrodinámica no lineal.
+\end{remark}
+
+\section{RABC: definición y taxonomía revisada}
+
+\begin{definition}[Rotador autogravitante de baja compacticidad]
+Un RABC es un cuerpo o configuración transitoria con $\Ccomp\ll1$ cuya morfología global está gobernada primariamente por gravedad propia, rotación, estructura interna, termodinámica y, si aplica, cizalla diferencial, mientras que la relatividad general no controla la forma primaria.
+\end{definition}
+
+\begin{longtable}{p{0.12\linewidth}p{0.28\linewidth}p{0.29\linewidth}p{0.20\linewidth}}
+\caption{Taxonomía RABC revisada.}\label{tab:rabc}\\
+\toprule
+Clase & Morfología dominante & Evento o límite típico & Candidatos con cautela \\
+\midrule
+\endfirsthead
+\toprule
+Clase & Morfología dominante & Evento o límite típico & Candidatos con cautela \\
+\midrule
+\endhead
+RABC-I & Esferoide oblato Maclaurin-like & $\beta$ bajo/moderado; $E_1$ no alcanzado & Júpiter, Saturno, gigantes rápidos \\
+RABC-II & Triaxial Jacobi-like & $E_J^{\rm sec}$ antes de $E_K$ & Haumea como ancla cautelosa; cuerpos helados rápidos \\
+RABC-III & Núcleo-disco, sinestia, super-CoRoL & Alto $\Theta$ y/o alto momento angular & Remanentes post-impacto calientes \\
+RABC-IV & Desprendimiento, contacto, fisión & $E_K$ o $E_J^{\rm dyn}$ seguido de no linealidad & Proto-binarios y restos colisionales \\
+RABC-V & Decreción estelar & $g_{\rm eff}\approx0$ y disco viscoso & Estrellas Be; no necesariamente figura autogravitante de disco \\
+\bottomrule
+\end{longtable}
+
+\section{Validación observacional corregida}
+
+La Tabla~\ref{tab:obs} usa $q$ con $R_e$ y muestra dos compacticidades. Así se evita forzar una sola escala de longitud. El punto pedagógico es: $q$ debe mirar al ecuador; $\Ccomp_V$ resume escala global; $\Ccomp_e$ permite comparar con el mismo radio de $q$. La fila de Haumea se etiqueta como convención de catálogo y se analiza por separado en la Sección~\ref{sec:haumea}, porque sus ejes de ocultación implican escalas geométricas distintas.
+
+\begin{landscape}
+\begin{longtable}{l l r r r r r r}
+\caption{Parámetros derivados reproducidos por el script de validación. Se omite deliberadamente una columna $\beta_{\rm proxy}$ para evitar confundir $q$ con una estimación estructural real de $T/|W|$.}\label{tab:obs}\\
+\toprule
+Cuerpo & Clase & $R_e$ km & $R_V$ km & $P_{\rm rot}$ h & $q$ & $\Ccomp_e$ & $\Ccomp_V$ \\
+\midrule
+\endfirsthead
+\toprule
+Cuerpo & Clase & $R_e$ km & $R_V$ km & $P_{\rm rot}$ h & $q$ & $\Ccomp_e$ & $\Ccomp_V$ \\
+\midrule
+\endhead
+Mercurio & rocoso & 2440.53 & 2439.40 & 1407.51 & $1.014\times10^{-6}$ & $1.004\times10^{-10}$ & $1.005\times10^{-10}$ \\
+Venus & rocoso & 6051.80 & 6051.80 & 5832.44 & $6.110\times10^{-8}$ & $5.973\times10^{-10}$ & $5.973\times10^{-10}$ \\
+Tierra & rocoso & 6378.14 & 6371.01 & 23.934 & $3.461\times10^{-3}$ & $6.953\times10^{-10}$ & $6.961\times10^{-10}$ \\
+Marte & rocoso & 3396.19 & 3389.50 & 24.623 & $4.595\times10^{-3}$ & $1.403\times10^{-10}$ & $1.406\times10^{-10}$ \\
+Júpiter & gigante & 71492.0 & 69911.0 & 9.925 & $8.919\times10^{-2}$ & $1.972\times10^{-8}$ & $2.016\times10^{-8}$ \\
+Saturno & gigante & 60268.0 & 58232.0 & 10.656 & $1.548\times10^{-1}$ & $7.003\times10^{-9}$ & $7.248\times10^{-9}$ \\
+Urano & gigante helado & 25559.0 & 25362.0 & 17.240 & $2.953\times10^{-2}$ & $2.522\times10^{-9}$ & $2.542\times10^{-9}$ \\
+Neptuno & gigante helado & 24764.0 & 24622.0 & 16.110 & $2.608\times10^{-2}$ & $3.071\times10^{-9}$ & $3.089\times10^{-9}$ \\
+Haumea (catálogo) & enano rápido & 870.0 & 715.0 & 3.916 & $4.894\times10^{-1}$ & $3.419\times10^{-12}$ & $4.161\times10^{-12}$ \\
+Sol & estrella & 695700 & 695700 & 601.2 & $2.138\times10^{-5}$ & $2.123\times10^{-6}$ & $2.123\times10^{-6}$ \\
+\bottomrule
+\end{longtable}
+\end{landscape}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{fig02_q_bar.png}
+\caption{Parámetro $q$ calculado con radio ecuatorial. Se evita superponer umbrales energéticos traducidos por $q/3$: $q$ es un indicador local de rotación, no una medida universal de $T/|W|$.}
+\label{fig:qbar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{fig03_q_vs_C.png}
+\caption{Plano $q$--$\Ccomp_e$. Todos los objetos tabulados están en baja compacticidad; el Sol está mucho más arriba que los planetas, pero todavía lejos del régimen de estrellas compactas.}
+\label{fig:qC}
+\end{figure}
+
+\section{Por qué \texorpdfstring{$q/3$}{q/3} no basta: cálculo politrópico}\label{sec:laneemden}
+
+Para un politropo esférico de índice $n$, la ecuación de Lane--Emden es
+\begin{equation}
+ \frac{1}{\xi^2}\frac{\dd}{\dd\xi}\left(\xi^2\frac{\dd\theta}{\dd\xi}\right)=-\theta^n,
+ \qquad
+ \theta(0)=1,
+ \qquad
+ \theta'(0)=0.
+ \label{eq:laneemden}
+\end{equation}
+Si $\xi_1$ es el primer cero, el momento de inercia adimensional de la esfera politrópica es
+\begin{equation}
+ k(n)=\frac{I}{MR^2}=\frac{2}{3}\frac{\int_0^{\xi_1}\theta^n\xi^4\dd\xi}{-\xi_1^4\theta'(\xi_1)},
+ \label{eq:k_laneemden}
+\end{equation}
+y la energía gravitatoria es
+\begin{equation}
+ |W|=\alpha(n)\frac{GM^2}{R},
+ \qquad
+ \alpha(n)=\frac{3}{5-n}.
+ \label{eq:alpha_poly}
+\end{equation}
+Por tanto,
+\begin{equation}
+ \frac{\beta}{q/3}=\frac{3k(n)}{2\alpha(n)}.
+ \label{eq:beta_correction}
+\end{equation}
+La expresión $\alpha(n)=3/(5-n)$ es la del politropo esférico no rotante; aquí se usa como referencia de rotación lenta. Una configuración rápida, triaxial o diferencialmente rotante exige calcular $T$ y $W$ con las integrales de \eqref{eq:TW_integral}.
+
+Para $n=1$ se dispone de un control analítico. Al sustituir $\theta=\sin\xi/\xi$ y $\xi_1=\pi$ en \eqref{eq:k_laneemden}, dos integraciones por partes dan $\int_0^\pi \xi^3\sin\xi\,\dd\xi=\pi^3-6\pi$. Así, $k=\frac23(1-6/\pi^2)$ y $\beta/(q/3)=\frac43(1-6/\pi^2)$ en la aproximación esférica.
+
+\begin{longtable}{c c c c}
+\caption{Corrección politrópica calculada por integración de Lane--Emden.}\label{tab:poly}\\
+\toprule
+$n$ & $k=I/(MR^2)$ & $\alpha=|W|R/(GM^2)$ & $\beta/(q/3)$ \\
+\midrule
+\endfirsthead
+\toprule
+$n$ & $k=I/(MR^2)$ & $\alpha=|W|R/(GM^2)$ & $\beta/(q/3)$ \\
+\midrule
+\endhead
+0.0 & 0.400000 & 0.600000 & 1.000000 \\
+0.5 & 0.325931 & 0.666667 & 0.733345 \\
+1.0 & 0.261382 & 0.750000 & 0.522764 \\
+1.5 & 0.204600 & 0.857143 & 0.358050 \\
+3.0 & 0.075358 & 1.500000 & 0.075358 \\
+\bottomrule
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{fig04_polytrope_beta_correction.png}
+\caption{La concentración central reduce $\beta$ real respecto al proxy $q/3$. Para $n=1$ el proxy homogéneo sobreestima $\beta$ por casi un factor dos; para $n=3$ por más de un orden de magnitud.}
+\label{fig:beta_correction}
+\end{figure}
+
+
+\section{Haumea: ancla útil, no prueba de Jacobi exacto}\label{sec:haumea}
+
+Haumea es el objeto más instructivo de la tabla porque combina baja compacticidad y rotación extrema. En la fila observacional principal se usa una escala de catálogo, $R_e=870\,\mathrm{km}$ y $R_V=715\,\mathrm{km}$, de modo que $q\simeq0.489$. Esa convención es útil para comparar con fuentes tabuladas, pero no debe mezclarse sin advertencia con los ejes de ocultación. La pregunta decisiva es: ¿basta un $q$ grande para afirmar que Haumea es un elipsoide de Jacobi? La respuesta es no.
+
+\subsection{Convenciones geométricas para Haumea}
+
+La ocultación midió una silueta proyectada de aproximadamente $1704\times1138$ km. Al combinarla con fotometría, Ortiz et al.\ describen $2322$ km como cota inferior nominal del eje mayor. Las dimensiones tridimensionales de referencia $2322\times1704\times1026\,\mathrm{km}$ corresponden a los semiejes
+\begin{equation}
+ a=1161\,\mathrm{km},\qquad b=852\,\mathrm{km},\qquad c=513\,\mathrm{km},
+\end{equation}
+y por tanto a un radio volumétrico
+\begin{equation}
+ R_V=(abc)^{1/3}\simeq797.6\,\mathrm{km}.
+\end{equation}
+El mismo objeto produce distintos $q$ si se cambia la escala ecuatorial, porque $q\propto R_e^3$:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Convención de radio para Haumea & $R$ km & $q$ calculado \\
+\midrule
+\textit{Escala de catálogo} & 870.0 & 0.489 \\
+$\bar R_e=\sqrt{ab}$ de la ocultación & 994.6 & 0.731 \\
+Semieje mayor $a$ de la ocultación & 1161.0 & 1.163 \\
+Radio volumétrico de la ocultación & 797.6 & 0.377 \\
+\bottomrule
+\end{tabular}
+\end{center}
+La lectura correcta no es escoger ciegamente uno de esos números, sino declarar la convención. Para un elipsoide fuertemente triaxial, $GM/R^2$ tampoco representa fielmente la gravedad ecuatorial local sobre todas las longitudes; por eso Haumea debe tratarse como ancla cualitativa y no como calibrador hidrostático simple.
+
+Primero, $q$ no es $\beta$. Si se usa la escala de catálogo, el proxy homogéneo daría $q/3\simeq0.163$, por encima de $\beta_J^{\rm sec}\simeq0.1375$. Pero la corrección politrópica de la Tabla~\ref{tab:poly} muestra que, para un modelo de referencia $n\simeq1$, el factor sería $\beta/(q/3)\simeq0.523$, dando $\beta\simeq0.085$. Este número no debe tomarse como modelo de Haumea, que no es un politropo fluido simple; sirve para mostrar que la inferencia ``$q$ grande $\Rightarrow$ $\beta$ Jacobi'' es demasiado rápida.
+
+Segundo, la prueba geométrica debe hacerse con las condiciones exactas del elipsoide homogéneo, no con una identidad algebraica simplificada. Para un elipsoide homogéneo con semiejes $a\ge b\ge c$ se definen los coeficientes de Chandrasekhar
+\begin{equation}
+ A_i=abc\int_0^\infty\frac{\dd u}{(a_i^2+u)\Delta(u)},
+ \qquad
+ \Delta(u)=\sqrt{(a^2+u)(b^2+u)(c^2+u)}.
+ \label{eq:Ai_jacobi}
+\end{equation}
+La condición de equilibrio Jacobi para rotación alrededor del eje corto exige que la misma $\Omega$ se obtenga desde los ejes $a$ y $b$:
+\begin{equation}
+ A_1-A_3\frac{c^2}{a^2}
+ =
+ A_2-A_3\frac{c^2}{b^2}
+ =
+ \frac{\Omega^2}{2\pi G\rho}.
+ \label{eq:jacobi_exact_condition}
+\end{equation}
+Usando las dimensiones de ocultación frecuentemente citadas, $2322\times1704\times1026\,\mathrm{km}$, los cocientes de semiejes son
+\begin{equation}
+ \frac{b}{a}=0.73385,
+ \qquad
+ \frac{c}{a}=0.44186.
+\end{equation}
+La evaluación numérica de \eqref{eq:Ai_jacobi} da
+\begin{equation}
+ A_1=0.38938,
+ \qquad
+ A_2=0.58071,
+ \qquad
+ A_3=1.02991,
+ \qquad
+ A_1+A_2+A_3=2.
+\end{equation}
+Entonces
+\begin{align}
+ Q_a&=A_1-A_3(c/a)^2=0.18830,\\
+ Q_b&=A_2-A_3(c/b)^2=0.20733.
+\end{align}
+La discrepancia simétrica es aproximadamente
+\begin{equation}
+ \frac{|Q_b-Q_a|}{(Q_a+Q_b)/2}\simeq9.6\%.
+ \label{eq:haumea_residual}
+\end{equation}
+El residuo evalúa la geometría nominal adoptada. El período y la masa permiten un contraste adicional. Con $\rho=3M/(4\pi abc)=1884.66\,\mathrm{kg\,m^{-3}}$ resulta
+\[
+ Q_\Omega=\frac{(2\pi/P)^2}{2\pi G\rho}=0.251398.
+\]
+Un equilibrio homogéneo con esos datos exigiría $Q_a=Q_b=Q_\Omega$. Manteniendo fijos $a=1161$ km y $b=852$ km, la condición geométrica $Q_b-Q_a=0$ tiene una raíz entre $571.08$ y $571.09$ km en el semieje $c$. El cambio de signo en este intervalo se verifica mediante los integrales elípticos de Carlson, con $A_i=(2abc/3)R_D(a_j^2,a_k^2,a_i^2)$ para índices distintos. Esta raíz ilustra la sensibilidad geométrica. Su uso como estimación observacional requeriría la verosimilitud conjunta de la forma, la orientación y la fotometría.
+
+Como índice auxiliar de forma puede calcularse
+\begin{equation}
+ \eta_H=\frac{a/b-1}{1-c/a}\simeq0.650,
+ \label{eq:eta_H}
+\end{equation}
+que resume la gran elongación ecuatorial respecto al aplastamiento polar. Este índice es diagnóstico, no un reemplazo de \eqref{eq:jacobi_exact_condition}.
+
+La discrepancia nominal cuantifica el desajuste del modelo homogéneo para los parámetros adoptados. Separar la diferenciación interna, la rigidez y la historia colisional exige datos o modelos independientes.
+
+\section{Sinestias, CoRoL y estrellas Be}
+
+Las sinestias pertenecen al régimen donde $\Theta$ y el momento angular son grandes. El límite de corrotación o $\CoRoL$ aparece cuando una estructura caliente y rotante no puede mantenerse como cuerpo planetario cerrado: una región interna corrotante se conecta con una región externa de tipo disco. En el lenguaje de este manuscrito, una sinestia no es simplemente un planeta con anillos; es una transición morfológica de alta energía térmica.
+
+Las estrellas Be son análogas al borde de desprendimiento ecuatorial, pero con una advertencia: sus discos son gaseosos, keplerianos y viscosos. No deben confundirse con una única figura autogravitante núcleo-anillo. En la taxonomía RABC, la clase V indica analogía de evento, no identidad dinámica.
+
+\section{Atlas fenomenológico \texorpdfstring{$(n,s)$}{(n,s)}: qué significa y qué no significa}
+
+El atlas corregido no usa $\lambda_i$ como si fuera $\beta$. En su lugar introduce scores de llegada $\tauhat_i(n,s)\in[0,1]$. Sólo importa el orden relativo:
+\begin{equation}
+ E_1(n,s)=E_{\argmin_i\tauhat_i(n,s)}.
+\end{equation}
+Las funciones elegidas satisfacen tres restricciones cualitativas:
+\begin{enumerate}[leftmargin=*]
+\item en $s=0$, la frontera Jacobi--Kepler se calibra en $n=0.808$;
+\item al aumentar $s$, se retrasa el desprendimiento ecuatorial en la carrera sintética;
+\item en cizalla fuerte se abren canales internos: corrotación, toroidalización y fragmentación.
+\end{enumerate}
+
+El dominio numérico mostrado en las figuras es
+\begin{equation}
+ n\in[0,3],
+ \qquad
+ s\in[0,0.98],
+ \qquad
+ 401\times321\ 	ext{celdas}.
+ \label{eq:atlas_domain}
+\end{equation}
+La exclusión de $s=1$ no es un detalle cosmético: para la ley KEH, $s=\mathcal D^2/(1+\mathcal D^2)<1$ si $\mathcal D<\infty$, y $s=1$ es el límite singular de cizalla infinita.
+
+Definimos
+\begin{equation}
+ n_c(s)=0.808+0.75s^{1.2},
+ \qquad
+ S_{a,b}(s)=t^2(3-2t),
+ \quad
+ t=\min\{1,\max[0,(s-a)/(b-a)]\}.
+\end{equation}
+Con $\sigma(x)=1/(1+e^{-x})$, los scores son
+\begin{align}
+ \tauhat_J &=\sigma\!
+ \left[-1.00+0.80\left(\frac{n}{n_c(s)}\right)^2+0.20s\right],\\
+ \tauhat_K &=\sigma\!
+ \left[-1.00+0.80\left(\frac{n}{n_c(s)}\right)^2+0.20s-(n-n_c(s))\right],\\
+ \tauhat_{\rm corot}&=\sigma\!\left[1.50-2.20S_{0.45,0.95}(s)+0.12(n-1.80)^2\right],\\
+ \tauhat_{\rm tor}&=\sigma\!\left[1.45-2.30S_{0.68,0.98}(s)+0.12(n-1.20)^2\right],\\
+ \tauhat_{\rm frag}&=\sigma\!\left[1.70-2.00S_{0.60,0.98}(s)-0.10nS_{0.60,0.98}(s)\right].
+\end{align}
+Como $\sigma$ es monótona, la normalización sigmoidal no cambia el ganador; sólo comprime los valores crudos a $[0,1]$ para visualización.
+
+Si cada score publicado tiene error absoluto a lo sumo $\epsilon$, el ganador se conserva cuando la diferencia entre los dos menores supera $2\epsilon$. En efecto, el ganador puede subir a lo sumo $\epsilon$ mientras un competidor baja a lo sumo $\epsilon$. En los $128\,721$ puntos del atlas publicado, $36\,353$ tienen margen menor o igual a $0.02$. Por tanto, en los otros $92\,368$ el ganador es estable ante errores absolutos de hasta $0.01$ en cada score. Esta cota controla perturbaciones de los scores de la maqueta.
+
+\begin{warning}
+Los scores anteriores no son umbrales físicos. No son $\beta$, no son $\Omega_c$, no son $J/M^{5/3}$ y no sustituyen a SCF. Son una maqueta reproducible para probar visualización, clasificación y búsqueda de fronteras.
+\end{warning}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig05_threshold_race.png}
+\caption{Carrera sintética entre $E_J^{\rm sec}$ y $E_K$. La igualdad ocurre por construcción en $n_c(s)$. En una investigación real, estas curvas deben venir de ramas SCF y análisis lineal.}
+\label{fig:race}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig06_phase_ns_E1.png}
+\caption{Atlas fenomenológico $E_1(n,s)$. Es una herramienta conceptual y computacional, no una solución Euler--Poisson.}
+\label{fig:phase}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig07_tie_margin.png}
+\caption{Margen entre el primer y segundo evento. Los valles de margen pequeño indican regiones donde una malla SCF debería concentrar resolución.}
+\label{fig:margin}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig08_colored_table_ns.png}
+\caption{Muestreo discreto del atlas fenomenológico. Las etiquetas en cada celda muestran el evento ganador del score sintético.}
+\label{fig:discrete}
+\end{figure}
+
+\section{Arquitectura SCF exigida por una versión publicable}
+
+La versión publicable del programa RABC requiere reemplazar cada score sintético por un umbral calculado. El flujo mínimo es:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{fig09_scf_pipeline.png}
+\caption{Pipeline conceptual para convertir el atlas fenomenológico en resultado físico.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{Paso \arabic*.},leftmargin=*]
+\item Elegir $(n,s,\Theta,\Ccomp)$ y una ley de rotación.
+\item Resolver iterativamente Euler--Poisson mediante SCF:
+\begin{equation}
+ \nabla^2\Phi=4\pi G\rho,
+ \qquad
+ H+\Phi+\Psi=C_B.
+\end{equation}
+\item Construir una rama $X(\tau)$ con parámetro monótono declarado.
+\item Evaluar eventos geométricos: cúspide ecuatorial y desplazamiento de $\rho_{\max}$.
+\item Resolver autovalores lineales para modos $m=1,2,\ldots$.
+\item Pasar a hidrodinámica temporal cuando un modo dinámico entra al régimen no lineal.
+\item Registrar $\tau_i$ y clasificar $E_1$ por \eqref{eq:E1_corrected}.
+\end{enumerate}
+
+En pseudocódigo:
+\begin{lstlisting}[style=pycode]
+for n in grid_n:
+    for s in grid_s:
+        branch = SCF_sequence(EOS_polytrope(n), rotation_law(s))
+        tau_K     = equatorial_cusp(branch)
+        tau_tor   = off_axis_density_maximum(branch)
+        tau_Jsec  = neutral_m2_mode(branch)
+        tau_Jdyn  = dynamical_bar_instability(branch)
+        tau_corot = unstable_corotation_mode(branch)
+        tau_frag  = nonlinear_hydro_fragmentation(branch)
+        E1[n, s] = argmin(tau_K, tau_tor, tau_Jsec,
+                          tau_Jdyn, tau_corot, tau_frag)
+\end{lstlisting}
+
+\section{Limitaciones, falsación y alcance real}
+
+El marco puede fallar, o requerir extensión, si:
+
+\begin{enumerate}[leftmargin=*]
+\item la ley KEH no describe el perfil de rotación del objeto;
+\item elasticidad, cohesión granular o plasticidad dominan frente a hidrodinámica;
+\item campos magnéticos desplazan o suprimen bifurcaciones no axisimétricas;
+\item la disipación secular es más lenta que la vida del objeto;
+\item la compacticidad deja de ser pequeña y la relatividad cambia el orden de eventos;
+\item la forma observada se explica por albedo, manchas, nubes, anillos pasivos o sesgos observacionales.
+\end{enumerate}
+
+Un resultado negativo valioso sería demostrar que regiones completas del atlas fenomenológico están vacías en SCF. Un resultado positivo sería encontrar familias observacionales cerca de fronteras de empate $\tau_i=\tau_j$.
+
+\section{Extensiones originales}
+
+\subsection{Momento angular adimensional}
+
+Además de $q$ y $\beta$, una variable global útil para comparar ramas es
+\begin{equation}
+ \Lambda=\frac{J^2}{GM^3\bar R},
+ \qquad
+ \bar R=(abc)^{1/3}\quad\text{en un elipsoide.}
+\end{equation}
+A diferencia de $q$, que mira localmente al ecuador, $\Lambda$ mide el contenido total de momento angular. Sus valores críticos no deben importarse sin cálculo: deben calibrarse para cada ecuación de estado, ley de rotación y definición de radio. Pero como parámetro de continuación es más natural que $q$ cuando se comparan rotación uniforme, rotación diferencial y configuraciones triaxiales.
+
+\subsection{Número elástico de Saint-Venant}
+
+Para cuerpos helados o rocosos parcialmente relajados conviene añadir
+\begin{equation}
+ S_v=\frac{\mu}{\rho gR},
+\end{equation}
+donde $\mu$ es el módulo de cizalla. Si $S_v\ll1$, el cuerpo fluye; si $S_v\gtrsim1$, la rigidez puede congelar formas no hidrostáticas. También puede usarse una versión energética,
+\begin{equation}
+ S_v^*=\frac{\mu}{|W|/V},
+\end{equation}
+que compara resistencia al corte con la densidad de energía gravitatoria. Para Haumea, la estimación depende fuertemente del módulo efectivo adoptado para hielo, roca fracturada o mezcla diferenciada; por tanto, no debe usarse un único valor como prueba, sino como parámetro de exploración. Este número puede separar triaxialidad hidrodinámica de memoria colisional congelada.
+
+\subsection{Campos magnéticos}
+
+Para objetos conductores se puede introducir el parámetro de Alfvén rotacional. En unidades SI se escribe
+\begin{equation}
+ \mathcal A_{\rm SI}=\frac{B^2}{\mu_0\rho\Omega^2R^2},
+ \label{eq:alfven_si}
+\end{equation}
+que compara energía magnética con energía rotacional. En unidades gaussianas/cgs la forma equivalente es $B^2/(4\pi\rho\Omega^2R^2)$. Si $\mathcal A\sim1$, los umbrales $m=2$ pueden desplazarse.
+
+\subsection{Fronteras multicríticas}
+
+Una forma útil de medir empates es
+\begin{equation}
+ \Delta_{ij}=\tau_i-\tau_j.
+\end{equation}
+Las fronteras
+\begin{equation}
+ \tau_i(n,s,\Theta)=\tau_j(n,s,\Theta)
+\end{equation}
+son localmente superficies de codimensión uno donde $\nabla(\tau_i-\tau_j)\ne0$ y las llegadas son de clase $C^1$. Para que formen la frontera del primer evento, su valor común debe ser mínimo entre los candidatos. Los puntos triples,
+\begin{equation}
+ \tau_i=\tau_j=\tau_k,
+\end{equation}
+tienen codimensión dos si las dos diferencias independientes tienen jacobiano de rango dos. En un empate mínimo, pequeñas diferencias de composición, temperatura o cizalla deciden entre triaxialidad, desprendimiento o toroidalización.
+
+\subsection{Extensión relativista RABC+}
+
+Cuando $\Ccomp\gtrsim10^{-3}$--$10^{-2}$, enanas blancas rápidas y objetos compactos ligeros podrían exigir una extensión RABC+. Para estrellas de neutrones, $\Ccomp\sim0.1$--$0.2$ y la relatividad general no es corrección: reordena el grafo de eventos mediante modos CFS, emisión de ondas gravitacionales y cambios en la estabilidad secular.
+
+\section{Conclusiones}
+
+El marco corregido conserva la intuición original y elimina sus ambigüedades. La forma de un rotador autogravitante de baja compacticidad no se entiende como etiqueta geométrica aislada, sino como registro de una carrera entre hipersuperficies críticas. El resultado esencial es
+\begin{equation}
+ \boxed{
+ \tau_*=\min_i\tau_i,
+ \qquad
+ E_1=\{E_i:\tau_i=\tau_*<\infty\},
+ \qquad
+ \tau_i=\inf\{\tau\ge0:\mathcal F_i[X(\tau)]=0\}.
+ }
+\end{equation}
+
+La pregunta que decide si el programa se vuelve descubrimiento físico es directa: ¿se pueden reemplazar los scores $\tauhat_i(n,s)$ por umbrales SCF y autovalores lineales calculados? Si la respuesta es sí, el manuscrito dejaría de ser una arquitectura conceptual y pasaría a ser una morfodinámica computacional de rotadores autogravitantes.
+
+
+\appendix
+\section{Código Python ejecutado: núcleo reproducible}
+
+El paquete fuente adjunto incluye las nueve figuras externas y el script completo:
+\begin{center}
+\texttt{../principal/scripts/generate\_figures\_and\_data.py}
+\end{center}
+Para evitar un apéndice excesivamente largo, aquí se reproduce el núcleo sin puntos suspensivos: constantes, funciones de escala, Lane--Emden, chequeo de Haumea y scores del atlas.
+
+\begin{lstlisting}[style=pycode]
+G = 6.67430e-11
+c = 299792458.0
+HOUR = 3600.0
+
+def q_parameter(omega, Re, M):
+    return omega**2 * Re**3 / (G*M)
+
+def compactness(M, R):
+    return G*M/(R*c**2)
+\end{lstlisting}
+
+\begin{lstlisting}[style=pycode]
+def lane_emden_constants(n):
+    if abs(n) < 1e-14:
+        xi1 = sqrt(6.0)
+        theta_prime = -xi1/3.0
+        k = 0.4
+        alpha = 3.0/(5.0-n)
+        return xi1, theta_prime, k, alpha, 3.0*k/(2.0*alpha)
+
+    eps = 1e-6
+    y0 = [1.0 - eps**2/6.0 + n*eps**4/120.0,
+          -eps/3.0 + n*eps**3/30.0]
+
+    def rhs(x, y):
+        theta, phi = y
+        theta_n = max(theta, 0.0)**n
+        return [phi, -2.0*phi/x - theta_n]
+
+    def hit_surface(x, y):
+        return y[0]
+    hit_surface.terminal = True
+    hit_surface.direction = -1
+
+    sol = solve_ivp(rhs, (eps, 100.0), y0,
+                    events=hit_surface, dense_output=True,
+                    rtol=1e-10, atol=1e-12, max_step=0.01)
+    xi1 = float(sol.t_events[0][0])
+    theta_prime = float(sol.sol(xi1)[1])
+    xs = linspace(eps, xi1, 20000)
+    theta = maximum(sol.sol(xs)[0], 0.0)
+    integral = simpson(theta**n * xs**4, x=xs)
+    k = (2.0/3.0)*integral/(-xi1**4 * theta_prime)
+    alpha = 3.0/(5.0-n)
+    return xi1, theta_prime, k, alpha, 3.0*k/(2.0*alpha)
+\end{lstlisting}
+
+\begin{lstlisting}[style=pycode]
+def ellipsoid_A_coeffs(a, b, c_axis):
+    abc = a*b*c_axis
+    vals = []
+    for ai in (a, b, c_axis):
+        def integrand(u):
+            delta = sqrt((a*a+u)*(b*b+u)*(c_axis*c_axis+u))
+            return abc/((ai*ai+u)*delta)
+        val, _ = quad(integrand, 0.0, inf,
+                      epsabs=1e-12, epsrel=1e-12, limit=200)
+        vals.append(val)
+    return tuple(vals)
+
+def haumea_jacobi_check():
+    a = 1.0
+    b = 1704.0/2322.0
+    cax = 1026.0/2322.0
+    A1, A2, A3 = ellipsoid_A_coeffs(a, b, cax)
+    Qa = A1 - A3*(cax/a)**2
+    Qb = A2 - A3*(cax/b)**2
+    residual = abs(Qb-Qa)/((abs(Qa)+abs(Qb))/2.0)
+    eta = (a/b - 1.0)/(1.0 - cax/a)
+    return A1, A2, A3, Qa, Qb, residual, eta
+\end{lstlisting}
+
+\begin{lstlisting}[style=pycode]
+def smoothstep(s, a, b):
+    t = clip((s-a)/(b-a), 0.0, 1.0)
+    return t*t*(3.0-2.0*t)
+
+def sigmoid(x):
+    return 1.0/(1.0 + exp(-x))
+
+def synthetic_event_scores(n, s):
+    nc = 0.808 + 0.75*s**1.2
+    raw_Jsec = -1.00 + 0.80*(n/nc)**2 + 0.20*s
+    raw_K = raw_Jsec - 1.00*(n-nc)
+    raw_corot = 1.50 - 2.20*smoothstep(s,0.45,0.95) + 0.12*(n-1.80)**2
+    raw_tor = 1.45 - 2.30*smoothstep(s,0.68,0.98) + 0.12*(n-1.20)**2
+    raw_frag = 1.70 - 2.00*smoothstep(s,0.60,0.98) - 0.10*n*smoothstep(s,0.60,0.98)
+    return stack([sigmoid(raw_Jsec), sigmoid(raw_K),
+                  sigmoid(raw_corot), sigmoid(raw_tor), sigmoid(raw_frag)], axis=0)
+\end{lstlisting}
+
+\section{Salida numérica de validación}
+
+\begin{verbatim}
+Conteo de eventos fenomenologicos:
+malla: n in [0,3], s in [0,0.98], 401 x 321
+Jsec   44038
+K      34297
+corot  45284
+tor     4852
+frag     250
+\end{verbatim}
+
+\begin{verbatim}
+Correccion politropica beta/(q/3):
+n=0.0 -> 1.000000
+n=0.5 -> 0.733345
+n=1.0 -> 0.522764
+n=1.5 -> 0.358050
+n=3.0 -> 0.075358
+\end{verbatim}
+
+\begin{verbatim}
+Convenciones de radio para Haumea con M=4.006e21 kg y P=3.9155 h:
+R=870.0 km   -> q=0.489352
+R=sqrt(ab)   -> q=0.731091
+R=a=1161 km  -> q=1.162948
+R=R_V=797.6  -> q=0.377097
+\end{verbatim}
+
+\begin{verbatim}
+Chequeo Jacobi homogeneo para Haumea:
+b/a=0.733850, c/a=0.441860
+A1=0.389381, A2=0.580711, A3=1.029908
+Qa=0.188301, Qb=0.207328
+residuo simetrico=0.096187
+eta_H=0.649795
+\end{verbatim}
+
+\section{Bibliografía comentada}
+
+\begin{thebibliography}{99}
+
+\bibitem{JPLPhysical}
+Jet Propulsion Laboratory, Solar System Dynamics. \emph{Planetary Physical Parameters}. \url{https://ssd.jpl.nasa.gov/planets/phys_par.html}. Consultado para constantes planetarias y radios.
+
+\bibitem{NASASun}
+NASA Science. \emph{Sun: Facts}. \url{https://science.nasa.gov/sun/facts/}. Consultado para rotación diferencial solar y parámetros básicos.
+
+\bibitem{NASAHaumea}
+NASA Science. \emph{Dwarf Planet Haumea}. \url{https://science.nasa.gov/dwarf-planets/haumea/}. Consultado para descripción observacional de Haumea.
+
+\bibitem{Ortiz2017}
+Ortiz, J. L., Santos-Sanz, P., Sicardy, B. et al. (2017). The size, shape, density and ring of the dwarf planet Haumea from a stellar occultation. \emph{Nature}, 550, 219--223. DOI: \url{https://doi.org/10.1038/nature24051}.
+
+\bibitem{Dunham2019}
+Dunham, E. T., Desch, S. J. \& Probst, L. (2019). Haumea's Shape and Composition. \emph{The Astrophysical Journal}, 877, 41. arXiv:1904.00522.
+
+\bibitem{Chandrasekhar1969}
+Chandrasekhar, S. (1969). \emph{Ellipsoidal Figures of Equilibrium}. Yale University Press; Dover reprint.
+
+\bibitem{James1964}
+James, R. A. (1964). The structure and stability of rotating gas masses. \emph{The Astrophysical Journal}, 140, 552. DOI: \url{https://doi.org/10.1086/147949}.
+
+\bibitem{LaiRasioShapiro1993}
+Lai, D., Rasio, F. A. \& Shapiro, S. L. (1993). Ellipsoidal figures of equilibrium: compressible models. \emph{The Astrophysical Journal Supplement Series}, 88, 205--252. DOI: \url{https://doi.org/10.1086/191822}.
+
+\bibitem{Hachisu1986}
+Hachisu, I. (1986). A versatile method for obtaining structures of rapidly rotating stars. \emph{The Astrophysical Journal Supplement Series}, 61, 479--507. DOI: \url{https://doi.org/10.1086/191121}.
+
+\bibitem{Komatsu1989I}
+Komatsu, H., Eriguchi, Y. \& Hachisu, I. (1989). Rapidly rotating general relativistic stars. I. Numerical method and its application to uniformly rotating polytropes. \emph{Monthly Notices of the Royal Astronomical Society}, 237, 355--379. DOI: \url{https://doi.org/10.1093/mnras/237.2.355}.
+
+\bibitem{Komatsu1989II}
+Komatsu, H., Eriguchi, Y. \& Hachisu, I. (1989). Rapidly rotating general relativistic stars. II. Differentially rotating polytropes. \emph{Monthly Notices of the Royal Astronomical Society}, 239, 153--171. DOI: \url{https://doi.org/10.1093/mnras/239.1.153}.
+
+\bibitem{Stergioulas2003}
+Stergioulas, N. (2003). Rotating stars in relativity. \emph{Living Reviews in Relativity}, 6, 3. DOI: \url{https://doi.org/10.12942/lrr-2003-3}.
+
+\bibitem{Paschalidis2017}
+Paschalidis, V. \& Stergioulas, N. (2017). Rotating stars in relativity. \emph{Living Reviews in Relativity}, 20, 7. DOI: \url{https://doi.org/10.1007/s41114-017-0008-x}.
+
+\bibitem{SaijoYoshida2006}
+Saijo, M. \& Yoshida, S. (2006). Low $T/|W|$ dynamical instability in differentially rotating stars. \emph{Monthly Notices of the Royal Astronomical Society}, 368, 1429--1442. DOI: \url{https://doi.org/10.1111/j.1365-2966.2006.10229.x}.
+
+\bibitem{YoshidaSaijo2017}
+Yoshida, S. \& Saijo, M. (2017). On the role of corotation radius in the low $T/W$ dynamical instability of differentially rotating stars. \emph{Monthly Notices of the Royal Astronomical Society}, 466, 600--613. arXiv:1611.09974.
+
+\bibitem{LockStewart2017}
+Lock, S. J. \& Stewart, S. T. (2017). The structure of terrestrial bodies: impact heating, corotation limits, and synestias. \emph{Journal of Geophysical Research: Planets}, 122, 950--982. DOI: \url{https://doi.org/10.1002/2016JE005239}.
+
+\bibitem{Lock2018}
+Lock, S. J., Stewart, S. T., Petaev, M. I. et al. (2018). The origin of the Moon within a terrestrial synestia. \emph{Journal of Geophysical Research: Planets}, 123, 910--951. DOI: \url{https://doi.org/10.1002/2017JE005333}.
+
+\bibitem{Rivinius2013}
+Rivinius, T., Carciofi, A. C. \& Martayan, C. (2013). Classical Be stars: rapidly rotating B stars with viscous Keplerian decretion disks. \emph{Astronomy \& Astrophysics Review}, 21, 69. DOI: \url{https://doi.org/10.1007/s00159-013-0069-0}.
+
+\bibitem{ChavanisRieutord2003}
+Chavanis, P.-H. \& Rieutord, M. (2003). Statistical mechanics and phase diagrams of rotating self-gravitating fermions. \emph{Astronomy \& Astrophysics}, 412, 1--17. arXiv:astro-ph/0302594.
+
+\bibitem{MichellAPS}
+American Physical Society. (2009). November 27, 1783: John Michell anticipates black holes. \emph{APS News}. \url{https://www.aps.org/apsnews/2009/11/1783-john-michell-black-holes}.
+
+\end{thebibliography}
+
+\end{document}

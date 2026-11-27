@@ -29,6 +29,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Geometría de las medias](proyectos/geometry-of-means/README.md) | Criterio de monotonía sin regularidad previa, corrección de la curvatura y límites en la familia integral. |
 | [Torre polar de medias](proyectos/polar-tower-of-means/README.md) | Transporte entre raíces sucesivas, caracterización por eliminación y caso poscrítico cúbico. |
 | [Cribas de normas cuadráticas](proyectos/spectral-sieve-constants/README.md) | Factores locales demostrados, dependencia del radio y corrección de tres valores del borrador. |
+| [Rotadores autogravitantes](proyectos/self-gravitating-rotators/README.md) | Estabilidad de la primera llegada, contraste cuantitativo para Haumea y sensibilidad del atlas completo. |
 
 ## Un resultado que se puede repetir
 
@@ -56,7 +57,7 @@ En la familia binomial negativa con soporte empírico en 0, 1 y 2, el verificado
 | [De la conjugación armónica a una torre polar de medias](proyectos/polar-tower-of-means/README.md) | Manuscrito con auditoría |
 | [Transformaciones iteradas de perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Manuscrito v0.2 y código |
 | [Teoría del cierre certificado de la integración por partes tabularizada](proyectos/certified-integration-closure/README.md) | Manuscrito y verificador |
-| [Rotadores autogravitantes de baja compacticidad](proyectos/self-gravitating-rotators/README.md) | Manuscrito v3 |
+| [Rotadores autogravitantes de baja compacticidad](proyectos/self-gravitating-rotators/README.md) | Manuscrito revisado |
 | [Proyecto Galileo: predicción dinámica sin ajuste](proyectos/galileo-dynamics/README.md) | Estudio experimental · fase IV |
 | [Desigualdad Algebraica de Independencia (DAOI)](proyectos/daoi-independence/README.md) | Manuscrito |
 | [Propagación de incertidumbre orbital para NEO](proyectos/neo-orbital-uncertainty/README.md) | Anteproyecto |

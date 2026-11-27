@@ -1,6 +1,6 @@
-# Reproducir resultados de doce proyectos
+# Reproducir resultados de trece proyectos
 
-El programa reúne ocho verificadores originales y doce controles de la revisión matemática en doce proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y trece controles de la revisión matemática en trece proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -16,6 +16,7 @@ El programa reúne ocho verificadores originales y doce controles de la revisió
 | Geometría de las medias | Derivadas de Gini en ambas parametrizaciones, curvatura y límites de medias integrales. | [Verificador simbólico](../proyectos/geometry-of-means/revision/verificar_medias.py) |
 | Torre polar | Compresión característica, desigualdad armónica y eliminación en 80 listas. | [Verificador exacto](../proyectos/polar-tower-of-means/revision/verificar_torre.py) |
 | Cribas de normas | Once valores por dos métodos y 462 enumeraciones locales. | [Verificador](../proyectos/spectral-sieve-constants/revision/verificar_criba.py) |
+| Rotadores | Diez cuerpos, dos politropos analíticos, valores nominales de Haumea y los 128 721 puntos del atlas. | [Verificador](../proyectos/self-gravitating-rotators/revision/verificar_rotadores.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 
