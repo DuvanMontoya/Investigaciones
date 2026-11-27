@@ -4,7 +4,7 @@
 
 Estudiante de Estadística e investigador independiente. Mi trabajo se concentra en tres preguntas. Estudio cuándo es posible expresar un estimador en forma cerrada, cómo influyen las condiciones aritméticas locales en un conteo global y qué geometría conserva un operador al transformar una matriz de distancias.
 
-[Catálogo de trabajos](#investigaciones-con-manuscrito) · [Resultados reproducibles](docs/REPRODUCIBILIDAD.md) · [Cómo citar](#cómo-citar)
+[Explorar el perfil científico](https://duvanmontoya.github.io/Investigaciones/) · [Catálogo de trabajos](#investigaciones-con-manuscrito) · [Resultados reproducibles](docs/REPRODUCIBILIDAD.md) · [Cómo citar](#cómo-citar)
 
 ## Tres líneas de investigación
 

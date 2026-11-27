@@ -9,6 +9,8 @@ El programa reúne siete verificadores originales de cuatro proyectos. Coteja ci
 | Perfiles de distancia | Cobertura de las 2 556 hojas del certificado racional de contracción en el régimen local de cuatro puntos. | [Verificador exacto](../proyectos/distance-profile-dynamics/principal/experiments/verificar_certificado_exacto.py) |
 | Órbitas de polígonos | Conservación numérica del baricentro en 24 polígonos y razón de áreas de 1/4 en el triángulo de prueba. | [Programa y semilla](../proyectos/nested-polygon-orbits/principal/src/content/articles/geometria-dinamica/code/verification.py) |
 
+[Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
+
 ## Ejecución
 
 Desde la raíz del repositorio, en un entorno Python 3.12 o posterior con su entorno virtual activo, ejecuta los siguientes comandos.
