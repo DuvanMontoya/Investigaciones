@@ -63,6 +63,7 @@ def main():
 
         polygon = PROJECTS / "nested-polygon-orbits/principal/src/content/articles/geometria-dinamica/code"
         run(polygon, "verification.py")
+        run(PROJECTS / "nested-polygon-orbits/revision", "verificar_espectro.py")
 
         run(PROJECTS / "beta-binomial-mle/revision", "verificar_quintica.py")
         run(PROJECTS / "negative-binomial-mle/revision", "verificar_continuacion.py")

@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.6cm,left=2.65cm,right=2.65cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{accent}{HTML}{1E3A8A}
+\definecolor{cyan}{HTML}{0E7490}
+\definecolor{line}{HTML}{CBD5E1}
+\definecolor{surface}{HTML}{F4F7FA}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=cyan,
+  urlcolor=accent,
+  pdftitle={Órbitas afines de polígonos anidados},
+  pdfauthor={Robert Duan Montoya Cardona},
+  pdfsubject={Geometría afín y sistemas dinámicos discretos},
+  pdfkeywords={geometría afín, polígonos, operador de puntos medios}
+}
+
+\input{../principal/src/content/articles/geometria-dinamica/macros.tex}
+
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{corollary}[theorem]{Corolario}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observación}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\textls[80]{FRONTERA MATEMÁTICA}}
+\fancyhead[R]{\sffamily\scriptsize Órbitas afines de polígonos anidados}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\fontsize{7.5pt}{9pt}\selectfont,
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{cyan},
+  stringstyle=\color{ink},
+  frame=single,
+  rulecolor=\color{line},
+  backgroundcolor=\color{surface},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  numbers=left,
+  numberstyle=\tiny\color{cyan},
+  numbersep=8pt,
+  showstringspaces=false,
+  tabsize=4,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+}
+
+\title{\vspace{-1.5cm}
+  {\sffamily\small\color{cyan}\MakeUppercase{Geometría afín · sistemas dinámicos discretos}}\\[0.9em]
+  {\color{ink}\bfseries Órbitas afines de polígonos anidados}\\[0.35em]
+  {\large\mdseries\color{ink}Tasa óptima de contracción, áreas orientadas y límites normalizados}
+}
+\author{\sffamily Robert Duan Montoya Cardona}
+\date{\sffamily\small 27 de noviembre de 2026 · Edición revisada}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Estudiamos el operador que reemplaza cada vértice de un polígono plano por el
+punto medio del lado siguiente. Probamos su equivariancia afín, identificamos
+la contracción exacta del área para triángulos y obtenemos una ley espectral
+para el área orientada de cualquier polígono. La norma cuadrática de las
+coordenadas centradas se contrae por un factor óptimo $\cos(\pi/n)$.
+Los modos presentes determinan las figuras límite tras reescalar.
+\end{abstract}
+
+\begin{center}
+  \sffamily\small
+  \textbf{MSC 2020:} 51N10, 37E99
+  \qquad
+  \textbf{Palabras clave:} geometría afín, polígonos, sistemas dinámicos discretos
+\end{center}
+
+\section{Introducción}
+
+Sea \(P=(p_0,\ldots,p_{n-1})\) un polígono ordenado en el plano afín
+\(\RR^2\). Tomar los puntos medios de sus lados genera un nuevo polígono;
+al iterar esta operación aparece una órbita discreta de figuras que convergen a su baricentro. Este ejemplo clásico de geometría recreativa también sirve como
+laboratorio para acciones lineales circulantes, modos de Fourier y cantidades
+invariantes \cite{coxeter1969,davis1979}.
+
+El propósito de esta nota es doble. Primero, demostrar las identidades afines y espectrales
+de la iteración. Segundo, presentar una unidad
+científica reproducible cuyo texto, ecuaciones, bibliografía, figuras TikZ y
+programa de comprobación proceden de fuentes auditables.
+
+\begin{definition}[Operador de puntos medios]\label{def:operator}
+Sea \(P=(p_i)_{i\in\mathbb Z/n\mathbb Z}\) un polígono ordenado. Definimos
+\begin{equation}\label{eq:operator}
+\mathcal M(P)=
+\left(
+  \frac{p_i+p_{i+1}}{2}
+\right)_{i\in\mathbb Z/n\mathbb Z}.
+\end{equation}
+La órbita de \(P\) es la sucesión
+\(P,\mathcal M(P),\mathcal M^2(P),\ldots\).
+\end{definition}
+
+La construcción de la Definición~\ref{def:operator} no depende de un sistema
+de coordenadas privilegiado. Ese hecho será la puerta de entrada a toda la
+discusión.
+
+\section{Equivarianza afín}
+
+Recordemos que una transformación afín tiene la forma \(A(x)=Lx+b\), donde
+\(L\) es lineal y \(b\in\RR^2\). Denotaremos por \(\Aff(2)\) el conjunto de
+transformaciones afines invertibles del plano.
+
+\Needspace{13\baselineskip}
+\begin{lemma}[Conservación del baricentro]\label{lem:centroid}
+Si
+\[
+g(P)=\frac1n\sum_{i=0}^{n-1}p_i,
+\]
+entonces \(g(\mathcal M(P))=g(P)\).
+\end{lemma}
+
+\begin{proof}
+Al sumar los vértices nuevos, cada \(p_i\) aparece exactamente dos veces y con
+coeficiente \(1/2\). Por tanto,
+\begin{equation}
+\begin{aligned}
+g(\mathcal M(P))
+  &=\frac1n\sum_{i=0}^{n-1}\frac{p_i+p_{i+1}}2 \\
+  &=\frac1n\sum_{i=0}^{n-1}p_i
+   =g(P).
+\end{aligned}
+\end{equation}
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{theorem}[Equivarianza del operador]\label{thm:affine}
+Para toda transformación afín \(A:\RR^2\to\RR^2\) y todo polígono ordenado
+\(P\), se cumple
+\begin{equation}\label{eq:affine}
+\mathcal M(A(P))=A(\mathcal M(P)).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Para cada lado consecutivo usamos \(A(x)=Lx+b\):
+\[
+\frac{A(p_i)+A(p_{i+1})}{2}
+=\frac{Lp_i+b+Lp_{i+1}+b}{2}
+=A\left(\frac{p_i+p_{i+1}}2\right).
+\]
+La igualdad coordenada a coordenada prueba la afirmación.
+\end{proof}
+
+El Teorema~\ref{thm:affine} implica que cualquier fenómeno expresable mediante
+razones afines se transporta a toda la órbita. En particular, podemos
+normalizar tres vértices no colineales antes de calcular.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.78\linewidth}{!}{%
+  \input{../principal/src/content/articles/geometria-dinamica/figures/nested-polygons.tikz}%
+}
+\caption{Una aplicación del operador de puntos medios. Los segmentos cian
+unen los puntos medios consecutivos.}
+\label{fig:construction}
+\end{figure}
+
+\Needspace{18\baselineskip}
+\section{El caso triangular}
+
+Para triángulos, el operador no solo conserva el centro: su efecto métrico
+puede calcularse de manera exacta.
+
+\Needspace{16\baselineskip}
+\begin{proposition}[Contracción exacta del área]\label{prop:area}
+Si \(T\) es un triángulo no degenerado, entonces
+\begin{equation}\label{eq:area}
+\area(\mathcal M(T))=\frac14\,\area(T).
+\end{equation}
+Más generalmente, para todo \(k\geq0\),
+\begin{equation}\label{eq:iterated}
+\area(\mathcal M^k(T))=4^{-k}\area(T).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Por el Teorema~\ref{thm:affine}, basta considerar el triángulo con vértices
+\((0,0),(1,0),(0,1)\). Su triángulo medial tiene vértices
+\((1/2,0),(1/2,1/2),(0,1/2)\); sus catetos miden \(1/2\), así que su área es
+\(1/8\), la cuarta parte de \(1/2\). La segunda identidad sigue por inducción.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{corollary}[Convergencia en triángulos]\label{cor:convergence}
+La órbita de todo triángulo converge a su baricentro en la distancia de
+Hausdorff.
+\end{corollary}
+
+\begin{proof}
+El Lema~\ref{lem:centroid} fija el baricentro. Cada triángulo medial es
+homotético al anterior con razón \(1/2\), seguida de una rotación de \(\pi\);
+por ello su diámetro es \(2^{-k}\operatorname{diam}(T)\), que tiende a cero.
+\end{proof}
+
+La ecuación~\eqref{eq:iterated} cuantifica la pérdida de área, mientras el
+Corolario~\ref{cor:convergence} identifica el límite.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.72\linewidth}{!}{%
+  \input{../principal/src/content/articles/geometria-dinamica/figures/invariant-orbits.tikz}%
+}
+\caption{Triángulo inicial y cuatro iteraciones. El baricentro común
+permanece fijo.}
+\label{fig:orbits}
+\end{figure}
+
+\section{Polígonos generales y modos discretos}
+
+Al identificar \(\RR^2\cong\CC\), el operador actúa en \(\CC^n\) mediante una
+matriz circulante. Para \(\omega=e^{2\pi i/n}\), los vectores
+\[
+v_j=(1,\omega^j,\ldots,\omega^{(n-1)j})
+\]
+satisfacen
+\begin{equation}\label{eq:spectrum}
+\mathcal Mv_j=\lambda_jv_j,
+\qquad
+\lambda_j=\frac{1+\omega^j}{2}
+=e^{\pi ij/n}\cos\left(\frac{\pi j}{n}\right).
+\end{equation}
+
+\begin{theorem}[Contracción óptima y área orientada]\label{thm:tasa}
+Sea $n\ge3$, $\widehat z_j=n^{-1}\sum_{\ell=0}^{n-1}z_\ell\omega^{-j\ell}$,
+$g=\widehat z_0$ y $\|z\|_2^2=n^{-1}\sum_\ell |z_\ell|^2$. Para $k\ge1$,
+\[
+ \|\mathcal M^k z-g\|_2\le \cos^k(\pi/n)\|z-g\|_2 .
+\]
+La constante es óptima. El área orientada dada por la fórmula del cordón satisface
+\[
+ A(\mathcal M^k z)=\frac n2\sum_{j=1}^{n-1}
+ |\widehat z_j|^2|\lambda_j|^{2k}\sin(2\pi j/n).
+\]
+Esta fórmula incluye polígonos autointersecantes, con áreas contadas con signo.
+\end{theorem}
+\begin{proof}
+La ortogonalidad discreta da $z_\ell=\sum_j\widehat z_j\omega^{j\ell}$ y
+$\|\mathcal M^k z-g\|_2^2=\sum_{j=1}^{n-1}|\widehat z_j|^2|\lambda_j|^{2k}$.
+Entre los índices no constantes el mayor módulo es $\cos(\pi/n)$,
+alcanzado en $1,n-1$. Para $n$ par el modo alternante tiene autovalor cero.
+Un polígono regular $z_\ell=\omega^\ell$ alcanza la igualdad en cada paso.
+Para el área, escriba $A(z)=\frac12\Im\sum_\ell\overline{z_\ell}z_{\ell+1}$.
+Al insertar la expansión de Fourier, los productos entre índices distintos
+suman cero. El término diagonal aporta $n|\widehat z_j|^2\Im(\omega^j)/2$.
+Se aplica esta identidad a $\mathcal M^k z$.
+\end{proof}
+En particular cada vértice converge a $g$, pues su distancia es a lo sumo
+$\sqrt n\,\|\mathcal M^k z-g\|_2$. La misma cota vale para los segmentos
+que unen vértices consecutivos. Para $n=4$, los índices $1,3$ tienen módulo
+$1/\sqrt2$ y el modo alternante no contribuye al área: cada iteración
+divide por dos el área orientada, incluso si era cero.
+
+\begin{corollary}[Perfiles después de centrar y reescalar]\label{cor:perfil}
+Suponga que hay un modo presente con $0<|\lambda_j|<1$. Sea
+$m$ el menor índice $1\le m<n/2$ con $\widehat z_m\ne0$ o
+$\widehat z_{n-m}\ne0$, y sea $\rho=\cos(\pi m/n)$.
+Para todo $0\le r<2n$, si $k\to\infty$ con $k\equiv r\pmod{2n}$, entonces
+\[
+ \rho^{-k}((\mathcal M^k z)_\ell-g)\longrightarrow
+ \widehat z_m e^{i\pi mr/n}\omega^{m\ell}
+ +\widehat z_{n-m}e^{-i\pi mr/n}\omega^{-m\ell}.
+\]
+Si no hay tal modo, todos los vértices coinciden tras el primer paso.
+\end{corollary}
+\begin{proof}
+En la expansión de Fourier quedan los índices $m,n-m$ con autovalores
+$\rho e^{\pm i\pi m/n}$. Al dividir por $\rho^k$, los demás modos
+no constantes presentes tienden a cero. Los dos factores de fase son
+periódicos en $k$ con período divisor de $2n$. Si solo hay traslación y
+alternancia, la primera iteración elimina esta última.
+\end{proof}
+En cada fase los vértices límite son la imagen de raíces de la unidad por
+una aplicación real-lineal $w\mapsto a w+b\overline w$. La imagen del
+círculo es una elipse que degenera en un segmento si $|a|=|b|$.
+Cuando $\gcd(m,n)>1$ se repiten vértices en la parametrización.
+
+\thispagestyle{fancy}
+\section{Verificación reproducible}
+
+El programa del Apéndice~\ref{app:code} genera polígonos pseudoaleatorios,
+aplica \(\mathcal M\) y verifica numéricamente la conservación del baricentro.
+Para triángulos comprueba además la razón de áreas de la
+Proposición~\ref{prop:area}. La prueba utiliza una tolerancia de $10^{-12}$ para el error del baricentro
+en 24 polígonos y para la diferencia entre la razón triangular y $1/4$.
+El último bit del promedio depende de la implementación de la suma en Python.
+El programa adicional \texttt{verificar\_espectro.py} contrasta la fórmula de
+área con la suma del cordón y compara la iteración directa con la expansión de Fourier.
+
+\section{Alcance}
+La contracción y el área orientada se deducen de identidades para todos los
+polígonos ordenados de $n\ge3$ vértices. Los perfiles límite del corolario
+usan la escala de los modos efectivamente presentes y una fase especificada.
+La nota estudia pesos iguales y conectividad cíclica fija. La clasificación
+de las órbitas para pesos que cambian con el vértice y con el tiempo queda
+fuera de estos resultados.
+
+\begin{thebibliography}{2}
+\bibitem{coxeter1969} H. S. M. Coxeter y S. L. Greitzer.
+\emph{Geometry Revisited}. Mathematical Association of America, 1967.
+\bibitem{davis1979} P. J. Davis. \emph{Circulant Matrices}. Wiley, 1979.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Programa de verificación}\label{app:code}
+
+El siguiente archivo es exactamente la fuente que acompaña a la versión web.
+Sus aserciones convierten las observaciones numéricas en condiciones de salida
+verificables.
+
+\lstinputlisting[
+  caption={Verificación numérica reproducible del operador de puntos medios.},
+  label={lst:verification}
+]{../principal/src/content/articles/geometria-dinamica/code/verification.py}
+
+\end{document}

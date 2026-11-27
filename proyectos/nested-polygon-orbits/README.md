@@ -1,25 +1,21 @@
 # Órbitas afines de polígonos anidados
 
-Geometría y análisis · Prepublicación de la plataforma editorial
+Al sustituir cada vértice por el punto medio del lado siguiente, ¿a qué ritmo converge el polígono y qué forma se observa al ampliar las últimas iteraciones?
 
-Estudia la iteración que reemplaza los vértices de un polígono por los puntos medios de sus lados. Presenta el caso triangular y una verificación computacional.
+[Leer la edición revisada (PDF)](revision/orbitas_poligonales.pdf) · [Fuente LaTeX](revision/orbitas_poligonales.tex)
 
-## Lectura científica
+## Qué está demostrado
 
-Para un triángulo, la transformación de puntos medios conserva el baricentro y multiplica el área por 1/4. El programa con semilla fija comprueba además el baricentro de 24 polígonos, de tres a ocho vértices.
+- Todos los vértices convergen al baricentro. Para un polígono de n vértices, el factor óptimo por paso en la norma cuadrática centrada es **cos(π/n)**. El polígono regular alcanza la igualdad.
+- Una identidad de Fourier da el área orientada en cada iteración. En los triángulos queda un cuarto del área anterior. En los cuadriláteros queda la mitad.
+- Después de centrar y reescalar por el módulo del primer modo presente, el artículo describe el límite para cada fase de la órbita. Puede resultar una elipse degenerada y pueden repetirse vértices. El modo alternante de un polígono par desaparece en el primer paso.
 
-## Material de trabajo
+## Verificación
 
-- [Leer PDF](principal/public/papers/orbitas-afines-poligonos-anidados.pdf)
-- [Fuente LaTeX](principal/src/content/articles/geometria-dinamica/paper.tex)
+El experimento original comprueba el baricentro de 24 polígonos y la razón triangular. El segundo compara ocho iteraciones directas en 56 polígonos con las fórmulas de Fourier, área orientada y contracción. [Experimento original](principal/src/content/articles/geometria-dinamica/code/verification.py) · [Verificador espectral](revision/verificar_espectro.py)
 
-- [Experimento de baricentro y área](principal/src/content/articles/geometria-dinamica/code/verification.py)
-- [Bibliografía](principal/src/content/articles/geometria-dinamica/references.bib)
+## Qué sigue abierto
 
-## Versión conservada
+El artículo resuelve la iteración de puntos medios con orden cíclico fijo. La clasificación para pesos que dependen del vértice y del paso exige un análisis adicional. La correspondencia documental con la investigación pendiente 17 sigue sin confirmar.
 
-2026-07-25 v1.0.0
-
-La portada y la ficha editorial identifican la prepublicación v1.0.0 del 25 de julio. Se conserva como trabajo independiente. El vínculo con la investigación pendiente 17 sigue sin confirmar.
-
-[Ficha de procedencia de la versión](VERSION.md) · [Volver al perfil científico](../../README.md)
+[Versión y procedencia](VERSION.md) · [Volver al catálogo](../../README.md)
