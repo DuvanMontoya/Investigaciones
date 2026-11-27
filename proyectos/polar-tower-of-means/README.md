@@ -1,23 +1,17 @@
-# De la conjugación armónica a una torre polar de medias
+# Apolaridad y torre polar de medias
 
-Geometría y análisis · Manuscrito con auditoría
+Una lista de raíces positivas determina una cadena de medias, desde la aritmética hasta la armónica. El artículo la realiza mediante las raíces de las derivadas sucesivas de un polinomio y estudia el mapa racional asociado a su forma binaria.
 
-Construye una cadena de medias a partir de los coeficientes de un polinomio con raíces positivas. Interpreta sus desigualdades mediante conjugación armónica y polaridad.
+[Leer el manuscrito revisado (PDF)](revision/torre_polar.pdf) · [Fuente LaTeX](revision/torre_polar.tex)
 
-## Lectura científica
+## Preguntas de la versión inicial resueltas en esta edición
 
-La cadena de medias se obtiene a partir de coeficientes simétricos y derivadas normalizadas. La auditoría señala una figura mal trazada y restricciones necesarias en algunos enunciados. Debe acompañar la lectura del manuscrito.
+- **Problema B.** Se construye un transporte entre las medidas uniformes sobre las raíces de un polinomio real y las de su derivada. La convexidad de la función recíproca demuestra que la media armónica aumenta al derivar. La igualdad caracteriza las listas constantes, incluso cuando se admiten raíces múltiples.
+- **Problema A.** Una condición explícita de compatibilidad al eliminar una entrada caracteriza la cadena. Para cuatro o más entradas también se construyen cadenas distintas con los mismos extremos, orden, producto y dualidad.
+- **Problema C.** Para las raíces de la unidad, los únicos puntos críticos son cero e infinito y forman un ciclo de longitud dos. Por conjugación proyectiva, esto resuelve todas las cúbicas complejas con tres raíces distintas.
 
-## Material de trabajo
+## Cálculos y alcance
 
-- [Leer PDF](principal/apolaridad_torre_polar_medias.pdf)
-- [Fuente LaTeX](principal/apolaridad_torre_polar_medias.tex)
-- [Auditoría matemática](auditoria/Auditoria_2026-07-30.md)
+Se corrigió la pendiente de la recta que une el vértice con el punto (0,4) en la figura parabólica. Su intersección con el eje es 8/5. Un verificador exacto contrasta el polinomio característico de la compresión con la derivada, la desigualdad armónica y la identidad de eliminación en 80 listas de raíces positivas, incluidas listas con repeticiones. [Verificador](revision/verificar_torre.py)
 
-## Versión conservada
-
-2026-07-28; copia idéntica 2026-07-30
-
-SHA-256 del archivo del 30 de julio coincide con el del 28. Se adjunta auditoría matemática posterior, no una revisión inventada.
-
-[Ficha de procedencia de la versión](VERSION.md) · [Volver al perfil científico](../../README.md)
+Quedan abiertas la clasificación poscrítica general a partir del grado cuatro, la compactificación en colisiones y la extensión a varias variables. La revisión de noviembre se concentra en los problemas A–C y en la cancelación de factores del mapa con multiplicidades. [Auditoría de julio](auditoria/Auditoria_2026-07-30.md) · [Versión y procedencia](VERSION.md)
