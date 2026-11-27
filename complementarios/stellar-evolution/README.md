@@ -1,12 +1,14 @@
 # Evolución estelar End to End
 
-Física y astronomía · Monografía académica
+Astrofísica · Monografía docente · Revisión del 27 de noviembre de 2026
 
-Recorre la evolución de las estrellas desde el equilibrio y el transporte de energía hasta su interpretación observacional.
+[Leer el PDF](revision/evolucion_estelar.pdf) · [Fuente LaTeX](revision/evolucion_estelar.tex) · [Verificador](revision/verificar_estrellas.py)
 
-## Lectura científica
+**Demostrado.** La integración del equilibrio hidrostático da el término de presión superficial en el virial y, para densidad uniforme y presión exterior nula, una presión central de 3GM²/(8πR⁴).
 
-El itinerario comienza con el equilibrio hidrostático y el teorema virial. Conecta después brillo, temperatura y espectros observables con la evolución física de una estrella. Es una monografía de formación.
+**Comprobado.** Para una masa solar y una opacidad de 0,034 m²/kg, el límite de Eddington es 1,47 × 10³¹ W, unas 38 400 luminosidades solares. El verificador reproduce también los ejemplos de cuerpo negro, tiempo de caída libre, radio de Schwarzschild y densidad media.
+
+**Alcance.** La monografía es docente. Las relaciones de escala dependen del modelo de estructura y de la opacidad. El taller carece de una comparación observacional independiente de las trayectorias evolutivas.
 
 ## Material de trabajo
 

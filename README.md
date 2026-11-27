@@ -40,6 +40,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Histonúmeros](proyectos/histonumbers/README.md) | Identidad polinómica certificada en todos los árboles y reevaluación de 2 640 000 salidas frente al objetivo racional. |
 | [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo exacto de extinción para B3/S23 por lado y corrección del diagnóstico de ciclos en el simulador. |
 | [Teoría de Galois](complementarios/galois-theory/README.md) | Corrección del signo del discriminante en grado par y prueba para distinguir los casos C₄ y D₄. |
+| [Evolución estelar](complementarios/stellar-evolution/README.md) | Teorema virial con presión superficial y luminosidad de Eddington para opacidad especificada. |
 
 ## Un resultado que se puede repetir
 

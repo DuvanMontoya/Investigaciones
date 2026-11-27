@@ -93,6 +93,7 @@ def main():
         run(PROJECTS / "histonumbers/revision", "verificar_linajes.py")
         run(PROJECTS / "polygonal-geometric-dynamics/revision", "verificar_poligonos.py")
         run(PROJECTS.parent / "complementarios/galois-theory/revision", "verificar_galois.py")
+        run(PROJECTS.parent / "complementarios/stellar-evolution/revision", "verificar_estrellas.py")
 
 
 if __name__ == "__main__":
