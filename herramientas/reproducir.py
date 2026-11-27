@@ -84,6 +84,7 @@ def main():
         run(PROJECTS / "spectral-sieve-constants/revision", "verificar_criba.py")
         run(PROJECTS / "self-gravitating-rotators/revision", "verificar_rotadores.py")
         run(PROJECTS / "neo-orbital-uncertainty/revision", "verificar_protocolo.py")
+        run(PROJECTS / "gaia-distance-profile-validation/revision", "verificar_gaia.py")
 
 
 if __name__ == "__main__":

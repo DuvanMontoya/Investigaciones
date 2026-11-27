@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,booktabs,graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Perfiles cinemáticos en Híades y Pléyades\\[3pt]\large Contraste espectroscópico y reproducción de dos muestras de Gaia DR3}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Se cotejaron las 150 fuentes de Híades con Gaia DR3 y se cruzaron con las órbitas espectroscópicas de Torres, Stefanik y Latham. De las 27 fuentes del grupo cinemático minoritario, 11 tienen solución publicada en las tablas seleccionadas. Entre los demás objetos se obtienen 20 soluciones en 116 objetivos observados. Un ordenamiento radial clásico selecciona exactamente las mismas 27 fuentes. En Pléyades se reproducen los grupos de 112 y 207 estrellas. La reducción relativa de la puntuación de Brier con el operador es de un 7,18\,\% en la nueva ejecución.
+\end{abstract}
+\section{Híades}
+El expediente de octubre contiene una muestra seleccionada por terceros, codificada mediante cuantización lineal de 16 bits. Conservamos la pertenencia al grupo y consultamos por identificador entero los 150 objetos en las tablas \texttt{gaiadr3.gaia\_source} y \texttt{gaiadr3.nss\_two\_body\_orbit} del servicio TAP de Gaia en Heidelberg. Para cada campo con extremos $a,b$, el residuo admisible al redondear al punto más próximo de la malla es $(b-a)/(2\cdot65534)$. En las nueve variables publicadas se respeta esta cota para todos los valores presentes y coincide toda la máscara de datos faltantes. Hay 111 velocidades radiales disponibles. Ninguna fuente cambia de lado del umbral $\mathrm{RUWE}>1.4$. Se obtuvieron 16 soluciones orbitales Gaia para 15 identificadores únicos. Cuatro de esos identificadores pertenecen al grupo minoritario.
+
+\subsection*{Espectroscopía desde tierra}
+Usamos la tabla 1 de Torres, Stefanik y Latham para relacionar el identificador Gaia con el número de objetivo y las tablas 5 y 6 para las órbitas de binarias de una y dos líneas. La unidad de conteo es el identificador Gaia único. El indicador positivo significa presencia en al menos una de esas dos tablas. Una fuente observada sin entrada puede tener otra evidencia de multiplicidad. Las siete estrellas fuera del catálogo de objetivos quedan fuera de los denominadores.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Grupo & Muestra & Objetivos cubiertos & Con órbita publicada\\\midrule
+Minoritario & 27 & 27 & 11 (40,74\,\%)\\
+Resto & 123 & 116 & 20 (17,24\,\%)\\\bottomrule
+\end{tabular}
+\end{center}
+La razón descriptiva entre las fracciones es $(11/27)/(20/116)=2.36$. El grupo minoritario coincide por identificador con las 27 estrellas de mayor puntuación radial clásica. Por esa igualdad, el contraste espectroscópico arroja exactamente la misma tabla al usar el ordenamiento radial. El seguimiento de velocidades radiales aporta evidencia externa de binariedad para objetos individuales, pero la selección de los objetivos y la construcción retrospectiva del grupo limitan la interpretación poblacional.
+
+\section{Pléyades}
+Se recuperaron las dos tablas de Chi con las huellas Git documentadas en el estudio de octubre. Se ejecutó el programa conservado con los archivos locales, los dos medoides congelados y sus tres semillas de validación. De los 1143 objetos cruzados, 319 cumplen la selección. Después de una iteración del operador de perfiles se reproduce el siguiente recuento.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Grupo & Estrellas & RUWE superior a 1,4 & Indicador NSS positivo\\\midrule
+Enriquecido &112 &44 &14\\
+Otro &207 &19 &1\\\bottomrule
+\end{tabular}
+\end{center}
+El filtro básico del programa devuelve 23 objetos. Los cinco candidatos destacados en el informe histórico son un subconjunto de esos 23. Su selección individual añade una etapa de priorización.
+
+Para predecir RUWE alto con quince vecinos, la media de los resultados de las tres repeticiones de cinco particiones es:
+\begin{center}
+\begin{tabular}{lcc}\toprule
+Distancia usada para vecindades & AUC & Brier\\\midrule
+Euclídea original &0.753545&0.133054\\
+Una iteración del operador &0.761450&0.123503\\\bottomrule
+\end{tabular}
+\end{center}
+La diferencia de AUC es $0.00791$ y la reducción relativa del Brier es $1-0.123503/0.133054=0.0718$ al redondear. La ejecución histórica registraba 8,5\,\% con otras particiones. Las repeticiones reutilizan las mismas estrellas y la construcción de distancias usa sus atributos sin etiqueta. La comparación estima rendimiento interno en este conjunto transductivo. Una estimación prospectiva requiere congelar el procedimiento, definir cómo se incorpora cada estrella nueva y probarlo en una muestra externa.
+
+\section{Reproducción y procedencia}
+La carpeta de esta edición incluye las dos respuestas Gaia, la correspondencia de identificadores de Torres, la clasificación de las 319 fuentes y los resultados de cada semilla. El verificador contrasta estas tablas y ofrece una opción para volver a consultar las tres tablas espectroscópicas originales, verificar su SHA-256 y repetir la unión por identificador. El archivo de clasificación conserva sólo las columnas necesarias para comprobar los resultados.
+
+\begin{itemize}
+\item Gaia Collaboration, \emph{Gaia Data Release 3}. Archivo consultado el 27/11/2026 a través del \href{https://gaia.ari.uni-heidelberg.de/tap}{servicio TAP de Heidelberg}. Consulta sobre la muestra preseleccionada del informe de octubre.
+\item Torres, G., Stefanik, R. P. y Latham, D. W. (2026), \emph{Long-term Spectroscopic Survey of the Hyades Cluster: The Binary Population}, ApJS 283, 81. \href{https://doi.org/10.3847/1538-4365/ae4fbb}{Artículo y tablas 1, 5 y 6}.
+\item \href{https://github.com/chihuanbin/Pleiades}{Repositorio de los datos de Pléyades}. Archivos \texttt{Pleiades\_GAIA\_ALL.csv} y \texttt{member.txt}. Identificadores Git, en ese orden:\\ \texttt{b2bcf8784c2c6a9217522f8b9d7f5dd28080ab8a}\\ \texttt{f615bd3887952b149cebea1c95bbf5dc70277cdc}.
+\end{itemize}
+\end{document}

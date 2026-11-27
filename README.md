@@ -31,6 +31,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Cribas de normas cuadráticas](proyectos/spectral-sieve-constants/README.md) | Factores locales demostrados, dependencia del radio y corrección de tres valores del borrador. |
 | [Rotadores autogravitantes](proyectos/self-gravitating-rotators/README.md) | Estabilidad de la primera llegada, contraste cuantitativo para Haumea y sensibilidad del atlas completo. |
 | [Incertidumbre orbital](proyectos/neo-orbital-uncertainty/README.md) | Derivada de una llegada a tiempo móvil y estimador insesgado de la distancia de energía al cuadrado para clones pareados. |
+| [Validación astronómica con Gaia](proyectos/gaia-distance-profile-validation/README.md) | Cotejo de 150 fuentes de Híades, cruce con espectroscopía terrestre y reproducción del agrupamiento de Pléyades. |
 
 ## Un resultado que se puede repetir
 

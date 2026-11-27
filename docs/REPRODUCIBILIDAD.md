@@ -1,6 +1,6 @@
-# Reproducir resultados de catorce proyectos
+# Reproducir resultados de quince proyectos
 
-El programa reúne ocho verificadores originales y catorce controles de la revisión matemática en catorce proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y quince controles de la revisión matemática en quince proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -18,6 +18,7 @@ El programa reúne ocho verificadores originales y catorce controles de la revis
 | Cribas de normas | Once valores por dos métodos y 462 enumeraciones locales. | [Verificador](../proyectos/spectral-sieve-constants/revision/verificar_criba.py) |
 | Rotadores | Diez cuerpos, dos politropos analíticos, valores nominales de Haumea y los 128 721 puntos del atlas. | [Verificador](../proyectos/self-gravitating-rotators/revision/verificar_rotadores.py) |
 | Incertidumbre orbital | Derivada exacta en un cruce circular y enumeración de 508 muestras de clones pareados. | [Verificador](../proyectos/neo-orbital-uncertainty/revision/verificar_protocolo.py) |
+| Gaia | 150 fuentes, correspondencia con las órbitas espectroscópicas, 319 miembros analizados y tres repeticiones de validación. | [Verificador y cotejo externo opcional](../proyectos/gaia-distance-profile-validation/revision/verificar_gaia.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 
