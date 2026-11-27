@@ -87,6 +87,7 @@ def main():
         run(PROJECTS / "gaia-distance-profile-validation/revision", "verificar_gaia.py")
         run(PROJECTS / "ecological-network-dynamics/revision", "verificar_transferencia.py")
         run(PROJECTS / "kendall-shape-dynamics/revision", "verificar_formas.py")
+        run(PROJECTS / "tautochrone-spirals/revision", "verificar_tautocronas.py")
 
 
 if __name__ == "__main__":

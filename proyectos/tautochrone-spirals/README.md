@@ -1,12 +1,16 @@
 # Espirales tautócronas en campos centrales
 
-Física y astronomía · Nota de trabajo
+Mecánica y geometría · Revisión del 27 de noviembre de 2026
 
-Formula el problema de las espirales tautócronas en campos centrales mediante una ecuación diferencial y ejemplos.
+[Leer el PDF](revision/tautocronas.pdf) · [Fuente LaTeX](revision/tautocronas.tex) · [Verificador](revision/verificar_tautocronas.py)
 
-## Lectura científica
+## Qué está demostrado
 
-Se propone buscar curvas para las que el tiempo de llegada sea independiente del punto inicial en un campo central. La nota construye el problema a partir de la conservación de energía y lo lleva a una ecuación diferencial.
+La inversión de Abel da el tiempo mínimo posible hasta un radio dado y las condiciones para alcanzarlo. Para potenciales radiales analíticos se clasifican las ramas de ángulo finito según el primer coeficiente posterior al cuadrático. Si ese término es cúbico y positivo, la dirección límite existe y la curvatura diverge. Si es de grado cuatro o mayor y positivo, la curvatura queda acotada. El artículo incluye el caso radial y un contraejemplo logarítmico que delimita la hipótesis de analiticidad.
+
+## Qué sigue abierto
+
+El criterio determina la regularidad en el origen y permite revisar por separado la extensión hasta cualquier radio. Queda abierta la clasificación de los potenciales polinómicos cuyas trayectorias son curvas algebraicas en coordenadas cartesianas.
 
 ## Material de trabajo
 

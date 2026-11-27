@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}
+\newtheorem{teorema}{Teorema}
+\title{Tautocronía en un campo central\\[3pt]\large Existencia global y clasificación local de la curvatura}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Se caracteriza la caída desde el reposo al origen en una curva plana con radio monótono. La inversión de Abel determina todos los tiempos realizables sobre un intervalo. Para potenciales radiales analíticos se clasifica exactamente cuándo la curva llega con ángulo finito y cuándo su curvatura permanece acotada. En particular, un término cúbico positivo tras el cuadrático permite una dirección límite, pero obliga a una curvatura divergente.
+\end{abstract}
+\section{Tiempo de caída y condición global}
+Sea $\Phi$ continua en $[0,R]$, de clase $C^1$ y con $\Phi'>0$ en $(0,R]$, con $\Phi(0)=0$. Se consideran curvas polares de longitud finita hasta el centro, regulares para $r>0$, sin imponer suavidad en el extremo. Sea $s(r)$ su longitud desde el centro. Si $U=\Phi(r)$, $S(U)=s(r)$ y la energía inicial por unidad de masa es $E$, entonces
+\[
+ T(E)=\frac1{\sqrt2}\int_0^E \frac{S'(U)}{\sqrt{E-U}}\,dU .
+\]
+La integración de $T(E)/\sqrt{V-E}$ en $0<E<V$ permite cambiar el orden por positividad. La integral interior entre $U$ y $V$ vale $\pi$ por la sustitución $E=U+(V-U)\sin^2 t$. Así se obtiene $\pi S(V)/\sqrt2$. Si $T(E)=T_*$ el mismo miembro vale $2T_*\sqrt V$. En consecuencia, $\Phi=a s^2$, $a=\pi^2/(8T_*^2)$. Recíprocamente, para ese potencial en longitud de arco, $T=\int_0^{s_0}ds/\sqrt{2a(s_0^2-s^2)}=\pi/(2\sqrt{2a})$.
+
+Póngase $h=(\sqrt{\Phi})'$. La ecuación polar resultante es
+\[
+ s'=h/\sqrt a,\qquad (r\theta')^2=h^2/a-1 .
+\]
+Si $m=\inf_{0<r\le R}h(r)>0$, todos los tiempos $T_*\ge\pi/(2\sqrt2\,m)$, incluido el mínimo, se realizan. Si $m=0$, ningún tiempo finito sirve en todo el intervalo. En efecto, $s'\ge1$ es necesario y, si $a\le m^2$, integrar cualquiera de los dos signos de $\sqrt{h^2/a-1}/r$ desde un radio interior construye la curva. La longitud hasta cero es $\sqrt{\Phi(r)/a}$. El signo puede elegirse de forma distinta en componentes que se toquen donde el radical se anule. La regularidad de orden superior en esos empalmes se comprueba por separado.
+
+\section{Ángulo y curvatura en el origen}
+\begin{teorema}
+Sea $\Phi$ real analítica como función del radio por la derecha, positiva y creciente cerca del origen. A tiempo fijado por $a>0$, existe una rama tautócrona que llega con ángulo finito si y sólo si $\Phi=ar^2$ localmente o
+\[
+ \Phi(r)=ar^2+b r^{2+q}+O(r^{3+q}),\qquad b>0,\quad q\in\mathbb N,\ q\ge1.
+\]
+En el segundo caso su curvatura es acotada exactamente cuando $q\ge2$.
+\end{teorema}
+\begin{proof}
+Si el primer término de $\Phi$ es $kr^d$, entonces $h^2\sim kd^2r^{d-2}/4$. Para $d>2$ la curva deja de ser real, y para $d=1$ la variación angular diverge como la integral de $r^{-3/2}$. Para $d=2$ se necesita $k=a$ para ángulo finito: con $k<a$ falla la realidad y con $k>a$ se obtiene divergencia logarítmica. En los casos divergentes el signo queda fijo en un intervalo perforado porque el radical es positivo.
+
+Si $\Phi=ar^2$ la ecuación da un segmento radial. En otro caso, por analiticidad existe un primer término correctivo no nulo. Se obtiene
+\[
+ h^2/a-1=(q+1)(b/a)r^q+O(r^{q+1}).
+\]
+El coeficiente debe ser positivo. Sea $C=\sqrt{(q+1)b/a}$, $p=q/2$ y $u=r\theta'$. En cada rama $u=\pm C r^p(1+O(r))$ y por integración $\theta-\theta(0)\sim\pm(C/p)r^p$. La dirección de la tangente exterior es $\varphi=\theta+\arctan u$. Su curvatura orientada es
+\[
+ \frac{d\varphi}{ds}=
+ \frac{u/r+u'/(1+u^2)}{\sqrt{1+u^2}}
+ \sim\pm C(1+p)r^{p-1}.
+\]
+Las series convergentes en $r$ tras extraer $r^p$ justifican la diferenciación. Esto da la clasificación enunciada.
+\end{proof}
+En un polinomio local de cualquier grado basta por tanto leer el primer coeficiente no nulo después del cuadrático. El caso $q=2$ tiene magnitud límite $2\sqrt{3b/a}$. Para $q>2$ la curvatura tiende a cero. La analiticidad en el radio permite términos impares aunque el campo cartesiano tenga menor regularidad en el origen.
+
+\section{Ejemplos y límites de la clasificación}
+Para $\Phi=kr^2$ se obtiene un segmento si $a=k$, o $\theta=\theta_0\pm\sqrt{k/a-1}\log(r/r_0)$ si $0<a<k$. Para $\Phi=kr$ y $a=k/(4A^2)$, la parametrización histórica $r=A^2\sin^2 u$, $\theta=\theta_0+2\cot u+2u$, $0<u\le\pi/2$, satisface $s=2A^2\sin u$, luego $T_*=\pi A/\sqrt{2k}$. El extremo $u=\pi/2$ se interpreta por continuidad o usando $r$ como parámetro. La curva tiene longitud finita y da infinitas vueltas cerca del centro.
+
+Para $\Phi=a(r+\beta r^{2n+1}/(2n+1))^2$, $\beta>0$, $n\ge1$, se tiene $s'=1+\beta r^{2n}$ y $q=2n$. Con $w=\sqrt\beta\, r^n$ la rama creciente obedece
+\[
+ \theta-\theta_0=\frac1n\left(\frac{w\sqrt{2+w^2}}2+
+       \operatorname{arsinh}(w/\sqrt2)\right).
+\]
+La condición de ángulo finito no se reduce al límite $h\to\sqrt a$ en el caso no analítico. Por ejemplo, si $h^2/a-1=(\log(1/r))^{-\gamma}$, $0<r<e^{-1}$, el cambio $v=\log(1/r)$ reduce la variación angular a $\int_1^\infty v^{-\gamma/2}\,dv$. Para $\gamma>0$ hay ángulo finito exactamente si $\gamma>2$. Estos $h$ dan potenciales válidos tomando $\Phi(r)=(\int_0^r h(t)\,dt)^2$.
+
+La clasificación es local en el origen. Para extender una rama hasta un radio determinado hay que comprobar la cota global sobre $h$. Sigue abierta aquí la clasificación de los potenciales polinómicos cuyas curvas son algebraicas en coordenadas cartesianas.
+\end{document}
