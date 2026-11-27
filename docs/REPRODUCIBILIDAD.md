@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y treinta controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y treinta y un controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -33,6 +33,7 @@ El programa reúne ocho verificadores originales y treinta controles de la revis
 | Trazo Board | Seis jacobianos por diferencias finitas en tres orientaciones y umbral de tamaño muestral. | [Verificador](../complementarios/trazo-board-protocol/revision/verificar_trazo.py) |
 | Auditoría del Baloto | Convolución entera de 99 distribuciones hipergeométricas sobre los sorteos archivados. | [Verificador](../complementarios/baloto-audit/revision/verificar_baloto.py) |
 | Anclaje de valuaciones | Cinco programas regeneran once tablas y se compara cada celda con la edición publicada. | [Verificador](../proyectos/valuation-anchoring/revision/verificar_tablas.py) |
+| Binomial negativa, notas complementarias | Setenta cotas racionales y doce soluciones numéricas cerca de equidispersión. | [Extremos del contorno](../proyectos/negative-binomial-mle/revision/verificar_extremos.py) · [Frontera](../proyectos/negative-binomial-mle/revision/verificar_frontera.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 

@@ -10,7 +10,9 @@ La continuación revisada prueba la simplicidad de la raíz física para cada co
 
 ## Cuestiones abiertas
 
-Queda abierta la representación por otras funciones especiales, incluida una reducción a Lambert W. El argumento de continuidad requiere una fórmula regular sobre las frecuencias normalizadas. La revisión cubre la continuación del 28 de octubre y la nota de cuadratura del 20. En esta última, una sucesión racional reduce el extremo superior sin perder el estimador. Para (0, 0, 2) pasa de 6 a 2 y después a 5/4. Setenta refinamientos se contrastaron con siete intervalos certificados. La revisión integral del tratado de fundamentos y sus figuras sigue abierta.
+Queda abierta la representación por otras funciones especiales, incluida una reducción a Lambert W. El argumento de continuidad requiere una fórmula regular sobre las frecuencias normalizadas. La revisión cubre la continuación del 28 de octubre y la nota de cuadratura del 20. En esta última, una sucesión racional reduce el extremo superior sin perder el estimador. Para (0, 0, 2) pasa de 6 a 2 y después a 5/4. Setenta refinamientos se contrastaron con siete intervalos certificados. En el capítulo 16 del tratado de fundamentos se demuestra que, para histogramas con soporte fijo que convergen a equidispersión con media positiva, el producto del estimador por la mitad del exceso de varianza converge a una constante al menos igual a μ²/6. La cota es óptima. Se regeneraron las 2937 coordenadas de las 18 series gráficas y se contrastaron con el LaTeX. La revisión de este capítulo deja abiertos el caso de soporte creciente y la evaluación integral de las demás demostraciones del tratado.
+
+[Fundamentos revisados, PDF](revision/fundamentos.pdf) · [LaTeX](revision/fundamentos.tex) · [Doce comprobaciones de frontera](revision/verificar_frontera.py)
 
 [Cuadratura revisada, PDF](revision/cuadratura_global.pdf) · [LaTeX](revision/cuadratura_global.tex) · [Verificador racional](revision/verificar_extremos.py)
 
