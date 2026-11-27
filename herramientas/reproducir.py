@@ -77,6 +77,7 @@ def main():
         run(checks, "verify.py", "--output", str(result))
         compare(result, checks / "verification.json", ignore_python_version=True)
         run(closure / "revision", "verificar_cierre.py")
+        run(PROJECTS / "galileo-dynamics/revision", "verificar_galileo.py")
 
 
 if __name__ == "__main__":

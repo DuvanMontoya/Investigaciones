@@ -8,16 +8,24 @@ Contrasta una predicción de rodadura obtenida a partir de la energía con diez 
 
 La fase IV compara los tiempos de diez recorridos con la predicción ideal de rodadura. Esta predice tiempos menores que los observados. La inclinación efectiva, las pérdidas y el contacto limitan la interpretación física. Las cuatro fases permiten seguir el paso de los ajustes cinemáticos a la predicción sin ajuste.
 
+## Qué está demostrado
+
+- Bajo rodadura ideal con dos apoyos simétricos y fricción longitudinal, la normal de cada borde es oblicua. El coeficiente estático mínimo por contacto es 0,1293 para béisbol y 0,1814 para ping-pong con los parámetros publicados.
+- Una sola inclinación identifica la aceleración efectiva. Dos inclinaciones medidas y distintas, con el mismo régimen de contacto, permiten recuperar inercia efectiva y resistencia constante a partir de sus aceleraciones. Es una afirmación de identificabilidad del modelo.
+
+## Qué muestran los datos
+
+Los 159 tiempos transcritos coinciden, por objeto, ensayo y distancia, con la fuente primaria. A 84 pulgadas, las cinco liberaciones de cada objeto tardaron más que la predicción ideal. Se reprodujeron los diez pliegues de validación. Los 3125 remuestreos ordenados por objeto dan intervalos percentiles de [0,934; 0,974] s y [0,810; 0,986] s para la diferencia media, condicionados al montaje. Con cinco signos positivos, el contraste bilateral exacto de signos arroja 0,0625 por objeto. [CSV primario en la revisión cotejada](https://github.com/devangel77b/427bdemairo-lab1/blob/1a794cc284c6a694260d67edd79243b2943c2f22/figures/demairo.csv)
+
+## Qué sigue abierto
+
+Faltan medidas independientes de inercia, geometría de contacto, pérdidas y reloj. Los diez recorridos comparten pista y ángulo. La causa física del desacuerdo sigue indeterminada. Las fases I–III conservan su contenido histórico y su revisión detallada queda pendiente.
+
 ## Material de trabajo
 
-- [Leer PDF](principal/articulo.pdf)
-- [Fuente LaTeX](principal/articulo.tex)
-
-- [Fase I · informe](historia/fase-I/Informe_investigacion_Galileo_2026.pdf)
-- [Fase II · reanálisis](historia/fase-II/galileo_fase2_informe.pdf)
-- [Fase III · energía y disipación](historia/fase-III/articulo.pdf)
-- [Datos de la fase IV](principal/datos/sharma_2026_original_transcripcion.csv)
-- [Control numérico de la fase IV](principal/src/validar_reproduccion.py)
+- [Leer la fase IV revisada (PDF)](revision/galileo_fase_iv.pdf) · [Fuente LaTeX](revision/galileo_fase_iv.tex)
+- [Verificador de la revisión](revision/verificar_galileo.py) · [Transcripción](principal/datos/sharma_2026_original_transcripcion.csv)
+- [Fase I](historia/fase-I/Informe_investigacion_Galileo_2026.pdf) · [Fase II](historia/fase-II/galileo_fase2_informe.pdf) · [Fase III](historia/fase-III/articulo.pdf)
 
 ## Versión conservada
 

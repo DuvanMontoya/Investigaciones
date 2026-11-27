@@ -1,6 +1,6 @@
-# Reproducir resultados de siete proyectos
+# Reproducir resultados de ocho proyectos
 
-El programa reúne ocho verificadores originales y siete controles de la revisión matemática en siete proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y ocho controles de la revisión matemática en ocho proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -11,6 +11,7 @@ El programa reúne ocho verificadores originales y siete controles de la revisi�
 | Twists cuadráticos | Signos locales y criterio global en todos los enteros libres de cuadrados hasta 5000. | [Enumeración exacta](../proyectos/parity-resonance/revision/verificar_signos.py) |
 | Desigualdad de independencia | Cifras del ejemplo, raíz por radicales para p = 1 y coeficiente simbólico de la brecha. | [Verificador DAOI](../proyectos/daoi-independence/revision/verificar_daoi.py) |
 | Cierre certificado | 1041 comprobaciones originales, 14 formas normales racionales y la ecuación del ejemplo con coseno. | [Verificador de la revisión](../proyectos/certified-integration-closure/revision/verificar_cierre.py) |
+| Galileo, fase IV | Diez ajustes con liberación retenida, 3125 remuestreos por objeto y fricción por contacto. | [Verificador y opción de cotejo con la fuente primaria](../proyectos/galileo-dynamics/revision/verificar_galileo.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 

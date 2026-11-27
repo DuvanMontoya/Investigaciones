@@ -24,6 +24,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Desigualdad de independencia](proyectos/daoi-independence/README.md) | Supremo exacto por radicales para p = 1 en el régimen admisible y verificación simbólica del error de cuarto orden. |
 | [Cierre certificado](proyectos/certified-integration-closure/README.md) | Reducción para pesos racionales y prueba de no elementalidad de la primitiva de exp(x²) cos(2x). |
 | [Órbitas de polígonos](proyectos/nested-polygon-orbits/README.md) | Tasa óptima cos(π/n), área orientada y límites normalizados por fase. |
+| [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Fuerza normal por apoyo corregida, intervalo exacto de remuestreo y condiciones de identificación para dos ángulos. |
 
 ## Un resultado que se puede repetir
 
