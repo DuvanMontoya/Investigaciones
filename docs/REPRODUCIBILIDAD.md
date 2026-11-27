@@ -1,6 +1,6 @@
-# Reproducir resultados de veinte proyectos
+# Reproducir resultados de veintiún proyectos
 
-El programa reúne ocho verificadores originales y veinte controles de la revisión matemática en veinte proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y veintiún controles de la revisión matemática en veintiún proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -24,6 +24,7 @@ El programa reúne ocho verificadores originales y veinte controles de la revisi
 | Espirales tautócronas | Diez órdenes analíticos, seis primitivas y comprobación del ejemplo de fuerza constante. | [Verificador](../proyectos/tautochrone-spirals/revision/verificar_tautocronas.py) |
 | Áreas máximas de polígonos primos | Evaluación directa con 70 cifras para seis modos de Fourier y tres fases. | [Verificador](../proyectos/prime-polygon-geometry/revision/verificar_areas.py) |
 | Cálculo residual de escalas | Reconstrucción exacta con coeficientes de ambos signos y comprobación del cambio de escala. | [Verificador](../proyectos/residual-scale-calculus/revision/verificar_escalas.py) |
+| Histonúmeros | Certificados de polinomios y 18 filas de correlaciones por familia y semilla. | [Verificador](../proyectos/histonumbers/revision/verificar_linajes.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 

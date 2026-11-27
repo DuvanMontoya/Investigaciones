@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern,amsmath,booktabs}
+\usepackage[margin=26mm]{geometry}
+\title{Histonúmeros y error de evaluación\\[3pt]\large Auditoría algebraica y numérica de 30\,000 registros}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Los árboles archivados calculan exactamente $x^2-1$ para todo $x$ real. Verificamos esta identidad para cada expresión guardada y repetimos 2\,640\,000 evaluaciones en aritmética binaria de doble precisión. En las tres semillas reunidas hay 27\,793 expresiones distintas. En cada conjunto de prueba, los 10\,000 árboles generan entre 231 y 322 vectores de salida distintos bit a bit. Esta diferencia entre diversidad sintáctica y diversidad de resultados delimita el alcance de las correlaciones publicadas.
+\end{abstract}
+\section{Identidad exacta y predicción numérica}
+El generador combina expresiones por suma, resta, producto y cociente. Una inducción sobre el árbol verifica el polinomio de cada nodo con coeficientes racionales. Para las divisiones, el certificado comprueba que el divisor es una constante no nula o $1+x^2$ y que el resto de la división polinómica es cero. En la raíz todos los coeficientes resultan $(-1,0,1)$ en orden ascendente. Así se obtiene la identidad para toda entrada real, incluidos puntos distintos de los tres racionales de la comprobación histórica.
+
+Sea $F(x)=x^2-1$ el valor ideal y $\widehat G(x)$ la evaluación de un árbol en doble precisión. En una lista fija de entradas, definimos $e_G=\|\widehat G-F\|_{\rm RMS}$ y $d(G,H)=\|\widehat G-\widehat H\|_{\rm RMS}$, con $H$ el ancla factorizada. La desigualdad triangular en ambas direcciones da
+\[
+  |d(G,H)-e_G|\le e_H .
+\]
+Así se justifica el uso de una buena ancla como aproximación al error sobre \emph{la misma lista}. Una garantía entre entrenamiento y prueba requeriría controlar además la variación de las dos normas entre listas. La fragilidad basada en adjuntos es un indicador de primer orden. La correlación con el error realizado no la convierte en cota superior rigurosa.
+
+\section{Reevaluación de las 88 entradas de prueba}
+Para cada uno de los tres conjuntos de 88 entradas se interpretó exactamente el racional diádico de su representación binaria. Cada operación del árbol se evaluó en \texttt{float64}. A cada salida se le restó $x^2-1$ en racionales exactos y sólo después se convirtió el error a doble precisión para calcular la norma. El oráculo histórico usaba aritmética extendida. La tabla registra la mayor discrepancia relativa entre ambos RMS sobre los 10\,000 registros de cada semilla. Se cuentan los vectores de salida por igualdad de bytes, conservando incluso el signo de un posible cero.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+Semilla & Vectores distintos & Mayor discrepancia & $\rho$ fragilidad & $\rho$ ancla\\\midrule
+2026 &322&0,01807\,\%&0,96973&0,97692\\
+2027 &235&0,01059\,\%&0,9746&0,9809\\
+2028 &231&0,01091\,\%&0,9770&0,9980\\\bottomrule
+\end{tabular}
+\end{center}
+Las dos últimas columnas son correlaciones de Spearman recalculadas a partir de los errores de prueba archivados y los predictores de entrenamiento. El tamaño en nodos da $0.136$, $0.148$ y $0.157$. Los conjuntos de entradas de entrenamiento y prueba de cada semilla son disjuntos. En cambio, 572 expresiones aparecen en las tres semillas y hay 27\,793 expresiones textualmente distintas entre los 30\,000 registros.
+
+\section{Control por familia de expresión}
+Recalculamos los rangos medios de los empates dentro de cada familia, antes de correlacionar predictor y error de prueba. En las 15 combinaciones de familia y semilla, la correlación con la fragilidad varía aproximadamente entre $0.815$ y $0.987$, y con la distancia al ancla entre $0.767$ y $0.999$. En la familia directa de 2027, la correlación con el ancla baja a $0.767$ pese a superar $0.98$ al agrupar toda esa semilla. Los dos predictores mantienen asociación dentro de las cinco familias estudiadas. Su utilidad relativa varía con la familia y las entradas.
+
+Se publican los resultados de cada familia, el verificador exacto y el reevaluador en doble precisión. La cantidad de árboles no equivale a la cantidad de comportamientos numéricos distinguibles en estas entradas. El rendimiento en otras funciones, la estabilidad ante cambios de distribución de las entradas y la comparación con cotas certificadas siguen abiertos.
+\end{document}

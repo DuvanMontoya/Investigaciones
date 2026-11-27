@@ -37,6 +37,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Espirales tautócronas](proyectos/tautochrone-spirals/README.md) | Tiempo mínimo alcanzable y clasificación de la curvatura y del ángulo para potenciales radiales analíticos. |
 | [Áreas máximas de polígonos primos](proyectos/prime-polygon-geometry/README.md) | Variación de segundo orden del triángulo óptimo y detección de modos diádicos puros invisibles a primer orden. |
 | [Cálculo residual de escalas](proyectos/residual-scale-calculus/README.md) | Reconstrucción de n exponentes a partir de 2n+1 muestras y contraejemplos a la invariancia y a la regla de cancelación. |
+| [Histonúmeros](proyectos/histonumbers/README.md) | Identidad polinómica certificada en todos los árboles y reevaluación de 2 640 000 salidas frente al objetivo racional. |
 
 ## Un resultado que se puede repetir
 
