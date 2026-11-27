@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}
+\newtheorem{teorema}{Teorema}
+\title{Cálculo residual en una escala fijada\\[3pt]\large Unicidad, contraejemplos y reconstrucción de espectros finitos}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Se precisan las hipótesis para que un filtro de Euler conserve el resto de una expansión asintótica. Se corrigen las afirmaciones sobre invariancia de la profundidad, productos y cancelaciones. Para sumas exactas de potencias se resuelve el problema de inversión planteado en la nota original mediante un procedimiento de Prony sobre muestras geométricas.
+\end{abstract}
+\section{Representación y filtros}
+Fijemos $t=g(x)>0$ creciente, diferenciable, $g'\ne0$, con $t\to\infty$. Sea
+\[
+ F(t)=L+\sum_{j=1}^n c_j t^{\beta_j}+r(t),\qquad
+ \beta_1>\cdots>\beta_n>0,\quad c_j\ne0,\quad r=o(1).
+\]
+La lista de exponentes y coeficientes, y la constante, son únicas para esta escala. Si se restan dos representaciones, al dividir por la mayor potencia cuyo coeficiente difiere se obtiene una constante distinta de cero a un lado y cero al otro. Eliminadas todas las potencias, coinciden las constantes por paso al límite.
+
+Escribamos $E=t\,d/dt=(g/g')d/dx$ y $P_A(E)=\prod_{\alpha\in A}(1-E/\alpha)$ con $\alpha>0$. Como $Et^\beta=\beta t^\beta$, cada potencia se multiplica por $P_A(\beta)$. Si $A$ contiene el espectro y $E^k r=o(1)$ para $0\le k\le |A|$, el filtro deja $L+o(1)$. La hipótesis sobre las derivadas sí importa: para $r=\sin(t^2)/t$ se tiene $Er=2t\cos(t^2)-\sin(t^2)/t$, aunque $r\to0$. En cambio, para identificar por límites sucesivos la expansión conocida como existente, basta $r=o(1)$: el exponente superior es $\lim_{t\to\infty}\log|F(t)|/\log t$ y su coeficiente es $\lim F(t)/t^{\beta_1}$. Se repite después de restarlo.
+
+\section{Cambios de escala, suma y producto}
+Si $\tilde t=Ct^p$ con $C,p>0$, los exponentes pasan a $\beta/p$ y los coeficientes a $cC^{-\beta/p}$. Una equivalencia asintótica de escalas más general puede alterar incluso el número de términos positivos. Para $F=t$ y $\tilde t=t+\sqrt t$ se tiene $\tilde t/t\to1$, pero
+\[
+ F=\tilde t+\tfrac12-\tfrac12\sqrt{1+4\tilde t}
+ =\tilde t-\sqrt{\tilde t}+\tfrac12+o(1).
+\]
+Las profundidades respectivas son uno y dos.
+
+En una diferencia se alinean los exponentes en la unión de los dos soportes, asignando coeficiente cero a los ausentes. El primer coeficiente distinto determina signo y orden de la divergencia. Si todos coinciden, el límite es la diferencia de las constantes. Contar profundidades no mide en general el número de capas comunes canceladas. Por ejemplo $F=t^3+t$, $G=t^3+t^2$ comparten y cancelan la capa dominante, pero $F-G=t-t^2$ conserva dos exponentes. Con soportes disjuntos la profundidad de la diferencia puede aumentar.
+
+El producto exacto de dos sumas finitas se calcula por convolución de coeficientes, incluyendo el exponente cero. Para expansiones con resto, el producto de un término divergente por un $o(1)$ puede contribuir al residuo, como en $(t+1/t)t=t^2+1$. Una condición suficiente es que los restos de cada factor sean $o(t^{-b})$ y $o(t^{-a})$, siendo $a,b$ los máximos exponentes del primer y segundo factor respectivamente, o cero para factores acotados. Así todos los términos omitidos tienden a cero.
+
+\section{Inversión exacta en una progresión geométrica}
+\begin{teorema}
+Supóngase $r=0$ y conocido el número $n$ de potencias positivas. Para $t_0>0$ y $q>1$, las $2n+1$ muestras $y_k=F(t_0q^k)$, $k=0,\ldots,2n$, determinan unívocamente todos los parámetros.
+\end{teorema}
+\begin{proof}
+Si $n=0$ la primera muestra es $L$. En otro caso pongamos $z_j=q^{\beta_j}>1$, $b_j=c_jt_0^{\beta_j}(z_j-1)$. Las $2n$ diferencias $d_k=y_{k+1}-y_k$ satisfacen $d_k=\sum_j b_jz_j^k$. La matriz $H=(d_{i+k})_{0\le i,k<n}$ se factoriza como $V\operatorname{diag}(b_j)V^\top$, donde $V_{ij}=z_j^i$. Es invertible porque los nodos son distintos y los pesos no nulos, incluso con signos distintos. Resolvemos
+\[
+ H(a_0,\ldots,a_{n-1})^\top=-(d_n,\ldots,d_{2n-1})^\top.
+\]
+El polinomio mónico $z^n+\sum_{k=0}^{n-1}a_kz^k$ es $\prod_j(z-z_j)$: los coeficientes de este producto satisfacen las ecuaciones de recurrencia y la solución del sistema es única. Sus raíces dan $\beta_j=\log z_j/\log q$. El sistema de Vandermonde con las primeras $n$ diferencias da $b_j$, de donde se recuperan los $c_j$ y finalmente $L=y_0-\sum_j c_jt_0^{\beta_j}$.
+\end{proof}
+Por ejemplo, para $F(t)=5+3t-2t^2$, $t_0=1$ y $q=2$ las muestras son $6,3,-15,-99,-459$. La recurrencia recupera $(z-2)(z-4)$. La inversión es una aplicación del método clásico de Prony a una escala logarítmica. Un resto desconocido $o(1)$ puede interpolar arbitrariamente un conjunto finito de puntos mediante funciones de soporte compacto y por eso invalida una garantía exacta basada sólo en esas muestras. Una estimación estable con ruido requiere cotas de amplitud, separación de nodos y control cuantitativo del resto.
+\end{document}
