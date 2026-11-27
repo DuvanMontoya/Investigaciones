@@ -1,12 +1,16 @@
 # Firma dinámica de distancias en redes ecológicas
 
-Redes y computación · Informe con datos y cuadernos
+Redes y computación · Revisión del 27 de noviembre de 2026
 
-Aplica el operador de perfiles de distancia a redes ecológicas. Conserva datos, cuadernos y resultados para estudiar predicción y fragmentación.
+[Leer el PDF revisado](revision/transferencia_redes.pdf) · [Fuente LaTeX de la revisión](revision/transferencia_redes.tex)
 
-## Lectura científica
+## Qué está comprobado
 
-En 54 redes de Zúrich, añadir la firma dinámica mejoró la predicción interna de fragmentación simulada por eliminación aleatoria de nodos. Las dos variables ambientales medidas no mejoraron. La distinción entre una simulación de red y una observación ecológica es esencial para interpretar el resultado.
+Se calcularon las similitudes de Jaccard entre los 54 sitios a partir de la matriz de taxones de los autores. Para predecir cada sitio se retiraron del entrenamiento los diez más similares. En la fragmentación simulada por eliminación aleatoria de nodos, añadir seis descriptores al modelo clásico elevó el R² de 0,8012 a 0,8698. En los dos escenarios de eliminación por grado también mejoró el ajuste, con una diferencia menor. Para las dos respuestas ambientales medidas, suelo gris y dióxido de nitrógeno, la firma empeoró la predicción en los tres protocolos evaluados. [Quince comparaciones](revision/resultados_transferencia.csv) · [Conteos para los 1431 pares](revision/similitud_sitios.csv) · [Verificador](revision/verificar_transferencia.py)
+
+## Qué sigue abierto
+
+Falta validar la transferencia a otra cuenca y predecir cambios ecológicos observados. Las interacciones locales se infirieron a partir de los taxones detectados y una red regional. Las pruebas de fragmentación simulan la retirada de nodos. El análisis de AquaNet conservado en el informe histórico cambia de signo al dejar fuera un hábitat completo y no se repitió en esta extensión.
 
 ## Material de trabajo
 

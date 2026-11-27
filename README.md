@@ -32,6 +32,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Rotadores autogravitantes](proyectos/self-gravitating-rotators/README.md) | Estabilidad de la primera llegada, contraste cuantitativo para Haumea y sensibilidad del atlas completo. |
 | [Incertidumbre orbital](proyectos/neo-orbital-uncertainty/README.md) | Derivada de una llegada a tiempo móvil y estimador insesgado de la distancia de energía al cuadrado para clones pareados. |
 | [Validación astronómica con Gaia](proyectos/gaia-distance-profile-validation/README.md) | Cotejo de 150 fuentes de Híades, cruce con espectroscopía terrestre y reproducción del agrupamiento de Pléyades. |
+| [Redes ecológicas](proyectos/ecological-network-dynamics/README.md) | Validación en 54 sitios tras retirar las diez comunidades más similares y comparación con un control de igual tamaño. |
 
 ## Un resultado que se puede repetir
 

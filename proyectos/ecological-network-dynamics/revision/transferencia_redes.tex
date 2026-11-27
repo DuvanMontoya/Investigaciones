@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Predicción de fragmentación en redes tróficas\\[3pt]\large Validación al excluir las comunidades más similares en Zúrich}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+En 54 sitios de Zúrich comprobamos si seis descriptores de perfiles de distancia mejoran una regresión que ya emplea once propiedades clásicas de la red. Al retirar del entrenamiento los diez sitios de composición más parecida al evaluado, la mejora del $R^2$ para la fragmentación simulada por eliminación aleatoria es $0.0686$. La extensión empeora la predicción de las dos variables ambientales medidas. Los resultados se refieren a transferencia dentro de una misma colección de redes locales inferidas.
+\end{abstract}
+\section{Datos y diseño}
+Perrelet et al. midieron la composición local mediante ADN ambiental y construyeron las redes tróficas filtrando una red regional de interacciones potenciales. El expediente de octubre contiene once descriptores clásicos por sitio y seis de perfiles de distancia para la representación simetrizada. Los tres desenlaces de fragmentación cuantifican el tamaño relativo del mayor componente tras retirar nodos en simulaciones. Los dos desenlaces observados son la fracción de suelo gris y la variable de dióxido de nitrógeno.
+
+En la matriz de abundancias original agrupamos los dos registros de cada sitio. Sean $A_i$ los taxones con abundancia positiva en al menos uno de los dos. Para cada uno de los 1431 pares publicamos los conteos de intersección y unión, que determinan la similitud de Jaccard $|A_i\cap A_j|/|A_i\cup A_j|$. Se conserva el conjunto de 54 sitios. No se emplea la variable respuesta para seleccionar los sitios de entrenamiento.
+
+Cada sitio se predice una vez bajo tres protocolos. En el primero se entrena en los otros 53. En el segundo se excluyen además los diez sitios de mayor similitud con el evaluado resolviendo empates por número de sitio ascendente. En el tercero se excluyen diez sitios por sorteo reproducible (semilla $20261127+i$ para el sitio $i$). Estos dos últimos entrenamientos tienen 43 sitios. El sorteo es un control de tamaño de muestra con una realización por sitio.
+
+Conservamos la penalización ridge $\alpha=30$ del estudio previo. En cada ajuste, se centran los predictores y se dividen por su desviación estándar poblacional en los sitios de entrenamiento. El intercepto queda libre y la matriz normalizada $X$ satisface $(X^\top X+30I)\widehat b=X^\top(y-\bar y)$. Se agrupan las 54 predicciones externas al ajuste para calcular $R^2=1-\sum_i(y_i-\widehat y_i)^2/\sum_i(y_i-\bar y)^2$. Los 54 errores reutilizan sitios de entrenamiento, por lo que no son 54 réplicas independientes del experimento.
+\section{Resultados}
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+ &\multicolumn{2}{c}{Excluir diez similares}&\multicolumn{2}{c}{$\Delta R^2$ de control}\\
+Respuesta & Clásico & Con firma & Otros 53 & Excluir diez al azar\\\midrule
+Retirada aleatoria & .8012 & .8698 & +.0437 & +.0418\\
+Grado recalculado & .8401 & .8572 & +.0126 & +.0103\\
+Grado inicial & .7750 & .7895 & +.0133 & +.0090\\
+Fracción de suelo gris & -.1636 & -.2104 & -.0430 & -.0675\\
+Dióxido de nitrógeno & .0045 & -.0646 & -.0373 & -.0363\\\bottomrule
+\end{tabular}
+\end{center}
+La dirección del cambio coincide en los tres protocolos para cada desenlace. En el caso de retirada aleatoria ambos modelos pierden precisión al excluir sitios similares, y el clásico pierde más. La diferencia entre modelos crece aun cuando el rendimiento absoluto baja. Un $R^2$ negativo indica mayor suma de errores que la referencia constante dada por la media usada en el denominador.
+
+La revisión reproduce el ajuste mediante factorización de Cholesky y lo coteja con una implementación independiente de estandarización y regresión ridge. Los valores agrupados coinciden a nueve decimales en las quince comparaciones. Las cifras del informe de octubre usan 25 particiones repetidas de cinco pliegues y corresponden a un protocolo distinto.
+\section{Qué queda abierto}
+La prueba examina una separación taxonómica, no geográfica, y se diseñó después de conocer el estudio de octubre. Tanto los predictores como la fragmentación simulada derivan del mismo grafo. La generalización a otra cuenca y la capacidad de anticipar observaciones de dinámica poblacional requieren datos externos. Los intervalos históricos remuestrean errores ya calculados por sitio, con modelos compartidos entre predicciones. Su interpretación se limita a esa colección de errores. Una inferencia poblacional necesitaría un diseño de muestreo y de validación que tratara la dependencia entre comunidades.
+\paragraph{Fuentes.}
+Perrelet et al. (2025), \emph{Ecology Letters}, \href{https://doi.org/10.1111/ele.70212}{artículo original}. La matriz de presencia usada para las exclusiones procede de \texttt{taxamat.csv} en el \href{https://github.com/KPerrelet/Urban_food_webs}{repositorio de los autores}, objeto Git \texttt{33ee89ba1c9154367731bd2fe703c10c8f2b8ea3}. Los descriptores y respuestas son los archivos \texttt{metricas\_54\_sitios.csv} y \texttt{fragilidad\_escenarios\_54.csv} del expediente de octubre.
+\end{document}
