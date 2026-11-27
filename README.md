@@ -22,6 +22,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Cota inferior del segundo momento mejorada a 4AΔ²/3 y once tablas de auditoría regeneradas. |
 | [Signos locales y globales de twists cuadráticos](proyectos/parity-resonance/README.md) | Corrección del signo en primos impares y enumeración de los 3042 parámetros libres de cuadrados hasta 5000. |
 | [Desigualdad de independencia](proyectos/daoi-independence/README.md) | Supremo exacto por radicales para p = 1 en el régimen admisible y verificación simbólica del error de cuarto orden. |
+| [Cierre certificado](proyectos/certified-integration-closure/README.md) | Reducción para pesos racionales y prueba de no elementalidad de la primitiva de exp(x²) cos(2x). |
 
 ## Un resultado que se puede repetir
 

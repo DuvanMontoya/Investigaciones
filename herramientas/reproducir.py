@@ -19,8 +19,13 @@ def run(folder, script, *args):
     )
 
 
-def compare(actual, reference):
-    if json.loads(actual.read_bytes()) != json.loads(reference.read_bytes()):
+def compare(actual, reference, *, ignore_python_version=False):
+    current = json.loads(actual.read_bytes())
+    expected = json.loads(reference.read_bytes())
+    if ignore_python_version:
+        current.pop("python")
+        expected.pop("python")
+    if current != expected:
         raise ValueError(f"La salida difiere de {reference.name}")
     print(f"Coincide con la referencia: {reference.name}", flush=True)
 
@@ -64,6 +69,13 @@ def main():
         run(PROJECTS / "distance-profile-dynamics/revision", "verificar_tabla.py")
         run(PROJECTS / "parity-resonance/revision", "verificar_signos.py")
         run(PROJECTS / "daoi-independence/revision", "verificar_daoi.py")
+
+        closure = PROJECTS / "certified-integration-closure"
+        checks = closure / "principal/anc"
+        result = work / "cierre.json"
+        run(checks, "verify.py", "--output", str(result))
+        compare(result, checks / "verification.json", ignore_python_version=True)
+        run(closure / "revision", "verificar_cierre.py")
 
 
 if __name__ == "__main__":
