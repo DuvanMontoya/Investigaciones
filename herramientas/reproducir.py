@@ -92,6 +92,7 @@ def main():
         run(PROJECTS / "residual-scale-calculus/revision", "verificar_escalas.py")
         run(PROJECTS / "histonumbers/revision", "verificar_linajes.py")
         run(PROJECTS / "polygonal-geometric-dynamics/revision", "verificar_poligonos.py")
+        run(PROJECTS.parent / "complementarios/galois-theory/revision", "verificar_galois.py")
 
 
 if __name__ == "__main__":

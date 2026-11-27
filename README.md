@@ -39,6 +39,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Cálculo residual de escalas](proyectos/residual-scale-calculus/README.md) | Reconstrucción de n exponentes a partir de 2n+1 muestras y contraejemplos a la invariancia y a la regla de cancelación. |
 | [Histonúmeros](proyectos/histonumbers/README.md) | Identidad polinómica certificada en todos los árboles y reevaluación de 2 640 000 salidas frente al objetivo racional. |
 | [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo exacto de extinción para B3/S23 por lado y corrección del diagnóstico de ciclos en el simulador. |
+| [Teoría de Galois](complementarios/galois-theory/README.md) | Corrección del signo del discriminante en grado par y prueba para distinguir los casos C₄ y D₄. |
 
 ## Un resultado que se puede repetir
 

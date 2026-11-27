@@ -1,12 +1,16 @@
 # Teoría de Galois: fundamentos y frontera
 
-Álgebra · Monografía académica
+Álgebra · Revisión del 27 de noviembre de 2026
 
-Presenta extensiones de cuerpos, grupos de Galois y el problema de expresar raíces mediante radicales.
+[Leer el PDF](revision/galois.pdf) · [Fuente LaTeX](revision/galois.tex) · [Verificador](revision/verificar_galois.py)
 
-## Lectura científica
+## Qué está demostrado
 
-La monografía permite seguir el teorema fundamental desde extensiones cuadráticas y bicuadráticas hasta ejemplos como x³ − 2 y x⁴ − 2. Sirve de entrada a la parte sobre resolubilidad por radicales del estudio beta-binomial.
+La factorización de la resolvente cúbica y el carácter de signo no bastan para distinguir C₄ de D₄. Se demuestra el criterio suplementario sobre el cuerpo cuadrático del discriminante, con dos ejemplos exactos. Se corrigió el signo del discriminante de xⁿ−a en grado par y se añadió el certificado de irreducibilidad módulo 3 para x⁵−x−1. El índice analítico se regeneró al compilar la monografía.
+
+## Qué sigue abierto
+
+La exposición sobre el problema inverso y las conjeturas de conteo recoge preguntas de la literatura. Los ejemplos y certificados no demuestran esas conjeturas. El recuento de extensiones ahora indica la acción de permutación y la norma del ideal discriminante exigidas.
 
 ## Material de trabajo
 

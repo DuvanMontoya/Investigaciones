@@ -1,6 +1,6 @@
-# Reproducir resultados de veintidós proyectos
+# Reproducir resultados de veintitrés proyectos
 
-El programa reúne ocho verificadores originales y veintidós controles de la revisión matemática en veintidós proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y veintitrés controles de la revisión matemática en veintitrés proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -26,6 +26,7 @@ El programa reúne ocho verificadores originales y veintidós controles de la re
 | Cálculo residual de escalas | Reconstrucción exacta con coeficientes de ambos signos y comprobación del cambio de escala. | [Verificador](../proyectos/residual-scale-calculus/revision/verificar_escalas.py) |
 | Histonúmeros | Certificados de polinomios y 18 filas de correlaciones por familia y semilla. | [Verificador](../proyectos/histonumbers/revision/verificar_linajes.py) |
 | Vida geométrica poligonal | Enumeración completa de 5456 estados iniciales para polígonos de tres a siete lados. | [Verificador](../proyectos/polygonal-geometric-dynamics/revision/verificar_poligonos.py) |
+| Teoría de Galois | Nueve discriminantes, dos cuárticas y un certificado de irreducibilidad para la quíntica. | [Verificador](../complementarios/galois-theory/revision/verificar_galois.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 
