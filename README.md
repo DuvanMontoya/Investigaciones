@@ -41,6 +41,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo exacto de extinción para B3/S23 por lado y corrección del diagnóstico de ciclos en el simulador. |
 | [Teoría de Galois](complementarios/galois-theory/README.md) | Corrección del signo del discriminante en grado par y prueba para distinguir los casos C₄ y D₄. |
 | [Evolución estelar](complementarios/stellar-evolution/README.md) | Teorema virial con presión superficial y luminosidad de Eddington para opacidad especificada. |
+| [Medicina pública en Colombia](complementarios/public-medicine-colombia/README.md) | Cuatro tasas contrastadas con las universidades y cálculo corregido para cohortes con cero admitidos. |
 
 ## Un resultado que se puede repetir
 

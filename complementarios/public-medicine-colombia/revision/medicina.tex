@@ -1,0 +1,1009 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-lcroman]{babel}
+\spanishplainpercent
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[a4paper,margin=2.1cm,headheight=16pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{microtype,amsmath,amssymb,booktabs,longtable,tabularx,array,multirow}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,tikz,tcolorbox,enumitem,needspace,caption,fancyhdr,titlesec,setspace,float}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,breaklinks=true]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{17364A}
+\definecolor{teal}{HTML}{006D77}
+\definecolor{mist}{HTML}{EDF4F6}
+\definecolor{ink}{HTML}{24343C}
+\definecolor{graytext}{HTML}{5C6B72}
+\definecolor{amber}{HTML}{895E20}
+\definecolor{paperamber}{HTML}{FCF7EC}
+\color{ink}
+\hypersetup{pdftitle={Medicina en la educación superior pública de Colombia},pdfauthor={Informe de investigación documental preparado con asistencia de IA},pdfsubject={Inventario oficial, rutas de admisión y auditoría de selectividad. Corte 24-09-2026. Cobertura estadística parcial.},pdfkeywords={Colombia, Medicina, universidades públicas, Saber 11, admisión, SNIES}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.06}
+\raggedbottom
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{16pt}{9pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=3pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{graytext}MEDICINA PÚBLICA EN COLOMBIA}
+\fancyhead[R]{\sffamily\scriptsize\color{graytext}INVESTIGACIÓN DOCUMENTAL}
+\fancyfoot[L]{\sffamily\scriptsize\color{graytext}Corte documental: 24 de septiembre de 2026}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtcolorbox{hallazgo}[1]{colback=mist,colframe=teal,boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=white,colbacktitle=teal}
+\newtcolorbox{limite}[1]{colback=paperamber,colframe=amber,boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=white,colbacktitle=amber}
+\newcommand{\ND}{\textcolor{graytext}{ND}}
+\newcommand{\unithead}[2]{\subsection*{#1\enspace #2}\phantomsection\addcontentsline{toc}{subsection}{#1. #2}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[navy] (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+\fill[teal] ([yshift=-2.45cm]current page.north west) rectangle ([yshift=-2.57cm]current page.north east);
+\end{tikzpicture}
+\vspace*{-0.5cm}
+{\sffamily\color{white}\small INVESTIGACIÓN DOCUMENTAL\hfill COLOMBIA / 2026\par}
+\vspace{2.7cm}
+{\sffamily\color{teal}\large EDUCACIÓN SUPERIOR PÚBLICA\par}
+\vspace{0.5cm}
+{\sffamily\bfseries\color{navy}\fontsize{35}{40}\selectfont Medicina:\\oferta pública,\\admisión y\\selectividad\par}
+\vspace{0.7cm}
+{\Large Inventario documentado de instituciones, rutas de ingreso y análisis de la evidencia estadística disponible.\par}
+\vspace{1cm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{teal}{\sffamily\bfseries ALCANCE} & \textcolor{teal}{\sffamily\bfseries PRODUCTOS}\\
+22 IES con Medicina documentada & Informe PDF compilado\\
+Universidades y UCEVA diferenciadas & Fuente LaTeX editable\\
+Nuevas autorizaciones separadas & Datos y cálculos reproducibles\\
+\end{tabularx}
+\vfill
+\begin{limite}{Estado de la evidencia}
+\textbf{Cobertura estadística parcial.} Se recuperaron pares de inscritos y admitidos de dos instituciones, no una base nacional homogénea de las 22. El informe no acredita un ranking de las cinco universidades con mayor probabilidad de ingreso. Presenta, por separado, cinco rutas de postulación condicionadas al perfil del aspirante.
+\end{limite}
+\vspace{0.4cm}
+{\sffamily\small\color{graytext}Corte: 24 de septiembre de 2026\\Preparado a solicitud de Robert Duan Montoya Cardona\\Fuentes primarias institucionales y gubernamentales; cálculos propios.}
+\end{titlepage}
+\pagenumbering{roman}
+\section*{Resumen ejecutivo}
+\addcontentsline{toc}{section}{Resumen ejecutivo}
+\textbf{Resultado documental.} El Ministerio de Educación enumeró 19 IES públicas con Medicina el 2 de julio de 2025. La autorización posterior de La Guajira, la apertura de UTCH y el registro de Córdoba elevan el conjunto documentado en esta revisión a \textbf{22 IES: 21 universidades y la UCEVA}. Esta cifra es un mínimo confirmado mediante las fuentes reunidas, no una certificación descargada del universo SNIES activo al día del corte. En Córdoba se acredita autorización y distribución de cupos, no una cohorte ya matriculada.\cite{MEN19,GUAJRC,UTCHRC,UTCHIN,CORDRC,CORDC}
+
+\textbf{Resultado estadístico.} La evidencia emparejable permite calcular tres cohortes de Nariño y una de Atlántico. Para Nariño, el cociente agrupado es \(199/2\,740=7{,}26\,\%\). Para la primera cohorte de Atlántico es \(50/4\,242=1{,}18\,\%\). Los períodos no coinciden y los datos no aíslan todas las modalidades: estas cifras describen procesos observados, no probabilidades personales ni un orden nacional vigente.\cite{NARDATA,ATLRES}
+
+\textbf{Resultado operativo.} Las rutas no se reducen a ``ICFES o examen''. Caldas-Manizales combina preselección con examen; la UMNG aplica varias etapas; UTCH tiene examen propio y cupos diferenciados. Cauca, UIS y Sucre publican reglas de selección por Saber 11. En otras instituciones, la norma específica vigente no quedó plenamente recuperada y se identifica el vacío en lugar de completarlo por intuición.\cite{CALPROG,UMCAL,UTCHADM,CAUCA,UIS,SUCR}
+
+\begin{hallazgo}{La conclusión útil para decidir}
+Nariño es la institución con mejor soporte multianual recuperado en este trabajo. \textbf{Eso no demuestra que sea la más fácil de Colombia.} Tampoco es posible demostrar cuáles son las cinco más fáciles con los datos reunidos. La lista final de cinco rutas es una propuesta de diversificación de mecanismos, expresamente distinta de un ranking probabilístico.
+\end{hallazgo}
+
+\subsection*{Qué está entregado y qué sigue sin estar demostrado}
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}X@{}}\toprule
+\textbf{Componente solicitado} & \textbf{Resultado de esta entrega}\\\midrule
+Universo público & Relación ministerial de 34 entradas universitarias, advertencia sobre seccionales y actualización institucional; no exportación censal actual de SNIES.\\
+Oferta de Medicina & 22 IES confirmadas documentalmente; situación de apertura separada de funcionamiento.\\
+Mecanismos de admisión & Ficha para cada IES, con reglas verificadas, antecedentes y vacíos claramente diferenciados.\\
+Promedios inscritos/admitidos & Un promedio de tres cohortes para Nariño; una cohorte de Atlántico; otros datos parciales o condicionales separados.\\
+Cinco mayores probabilidades & \textbf{No determinado}. Cinco rutas de postulación, sin atribuirles las mayores probabilidades del país.\\\bottomrule
+\end{tabularx}
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\section{Pregunta, alcance y método}
+\subsection{Unidad de análisis y criterio de inclusión}
+La pregunta relevante es: \emph{¿en qué programas públicos de Medicina humana puede competir una persona que busca ingresar por primera vez, y qué evidencia permite comparar esas opciones?} La unidad correcta es \textbf{institución–programa–sede–cohorte–modalidad de admisión}. Una misma universidad puede tener vías territoriales, cupos especiales o procedimientos distintos entre sedes. Por ello, la universidad no siempre equivale a una sola oportunidad.
+
+``Primer semestre'' se interpreta como \textbf{ingreso al comienzo del pregrado}, no como traslado, posgrado, especialidad médico-quirúrgica, curso preparatorio o internado para estudiantes externos. Cuando se usa el primer período del año se escribe explícitamente \(2022\text{-}1\), \(2023\text{-}1\), etc. No se presume que la petición excluya las convocatorias del segundo período.
+
+Se parte de dos fuentes ministeriales: una relación de IES públicas para delimitar el universo y un inventario explícito de oferentes de Medicina. Se agregan cambios posteriores solo cuando existe respaldo del Ministerio o de la propia universidad. Se excluyen instituciones privadas, programas veterinarios y anuncios no suficientes para acreditar un programa autorizado.\cite{MENBASE,MEN19}
+
+\subsection{Jerarquía y tratamiento de fuentes}
+Se priorizan actos administrativos y convocatorias institucionales; luego, fichas de programa, anuarios y boletines estadísticos; finalmente, noticias oficiales que describen procesos concretos. Una noticia de aprobación puede demostrar autorización, pero no necesariamente fecha de inicio, matrícula efectiva ni mecanismo de ingreso. Una página general de requisitos no demuestra por sí sola la ponderación específica de Medicina.
+
+No se incorporan como evidencia final tablas de preparatorios, foros, redes de aspirantes, copias sin trazabilidad o directorios comerciales. Tampoco se presume que una página encontrada por el buscador sea oficial solo porque imite el diseño de una universidad.
+
+\textbf{ND} significa \emph{dato no recuperado y verificado para esta entrega}. No significa cero, inexistencia de publicación ni ausencia del programa. \textbf{NC} significa \emph{oferta de Medicina no confirmada en el conjunto de fuentes revisadas}. No es una certificación de inexistencia expedida por SNIES.
+
+\subsection{Cuatro cantidades que no deben confundirse}
+\begin{tabularx}{\linewidth}{@{}p{1.5cm}p{3.5cm}X@{}}\toprule
+\textbf{Símbolo} & \textbf{Variable} & \textbf{Uso correcto}\\\midrule
+\(I\) & Inscritos & Solicitudes al programa en una cohorte definida. No se asume que sean personas únicas en todo el sistema nacional.\\
+\(A\) & Admitidos & Personas aceptadas por el proceso de selección. Debe precisarse si incluyen todos los llamados y modalidades.\\
+\(C\) & Cupos ofertados & Capacidad anunciada. No es prueba de que todas esas plazas se adjudicaron o se matricularon.\\
+\(M\) & Primer curso matriculado & Quienes formalizaron su matrícula inicial. No es intercambiable con admitidos.\\\bottomrule
+\end{tabularx}
+El SNIES publica bases separadas para estas poblaciones. En esta investigación se localizó su catálogo, pero \textbf{no se procesaron los archivos nacionales completos ni se ejecutó un cruce censal por código de programa}. Los resultados numéricos del informe provienen de las fuentes institucionales identificadas en cada fila.\cite{SNIES}
+
+\subsection{Cálculo de selectividad y promedios}
+Para una cohorte homogénea:
+\begin{align}
+ r_{u,t}&=100\frac{A_{u,t}}{I_{u,t}}, & q_{u,t}&=\frac{I_{u,t}}{A_{u,t}}.\\
+ \bar I_u&=\frac{1}{T}\sum_{t=1}^{T}I_{u,t}, & \bar A_u&=\frac{1}{T}\sum_{t=1}^{T}A_{u,t}.\\
+ r_{u,\mathrm{agrupada}}&=100\frac{\sum_t A_{u,t}}{\sum_t I_{u,t}}.
+\end{align}
+El último cociente es el promedio de tasas ponderado por el número de solicitudes. Los cálculos se realizan con conteos sin redondear; solo la presentación se aproxima a dos decimales. Un promedio de admitidos puede ser fraccionario sin que existan ``fracciones de estudiante'': es una media entre cohortes.
+
+Si se conoce únicamente \(C\), puede informarse presión potencial \(I/C\), pero no llamarla tasa observada de admisión. Si el denominador es un grupo de preseleccionados \(P\), el resultado \(C/P\) corresponde a una etapa condicional. No se mezcla con \(A/I\).
+
+\subsection{Por qué una tasa histórica no es su probabilidad personal}
+La selección no es un sorteo uniforme. Dos aspirantes con distinto perfil Saber 11, desempeño en examen propio, elegibilidad territorial o categoría especial no tienen por qué tener la misma posibilidad de admisión. Además, varios procesos pueden depender del mismo resultado Saber 11: presentar varias solicitudes no crea oportunidades estadísticamente independientes.
+
+No se calcula \(1-\prod_u(1-r_u)\) como probabilidad de ingresar en alguna universidad: esa fórmula exigiría hipótesis que estos datos no acreditan. Tampoco se construye un índice con pesos arbitrarios de ``prestigio'', tamaño de ciudad o antigüedad. Lo que sí se puede calcular es una tasa descriptiva cuando sus cantidades y población están verificadas.
+
+\clearpage
+\section{Universo público y filtro de Medicina}
+\subsection{Relación institucional de partida}
+La siguiente tabla reproduce y organiza las \textbf{34 entradas universitarias} de la relación ministerial de referencia. La fuente incluye por separado a UFPS Cúcuta y UFPS Ocaña; por ello, 34 entradas no deben presentarse sin advertencia como 34 personas jurídicas universitarias diferentes. La lista es una base oficial de delimitación, \textbf{no un certificado exhaustivo del registro institucional vigente en septiembre de 2026}.\cite{MENBASE}
+
+El filtro de Medicina se apoya en el inventario ministerial y en las incorporaciones posteriores citadas. Las casillas NC se mantienen abiertas a verificación censal: no se confunde ausencia en el material reunido con demostración definitiva de que una institución no puede ofrecer el programa.\cite{MEN19,GUAJRC,UTCHRC,CORDRC}
+
+\small\begin{longtable}{@{}p{0.55cm}p{9.0cm}p{5.7cm}@{}}\toprule\textbf{N.º}&\textbf{Entrada institucional}&\textbf{Filtro Medicina}\\\midrule\endfirsthead\toprule\textbf{N.º}&\textbf{Entrada institucional}&\textbf{Filtro Medicina}\\\midrule\endhead\bottomrule\endfoot
+
+1&Universidad Colegio Mayor de Cundinamarca&NC\\
+
+2&Universidad de Antioquia&Confirmada · ficha 08\\
+
+3&Universidad de Caldas&Confirmada · ficha 05\\
+
+4&Universidad de Cartagena&Confirmada · ficha 12\\
+
+5&Universidad de la Amazonia&NC\\
+
+6&Universidad de La Guajira&Autorización posterior · ficha 20\\
+
+7&Universidad de Nariño&Confirmada · ficha 13\\
+
+8&Universidad de Pamplona&Confirmada · ficha 16\\
+
+9&Universidad de Sucre&Confirmada · ficha 18\\
+
+10&Universidad del Atlántico&Confirmada · ficha 09\\
+
+11&Universidad del Magdalena&Confirmada · ficha 17\\
+
+12&Universidad del Quindío&Confirmada · ficha 15\\
+
+13&Universidad del Tolima&Confirmada · ficha 14\\
+
+14&Universidad Francisco de Paula Santander — Cúcuta&NC\\
+
+15&Universidad Francisco de Paula Santander — Ocaña&NC; entrada seccional\\
+
+16&Universidad Industrial de Santander&Confirmada · ficha 11\\
+
+17&Universidad Internacional del Trópico Americano — Unitrópico&NC\\
+
+18&Universidad Nacional Abierta y a Distancia — UNAD&NC\\
+
+19&Universidad Pedagógica Nacional&NC\\
+
+20&Universidad Pedagógica y Tecnológica de Colombia&Confirmada · ficha 02\\
+
+21&Universidad Surcolombiana&Confirmada · ficha 06\\
+
+22&Universidad Tecnológica de Pereira&Confirmada · ficha 04\\
+
+23&Universidad Tecnológica del Chocó&Apertura posterior · ficha 21\\
+
+24&Universidad de Córdoba&Autorización 2026 · ficha 22\\
+
+25&Universidad de Cundinamarca&NC\\
+
+26&Universidad de los Llanos&NC\\
+
+27&Universidad del Cauca&Confirmada · ficha 03\\
+
+28&Universidad del Pacífico&NC\\
+
+29&Universidad del Valle&Confirmada · ficha 10\\
+
+30&Universidad Distrital Francisco José de Caldas&NC\\
+
+31&Universidad Militar Nueva Granada&Confirmada · ficha 07\\
+
+32&Universidad Nacional de Colombia&Confirmada · ficha 01\\
+
+33&Universidad Popular del Cesar&NC; no se acredita autorización aquí\\
+
+34&Universidad Autónoma Indígena Intercultural — UAIIN&NC\\
+
+\end{longtable}\normalsize
+
+
+\subsection{Inclusiones y actualizaciones fuera de una lista nominal simple}
+\textbf{UCEVA.} Se incorpora como IES pública adicional a la tabla de universidades porque figura en el inventario ministerial de Medicina. Su inclusión responde al objetivo de estudiar Medicina pública, sin alterar su denominación ni equiparar automáticamente su categoría académica con la de una universidad.\cite{MEN19}
+
+\textbf{UNIPAZ.} El MEN la situaba entre instituciones que trabajaban para abrir Medicina, no entre las 19 que ya lo ofrecían. No se obtuvo un acto posterior suficiente para incorporarla como programa confirmado. Un proyecto de apertura y un pregrado autorizado son estados diferentes.\cite{MEN19}
+
+\textbf{Universidad Policial de Colombia.} Una comunicación de la Policía Nacional de agosto de 2026 anuncia esta actualización institucional. Se registra como alerta de que las listas anteriores no son un censo inmutable. No se acredita aquí oferta de Medicina ni se determina, con base exclusiva en esa noticia, su clasificación jurídica exhaustiva en SNIES.\cite{POLICIAL}
+
+\begin{limite}{Alcance del número 22}
+El inventario documentado contiene las 19 IES de la lista ministerial de julio de 2025 y tres incorporaciones posteriores respaldadas: La Guajira, UTCH y Córdoba. Para afirmar que no existe ninguna otra oferta al corte se necesitaría cerrar la consulta censal de programas activos y aperturas recientes. Esa comprobación nacional exhaustiva no está completada en esta entrega.
+\end{limite}
+
+\clearpage
+\section{Matriz de las 22 IES documentadas}
+Esta matriz no ordena calidad, prestigio ni facilidad. Presenta el mecanismo que pudo documentarse y sus límites temporales. Los cupos y admitidos de períodos distintos no se suman para construir una supuesta capacidad nacional anual.
+
+\small\begin{longtable}{@{}p{0.55cm}p{3.45cm}p{4.15cm}p{7.0cm}@{}}\toprule\textbf{ID}&\textbf{Institución / ciudad}&\textbf{Ruta documentada}&\textbf{Dato de capacidad y vigencia}\\\midrule\endfirsthead\toprule\textbf{ID}&\textbf{Institución / ciudad}&\textbf{Ruta documentada}&\textbf{Dato de capacidad y vigencia}\\\midrule\endhead\bottomrule\endfoot
+
+01&U. Nacional de Colombia\newline Bogotá&Examen propio, vía regular&ND\newline\textit{2027-1} \cite{MEN19,UNAL}\\
+
+02&U. UPTC\newline Tunja&Saber 11; pesos no transcritos&ND\newline\textit{Portal consultado en 2026} \cite{UPTC,UPTCADM}\\
+
+03&U. del Cauca\newline Popayán&Saber 11 ponderado&41: 30 ordinarios + 6 especiales + 5 PTIES\newline\textit{2026-2} \cite{CAUCA,CAUCAEXT}\\
+
+04&U. Tecnológica de Pereira\newline Pereira&Resultados ICFES/Saber 11&ND\newline\textit{Ficha institucional vigente al consultar} \cite{UTP,UTPREG,UTPSTAT}\\
+
+05&U. de Caldas\newline Manizales; ruta territorial La Dorada&Saber 11 + examen en Manizales; ruta territorial separada&60 Manizales; 30 territoriales\newline\textit{2026 y convocatoria 2027-1} \cite{CALPROG,CALEXAM,CALDOR,CALADM}\\
+
+06&U. Surcolombiana\newline Neiva&Puntaje ponderado; detalle actual incompleto&ND\newline\textit{Convocatoria documentada 2025-1} \cite{MEN19,USCO,USCOPLAN}\\
+
+07&U. Militar Nueva Granada\newline Bogotá&Proceso mixto con examen, psicotécnica y entrevista&ND en vía ordinaria\newline\textit{2027-1} \cite{UMCAL,UMADM,UMPRE,UMPRECAL}\\
+
+08&U. de Antioquia — UdeA\newline Medellín&Examen institucional&ND para Medicina\newline\textit{2026-2} \cite{MEN19,UDEA}\\
+
+09&U. del Atlántico\newline Barranquilla&Mixto: Saber 11 y evaluaciones posteriores&50 admitidos observados\newline\textit{Primera cohorte 2025-1} \cite{ATLRES,ATLINS}\\
+
+10&U. del Valle\newline Cali&Regla específica de Medicina no cerrada documentalmente&ND\newline\textit{Portal consultado en 2026} \cite{MEN19,VALLE}\\
+
+11&U. Industrial de Santander\newline Bucaramanga&Saber 11 ponderado&ND\newline\textit{Referencia institucional hasta 2026-2} \cite{UIS}\\
+
+12&U. de Cartagena\newline Cartagena&No verificado con acto específico vigente&ND\newline\textit{ND} \cite{MEN19}\\
+
+13&U. de Nariño\newline Pasto&Exclusivamente Saber 11 ponderado&Admitidos observados: 74, 63, 62\newline\textit{Comunicado 2025; estadística 2022-1 a 2024-1} \cite{NARADM,NARDATA,NARMIN}\\
+
+14&U. del Tolima\newline Ibagué&Saber 11 ponderado&25\newline\textit{2026-B} \cite{TOLC,TOLS,TOLREQ}\\
+
+15&U. del Quindío\newline Armenia&Selección por ICFES/Saber 11; pesos no transcritos&ND\newline\textit{Ficha y proceso consultados en 2026} \cite{QUIN,QUINADM}\\
+
+16&U. de Pamplona\newline Pamplona&ICFES en antecedente institucional; regla actual por cerrar&ND\newline\textit{Oferta 2027-1; criterios históricos} \cite{PAMP,PAMPADM}\\
+
+17&U. del Magdalena\newline Santa Marta&Saber 11; entrevista documentada históricamente&ND\newline\textit{Inscripción 2025; antecedente de selección 2018} \cite{MAGADM,MAGHIST,MAGI}\\
+
+18&U. de Sucre\newline Sincelejo&Saber 11 ponderado&40\newline\textit{2027-1} \cite{SUCR,SUCADM}\\
+
+19&UCEVA\newline Tuluá&No verificado con convocatoria específica vigente&ND\newline\textit{ND} \cite{MEN19}\\
+
+20&U. de La Guajira\newline Riohacha&Regla específica de Medicina no recuperada&ND\newline\textit{Programa autorizado en 2025} \cite{GUAJRC,GUAJADM}\\
+
+21&U. Tecnológica del Chocó\newline Quibdó&Examen propio como criterio de selección&30: 27 regulares + 3 especiales\newline\textit{Reglamento 2026-1} \cite{UTCHRC,UTCHADM,UTCHIN}\\
+
+22&U. de Córdoba\newline Montería&Regla de selección específica no recuperada&40: 20 generales + 14 rurales + 6 minorías\newline\textit{Autorización y distribución de cupos en 2026} \cite{CORDRC,CORDC}\\
+
+\end{longtable}\normalsize
+
+
+\subsection{Ponderaciones verificadas que sí permiten comparar perfiles}
+En la tabla, LC significa Lectura Crítica; M, Matemáticas; SC, Sociales y Ciudadanas; CN, Ciencias Naturales; EN, Inglés. Las áreas se refieren al esquema Saber 11 correspondiente, no a tablas antiguas con biología, química o lenguaje como componentes separados.
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+\textbf{Ruta} & \textbf{LC} & \textbf{M} & \textbf{SC} & \textbf{CN} & \textbf{EN}\\\midrule
+Cauca, 2026-2\cite{CAUCA} & 30\%&20\%&15\%&20\%&15\%\\
+UIS, portal de selección\cite{UIS} &25\%&20\%&15\%&30\%&10\%\\
+Caldas, preselección\cite{CALPROG} &40\%&40\%&10\%&10\%&0\%\\\bottomrule
+\end{tabularx}
+\caption{Pesos documentados. La fila de Caldas describe preselección, no el resultado final de su examen.}
+\end{table}
+Para la UIS, por ejemplo, el puntaje de esta ponderación se expresa como
+\[
+S_{\rm UIS}=0{,}25LC+0{,}20M+0{,}15SC+0{,}30CN+0{,}10EN.
+\]
+\textbf{Ejemplo exclusivamente ilustrativo, no dato de un aspirante real.} Si las áreas fueran LC=85, M=90, SC=80, CN=75, EN=90, los cálculos darían 82,75 en la UIS, 84,00 en Cauca y 85,50 en la preselección de Caldas. No se concluye que la tercera universidad sea más fácil: cambian la distribución de competidores, los cortes y las etapas. La utilidad del ejemplo es mostrar por qué el puntaje global no resume toda la estrategia.
+
+\textbf{No confundir mínimos con pesos.} En Nariño, la página de requisitos presenta para Medicina mínimos por área: LC 60, M 40, SC 35, CN 60 y EN 30. Esos números no suman 100 porque no son porcentajes de una fórmula. Cumplirlos habilita el análisis de la postulación, pero no garantiza admisión.\cite{NARMIN}
+
+\clearpage
+\section{Fichas individuales de admisión y evidencia}
+\label{sec:fichas}
+Cada ficha identifica la evidencia disponible y una acción razonable derivada de ella. Las recomendaciones son análisis propio, no instrucciones emitidas por las universidades. Se omiten valores de matrícula, cortes y requisitos que no quedaron verificados.
+
+\unithead{01}{Universidad Nacional de Colombia}
+
+{\small\sffamily\color{graytext}Bogotá\enspace |\enspace 2027-1}
+
+
+\textbf{Ruta:} Examen propio, vía regular.\quad\textbf{Cupos:} ND.
+
+
+La Dirección Nacional de Admisiones mantiene una vía regular con prueba institucional. Por eso, un resultado de Saber 11 no debe tratarse como sustituto automático de esa prueba. Las modalidades especiales requieren lectura independiente de sus reglas: no se presume que todas seleccionen de la misma manera. La inclusión del programa público está respaldada por el inventario ministerial. \cite{MEN19,UNAL}
+
+
+\textbf{Cómo utilizar esta opción.} Preparar la prueba oficial y verificar la guía del período, incluida la etapa de elección del programa. No inferir la dificultad de Medicina a partir del total de personas que presentan el examen de la universidad. No se recuperó una serie programa–cohorte que permita calcular aquí su tasa de admisión.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\unithead{02}{Universidad Pedagógica y Tecnológica de Colombia — UPTC}
+
+{\small\sffamily\color{graytext}Tunja\enspace |\enspace Portal consultado en 2026}
+
+
+\textbf{Ruta:} Saber 11; pesos no transcritos.\quad\textbf{Cupos:} ND.
+
+
+La ficha institucional identifica Medicina con código SNIES 2683, duración de 13 semestres y admisión semestral. La información de admisiones remite al cálculo de puntajes Saber 11 y a un simulador institucional. No se certifica en este informe una fórmula numérica de Medicina porque no se recuperó íntegra la tabla aplicable a la próxima convocatoria. \cite{UPTC,UPTCADM}
+
+
+\textbf{Cómo utilizar esta opción.} Calcular el resultado con el simulador de la UPTC y comprobar convocatoria, período de validez del examen y categoría de ingreso. Una oferta semestral no significa que ambos semestres tengan idéntica demanda. Faltan inscritos y admitidos por cohorte para una comparación estadística.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\clearpage
+
+\unithead{03}{Universidad del Cauca}
+
+{\small\sffamily\color{graytext}Popayán\enspace |\enspace 2026-2}
+
+
+\textbf{Ruta:} Saber 11 ponderado.\quad\textbf{Cupos:} 41: 30 ordinarios + 6 especiales + 5 PTIES.
+
+
+La oferta 2026-2 identifica Medicina, SNIES 55202, y publica ponderaciones de Lectura Crítica 30 \%, Matemáticas 20 \%, Sociales y Ciudadanas 15 \%, Ciencias Naturales 20 \% e Inglés 15 \%. La distribución publicada distingue cupos ordinarios, especiales y PTIES. También hubo una convocatoria especial de Medicina anunciada en julio de 2026, ya pasada al corte de este documento. \cite{CAUCA,CAUCAEXT}
+
+
+\textbf{Cómo utilizar esta opción.} Contrastar el puntaje ponderado con el último admitido de la misma modalidad. No competir mentalmente por los 41 puestos cuando la categoría propia es la ordinaria. Una reapertura de inscripciones no demuestra, por sí sola, que el programa tenga poca demanda o un corte bajo.
+
+
+{\small\textbf{Cobertura estadística:} Cupos; I/A no recuperados.}
+
+
+\unithead{04}{Universidad Tecnológica de Pereira — UTP}
+
+{\small\sffamily\color{graytext}Pereira\enspace |\enspace Ficha institucional vigente al consultar}
+
+
+\textbf{Ruta:} Resultados ICFES/Saber 11.\quad\textbf{Cupos:} ND.
+
+
+La presentación del programa describe Medicina, SNIES 267, con 13 semestres y selección por resultados del examen de Estado. El reglamento distingue el programa prioritario de la segunda opción. En el portal normativo también aparecen tablas de áreas de versiones antiguas del ICFES: no se convierten artificialmente en ponderaciones del Saber 11 actual. \cite{UTP,UTPREG,UTPSTAT}
+
+
+\textbf{Cómo utilizar esta opción.} Postular Medicina como programa prioritario cuando ese sea el objetivo y confirmar la fórmula correspondiente a la fecha del examen presentado. El tablero de población estudiantil fue localizado, pero no se extrajo un par verificable de inscritos/admitidos de Medicina; no se usa el total de la Facultad de Salud como reemplazo.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\clearpage
+
+\unithead{05}{Universidad de Caldas}
+
+{\small\sffamily\color{graytext}Manizales; ruta territorial La Dorada\enspace |\enspace 2026 y convocatoria 2027-1}
+
+
+\textbf{Ruta:} Saber 11 + examen en Manizales; ruta territorial separada.\quad\textbf{Cupos:} 60 Manizales; 30 territoriales.
+
+
+En Manizales, la ficha publica una preselección por Saber 11 y una prueba posterior de razonamiento lógico y comprensión lectora. Los pesos iniciales son Matemáticas 40 \%, Lectura Crítica 40 \%, Ciencias Naturales 10 \% y Sociales 10 \%. El procedimiento contempla hasta 420 preseleccionados; la noticia de la primera aplicación reporta 370 convocados y 60 cupos. La Dorada tiene una convocatoria territorial diferente. \cite{CALPROG,CALEXAM,CALDOR,CALADM}
+
+
+\textbf{Cómo utilizar esta opción.} Preparar dos etapas, no únicamente Saber 11. El cociente 60/370 describe cupos frente a convocados a esa prueba, no admisión entre todos los inscritos. La ruta territorial solo se evalúa para quien acredite sus condiciones escolares y de territorio; no es una segunda inscripción abierta a cualquier persona.
+
+
+{\small\textbf{Cobertura estadística:} Cupos/preseleccionados; no tasa total.}
+
+
+\unithead{06}{Universidad Surcolombiana — USCO}
+
+{\small\sffamily\color{graytext}Neiva\enspace |\enspace Convocatoria documentada 2025-1}
+
+
+\textbf{Ruta:} Puntaje ponderado; detalle actual incompleto.\quad\textbf{Cupos:} ND.
+
+
+La convocatoria institucional incluye Medicina y publicaciones de inscritos y admitidos por orden de puntaje ponderado. Es evidencia de una selección por puntaje, pero no basta para certificar los pesos vigentes de cada área para 2027. La Oficina de Planeación enlaza boletines estadísticos; no se logró recuperar la tabla completa del programa con denominadores y numeradores comparables. \cite{MEN19,USCO,USCOPLAN}
+
+
+\textbf{Cómo utilizar esta opción.} Usar la convocatoria de Medicina y el listado definitivo de la misma cohorte. No combinar inscritos de una lista preliminar con admitidos de otro año o con cupos de toda la universidad. La presencia de enlaces estadísticos no se presenta como si sus datos ya hubieran sido procesados.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\clearpage
+
+\unithead{07}{Universidad Militar Nueva Granada — UMNG}
+
+{\small\sffamily\color{graytext}Bogotá\enspace |\enspace 2027-1}
+
+
+\textbf{Ruta:} Proceso mixto con examen, psicotécnica y entrevista.\quad\textbf{Cupos:} ND en vía ordinaria.
+
+
+El calendario específico de Medicina acredita examen de conocimientos presencial, preselección, prueba psicotécnica y entrevista. La inscripción ordinaria cerró el 21 de septiembre de 2026. Existe además el curso Premédico, con calendario propio. Una noticia informa que 16 de 156 participantes que culminaron ese curso obtuvieron admisión directa a la Facultad para 2026-2. La noticia no desagrega el resultado por programa; no se utiliza como tasa de Medicina. \cite{UMCAL,UMADM,UMPRE,UMPRECAL}
+
+
+\textbf{Cómo utilizar esta opción.} No suponer que basta el puntaje ICFES ni trasladar el resultado del Premédico a todos los aspirantes. Antes de invertir en el curso, comprobar las reglas vigentes de promoción, sus costos y la continuidad del beneficio. El calendario 2027-1 del curso no promete, por sí mismo, admisión al pregrado.
+
+
+{\small\textbf{Cobertura estadística:} 16/156 entre quienes culminaron Premédico.}
+
+
+\unithead{08}{Universidad de Antioquia — UdeA}
+
+{\small\sffamily\color{graytext}Medellín\enspace |\enspace 2026-2}
+
+
+\textbf{Ruta:} Examen institucional.\quad\textbf{Cupos:} ND para Medicina.
+
+
+La información oficial de 2026-2 confirma la aplicación del examen de admisión. Sus cifras globales de personas inscritas y cupos corresponden al conjunto de programas, no exclusivamente a Medicina. Por esa razón no se calcula una tasa del pregrado con esos totales. Tampoco se incorporan cuadros de cortes alojados únicamente en páginas de terceros. \cite{MEN19,UDEA}
+
+
+\textbf{Cómo utilizar esta opción.} Preparar el formato de la prueba institucional y leer la convocatoria específica de sede, programa y modalidad. Esta vía diversifica el mecanismo de evaluación frente a las postulaciones por Saber 11, pero no prueba independencia estadística ni una probabilidad mayor de ingreso.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\clearpage
+
+\unithead{09}{Universidad del Atlántico}
+
+{\small\sffamily\color{graytext}Barranquilla\enspace |\enspace Primera cohorte 2025-1}
+
+
+\textbf{Ruta:} Mixto: Saber 11 y evaluaciones posteriores.\quad\textbf{Cupos:} 50 admitidos observados.
+
+
+La primera cohorte tuvo 4.242 inscritos, 100 preseleccionados y 50 admitidos. Para ese proceso, Saber 11 representó el 80 \%; la evaluación psicotécnica y la psicológica, 10 \% cada una. El cociente calculado es 1,18 \% de admitidos respecto de inscritos. Es una observación histórica de apertura, no un promedio multianual ni una certificación de las reglas 2027. \cite{ATLRES,ATLINS}
+
+
+\textbf{Cómo utilizar esta opción.} No tratar un programa nuevo como una opción automáticamente fácil. Verificar si la convocatoria siguiente conserva la fórmula, sus categorías y el número de cupos. La preselección de 100 personas no permite sustituir el denominador inicial por 100 para anunciar una admisión general del 50 \%.
+
+
+{\small\textbf{Cobertura estadística:} I/A: 2025-1.}
+
+
+\unithead{10}{Universidad del Valle}
+
+{\small\sffamily\color{graytext}Cali\enspace |\enspace Portal consultado en 2026}
+
+
+\textbf{Ruta:} Regla específica de Medicina no cerrada documentalmente.\quad\textbf{Cupos:} ND.
+
+
+El MEN confirma el programa en el inventario público. El portal de admisiones separa pregrado, posgrado y especialidades clínicas, y ofrece referencias ICFES; sin embargo, su contenido dinámico no permitió recuperar la regla completa de selección de Medicina. No se traslada al pregrado el examen de ingreso de una especialidad médico-quirúrgica. \cite{MEN19,VALLE}
+
+
+\textbf{Cómo utilizar esta opción.} Consultar exclusivamente la ficha de ingreso a primer semestre de Medicina y Cirugía, no especializaciones ni internado rotatorio. Quedan pendientes la fórmula verificable de la convocatoria, cupos por modalidad y la serie de inscritos/admitidos. No se le asigna posición de dificultad con datos del sistema de regionalización.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\clearpage
+
+\unithead{11}{Universidad Industrial de Santander — UIS}
+
+{\small\sffamily\color{graytext}Bucaramanga\enspace |\enspace Referencia institucional hasta 2026-2}
+
+
+\textbf{Ruta:} Saber 11 ponderado.\quad\textbf{Cupos:} ND.
+
+
+La página de criterios publica para Medicina: Ciencias Naturales 30 \%, Lectura Crítica 25 \%, Matemáticas 20 \%, Sociales y Ciudadanas 15 \% e Inglés 10 \%. También muestra un rango histórico de referencia de 80,80 a 96,25, calculado sobre procesos entre 2021-1 y 2026-2. No es correcto presentar 80,80 como el corte de una convocatoria particular reciente. \cite{UIS}
+
+
+\textbf{Cómo utilizar esta opción.} Calcular el puntaje en la escala de la UIS y compararlo con el último admitido del mismo período y modalidad cuando esté disponible. La ponderación favorece perfiles distintos de Caldas: conocer solamente el puntaje global sobre 500 no permite elegir de manera óptima entre ambas.
+
+
+{\small\textbf{Cobertura estadística:} Ponderación y rango; I/A no recuperados.}
+
+
+\unithead{12}{Universidad de Cartagena}
+
+{\small\sffamily\color{graytext}Cartagena\enspace |\enspace ND}
+
+
+\textbf{Ruta:} No verificado con acto específico vigente.\quad\textbf{Cupos:} ND.
+
+
+La inclusión en la oferta pública de Medicina está confirmada por el MEN. No se recuperó una convocatoria oficial íntegra que permita certificar aquí si el proceso vigente del pregrado utiliza exclusivamente Saber 11, un examen institucional o una combinación. Se excluyeron resultados de especializaciones médico-quirúrgicas y réplicas del portal alojadas en dominios ajenos. \cite{MEN19}
+
+
+\textbf{Cómo utilizar esta opción.} No pagar una inscripción basándose en un mecanismo atribuido por un preparatorio o por una convocatoria antigua. En esta entrega quedan abiertos el criterio vigente, las ponderaciones, el calendario y los datos por cohorte. La universidad permanece en el universo de opciones, pero sin ranking numérico.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\clearpage
+
+\unithead{13}{Universidad de Nariño}
+
+{\small\sffamily\color{graytext}Pasto\enspace |\enspace Comunicado 2025; estadística 2022-1 a 2024-1}
+
+
+\textbf{Ruta:} Exclusivamente Saber 11 ponderado.\quad\textbf{Cupos:} Admitidos observados: 74, 63, 62.
+
+
+El comunicado del programa confirma admisión anual, al primer semestre, exclusivamente por ponderación de Saber 11; descarta examen interno, entrevista y premédico como mecanismos de ingreso. El anuario permite emparejar tres cohortes: inscritos 999, 862 y 879; admitidos 74, 63 y 62. No identifica en esas filas la desagregación por cupos especiales ni por llamado. \cite{NARADM,NARDATA,NARMIN}
+
+
+\textbf{Cómo utilizar esta opción.} Es la opción con mejor soporte multianual recuperado en este informe, no la más fácil demostrada del país. Cumplir mínimos por área no equivale a alcanzar un corte competitivo. Los 66,33 admitidos promedio son una media histórica de personas reportadas, no una oferta contractual de 66 cupos.
+
+
+{\small\textbf{Cobertura estadística:} I/A: 2022-1, 2023-1 y 2024-1.}
+
+
+\unithead{14}{Universidad del Tolima}
+
+{\small\sffamily\color{graytext}Ibagué\enspace |\enspace 2026-B}
+
+
+\textbf{Ruta:} Saber 11 ponderado.\quad\textbf{Cupos:} 25.
+
+
+La oferta institucional 2026-B identifica Medicina, código de programa 1002 y SNIES 4000, con 25 cupos. El portal ofrece un simulador de puntaje de admisión. La cifra de 45 que también aparece en la oferta corresponde a otro programa, Medicina Veterinaria y Zootecnia, y no debe asignarse a Medicina humana. \cite{TOLC,TOLS,TOLREQ}
+
+
+\textbf{Cómo utilizar esta opción.} Usar la fila exacta del programa y el simulador oficial correspondiente a la prueba presentada. Los mínimos generales de inscripción no son el corte de Medicina. No se recuperó la dupla inscritos/admitidos para medir la presión sobre esos 25 cupos; no se supone que todos se ocuparon ni que la cifra continuará en 2027.
+
+
+{\small\textbf{Cobertura estadística:} Cupos; I/A no recuperados.}
+
+
+\clearpage
+
+\unithead{15}{Universidad del Quindío}
+
+{\small\sffamily\color{graytext}Armenia\enspace |\enspace Ficha y proceso consultados en 2026}
+
+
+\textbf{Ruta:} Selección por ICFES/Saber 11; pesos no transcritos.\quad\textbf{Cupos:} ND.
+
+
+La ficha de Medicina describe 13 semestres y admisión anual al primer semestre. El proceso institucional diferencia aspirantes según la época en que presentaron el examen de Estado. Por ello, no debe utilizarse una misma tabla sin identificar si el resultado pertenece al esquema anterior o posterior al cambio del examen. \cite{QUIN,QUINADM}
+
+
+\textbf{Cómo utilizar esta opción.} Concentrar el seguimiento en la convocatoria anual de Medicina y comprobar la categoría de examen aplicable. La existencia de cursos preuniversitarios no acredita ingreso directo. No se recuperó una serie de aspirantes y admitidos del pregrado que permita asignarle una tasa comparativa.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\unithead{16}{Universidad de Pamplona}
+
+{\small\sffamily\color{graytext}Pamplona\enspace |\enspace Oferta 2027-1; criterios históricos}
+
+
+\textbf{Ruta:} ICFES en antecedente institucional; regla actual por cerrar.\quad\textbf{Cupos:} ND.
+
+
+La oferta consultada identifica Medicina con SNIES 51812 y mostraba inscripciones cerradas. La Facultad de Salud conserva una página de criterios ICFES de 2013. Sus áreas no corresponden íntegramente al Saber 11 actual; por rigor, esa fórmula histórica no se transcribe como si siguiera aplicando sin cambios. \cite{PAMP,PAMPADM}
+
+
+\textbf{Cómo utilizar esta opción.} Comprobar apertura efectiva y reglas del período, no deducirlas del año que aparece en la dirección web. Separar la sede académica del programa de los lugares de prácticas clínicas. Falta la norma actual de ponderación y una serie de inscritos/admitidos comparable.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\clearpage
+
+\unithead{17}{Universidad del Magdalena}
+
+{\small\sffamily\color{graytext}Santa Marta\enspace |\enspace Inscripción 2025; antecedente de selección 2018}
+
+
+\textbf{Ruta:} Saber 11; entrevista documentada históricamente.\quad\textbf{Cupos:} ND.
+
+
+La información reciente exige resultados Saber 11. Un antecedente institucional describe ordenamiento por ese examen y entrevista obligatoria de finalidad diagnóstica, pero no se da por probado que toda la regla permanezca idéntica en 2027. Para 2021-1 se localizaron 1.174 inscritos en Medicina, sin un número de admitidos del mismo programa y cohorte. \cite{MAGADM,MAGHIST,MAGI}
+
+
+\textbf{Cómo utilizar esta opción.} No dividir esos 1.174 por los admitidos de toda la universidad. Confirmar la función vigente de la entrevista y la distribución de cupos antes de comparar con una admisión únicamente por puntaje. El dato disponible prueba demanda, pero no permite calcular selectividad.
+
+
+{\small\textbf{Cobertura estadística:} Solo I: 1.174 en 2021-1.}
+
+
+\unithead{18}{Universidad de Sucre}
+
+{\small\sffamily\color{graytext}Sincelejo\enspace |\enspace 2027-1}
+
+
+\textbf{Ruta:} Saber 11 ponderado.\quad\textbf{Cupos:} 40.
+
+
+La Resolución 95 de 2026 fija 40 cupos de Medicina para 2027-1. Para nuevos aspirantes exige registrar el examen de Estado y establece cálculo de puntaje mediante ponderaciones por programa. El período ordinario de pago e inscripción va del 14 de septiembre al 6 de noviembre de 2026. No se inventan pesos de áreas que no fueron recuperados en el acto. \cite{SUCR,SUCADM}
+
+
+\textbf{Cómo utilizar esta opción.} Completar el registro del código SNP y documento de identidad exactamente como figuran en ICFES, verificar las circunscripciones y atender correcciones. El mismo documento contiene calendarios para estudiantes antiguos: no confundirlos con el de admisión a primer curso. Tener 40 cupos no permite inferir una tasa sin inscritos.
+
+
+{\small\textbf{Cobertura estadística:} Cupos; I/A no recuperados.}
+
+
+\clearpage
+
+\unithead{19}{Unidad Central del Valle del Cauca — UCEVA}
+
+{\small\sffamily\color{graytext}Tuluá\enspace |\enspace ND}
+
+
+\textbf{Ruta:} No verificado con convocatoria específica vigente.\quad\textbf{Cupos:} ND.
+
+
+El MEN incluye expresamente a la UCEVA entre las IES públicas con Medicina. Se conserva como alternativa porque excluirla solo por no denominarse Universidad eliminaría una opción pública real. En el recuento se distingue de las universidades, sin convertirla en una institución privada ni en un programa de Medicina Veterinaria. \cite{MEN19}
+
+
+\textbf{Cómo utilizar esta opción.} La documentación recuperada no permite certificar el esquema actual de selección ni una serie de inscritos/admitidos. Por tanto, no se le atribuye examen, entrevista, ponderación o probabilidad sin la convocatoria correspondiente. El carácter público tampoco permite asumir que todo gasto de matrícula o sostenimiento esté automáticamente cubierto.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\unithead{20}{Universidad de La Guajira}
+
+{\small\sffamily\color{graytext}Riohacha\enspace |\enspace Programa autorizado en 2025}
+
+
+\textbf{Ruta:} Regla específica de Medicina no recuperada.\quad\textbf{Cupos:} ND.
+
+
+La autorización ministerial posterior a julio de 2025 incorpora esta universidad al inventario confirmado. El portal general de inscripciones muestra etapas administrativas y listados, pero no constituye una norma suficiente para reconstruir el proceso particular de Medicina. No se certifica aquí una fórmula de admisión a partir de noticias de cursos preparatorios. \cite{GUAJRC,GUAJADM}
+
+
+\textbf{Cómo utilizar esta opción.} Exigir correspondencia entre convocatoria, programa, sede y cohorte. No confundir registrarse en un preparatorio con tener un cupo de Medicina. El programa se incluye como autorizado, sin fabricar una media de años en los que todavía no estaba en el inventario ni utilizar cifras de prensa no institucional.
+
+
+{\small\textbf{Cobertura estadística:} ND.}
+
+
+\clearpage
+
+\unithead{21}{Universidad Tecnológica del Chocó — UTCH}
+
+{\small\sffamily\color{graytext}Quibdó\enspace |\enspace Reglamento 2026-1}
+
+
+\textbf{Ruta:} Examen propio como criterio de selección.\quad\textbf{Cupos:} 30: 27 regulares + 3 especiales.
+
+
+La resolución de ingreso fija una prueba institucional, asignación descendente por resultados y 30 cupos, de los cuales 27 son regulares y tres especiales. Los especiales están incluidos en los 30, no se suman por fuera. Saber 11 aparece en los criterios de desempate, lo que no lo convierte en la base ponderada ordinaria de selección. La universidad confirma inicio de la primera cohorte en 2026-1. \cite{UTCHRC,UTCHADM,UTCHIN}
+
+
+\textbf{Cómo utilizar esta opción.} Preparar la prueba descrita en la resolución y acreditar únicamente la modalidad que realmente corresponda. Comprobar que el acto no haya sido modificado para el siguiente período. No hay denominador inicial verificado: ni el carácter nuevo ni la ubicación autorizan a llamarla menos competida.
+
+
+{\small\textbf{Cobertura estadística:} Cupos; I/A no recuperados.}
+
+
+\unithead{22}{Universidad de Córdoba}
+
+{\small\sffamily\color{graytext}Montería\enspace |\enspace Autorización y distribución de cupos en 2026}
+
+
+\textbf{Ruta:} Regla de selección específica no recuperada.\quad\textbf{Cupos:} 40: 20 generales + 14 rurales + 6 minorías.
+
+
+El programa recibió registro calificado mediante Resolución MEN 011572 de 30 de abril de 2026. El anuncio institucional de septiembre, relativo al Acuerdo 090, distribuye 40 cupos: 14 rurales, seis de minorías y 20 generales. Esa actualización no coincide con anuncios preliminares que resumían la reserva rural de otra manera. \cite{CORDRC,CORDC}
+
+
+\textbf{Cómo utilizar esta opción.} Para un aspirante general, el punto de partida son los 20 cupos generales, no los 40 totales. El cumplimiento preciso de las condiciones reservadas debe comprobarse en el acto y la convocatoria. Se confirma autorización, pero no se acredita aquí una primera cohorte matriculada ni una tasa de admisión.
+
+
+{\small\textbf{Cobertura estadística:} Cupos; sin cohorte I/A verificada.}
+
+
+
+\clearpage
+\section{Inscritos, admitidos y dificultad observada}
+\subsection{Datos que admiten el cociente inscritos/admitidos}
+Las cuatro filas siguientes emparejan cantidades del mismo programa y período. Se informa el total institucionalmente reportado para Medicina: no se afirma que todas las personas compitieran en una única modalidad ordinaria ni que el número de admitidos coincida con el de matriculados.
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xlrrrr@{}}\toprule
+\textbf{Programa} & \textbf{Cohorte} & \textbf{I} & \textbf{A} & \textbf{A/I} & \textbf{I/A}\\\midrule
+Nariño\cite{NARDATA} &2022-1&999&74&7,41\%&13,50\\
+Nariño\cite{NARDATA} &2023-1&862&63&7,31\%&13,68\\
+Nariño\cite{NARDATA} &2024-1&879&62&7,05\%&14,18\\
+Atlántico\cite{ATLRES} &2025-1&4.242&50&1,18\%&84,84\\\bottomrule
+\end{tabularx}
+\caption{Cálculos propios a partir de conteos publicados. I/A significa solicitudes por admitido, no personas únicas por plaza en todo el sistema.}
+\end{table}
+
+\subsection{Promedio y tasa agrupada de Nariño}
+\begin{align*}
+\sum I &= 999+862+879=2\,740,\\
+\sum A &= 74+63+62=199,\\
+\bar I &= 913{,}33,\qquad \bar A=66{,}33,\\
+r_{\rm agrupada} &=100\frac{199}{2\,740}=7{,}2628\,\%\approx\mathbf{7{,}26\,\%},\\
+q_{\rm agrupada} &=\frac{2\,740}{199}=\mathbf{13{,}77}.
+\end{align*}
+La serie presenta una proporción descendente en las tres cohortes observadas, pero tres puntos no permiten afirmar una tendencia estructural ni extrapolar un corte para 2027. Los períodos de 2020 y 2021 que aparecen con guiones en la fila de primer período no se sustituyen por ceros para calcular una falsa media de cinco años.
+
+El localizador permite verificar la transcripción: tabla 11, página impresa 34, fila Medicina para inscritos; tabla 16, página impresa 39, misma fila para admitidos. La paginación física del PDF es 32 y 37, respectivamente. No se sumaron subtotales de Facultad de Salud ni de otros programas.\cite{NARDATA}
+
+\subsection{Cómo cambia la tasa al cambiar la población de referencia}
+Para Nariño, si se elige una inscripción al azar entre las tres cohortes, el peso del año $j$ es $I_j/\sum I_j$. Por tanto la probabilidad descriptiva ponderada es exactamente $\sum_j (I_j/\sum I_j)(A_j/I_j)=199/2740$. Si se elige primero uno de los tres años con igual probabilidad, el promedio es $(74/999+63/862+62/879)/3$. Los valores son respectivamente $7{,}2628\,\%$ y $7{,}2565\,\%$ al redondear a cuatro decimales. La unidad seleccionada explica la diferencia.
+
+En Atlántico se conocen dos etapas anidadas. La publicación institucional documenta 100 preseleccionados de 4.242 inscritos y 50 admitidos entre esos 100. El producto $(100/4242)(50/100)=50/4242$ recupera la tasa desde la inscripción. Aplicar el $50\,\%$ a todos los inscritos sobrestimaría la fracción por un factor de $42{,}42$.\cite{ATLRES}
+
+En una cohorte de tamaño positivo con cero admitidos, $A/I=0$ y el recíproco $I/A$ queda indefinido. Con admitidos desconocidos ambos cocientes se dejan sin calcular. El programa revisado distingue estos casos y conserva las tasas históricas del informe.
+
+\subsection{Lo que sí y lo que no dice la comparación con Atlántico}
+En las observaciones reunidas, Nariño registra una proporción de admitidos mayor que la primera cohorte de Atlántico. Esa afirmación es aritmética. \textbf{No demuestra que un aspirante concreto tenga más probabilidad hoy en Nariño}: los años, reglas, composición de aspirantes y posibles reservas de cupos no están controlados. Tampoco convierte a Nariño en el primer puesto nacional, pues faltan tasas verificadas de las demás instituciones.
+
+No se calcula una ``media nacional'' sumando estas cuatro filas: una universidad aportaría tres cohortes y la otra una; las veinte restantes quedarían fuera. El resultado sería un agregado de la muestra documental recuperada, no un estimador representativo del país.
+
+\subsection{Datos parciales y etapas condicionales: cuadro separado}
+\begin{table}[H]
+\small\centering
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}p{3.5cm}p{2.0cm}X@{}}\toprule
+\textbf{Ruta / período}&\textbf{Datos publicados}&\textbf{Cociente}&\textbf{Interpretación admisible}\\\midrule
+Caldas, primer examen 2026\cite{CALEXAM}&60 cupos / 370 convocados&16,22\%&Capacidad anunciada frente a convocados a una etapa. No es A/I de inscritos iniciales.\\
+UMNG, Premédico hacia 2026-2\cite{UMPRE}&16 admitidos / 156 que culminaron&10,26\%&Resultado entre finalizadores; la noticia dice Facultad, sin desagregar por programa. No es A/I de Medicina.\\
+Magdalena, 2021-1\cite{MAGI}&1.174 inscritos; A no recuperado&ND&Se acredita demanda del programa, no selectividad.\\\bottomrule
+\end{tabularx}
+\caption{Estas filas no se mezclan con la tabla de admisión desde la inscripción inicial.}
+\end{table}
+La noticia de Caldas aproxima la asistencia al examen a 330 personas. No se convierte esa aproximación en un conteo exacto ni se reemplaza por ella el número de inscritos. En la UMNG, seleccionar a quienes culminaron un curso ya condiciona la población: el 10,26\% no incorpora abandono ni selección de entrada al Premédico.
+
+\subsection{Escala descriptiva propuesta, no oficial}
+Para facilitar lectura se propone una clasificación por \(A/I\), no una medida validada de dificultad académica. Sus umbrales son convenciones analíticas transparentes:
+
+\begin{tabularx}{\linewidth}{@{}p{4cm}p{4.1cm}X@{}}\toprule
+\textbf{Tasa observada} & \textbf{Solicitudes/admitido} & \textbf{Etiqueta descriptiva}\\\midrule
+Menor de 2\% & Más de 50 & Selectividad extrema\\
+De 2\% a menos de 5\% & Más de 20 y hasta 50 & Selectividad muy alta\\
+De 5\% a menos de 10\% & Más de 10 y hasta 20 & Selectividad alta\\
+De 10\% a menos de 20\% & Más de 5 y hasta 10 & Selectividad intermedia en esta escala\\
+20\% o más & 5 o menos & Menor selectividad relativa\\\bottomrule
+\end{tabularx}
+
+Nariño queda en ``alta'' para el agregado documentado y Atlántico en ``extrema'' para 2025-1. Las otras veinte IES no reciben etiqueta de tasa. Los cocientes condicionales de Caldas y Premédico UMNG tampoco se clasifican en esta misma escala.
+
+\subsection{Cobertura real y requisitos para cerrar el ranking}
+De las 22 IES documentadas, dos tienen aquí al menos una cohorte con I y A: \(2/22=9{,}09\,\%\). Solo una tiene una serie multianual emparejada. Esta cobertura es insuficiente para identificar cinco mayores tasas nacionales, incluso antes de abordar las diferencias entre modalidades.
+
+El vacío no se corrige promediando cifras de páginas distintas sin control. Para cerrar la comparación se requiere, por cada programa y período, el mismo corte de inscritos, admitidos iniciales, admitidos por llamados, primer curso, cupos ordinarios y reservados; además, cambios en la regla de selección. El catálogo SNIES es una fuente posible para los conteos generales, pero todavía debe depurarse y complementarse con reglas institucionales.\cite{SNIES}
+
+\clearpage
+\section{Cinco opciones para estructurar una postulación}
+\label{sec:cinco}
+\begin{limite}{No son las cinco mayores probabilidades demostradas}
+No fue posible establecer ese resultado nacional con los datos recuperados. La selección siguiente es una \textbf{propuesta de cinco rutas respaldadas documentalmente}, diseñada para combinar mecanismos y verificar elegibilidad. El orden de presentación no representa un ranking de facilidad. Una recomendación probabilística personal necesita, como mínimo, puntajes por área, fecha de Saber 11, desempeño en simulacros pertinentes, categoría de admisión y restricciones de desplazamiento y presupuesto.
+\end{limite}
+
+\subsection{Nariño: ruta con evidencia multianual utilizable}
+\textbf{Dato decisivo.} Tres cohortes emparejadas y admisión exclusivamente por Saber 11, con oferta anual. La tasa agrupada documentada es 7,26\%, pero no se ofrece como probabilidad individual.\cite{NARDATA,NARADM}
+
+\textbf{Cómo intentar el ingreso.} Verificar los mínimos por área y la fórmula de la convocatoria, identificar la modalidad legítimamente aplicable y construir un objetivo con el corte de esa misma modalidad, no con el mínimo de inscripción. Concentrar la documentación y la decisión de repetir Saber 11 en la ventana anual. Esta ruta tiene sentido cuando el perfil por áreas permite competir; la sola media histórica no vuelve competitivo un puntaje bajo.
+
+\subsection{Cauca: ruta Saber 11 con pesos y cupos diferenciados visibles}
+\textbf{Dato decisivo.} La convocatoria consultada permite conocer fórmula y distribución de capacidad. Para la modalidad ordinaria se documentan 30 cupos dentro de 41 totales; no hay tasa I/A recuperada.\cite{CAUCA}
+
+\textbf{Cómo intentar el ingreso.} Calcular el ponderado, compararlo con un corte ordinario homogéneo y conservar margen ante cambios de demanda. Lectura Crítica tiene el mayor peso individual de esa fórmula. Seguir convocatorias adicionales puede ampliar las ventanas de solicitud, pero no se recomienda esperar una reapertura que no está garantizada. Solo utilizar un cupo reservado cuando se cumplan y acrediten sus condiciones.
+
+\subsection{Caldas-Manizales: ruta para competir en dos etapas}
+\textbf{Dato decisivo.} El filtro inicial asigna gran peso a Matemáticas y Lectura Crítica, seguido por prueba propia. Los 60 cupos frente a 370 convocados del primer examen no equivalen a una tasa general de admisión.\cite{CALPROG,CALEXAM}
+
+\textbf{Cómo intentar el ingreso.} Primero comprobar si el perfil Saber 11 puede superar la preselección; después preparar la prueba específica, con simulacros del formato institucional. No gastar toda la preparación en ciencias por el nombre de la carrera si la convocatoria evalúa otros componentes. La Dorada solo es alternativa cuando se cumplen sus condiciones territoriales; no se agrega como oportunidad universal.
+
+\subsection{UTCH: ruta de examen propio con 27 cupos regulares}
+\textbf{Dato decisivo.} Existe una regla de selección propia y una separación expresa entre 27 plazas regulares y tres especiales. No se recuperó el total de aspirantes, por lo que no se demuestra menor competencia.\cite{UTCHADM}
+
+\textbf{Cómo intentar el ingreso.} Revisar la vigencia del reglamento y el calendario, preparar el examen que la universidad describe y acreditar la modalidad correcta. Esta vía puede reducir la dependencia de un antiguo resultado Saber 11, sin eliminar todos sus posibles usos administrativos o de desempate. La decisión de desplazarse a Quibdó debe basarse en una convocatoria abierta y en la posibilidad real de presentarse y estudiar allí.
+
+\subsection{Militar Nueva Granada: ruta mixta; Premédico separado}
+\textbf{Dato decisivo.} Medicina 2027-1 tiene examen, prueba psicotécnica y entrevista. Su inscripción ordinaria ya había cerrado al corte. El curso Premédico tiene inscripción hasta noviembre y un antecedente de promoción directa de destacados, pero eso no convierte su matrícula en un cupo del pregrado.\cite{UMCAL,UMPRECAL,UMPRE}
+
+\textbf{Cómo intentar el ingreso.} Para procesos siguientes, preparar las etapas oficiales y confirmar los pesos vigentes, que no se inventan aquí. Para evaluar Premédico, solicitar antes de pagar la regla de selección interna y promoción, sus costos y la cohorte a la que daría acceso. No comparar 16/156 con una tasa ordinaria ni asumir continuidad automática del beneficio.
+
+\subsection{Cómo leer esta selección sin excluir las demás}
+La Nacional y Antioquia también aportan vías institucionales propias. La UIS permite analizar el perfil Saber 11 con una fórmula diferente. Sucre tiene una convocatoria 2027-1 publicada. Las nuevas autorizaciones amplían el mapa, pero no establecen aún una ventaja estadística. Ninguna de estas alternativas debe descartarse únicamente por no figurar en las cinco rutas ilustradas.\cite{UNAL,UDEA,UIS,SUCR,GUAJRC,CORDRC}
+
+El criterio de la selección fue \emph{disponer de una ruta verificable y una acción concreta}, no escoger arbitrariamente las cinco universidades con menos prestigio o ciudades más pequeñas. Dada la ausencia de una base nacional completa, un listado de cinco probabilidades ordenadas sería una precisión aparente sin respaldo.
+
+\clearpage
+\section{Ventanas verificadas y reservas territoriales}
+\subsection{Calendarios concretos identificados al corte}
+Estas fechas pertenecen a documentos oficiales consultados el 24 de septiembre de 2026. No son una agenda exhaustiva nacional ni implican que las fechas no puedan modificarse.
+\begin{longtable}{@{}p{3.4cm}p{5.5cm}p{6.2cm}@{}}\toprule
+\textbf{Proceso}&\textbf{Fechas documentadas}&\textbf{Consecuencia práctica}\\\midrule\endfirsthead\toprule\textbf{Proceso}&\textbf{Fechas documentadas}&\textbf{Consecuencia práctica}\\\midrule\endhead\bottomrule\endfoot
+Sucre, nuevos 2027-1\cite{SUCR}&Pago e inscripción: 14/09 a 06/11/2026. Documentos de circunscripción: hasta 30/10. Inscritos: 11/11. Admitidos: 01/12.&Ventana abierta según el documento. Hay una fecha anterior para acreditar circunscripciones; no esperar al cierre general para todo.\\
+Caldas, ruta territorial La Dorada 2027-1\cite{CALDOR}&Inscripción: 18/09 a 21/10/2026. Pago: hasta 22/10. Resultados: 13/11.&Fechas del bloque 2027. La página conserva también fechas de abril–mayo de 2026 en otro apartado: confirmar el calendario aplicable antes de pagar. Ruta territorial restringida.\\
+UMNG, Medicina 2027-1\cite{UMCAL}&Cierre: 21/09/2026. Examen: 27/09. Psicotécnica: 20/10. Entrevistas: 22–23/10. Seleccionados: 06/11.&\textbf{Inscripción cerrada} al corte del informe. El examen posterior no permite afirmar que todavía puedan inscribirse nuevos aspirantes.\\
+UMNG, Premédico 2027-1\cite{UMPRECAL}&Inscripción: hasta 12/11/2026. Seleccionados del curso: 27/11. Inicio del curso: 18/01/2027.&Es ingreso a un curso, no admisión ya lograda a Medicina.\\
+Pamplona, oferta rotulada 2027-1\cite{PAMP}&La fila Medicina figuraba con inscripciones cerradas.&No se asigna una fecha futura no publicada ni se supone apertura por el título de la página.\\
+\end{longtable}
+
+\subsection{Caldas-La Dorada: cupos condicionados al territorio}
+La convocatoria publica 30 plazas: 27 distribuidas territorialmente y tres especiales. Dentro de las 27, se asignan 11 a municipios de Caldas, ocho a Cundinamarca y ocho a Tolima. La ficha del programa exige egreso de colegio público de los municipios señalados. El portal territorial exige trayectoria desde grado noveno en el mismo colegio hasta la graduación y excluye el bachillerato por validación. No basta vivir ahora cerca de La Dorada.\cite{CALPROG,CALDOR}
+
+No se infiere una tasa de ingreso municipal porque se conocen los cupos, pero no el número de elegibles que compiten en cada municipio. Un municipio con dos plazas puede ser más o menos competitivo que otro con una: falta el denominador.
+
+\subsection{Córdoba: usar la distribución más reciente, no un anuncio preliminar}
+La distribución institucional publicada en septiembre divide los 40 puestos en 20 generales, 14 rurales y seis de minorías. Esta cifra se conserva separada de la matrícula efectiva y de anuncios anteriores sobre cobertura rural.\cite{CORDC}
+
+Para una comparación ordinaria futura se necesitaría el número de inscritos a los 20 cupos generales y el de admitidos de esa categoría. Dividir inscritos generales entre 40 sobreestimaría la capacidad accesible; dividir todos los inscritos entre 20 produciría otra población inconsistente.
+
+\clearpage
+\section{Plan de preparación derivado del análisis}
+\subsection{Un perfil por áreas, no solo un puntaje global}
+La primera decisión operativa es consolidar los cinco resultados Saber 11, la fecha del examen y los documentos de elegibilidad. Con ellos se calculan los ponderados de las convocatorias realmente abiertas. Una mejora en una misma área produce beneficios distintos según su peso; por ejemplo, cinco puntos adicionales en un componente con peso 30\% aumentan 1,5 puntos el ponderado, manteniendo lo demás constante.
+
+Después se separan tres grupos de trabajo: postulaciones por Saber 11; procesos con prueba propia; y vías condicionadas, como cupos territoriales o Premédico. La preparación y el calendario deben seguir esa separación. Esta es una propuesta analítica, no una garantía de resultado.
+
+\subsection{Cortes comparables y decisión de volver a presentar Saber 11}
+Antes de utilizar un supuesto ``puntaje para pasar'', comprobar que corresponda al mismo programa, sede, modalidad, versión de examen y llamado. Un mínimo de inscripción, un promedio de admitidos y el puntaje del último seleccionado son cantidades diferentes. Una referencia que agrupa años, como la de la UIS, no proporciona por sí sola el corte de cada cohorte.\cite{UIS}
+
+Si se consigue una serie de cortes \(c_t\) homogéneos, puede calcularse el margen \(m_t=S-c_t\) para un perfil fijo. Eso sirve para un análisis de sensibilidad, no para reconstruir una probabilidad calibrada sin conocer las distribuciones de postulantes. No se propone aquí un puntaje global universal ``seguro'' para Medicina pública.
+
+\subsection{Verificación antes de pagar una inscripción}
+\begin{enumerate}
+\item Confirmar que la oferta sea \textbf{Medicina humana de pregrado}, abierta para nuevos aspirantes en la sede y cohorte deseadas.
+\item Verificar norma, ruta, cupos de la modalidad propia, fechas de inscripción y pruebas; conservar el comprobante de formalización, no solo el de pago.
+\item Separar costo de inscripción, curso preparatorio, matrícula, desplazamiento y sostenimiento. El carácter público no demuestra cobertura automática de todos los rubros.
+\item Comparar el propio perfil con evidencia de la misma vía y atender listas posteriores, correcciones y matrícula dentro de los plazos.
+\end{enumerate}
+El calendario de la UMNG, por ejemplo, advierte expresamente que el pago por sí solo no formaliza la inscripción y distingue la postulación a gratuidad de haber superado la selección. No se extrapolan sus condiciones financieras a otras instituciones.\cite{UMCAL}
+
+\subsection{Conclusión de decisión}
+La mejor acción inmediata depende del perfil: un resultado Saber 11 competitivo permite reutilizarlo en varias fórmulas; un resultado antiguo poco competitivo puede hacer más valiosa una preparación para examen propio o una nueva presentación de Saber 11. Son escenarios de decisión, no diagnósticos personales: en esta solicitud no se aportaron los puntajes del aspirante.
+
+\textbf{El resultado pendiente sigue siendo sustancial:} este informe no resuelve el ranking nacional probabilístico de cinco opciones solicitado. Sí entrega un inventario ampliado trazable, procedimientos que cambian la estrategia, una comparación numérica limitada y cinco rutas explicadas sin inventar tasas para llenar la tabla.
+
+\clearpage
+\appendix
+\section{Estructura de datos y reproducción}
+\subsection{Archivos entregados}
+El paquete editable contiene la fuente LaTeX autocontenida, el inventario de 22 IES, las siete filas estadísticas/parciales, un catálogo de fuentes y un script de cálculo. Los CSV no son exportaciones completas de SNIES: son una transcripción estructurada de los datos recuperados y citados. Las casillas vacías conservan ausencia de dato.
+
+\begin{tabularx}{\linewidth}{@{}p{5.5cm}X@{}}\toprule
+\textbf{Archivo}&\textbf{Contenido}\\\midrule
+\nolinkurl{Informe_Medicina_Publica_Colombia.tex}&Documento completo, sin depender de bibliografía o gráficos externos.\\
+\nolinkurl{universo_publico_base.csv}&34 entradas de la relación ministerial y filtro documental de Medicina.\\
+\nolinkurl{inventario_medicina.csv}&22 instituciones, rutas, períodos de respaldo, cupos y estado de evidencia.\\
+\nolinkurl{cohortes_verificadas.csv}&Cuatro filas I/A, dos rutas condicionales y una fila con solo inscritos.\\
+\nolinkurl{fuentes.csv} y \nolinkurl{fuentes.json}&49 fuentes primarias, URL, fecha y localizador.\\
+\nolinkurl{calculos.py}&Validación de tipos de población, tasas y media agrupada; sin dependencias externas.\\
+\nolinkurl{LEEME.txt}&Instrucciones de compilación y límites de la base.\\\bottomrule
+\end{tabularx}
+
+\subsection{Campos necesarios para una ampliación nacional}
+El archivo de investigación completo debería contener, como mínimo: código de IES; código SNIES del programa; denominación; ciudad/sede; año y período; modalidad; origen y fecha de corte; inscritos; asistentes a examen; preseleccionados; cupos ofertados; admitidos iniciales; admitidos acumulados por llamados; matriculados de primer curso; corte de puntaje; regla de selección y su vigencia.
+
+La clave de integración debe incluir programa, sede, cohorte y modalidad. No unir por nombres abreviados sin revisión: ``Medicina'', ``Medicina y Cirugía'', ``Medicina Veterinaria'' y una especialidad de Medicina son entidades diferentes. Los cambios de código o lugar de desarrollo también requieren trazabilidad.
+
+\subsection{Controles aplicados y controles no cerrados}
+Se verificaron sumas y cocientes de las filas publicadas, se separaron población inicial y etapas condicionales, y se preservaron la fecha y tipo de cada fuente. No se imputaron datos ausentes. No se interpretaron cupos como personas ya admitidas.
+
+No se cerraron la consulta censal nacional de programas activos, la extracción de todas las bases SNIES, el desdoblamiento general de cupos especiales, ni una serie homogénea de los últimos tres años para cada institución. Esos límites afectan la comparación, no solo la presentación del documento.
+
+\clearpage
+\section{Solicitud estandarizada de datos faltantes}
+Este modelo delimita la información necesaria para una verificación posterior. Se incluye como herramienta reproducible, no como sustituto de los resultados que faltan en esta entrega.
+
+\begin{hallazgo}{Texto sugerido para la dependencia de Admisiones o Planeación}
+Solicito información agregada, sin datos personales, del programa de Medicina humana de pregrado, discriminada por sede, período académico y modalidad de admisión para 2023-1, 2023-2, 2024-1, 2024-2, 2025-1, 2025-2 y las cohortes de 2026 disponibles. Para cada período, agradeceré indicar: inscritos válidos; asistentes a prueba, cuando aplique; preseleccionados; cupos ofertados; admitidos de primer llamado; admitidos acumulados después de todos los llamados; matriculados de primer curso; puntaje del último admitido por modalidad; norma de selección vigente y eventuales cambios. Favor aclarar si el conteo de inscritos incluye segunda opción, si los cupos especiales están incluidos en los totales y la fecha de corte de cada dato. Se solicita, preferiblemente, una tabla CSV o XLSX y el enlace a su publicación oficial, cuando exista.
+\end{hallazgo}
+No se incluyen nombres, identificaciones ni listados de aspirantes en la base entregada. Los conteos agregados bastan para el objetivo comparativo descrito.
+
+\clearpage
+\renewcommand{\refname}{Fuentes primarias y localizadores}
+\addcontentsline{toc}{section}{Fuentes primarias y localizadores}
+{\small
+\begin{thebibliography}{F49}
+
+\bibitem[F01]{MEN19} Ministerio de Educación Nacional. \textit{Formar para salvar vidas y cuidar: IES públicas con programas en Medicina}. 2025-07-02. Lista numerada de 19 IES; tres proyectos de apertura.\par\url{https://www.mineducacion.gov.co/1780/w3-article-424899.html}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F02]{MENBASE} Ministerio de Educación Nacional. \textit{42 de las 64 instituciones de educación superior públicas anunciaron que no exigirán pago de inscripción}. 2023. Relación institucional: 34 entradas universitarias, incluida la seccional UFPS Ocaña.\par\url{https://www.mineducacion.gov.co/1780/w3-article-417316.html}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F03]{SNIES} Ministerio de Educación Nacional / SNIES. \textit{Bases consolidadas de inscritos, admitidos y matriculados en primer curso}. s. f.. Catálogo de bases. Archivos binarios no procesados en esta entrega.\par\url{https://snies.mineducacion.gov.co/portal/ESTADISTICAS/Bases-consolidadas/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F04]{POLICIAL} Policía Nacional de Colombia. \textit{La Universidad Policial de Colombia marca un hito histórico para la educación superior}. 2026-08-27. Actualización institucional; no prueba de oferta de Medicina.\par\url{https://proton.policia.gov.co/index.php/noticia/universidad-policial-colombia-marca-un-hito-historico-para-educacion-superior-fortalece}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F05]{NARDATA} Universidad de Nariño, Oficina de Planeación y Desarrollo. \textit{Udenar en cifras 2020–2024}. 2026-01. Tabla 11, p. impresa 34, p. física 32; tabla 16, p. impresa 39, p. física 37. Fila Medicina, 2022-1 a 2024-1.\par\url{https://www.udenar.edu.co/recursos/wp-content/uploads/2026/01/Udenar-en-cifras-2020-2024.pdf}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F06]{NARADM} Universidad de Nariño, Programa de Medicina. \textit{Comunicado: requisitos de admisión e ingreso al programa de Medicina}. 2025-09-08. Comunicado fechado 5 de septiembre. Saber 11 exclusivo y oferta anual.\par\url{https://www.udenar.edu.co/comunicado-requisitos-de-admision-e-ingreso-programa-de-medicina/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F07]{NARMIN} Universidad de Nariño, OCARA. \textit{Puntajes mínimos por área}. s. f.. Tabla Medicina. Son mínimos de inscripción, no ponderaciones ni cortes.\par\url{https://www.udenar.edu.co/ocara/admisiones1/puntajes/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F08]{ATLRES} Universidad del Atlántico. \textit{El programa de Medicina ya tiene sus primeros 50 estudiantes}. 2024-12-23. 4.242 inscritos; 100 preseleccionados; 50 admitidos; fórmula 80/10/10, cohorte 2025-1.\par\url{https://www.uniatlantico.edu.co/programa-de-medicina-de-la-uniatlantico-ya-tiene-sus-primeros-50-estudiantes/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F09]{ATLINS} Universidad del Atlántico. \textit{Aspirantes de 270 municipios al programa de Medicina}. 2024-12-10. Confirma 4.242 inscritos y convocatoria inicial.\par\url{https://www.uniatlantico.edu.co/aspirantes-de-270-municipios-al-programa-de-medicina-confirman-solidez-de-uniatlantico-a-nivel-nacional/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F10]{CALPROG} Universidad de Caldas, Facultad de Ciencias para la Salud. \textit{Programa de Medicina: oferta académica}. s. f.. SNIES 291; sedes/rutas, ponderaciones, 420 preseleccionados, 60 cupos Manizales y 30 territoriales.\par\url{https://cienciasparalasalud.ucaldas.edu.co/oferta-academica/medicina/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F11]{CALEXAM} Universidad de Caldas. \textit{Primera aplicación del examen de admisión para Medicina}. 2026. 370 convocados, asistencia cercana a 330, 60 cupos anunciados. No es denominador de inscritos iniciales.\par\url{https://www.ucaldas.edu.co/portal/la-universidad-de-caldas-realizo-por-primera-vez-examen-de-admision-para-medicina-para-fortalecer-el-perfil-de-ingreso-de-sus-estudiantes/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F12]{CALDOR} Universidad de Caldas, Vicerrectoría Académica. \textit{Admisiones Medicina, territorio Magdalena Centro / La Dorada}. 2026. Acuerdo 13/2026 y distribución territorial. Página con bloque 2027-1 y fechas antiguas en otro apartado: inconsistencia advertida.\par\url{https://viceacademica.ucaldas.edu.co/pregrados-presenciales/admisiones-dorada/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F13]{CALADM} Universidad de Caldas, Vicerrectoría Académica. \textit{Admisiones de pregrados presenciales}. 2026. Convocatoria 2027-1 y calendario de pruebas.\par\url{https://viceacademica.ucaldas.edu.co/pregrados-presenciales/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F14]{UMCAL} Universidad Militar Nueva Granada. \textit{Calendario de admisiones: pregrado Medicina 2027-1}. 2026-08. Documento de una página. Cierre 21/09/2026; examen, prueba psicotécnica y entrevista.\par\url{https://umng.edu.co/wp-content/uploads/2026/08/CALENDARIO-Admisiones-Pregrado-Medicina-2027-1.pdf}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F15]{UMPRECAL} Universidad Militar Nueva Granada. \textit{Calendario de admisiones: curso Premédico, Bogotá, 2027-1}. 2026-09. Documento de una página. Inscripciones hasta 12/11/2026. No equivale a ingreso al pregrado.\par\url{https://umng.edu.co/wp-content/uploads/2026/09/Bogot-PREM%EF%BF%BDDICO-1.pdf}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F16]{UMPRE} Universidad Militar Nueva Granada. \textit{Estudiantes destacados del curso Premédico son admitidos a Medicina y Ciencias de la Salud}. 2026-05-15. 156 culminaron el curso; 16 destacados admitidos a la Facultad para 2026-2; la noticia no desagrega por programa. Ruta condicional.\par\url{https://noticias.umng.edu.co/estudiantes-de-la-umng-destacados-en-el-curso-de-premedico-son-admitidos-en-el-programa-de-medicina-y-ciencias-de-la-salud/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F17]{UMADM} Universidad Militar Nueva Granada. \textit{Admisiones de pregrado presencial}. s. f.. Requisitos generales y enlace a calendarios; Saber 11 como requisito.\par\url{https://www.umng.edu.co/admisiones/pregrado-presencial}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F18]{UTCHRC} Universidad Tecnológica del Chocó. \textit{La UTCH recibe registro calificado para el programa de Medicina}. 2025-09-10. Resolución MEN 018743 de 9/09/2025; primera cohorte prevista para 2026-1.\par\url{https://utch.edu.co/nueva/noticias/2148-es-oficial-la-utch-recibe-registro-calificado-para-el-programa-de-medicina-un-acontecimiento-historico-para-el-choco}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F19]{UTCHADM} Universidad Tecnológica del Chocó. \textit{Resolución de admisión al programa de Medicina 2026-1}. 2025-12. 12 páginas. Examen propio; artículos 16 y 17: 27 cupos regulares y 3 especiales. Desempates y vigencia.\par\url{https://www.utch.edu.co/nueva/images/2025/archivos/resolucion/RESOLUCION_ADMISION_MEDICINA_2026-1.pdf}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F20]{UTCHIN} Universidad Tecnológica del Chocó. \textit{Bienvenida a estudiantes de la salud, semestre 2026-1}. 2026-03-25. Confirmación institucional de inicio de la primera cohorte de Medicina.\par\url{https://utch.edu.co/nueva/noticias/2291-la-utch-da-la-bienvenida-a-los-estudiantes-de-la-salud-al-semestre-2026-1-en-la-utch}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F21]{GUAJRC} Ministerio de Educación Nacional. \textit{La Guajira formará a sus propios médicos en la U pública}. 2025-08. Autorización del programa posterior al inventario de julio de 2025.\par\url{https://www.mineducacion.gov.co/portal/salaprensa/Comunicados/425316%3ALa-Guajira-formara-a-sus-propios-medicos-en-la-U-Publica}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F22]{GUAJADM} Universidad de La Guajira. \textit{Oficina de Registro y Control Académico: inscripciones}. 2026-09. Proceso general; insuficiente para acreditar la regla específica de selección en Medicina.\par\url{https://uniguajira.edu.co/oficina-de-registro-y-control-academico/inscripciones/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F23]{CORDRC} Universidad de Córdoba. \textit{Unicórdoba recibe el registro calificado para el programa de Medicina}. 2026-05-04. Resolución MEN 011572 de 30/04/2026; 40 cupos por cohorte.\par\url{https://unicordoba.edu.co/blog/unicordoba-recibe-el-registro-calificado-para-el-programa-de-medicina-por-parte-del-ministerio-de-educacion/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F24]{CORDC} Universidad de Córdoba. \textit{Consejo Superior aprobó la distribución de cupos de Medicina}. 2026-09-11. Acuerdo 090: 14 cupos rurales, 6 de minorías y 20 generales; prevalece sobre anuncios anteriores.\par\url{https://unicordoba.edu.co/blog/consejo-superior-de-la-universidad-de-cordoba-aprobo-la-distribucion-de-los-cupos-de-admision-para-el-programa-de-medicina/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F25]{UIS} Universidad Industrial de Santander. \textit{Criterios de selección y puntajes de referencia de pregrado}. 2026. Medicina: CN30, LC25, M20, SC15, EN10. Rango histórico 80,80–96,25 abarca 2021-1 a 2026-2.\par\url{https://inscripciones.uis.edu.co/criterios-seleccion-pregrado/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F26]{UPTC} Universidad Pedagógica y Tecnológica de Colombia. \textit{Programa de Medicina, Tunja}. s. f.. SNIES 2683; 13 semestres; periodicidad semestral.\par\url{https://www.uptc.edu.co/sitio/portal/sitios/universidad/vic_aca/facultades/fac_salud/preg/sal_2683_t/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F27]{UPTCADM} Universidad Pedagógica y Tecnológica de Colombia. \textit{Admisiones: simulador de puntajes Saber 11}. s. f.. Referencia institucional al cálculo de puntaje; pesos actuales no transcritos.\par\url{https://intranet.uptc.edu.co/sitio/portal/sitios/universidad/vic_aca/adm_reg/1aspi/pas/asp_simpunt.html}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F28]{CAUCA} Universidad del Cauca, DARCA. \textit{Programas ofertados, cupos y ponderaciones, 2026-2}. 2026. Medicina SNIES 55202. LC30, M20, SC15, CN20, EN15; 30 ordinarios, 6 especiales y 5 PTIES.\par\url{https://www.unicauca.edu.co/vicerrectoria-academica/darca/programasofap/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F29]{CAUCAEXT} Universidad del Cauca. \textit{Proceso especial de admisiones para el segundo semestre de 2026}. 2026-07-28. Incluye Medicina. Es una convocatoria pasada, no una inscripción abierta al corte del informe.\par\url{https://www.unicauca.edu.co/noticias-actualidad/unicauca-abre-proceso-especial-de-admisiones-para-el-segundo-semestre-del-2026/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F30]{UTP} Universidad Tecnológica de Pereira. \textit{Medicina: presentación del programa}. s. f.. SNIES 267; 13 semestres; selección por resultados ICFES.\par\url{https://salud.utp.edu.co/medicina/informacion-general/presentacion/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F31]{UTPREG} Universidad Tecnológica de Pereira. \textit{Reglamento estudiantil: admisión}. s. f.. Artículo 12, prioridad entre primera y segunda opción. Tablas antiguas no trasladadas a Saber 11 actual.\par\url{https://secretariageneral.utp.edu.co/reglamentoestudiantil/category/titulo-segundo-de-los-estudiantes-de-pregrado/capitulo-iii-de-la-admision/page/2/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F32]{TOLC} Universidad del Tolima. \textit{Oferta de pregrado presencial}. 2026. Oferta 2026-B: Medicina SNIES 4000, código 1002, 25 cupos; no confundir con Medicina Veterinaria.\par\url{https://aspirantes.ut.edu.co/pregrado.html}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F33]{TOLS} Universidad del Tolima. \textit{Simulador de puntaje para aspirantes}. s. f.. Selección por ponderación de Saber 11; ponderación exacta no extraída del archivo descargable.\par\url{https://aspirantes.ut.edu.co/procesos/inscripcion/simulador-de-puntaje.html}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F34]{TOLREQ} Universidad del Tolima. \textit{Modalidades de inscripción}. s. f.. Requisitos de inscripción ordinaria: época del examen y mínimos por área; no equivalen a cortes.\par\url{https://aspirantes.ut.edu.co/modalidades-de-inscripcion.html}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F35]{QUIN} Universidad del Quindío. \textit{Programa de Medicina}. s. f.. Armenia, 13 semestres; oferta anual en primer semestre.\par\url{https://www.uniquindio.edu.co/programas/publicaciones/312/medicina/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F36]{QUINADM} Universidad del Quindío. \textit{Proceso de selección de aspirantes}. s. f.. Selección y distribución según épocas de presentación de ICFES/Saber 11; pesos de Medicina no certificados aquí.\par\url{https://www.uniquindio.edu.co/aspirantes/publicaciones/591/proceso-de-seleccion/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F37]{PAMP} Universidad de Pamplona. \textit{Oferta académica: inscripciones de pregrado presencial}. 2026. Página titulada 2027-1: Medicina SNIES 51812, inscripciones cerradas al consultar.\par\url{https://www.unipamplona.edu.co/unipamplona/portalIG/home_11/recursos/general/contenidos_subgeneral/inscripciones_presencial/21042014/ofertaacademica_2014.jsp}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F38]{PAMPADM} Universidad de Pamplona, Facultad de Salud. \textit{Criterios de selección}. 2013. Regla histórica ICFES; no utilizar sus áreas antiguas como pesos de Saber 11 de 2026.\par\url{https://www.unipamplona.edu.co/unipamplona/portalIG/home_54/recursos/salud2013/23072013/pag_criterios_de_seleccion.jsp}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F39]{MAGI} Universidad del Magdalena. \textit{Información de inscripciones para 2021-1}. 2021. Medicina: 1.174 inscritos. No se recuperó el número correspondiente de admitidos del programa.\par\url{https://www.unimagdalena.edu.co/presentacionPublicacion/VerNoticia/129742}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F40]{MAGADM} Universidad del Magdalena. \textit{Información institucional de admisiones de pregrado}. 2025-05-18. Saber 11 en requisitos de inscripción; no acredita por sí solo la fórmula final de Medicina.\par\url{https://www.unimagdalena.edu.co/presentacionPublicacion/VerNoticia/403540}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F41]{MAGHIST} Universidad del Magdalena. \textit{Información institucional del proceso de selección de aspirantes}. 2018. Ordenamiento por Saber 11 y entrevista obligatoria, de finalidad diagnóstica; antecedente, no regla 2027 certificada.\par\url{https://www.unimagdalena.edu.co/PresentacionPublicacion/VerNoticia/18620}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F42]{SUCR} Universidad de Sucre, Consejo Académico. \textit{Resolución 95 de 2026: oferta académica y calendarios 2027-1}. 2026-09. 15 páginas. P.3: Medicina 40 cupos; pp.4–6: calendario de nuevos y Saber 11 ponderado.\par\url{https://gestiondocumental.unisucre.edu.co/GestorUnisucre/storage/data/1/Consejo%20Academico/Resoluciones/2026/Resolucion_95.pdf}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F43]{SUCADM} Universidad de Sucre. \textit{Inscripciones abiertas: programas de pregrado 2027-1}. 2026-09-17. Enlace institucional a Resolución 95 de 2026.\par\url{https://unisucre.edu.co/noticias/inscripciones-abiertas-programas-de-pregrado-2027-1/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F44]{UNAL} Universidad Nacional de Colombia, Dirección Nacional de Admisiones. \textit{Admisiones a programas de pregrado}. 2026. Proceso 2027-1: prueba propia en vía regular; distinguir admisiones especiales.\par\url{https://admisiones.unal.edu.co/pregrado/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F45]{UDEA} Universidad de Antioquia. \textit{Examen de admisión 2026-2}. 2026-05. Prueba institucional. Sus totales de aspirantes y cupos son universitarios, no de Medicina.\par\url{https://www.udea.edu.co/wps/portal/udea/web/inicio/udea-noticias/udea-noticia/Contenido/asNoticias/Sociedad/examen-admision-2026-2}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F46]{USCO} Universidad Surcolombiana. \textit{Inscripciones a pregrado 2025-1}. 2024/2025. Medicina, Neiva; publicaciones de inscritos y admitidos por puntaje ponderado.\par\url{https://www.usco.edu.co/inscripciones-2025-1/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F47]{USCOPLAN} Universidad Surcolombiana. \textit{Oficina de Planeación: información estadística}. s. f.. Enlace al boletín estadístico; tablas del programa no recuperadas.\par\url{https://www.usco.edu.co/es/la-universidad/dependencias/planeacion/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F48]{VALLE} Universidad del Valle, Área de Admisiones. \textit{Portal de admisiones}. s. f.. Pregrado y referencias ICFES; contenido dinámico de la regla de Medicina no recuperado.\par\url{https://admisiones.univalle.edu.co/new/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\bibitem[F49]{UTPSTAT} Universidad Tecnológica de Pereira. \textit{Estadísticas de población estudiantil}. s. f.. Tablero estadístico; no se extrajeron cifras de Medicina.\par\url{https://estadisticas.utp.edu.co/poblacion-estudiantil/}\par{\footnotesize Consulta: 24 de septiembre de 2026.}
+
+\end{thebibliography}}\end{document}

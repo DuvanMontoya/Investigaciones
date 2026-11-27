@@ -1,6 +1,6 @@
-# Reproducir resultados de veinticuatro proyectos
+# Reproducir resultados de veinticinco proyectos
 
-El programa reúne ocho verificadores originales y veinticuatro controles de la revisión matemática en veinticuatro proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y veinticinco controles de la revisión matemática en veinticinco proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -28,6 +28,7 @@ El programa reúne ocho verificadores originales y veinticuatro controles de la 
 | Vida geométrica poligonal | Enumeración completa de 5456 estados iniciales para polígonos de tres a siete lados. | [Verificador](../proyectos/polygonal-geometric-dynamics/revision/verificar_poligonos.py) |
 | Teoría de Galois | Nueve discriminantes, dos cuárticas y un certificado de irreducibilidad para la quíntica. | [Verificador](../complementarios/galois-theory/revision/verificar_galois.py) |
 | Evolución estelar | Integración simbólica del modelo uniforme y recálculo de las escalas del taller. | [Verificador](../complementarios/stellar-evolution/revision/verificar_estrellas.py) |
+| Medicina pública en Colombia | Siete registros, agregado por institución, selección en dos etapas y casos límite de denominadores. | [Verificador](../complementarios/public-medicine-colombia/revision/verificar_medicina.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 
