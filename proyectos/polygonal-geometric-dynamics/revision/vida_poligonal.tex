@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern,amsmath,amsthm}
+\usepackage[margin=27mm]{geometry}
+\newtheorem{teorema}{Teorema}
+\title{Vida geométrica poligonal\\[3pt]\large Tiempo exacto de extinción y diagnóstico de ciclos}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+La regla clásica B3/S23 sobre las celdas que comparten lado en el prototipo siempre se extingue, cualquiera que sea la posición interior de los puntos laterales. Determinamos el mayor tiempo posible de extinción y lo verificamos exhaustivamente para los polígonos de tres a siete lados. La edición del programa corrige la medición del período y distingue las repeticiones celulares de las repeticiones del sistema ponderado con geometría variable.
+\end{abstract}
+\section{Construcción}
+Sean $V_i$ los vértices cíclicos de un $n$-gono regular de radio uno, $n\ge3$, y $P_i=(1-t_i)V_i+t_iV_{i+1}$ con $0<t_i<1$. La partición tiene $n$ orejas $(V_i,P_i,P_{i-1})$ y $n-2$ triángulos centrales de un abanico que parte de $P_0$. Son $2n-2$ celdas. El área de la oreja $i$, dividida por el área exterior, es
+\[
+ \frac4n\sin^2(\pi/n)\,t_i(1-t_{i-1}).
+\]
+En efecto, el área de la oreja es $t_i(1-t_{i-1})$ veces el área del triángulo de tres vértices exteriores consecutivos. Dividir el área de éste, $\tfrac12(2\sin(\pi/n))^2\sin(2\pi/n)$, por $(n/2)\sin(2\pi/n)$ da la fórmula. La fracción del polígono central es uno menos la suma de esas fracciones.
+
+\section{Extinción de B3/S23 por lado}
+En cada generación una celda muerta nace con tres vecinas vivas y una viva sobrevive con dos o tres. La actualización es simultánea. El contacto se define por un lado completo compartido.
+\begin{teorema}
+El tiempo máximo, sobre todos los estados iniciales, hasta alcanzar el estado vacío es
+\[
+ 1+\left\lceil\frac{n-2}{2}\right\rceil .
+\]
+\end{teorema}
+\begin{proof}
+Cada oreja tiene una sola vecina, el triángulo central que comparte su lado interior. Cada triángulo central tiene tres vecinas. Entre los triángulos centrales, el grafo de adyacencia es un camino de $n-2$ vértices. Para $n=3$ se trata de un vértice aislado dentro del subgrafo central.
+
+Después del primer paso todas las orejas están muertas y ya no pueden nacer. En el camino central cada celda tiene entonces a lo sumo dos vecinas disponibles. No se producen nacimientos, y para sobrevivir se requieren ambas vecinas vivas. Por tanto cada bloque de $L$ celdas vivas consecutivas pierde sus dos extremos por paso, o su única celda si $L=1$. Demora $\lceil L/2\rceil$ pasos en desaparecer. La longitud del mayor bloque es a lo sumo $n-2$. Si inicialmente todas las celdas están vivas, las centrales sobreviven al primer paso porque inicialmente tienen tres vecinas vivas. Forman así el bloque de longitud $n-2$ que alcanza la cota.
+\end{proof}
+La prueba también vale si $t_i$ varía entre pasos dentro del lado abierto porque las etiquetas compartidas, y por tanto el grafo, se conservan. El verificador enumera los 5456 estados iniciales para $3\le n\le7$ y comprueba el máximo exacto en cada tamaño.
+
+\section{Período y alcance del experimento}
+Con regla y geometría fijas la actualización es una función sobre un conjunto finito. Una segunda aparición de la misma máscara viva garantiza periodicidad futura. La diferencia de generaciones entre apariciones consecutivas de esa máscara en el ciclo da su período mínimo. El programa histórico guardaba la primera aparición y acababa mostrando múltiplos del período; el programa revisado actualiza la última aparición. Para un punto fijo muestra uno en cada paso. Se conserva una memoria de hasta 500 máscaras recientes, por lo que los ciclos largos pueden quedar sin detectar.
+
+Con deriva y regla ponderada, las futuras transiciones dependen también de $t_i$ y de la generación. Dos máscaras vivas iguales pueden conducir a estados distintos. Por ello el simulador identifica esta situación al presentar el indicador. La demostración de extinción anterior usa la regla clásica y la adyacencia por lado. La dinámica ponderada y la adyacencia por vértice requieren otro análisis, al igual que la dependencia de sus atractores respecto a los umbrales. Esta edición parte del prototipo histórico en HTML y JavaScript y añade la presente nota matemática.
+\end{document}

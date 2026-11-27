@@ -91,6 +91,7 @@ def main():
         run(PROJECTS / "prime-polygon-geometry/revision", "verificar_areas.py")
         run(PROJECTS / "residual-scale-calculus/revision", "verificar_escalas.py")
         run(PROJECTS / "histonumbers/revision", "verificar_linajes.py")
+        run(PROJECTS / "polygonal-geometric-dynamics/revision", "verificar_poligonos.py")
 
 
 if __name__ == "__main__":

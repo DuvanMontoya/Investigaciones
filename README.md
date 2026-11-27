@@ -38,6 +38,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Áreas máximas de polígonos primos](proyectos/prime-polygon-geometry/README.md) | Variación de segundo orden del triángulo óptimo y detección de modos diádicos puros invisibles a primer orden. |
 | [Cálculo residual de escalas](proyectos/residual-scale-calculus/README.md) | Reconstrucción de n exponentes a partir de 2n+1 muestras y contraejemplos a la invariancia y a la regla de cancelación. |
 | [Histonúmeros](proyectos/histonumbers/README.md) | Identidad polinómica certificada en todos los árboles y reevaluación de 2 640 000 salidas frente al objetivo racional. |
+| [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo exacto de extinción para B3/S23 por lado y corrección del diagnóstico de ciclos en el simulador. |
 
 ## Un resultado que se puede repetir
 

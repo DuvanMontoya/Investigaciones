@@ -1,6 +1,6 @@
-# Reproducir resultados de veintiún proyectos
+# Reproducir resultados de veintidós proyectos
 
-El programa reúne ocho verificadores originales y veintiún controles de la revisión matemática en veintiún proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y veintidós controles de la revisión matemática en veintidós proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -25,6 +25,7 @@ El programa reúne ocho verificadores originales y veintiún controles de la rev
 | Áreas máximas de polígonos primos | Evaluación directa con 70 cifras para seis modos de Fourier y tres fases. | [Verificador](../proyectos/prime-polygon-geometry/revision/verificar_areas.py) |
 | Cálculo residual de escalas | Reconstrucción exacta con coeficientes de ambos signos y comprobación del cambio de escala. | [Verificador](../proyectos/residual-scale-calculus/revision/verificar_escalas.py) |
 | Histonúmeros | Certificados de polinomios y 18 filas de correlaciones por familia y semilla. | [Verificador](../proyectos/histonumbers/revision/verificar_linajes.py) |
+| Vida geométrica poligonal | Enumeración completa de 5456 estados iniciales para polígonos de tres a siete lados. | [Verificador](../proyectos/polygonal-geometric-dynamics/revision/verificar_poligonos.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 
