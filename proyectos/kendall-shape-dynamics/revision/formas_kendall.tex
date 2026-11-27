@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{teorema}{Teorema}
+\title{Rotaciones digitales en la esfera de formas de Kendall\\[3pt]\large Orientación, medida de área y reproducción de las órbitas}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Las rotaciones locales de un vértice de un triángulo actúan por transformaciones de Möbius sobre su forma. Determinamos el signo exacto del área en las coordenadas del manuscrito original y probamos que la medida uniforme en la esfera de formas no es estacionaria para su generador aleatorio. Repetimos además tres órbitas de un millón de cifras con redondeo dirigido, corregimos dos medias y distinguimos esa reproducción de una prueba estadística de normalidad.
+\end{abstract}
+\section{Forma, orientación y rotación}
+Para tres vértices complejos centrados y etiquetados, definimos $x=(z_2-z_1)/\sqrt2$, $y=(2z_3-z_1-z_2)/\sqrt6$ y $\rho^2=|x|^2+|y|^2>0$. Las coordenadas de Hopf son $(2\Re(x\bar y),2\Im(x\bar y),|x|^2-|y|^2)/\rho^2=(X,Y,Z)$. Al pasar al cociente por rotación y escala, la forma pertenece a $\mathbb{CP}^1$. Si el orden antihorario es positivo, el área orientada vale
+\[
+ A=\tfrac12\Im\{\overline{(z_2-z_1)}(z_3-z_1)\}
+   =\tfrac{\sqrt3}{2}\Im(\bar x y)
+   =-\tfrac{\sqrt3}{4}\rho^2Y .
+\]
+Así, $(1,-i)/\sqrt2$ es equilátero horario y su coordenada $Y$ vale $+1$. El equilátero antihorario corresponde a $(1,i)/\sqrt2$. Conservamos el representante horario para cotejar el experimento de junio.
+
+En las coordenadas de Jacobi, la rotación local del vértice $k$ por $\theta$ equivale a
+\[
+ J=I+\tfrac23(e^{i\theta}-1)u_ku_k^*,\quad
+ u_1=(\sqrt3/2,1/2)^t,\quad u_2=(\sqrt3/2,-1/2)^t,\quad u_3=(0,1)^t .
+\]
+En efecto, si $C$ es la matriz de las dos coordenadas anteriores y $e_k$ el vector canónico, $CC^*=I$ y el recentrado desaparece al aplicar $C$. Por tanto $J=I+(e^{i\theta}-1)(Ce_k)(Ce_k)^*$, con $Ce_k=\pm\sqrt{2/3}\,u_k$. Los autovalores son $1$ y $\lambda=(1+2e^{i\theta})/3$. Para los ángulos utilizados, $1/3\le|\lambda|<1$. El paso proyectivo es de Möbius y la dirección ortogonal a $u_k$ atrae a todas las demás salvo la propia recta $[u_k]$ al repetir ese paso.
+
+\section{La medida uniforme cambia en un solo paso}
+Se forman bloques disjuntos de dos cifras $q$, se retienen los menores que 90 y se fija $k=1+(q\bmod3)$, $\theta=2\pi(\lfloor q/3\rfloor+1/2)/30$. Bajo cifras independientes uniformes, los 90 pasos aceptados son equiprobables. Denotemos por $\mu$ el área normalizada de la esfera de Hopf.
+\begin{teorema}
+La densidad con respecto a $\mu$ tras un paso aleatorio iniciado en $\mu$ es estrictamente menor que uno en ambos polos equiláteros. En particular $\mu$ no es estacionaria.
+\end{teorema}
+\begin{proof}
+En una base real ortonormal adaptada a $u_k$, la acción está dada por $\operatorname{diag}(1,\lambda)$ y su aplicación en la carta afín $z$ es $z\mapsto\lambda z$. La densidad de área en esta carta es $\pi^{-1}(1+|z|^2)^{-2}$ con respecto a área plana. El cambio de variables da la razón de densidades
+\[
+  \frac{|\lambda|^2(1+|z|^2)^2}{(|\lambda|^2+|z|^2)^2}.
+\]
+Ambos representantes $(1,\pm i)/\sqrt2$ tienen coordenadas de igual módulo en toda base real ortonormal, de modo que $|z|=1$. Allí la razón es $4|\lambda|^2/(1+|\lambda|^2)^2<1$, ya que $(1-|\lambda|^2)^2>0$. El promedio finito conserva la desigualdad y por continuidad también vale en un entorno de cada polo, de área positiva.
+\end{proof}
+La prueba establece la pérdida de uniformidad. La forma precisa de la densidad estacionaria y el tamaño de los lóbulos de una trayectoria son preguntas distintas.
+\section{Reproducción decimal}
+Se tomaron las primeras $10^6$ cifras después del separador decimal. Para cada constante se encerró $10^{10^6}\alpha$ entre valores MPFR redondeados hacia abajo y arriba y se comprobó que ambos tienen la misma parte entera. Se normalizó el vector complejo después de cada bloque aceptado y se guardó cada décimo estado, empezando en el paso diez. Como control reproducible se empleó una secuencia pseudoaleatoria de cifras con semilla 20261127.
+
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Fuente & Bloques aceptados & Estados guardados & $\|\bar p\|$ & Media de $|Y|$\\\midrule
+$\pi$ &449967&44996&.00522484&.46413202\\
+$e$ &450091&45009&.00732763&.46308720\\
+$\sqrt2$ &450324&45032&.00452994&.46222436\\
+Control &450054&45005&.00603109&.46228300\\\bottomrule
+\end{tabular}
+\end{center}
+Coinciden los tres conteos, las tres normas medias y la media de $|Y|$ para $\pi$ con la precisión publicada en junio. Con el convenio indicado, las medias de $|Y|$ para $e$ y $\sqrt2$ reemplazan $.46398$ y $.46471$. La semilla histórica de referencia y los índices de la submuestra MMD no constan en el PDF, por lo que el nuevo control tiene su propia identidad. Los estados de una misma trayectoria comparten historia. Para asignar significación a un estadístico se requieren trayectorias nulas independientes con idéntico descarte, muestreo y tratamiento de la dependencia. Ninguno de estos cálculos resuelve la normalidad de las constantes.
+
+\paragraph{Fuentes.} D. G. Kendall (1984), \href{https://doi.org/10.1112/blms/16.2.81}{\emph{Shape Manifolds, Procrustean Metrics, and Complex Projective Spaces}}. La edición histórica del proyecto, de junio de 2026, documenta el experimento original. El archivo de resultados conserva las huellas SHA-256 de las cadenas de cifras ASCII sin separadores. El verificador adjunto permite recalcularlas.
+\end{document}

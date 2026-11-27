@@ -33,6 +33,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Incertidumbre orbital](proyectos/neo-orbital-uncertainty/README.md) | Derivada de una llegada a tiempo móvil y estimador insesgado de la distancia de energía al cuadrado para clones pareados. |
 | [Validación astronómica con Gaia](proyectos/gaia-distance-profile-validation/README.md) | Cotejo de 150 fuentes de Híades, cruce con espectroscopía terrestre y reproducción del agrupamiento de Pléyades. |
 | [Redes ecológicas](proyectos/ecological-network-dynamics/README.md) | Validación en 54 sitios tras retirar las diez comunidades más similares y comparación con un control de igual tamaño. |
+| [Esfera de formas de Kendall](proyectos/kendall-shape-dynamics/README.md) | Prueba de no estacionariedad uniforme y reproducción de un millón de cifras de cada una de tres constantes. |
 
 ## Un resultado que se puede repetir
 
