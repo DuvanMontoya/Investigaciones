@@ -83,6 +83,7 @@ def main():
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_torre.py")
         run(PROJECTS / "spectral-sieve-constants/revision", "verificar_criba.py")
         run(PROJECTS / "self-gravitating-rotators/revision", "verificar_rotadores.py")
+        run(PROJECTS / "neo-orbital-uncertainty/revision", "verificar_protocolo.py")
 
 
 if __name__ == "__main__":

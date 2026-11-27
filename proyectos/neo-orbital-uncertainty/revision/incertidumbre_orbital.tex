@@ -1,0 +1,1144 @@
+\documentclass[11pt,letterpaper]{article}
+
+% -------------------------------------------------
+% Idioma, tipografia y microtipografia
+% -------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\AtBeginDocument{\DeclareFontShape{T1}{lmr}{bx}{sc}{<->ssub*lmr/bx/n}{}}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% -------------------------------------------------
+% Pagina y estructura
+% -------------------------------------------------
+\usepackage[letterpaper,top=2.1cm,bottom=2.2cm,left=2.35cm,right=2.35cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.08}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% -------------------------------------------------
+% Matematicas
+% -------------------------------------------------
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},per-mode=symbol}
+
+% -------------------------------------------------
+% Tablas, figuras y graficos
+% -------------------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric,backgrounds,matrix}
+\usepackage{pgfgantt}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+% -------------------------------------------------
+% Enlaces y bibliografia
+% -------------------------------------------------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber,style=apa,sortcites=true,sorting=nyt,maxcitenames=2,maxbibnames=99,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
+\addbibresource{../principal/references.bib}
+
+% -------------------------------------------------
+% Paleta visual
+% -------------------------------------------------
+\definecolor{Navy}{HTML}{17324D}
+\definecolor{Blue}{HTML}{2F5D7C}
+\definecolor{Sky}{HTML}{DDEAF2}
+\definecolor{Gold}{HTML}{C59B3B}
+\definecolor{Ink}{HTML}{1D2731}
+\definecolor{Gray}{HTML}{5F6B76}
+\definecolor{Light}{HTML}{F5F7F9}
+\definecolor{Line}{HTML}{D4DCE3}
+\definecolor{Green}{HTML}{2F6B55}
+\definecolor{Red}{HTML}{8E3F3F}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  citecolor=Blue,
+  urlcolor=Blue,
+  pdftitle={Propagacion lineal y no lineal de la incertidumbre orbital de objetos cercanos a la Tierra},
+  pdfauthor={Robert Duan Montoya Cardona},
+  pdfsubject={Anteproyecto de investigacion en Estadistica aplicada y mecanica celeste},
+  pdfkeywords={NEO, incertidumbre orbital, Monte Carlo, Laplace, b-plane, energy distance, orbit determination}
+}
+
+% -------------------------------------------------
+% Titulos y encabezados
+% -------------------------------------------------
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{Blue}}{\thesubsection.}{0.55em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{Ink}}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.55em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.35em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Gray}Anteproyecto de investigacion}
+\fancyhead[R]{\small\color{Gray}Incertidumbre orbital de NEOs}
+\fancyfoot[L]{\small\color{Gray}Robert Duan Montoya Cardona}
+\fancyfoot[R]{\small\color{Gray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% -------------------------------------------------
+% Cajas
+% -------------------------------------------------
+\newtcolorbox{keybox}[1][]{enhanced,breakable,colback=Sky!45,colframe=Blue,boxrule=0.8pt,arc=1.5mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,fonttitle=\bfseries,title=#1}
+\newtcolorbox{methodbox}[1][]{enhanced,breakable,colback=Light,colframe=Line,boxrule=0.6pt,arc=1.5mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,fonttitle=\bfseries\color{Navy},title=#1}
+\newtcolorbox{warningbox}[1][]{enhanced,breakable,colback=Gold!8,colframe=Gold!80!black,boxrule=0.7pt,arc=1.5mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,fonttitle=\bfseries,title=#1}
+
+% -------------------------------------------------
+% Comandos
+% -------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ED}{\mathcal{E}}
+\newcommand{\bplane}{\textit{b-plane}}
+\newcommand{\NEO}{NEO}
+\newcommand{\NEOs}{NEOs}
+\newcommand{\Roplus}{R_{\oplus}}
+\newcommand{\vinf}{v_{\infty}}
+\newcommand{\kappas}{\kappa_{s}}
+\newcommand{\xhat}{\widehat{\bm{x}}}
+\newcommand{\that}{\widehat{t}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% =================================================
+% PORTADA
+% =================================================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Navy] (current page.north west) rectangle ([xshift=1.55cm]current page.south west);
+  \fill[Gold] ([xshift=1.55cm]current page.north west) rectangle ([xshift=1.68cm]current page.south west);
+  \fill[Light] ([yshift=-1.15cm,xshift=1.68cm]current page.north west) rectangle ([yshift=-1.26cm]current page.north east);
+\end{tikzpicture}
+
+\vspace*{0.35cm}
+\hspace*{1.25cm}
+\begin{minipage}{0.86\textwidth}
+{\small\bfseries\color{Gray}UNIVERSIDAD NACIONAL DE COLOMBIA\\
+SEDE BOGOTÁ \textbar{} FACULTAD DE CIENCIAS \textbar{} DEPARTAMENTO DE ESTADÍSTICA}
+
+\vspace{2.1cm}
+{\Large\bfseries\color{Gold}ANTEPROYECTO DE INVESTIGACIÓN}
+
+\vspace{0.8cm}
+{\fontsize{25}{29}\selectfont\bfseries\color{Navy}
+Propagación lineal y no lineal de la incertidumbre en la determinación orbital de objetos cercanos a la Tierra\par}
+
+\vspace{0.65cm}
+{\Large\color{Blue}
+Un estudio cruzado de la aproximación inferencial y la propagación dinámica mediante ecuaciones variacionales y métodos Monte Carlo para arcos observacionales cortos\par}
+
+\vspace{1.35cm}
+\begin{tcolorbox}[colback=Light,colframe=Line,boxrule=0.6pt,arc=1mm,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm]
+\textbf{Autor:} Robert Duan Montoya Cardona\\
+\textbf{Programa:} Estadística\\
+\textbf{Naturaleza del documento:} Anteproyecto revisado el 27 de noviembre de 2026\\
+\textbf{Área:} Estadística aplicada, problemas inversos, mecánica celeste y análisis numérico
+\end{tcolorbox}
+
+\vfill
+{\small\color{Gray}
+Bogotá, D. C.\\
+2026}
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+
+% =================================================
+% RESUMEN EJECUTIVO
+% =================================================
+\thispagestyle{plain}
+\section*{Resumen ejecutivo}
+\addcontentsline{toc}{section}{Resumen ejecutivo}
+
+La determinación orbital de un objeto cercano a la Tierra recién descubierto constituye un problema inverso no lineal: un conjunto finito de observaciones astrométricas, a menudo concentradas en pocos días, debe traducirse en una distribución de incertidumbre sobre un estado orbital y posteriormente en una distribución predictiva en un encuentro futuro. Los sistemas operacionales de monitoreo de impactos reconocen expresamente que la incertidumbre puede crecer, estirarse y plegarse bajo la dinámica, razón por la cual emplean técnicas no lineales especializadas cuando la aproximación lineal deja de ser fiable \parencite{cneosSentryIntro,roa2021sentry,milani2005lov}.
+
+Este anteproyecto propone estudiar esa pérdida de adecuación desde una perspectiva estadística controlada. La pregunta no es ``predecir impactos'', ni replicar el sistema operacional Sentry-II, sino \textbf{separar y cuantificar dos aproximaciones distintas}: (i) reemplazar una misma distribución inferencial orbital por una aproximación gaussiana local; y (ii) reemplazar el mapa dinámico no lineal hasta el plano objetivo por su linealización de primer orden. Para evitar confundir ambas fuentes de error se define un diseño cruzado $2\times2$: aproximación inferencial gaussiana de Laplace frente a posterior no lineal de referencia, y propagación lineal frente a propagación dinámica no lineal.
+
+La variable respuesta principal será la \textit{Energy Distance} entre distribuciones en el plano objetivo (\bplane), usando coordenadas adimensionalizadas por el radio terrestre. Como diagnósticos secundarios se emplearán distancia de Wasserstein, cobertura de regiones de confianza, asimetría, curtosis y pruebas de realismo de covarianza basadas en distancias de Mahalanobis. La superficie de discrepancia se relacionará con la longitud del arco observacional, el condicionamiento adimensional del problema inverso, la distancia de encuentro y la velocidad hiperbólica de exceso. Los escenarios sintéticos permitirán manipular condiciones observacionales de forma controlada; los casos reales obtenidos del Minor Planet Center y de las APIs de JPL permitirán validar la relevancia astronómica del análisis \parencite{mpcObsAPI,jplSBDBAPI,jplSentryAPI}.
+
+El proyecto está deliberadamente condicionado a un modelo dinámico determinista fijo. Esta delimitación es esencial: el caso de Apophis muestra que, en horizontes largos, los errores de modelado físico pueden superar ampliamente la incertidumbre puramente estadística \parencite{giorgini2008apophis}. El producto principal no será una cifra aislada de probabilidad de impacto, sino una caracterización reproducible de \textbf{cuándo y cuánto se deteriora la aproximación gaussiana-lineal}, junto con un protocolo estadístico y computacional auditable.
+
+\begin{keybox}[Resultado central esperado]
+Una superficie de discrepancia predictiva y un conjunto de reglas de diagnóstico que permitan identificar regiones donde la aproximación gaussiana-lineal es adecuada, regiones donde requiere cautela y regiones donde es necesario un tratamiento no lineal. Si no existe una frontera simple en términos de pocos umbrales marginales, esa ausencia también constituye un resultado científico válido.
+\end{keybox}
+
+\textbf{Palabras clave:} determinación orbital; objetos cercanos a la Tierra; incertidumbre; problemas inversos; aproximación de Laplace; ecuaciones variacionales; Monte Carlo; Energy Distance; plano-b; Sentry.
+
+\newpage
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% =================================================
+\section{Planteamiento del problema}
+% =================================================
+
+\subsection{Contexto científico}
+
+Los objetos cercanos a la Tierra (\NEOs) son cuerpos cuya dinámica puede llevarlos a aproximaciones relevantes a la órbita terrestre. Cuando un objeto se descubre con un arco observacional corto, la información disponible puede ser insuficiente para localizar con precisión su estado orbital. JPL describe este fenómeno operacionalmente: con pocas observaciones existe un conjunto amplio de órbitas compatibles con los datos; nuevas observaciones estrechan esa región de incertidumbre y pueden eliminar soluciones de impacto previamente compatibles \parencite{cneosSentryIntro}.
+
+La determinación orbital se formula mediante seis parámetros orbitales o, equivalentemente, un estado cartesiano en una época de referencia. Las observaciones son comparadas con predicciones obtenidas integrando las ecuaciones de movimiento, y una corrección diferencial ajusta iterativamente los parámetros hasta minimizar los residuales observacionales. La documentación pública de Sentry señala que los residuales ópticos deben ser coherentes con las precisiones esperadas y que, típicamente, las observaciones ópticas modernas alcanzan precisiones inferiores a un segundo de arco \parencite{cneosSentryIntro}. El tratamiento matemático general de este problema se encuentra en la teoría clásica de determinación orbital \parencite{milani2009theory,milani2002close}.
+
+Una vez estimada la órbita, el problema cambia de naturaleza: ya no basta con propagar una trayectoria nominal; debe propagarse una distribución de incertidumbre. Para incertidumbres suficientemente pequeñas, la matriz de covarianza puede transportarse mediante la matriz de transición de estado. Sin embargo, JPL advierte que las técnicas linealizadas pierden precisión cuando la incertidumbre crece, mientras que los análisis de impacto requieren técnicas no lineales cuando las regiones de incertidumbre se deforman de manera significativa \parencite{cneosSentryIntro}. La literatura sobre monitoreo de impactos muestra que la Línea de Variaciones (LOV) no es una simple propagación lineal: reduce la exploración a una dirección débil de la incertidumbre, pero las órbitas virtuales se integran con las ecuaciones de movimiento no lineales \parencite{milani2005lov}. Desde 2021, Sentry-II utiliza de forma predeterminada el método de pseudo-observación de impacto (IOBS), seguido de \textit{importance sampling}; la API de Sentry todavía puede contener resultados de ejecuciones especiales LOV o Monte Carlo \parencite{roa2021sentry,jplSentryAPI}.
+
+\subsection{Dos fuentes distintas de no linealidad}
+
+El punto central de este anteproyecto es que ``no linealidad'' no representa un único fenómeno. Existen al menos dos mecanismos conceptualmente distintos:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{No linealidad de la inferencia orbital.} La función de observación depende no linealmente del estado orbital. Con información escasa, la región de alta verosimilitud puede alejarse de una forma elipsoidal, y una aproximación gaussiana local puede no capturar colas, curvatura o múltiples regiones de alta probabilidad. Estudios sobre asteroides potencialmente peligrosos observados en una sola aparición han documentado la importancia de esta no linealidad y han propuesto indicadores específicos para decidir entre métodos lineales y no lineales \parencite{avdyushev2022stochastic}.
+    \item \textbf{No linealidad de la propagación.} Incluso si la incertidumbre inicial fuese exactamente gaussiana, el flujo orbital no lineal puede deformarla. En particular, encuentros planetarios cercanos pueden estirar y plegar regiones de incertidumbre. En un sistema determinista con incertidumbre únicamente en las condiciones iniciales, la densidad es transportada por una ecuación de continuidad; la formulación de Fokker--Planck incorpora adicionalmente términos de difusión cuando la dinámica contiene componentes estocásticos \parencite{acciarini2024fokker}.
+\end{enumerate}
+
+Si ambas fuentes se mezclan en una sola comparación ``lineal vs. Monte Carlo'', resulta imposible atribuir la discrepancia observada. Por esa razón, el diseño propuesto cruza explícitamente la representación inferencial inicial con el tipo de propagación.
+
+\subsection{Problema de investigación}
+
+Sea $\bm{x}_0\in\R^6$ el estado orbital en una época $t_0$, sea $\bm{y}$ el conjunto de observaciones y sea $g_t$ el mapa que lleva una condición inicial al par de coordenadas del plano objetivo en un encuentro terrestre futuro. Existen dos aproximaciones principales:
+
+\begin{itemize}
+    \item aproximar la distribución inferencial $p(\bm{x}_0\mid\bm{y})$ por una gaussiana local $G$;
+    \item aproximar el mapa no lineal $g_t$ por su expansión afín de primer orden alrededor de la solución nominal.
+\end{itemize}
+
+El problema científico consiste en determinar, bajo un modelo dinámico fijo, \textbf{cuánto error predictivo introduce cada aproximación y bajo qué condiciones observacionales y geométricas dicho error deja de ser despreciable}. La literatura ya contiene caracterizaciones de no linealidad, métodos LOV, Monte Carlo, pseudo-observaciones de impacto y técnicas avanzadas de propagación \parencite{milani2005lov,roa2021sentry,avdyushev2022stochastic,acciarini2024fokker}. Por tanto, la contribución de este trabajo se formula de manera acotada: \textbf{un diseño cruzado y reproducible que separa las dos aproximaciones dentro de una misma meta inferencial y cuantifica su discrepancia directamente en el espacio de predicción del encuentro}.
+
+\begin{warningbox}[Lo que este proyecto no afirma]
+No se presupone que la propagación lineal sea el método operacional actual de Sentry; no se pretende ``superar a Sentry-II''; no se interpreta Monte Carlo como verdad exacta; y no se atribuyen a la linealización los errores que provienen de un modelo dinámico incompleto. Estas distinciones forman parte explícita del diseño.
+\end{warningbox}
+
+% =================================================
+\section{Pregunta de investigación e hipótesis}
+% =================================================
+
+\subsection{Pregunta principal}
+
+\begin{keybox}[Pregunta de investigación]
+¿Bajo qué condiciones observacionales y dinámicas la aproximación gaussiana de una misma distribución inferencial y la linealización de primer orden del mapa orbital hasta el plano-b dejan de representar adecuadamente la distribución predictiva no lineal, y cómo cambia la discrepancia cuando ambas aproximaciones actúan simultáneamente?
+\end{keybox}
+
+\subsection{Hipótesis de trabajo}
+
+Las hipótesis se plantean como afirmaciones contrastables, evitando imponer de antemano una frontera numérica universal:
+
+\begin{enumerate}[label=\textbf{H\arabic*.},leftmargin=*,itemsep=0.45em]
+    \item \textbf{Error de propagación.} Para un mismo modelo inferencial inicial, existen regímenes de encuentro en los que la discrepancia entre el \textit{pushforward} lineal y el no lineal supera de forma sistemática el error computacional de referencia; esta discrepancia depende de la geometría del encuentro, especialmente de la distancia de aproximación y de $\vinf$.
+    \item \textbf{Error de aproximación inferencial.} En arcos observacionales suficientemente cortos o geométricamente desfavorables, la discrepancia entre la aproximación gaussiana de Laplace y la distribución inferencial no lineal permanece visible incluso después de usar la misma propagación, y no queda determinada por un único indicador de condicionamiento.
+    \item \textbf{Modificación del efecto.} El efecto de linealizar la propagación depende de la representación inferencial inicial; por tanto, la diferencia entre propagación lineal y no lineal bajo $G$ no tiene por qué coincidir con la misma diferencia bajo $P$. La interacción se evaluará mediante contrastes entre distancias, no mediante una supuesta suma aditiva de componentes.
+\end{enumerate}
+
+% =================================================
+\section{Objetivos}
+% =================================================
+
+\subsection{Objetivo general}
+
+Cuantificar, condicionado a un modelo dinámico determinista fijo, la pérdida de adecuación de la aproximación gaussiana de primer orden en la predicción orbital de \NEOs, separando experimentalmente el error debido a la aproximación inferencial del error debido a la linealización del mapa dinámico hasta el plano-b.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}[label=\textbf{O\arabic*.}]
+    \item Formular e implementar el problema inverso de determinación orbital mediante corrección diferencial y una distribución inferencial explícita, definiendo una aproximación gaussiana de Laplace sobre la \emph{misma} distribución objetivo.
+    \item Construir una parametrización adimensional del estado y caracterizar el condicionamiento de la matriz de sensibilidad mediante $\kappas$, complementado con medidas del tamaño absoluto de la información.
+    \item Implementar un diseño cruzado $2\times2$ que combine aproximación inferencial ($G/P$) y propagación ($L/N$), utilizando los mismos sorteos iniciales dentro de cada fila cuando sea posible.
+    \item Definir como métrica primaria la \textit{Energy Distance} en el plano-b adimensionalizado y acompañarla con medidas de Wasserstein, cobertura, forma y realismo de covarianza.
+    \item Construir un experimento sintético controlado que varíe longitud de arco, cadencia, precisión astrométrica y geometría de encuentro, y una validación con casos reales obtenidos de MPC/JPL.
+    \item Estimar una superficie de discrepancia predictiva y evaluar si existe una región de adecuación simple o si se requieren interacciones entre variables para describirla.
+    \item Documentar el error numérico, el error Monte Carlo y las limitaciones del modelo de forma separada para evitar atribuciones espurias.
+\end{enumerate}
+
+% =================================================
+\section{Justificación y aporte}
+% =================================================
+
+\subsection{Relevancia estadística}
+
+El problema reúne elementos centrales de estadística aplicada: problemas inversos, aproximaciones asintóticas, inferencia bayesiana o cuasi-bayesiana, diagnóstico de gaussianidad, propagación de incertidumbre, distancias entre distribuciones, simulación Monte Carlo, análisis de superficies de respuesta y separación entre error estadístico y error de modelo. El objetivo no se reduce a ejecutar un software astronómico: la mecánica celeste proporciona un laboratorio no lineal donde puede estudiarse de manera controlada la validez de aproximaciones probabilísticas.
+
+\subsection{Relevancia metodológica}
+
+La aproximación gaussiana local es atractiva porque resume la incertidumbre mediante media y covarianza. La propagación lineal, por su parte, permite actualizar esa covarianza con costo bajo. Ambas simplificaciones son razonables en un régimen local, pero su dominio de validez no es universal. La literatura de determinación orbital y monitoreo de impactos reconoce expresamente los problemas de no linealidad \parencite{milani2002close,milani2005lov,avdyushev2022stochastic}. Este proyecto propone evaluar las dos aproximaciones dentro de un mismo marco, con una métrica multivariada que no depende de estimar densidades.
+
+\subsection{Relevancia astronómica y reproducibilidad}
+
+Los datos necesarios son públicos. El Minor Planet Center ofrece una API de observaciones que permite recuperar astrometría en formatos ADES y MPC80 \parencite{mpcObsAPI}; JPL SBDB expone órbitas, covarianzas, acercamientos, incertidumbres de encuentro y datos de impactores virtuales \parencite{jplSBDBAPI}; Sentry publica resultados de monitoreo y el método de análisis empleado \parencite{jplSentryAPI}; y Horizons proporciona efemérides y estados de referencia \parencite{jplHorizonsAPI}. Esto permite construir un flujo reproducible sin depender de datos propietarios.
+
+\subsection{Aporte delimitado}
+
+El aporte propuesto no es la invención de un nuevo sistema de alerta, sino:
+
+\begin{enumerate}[label=\alph*)]
+    \item una definición rigurosa de cuatro distribuciones comparables $p_{GL}$, $p_{GN}$, $p_{PL}$ y $p_{PN}$;
+    \item una separación experimental entre aproximación inferencial y aproximación dinámica;
+    \item una cuantificación de la discrepancia en el espacio del encuentro y no únicamente en el espacio de parámetros iniciales;
+    \item un análisis de cómo la discrepancia se relaciona con condiciones observacionales y geométricas;
+    \item un protocolo de validación numérica y estadística que haga explícito el error de referencia.
+\end{enumerate}
+
+% =================================================
+\section{Marco teórico}
+% =================================================
+
+\subsection{Determinación orbital como problema inverso}
+
+Sea $\bm{x}_0=(\bm{r}_0,\bm{v}_0)\in\R^6$ el estado heliocéntrico o baricéntrico del objeto en la época $t_0$. Para la observación $j$, el modelo astrométrico produce una predicción
+\[
+\bm{h}_j(\bm{x}_0)=\bm{h}(\bm{x}_0,t_j,\mathcal O_j),
+\]
+donde $\mathcal O_j$ identifica el observatorio y contiene la información geométrica necesaria. Para astrometría óptica, los residuales se expresarán localmente en el plano tangente,
+\[
+\bm{r}_j(\bm{x}_0)=
+\begin{bmatrix}
+(\alpha_j^{\mathrm{obs}}-\alpha_j^{\mathrm{mod}})\cos\delta_j\\
+\delta_j^{\mathrm{obs}}-\delta_j^{\mathrm{mod}}
+\end{bmatrix},
+\]
+lo que evita que la escala en ascensión recta dependa artificialmente de la declinación. Si $R_j$ es la matriz de covarianza observacional, la función de ajuste es
+\[
+\chi^2(\bm{x}_0)=\sum_{j=1}^{m}\bm{r}_j(\bm{x}_0)^\top R_j^{-1}\bm{r}_j(\bm{x}_0).
+\]
+La corrección diferencial usa derivadas del modelo para actualizar iterativamente el estado hasta alcanzar una solución nominal \parencite{milani2009theory,cneosSentryIntro}.
+
+\subsection{Distribución inferencial objetivo y aproximación de Laplace}
+
+Para que la comparación $G$ frente a $P$ represente solamente una aproximación de forma, ambas deben corresponder a la misma distribución inferencial. Se define
+\[
+p(\bm{x}_0\mid\bm{y})\propto
+\exp\!\left[-\frac12\chi^2(\bm{x}_0)\right]\pi(\bm{x}_0),
+\]
+donde $\pi(\bm{x}_0)$ es un prior explícito. El prior será suficientemente regular para hacer propia la distribución y se fijará antes del barrido principal. Si $\xhat_0$ denota el máximo a posteriori, la aproximación de Laplace es
+\[
+G:\qquad \bm{X}_0\sim
+\mathcal N\!\left(\xhat_0,H^{-1}\right),
+\qquad
+H=\nabla^2[-\log p(\bm{x}_0\mid\bm y)]\big|_{\xhat_0}.
+\]
+En un régimen donde la aproximación de Gauss--Newton sea adecuada,
+\[
+H\approx J^\top WJ+H_{\pi},
+\]
+y, con prior localmente plano, se recupera la expresión habitual $C_0\approx(J^\top WJ)^{-1}$. Se evita escribir esta última relación como identidad universal, pues requiere hipótesis de linealidad local y especificación del modelo de error.
+
+La distribución $P$ será la misma posterior muestreada sin imponer gaussianidad. Como método principal se utilizarán cadenas MCMC con inicializaciones dispersas; si los diagnósticos muestran multimodalidad o mezcla deficiente, se empleará un esquema temperado o SMC como contingencia metodológica. La inferencia no lineal se considerará una \emph{referencia computacional}, no una ``verdad''.
+
+\subsection{Condicionamiento adimensional}
+
+El número de condición de $J^\top WJ$ depende de unidades y parametrización. Para evitar una métrica puramente dimensional se introduce un estado normalizado $\bm{u}=S^{-1}\bm{x}$, con
+\[
+S=\operatorname{diag}(L,L,L,V,V,V),
+\qquad L=1\,\mathrm{au},
+\qquad V=\sqrt{\mu_\odot/L}.
+\]
+Así, la matriz de sensibilidad ponderada y adimensional es
+\[
+J_s=W^{1/2}J_xS,
+\]
+y se define
+\[
+\kappas=\frac{\sigma_{\max}(J_s)}{\sigma_{\min}(J_s)}.
+\]
+Este indicador es invariante frente a un simple cambio coherente de unidades una vez fijada la normalización física, pero \textbf{no} frente a una reparametrización arbitraria. Por ello se acompañará de $\sigma_{\min}(J_s)$ y de medidas de escala de la covarianza, como $\lambda_{\max}(C_s)$ o $\det(C_s)^{1/6}$.
+
+\subsection{Dinámica y ecuaciones variacionales}
+
+El modelo dinámico principal tratará al NEO como una partícula de masa despreciable bajo un campo gravitacional determinista. En coordenadas inerciales baricéntricas,
+\[
+\ddot{\bm r}(t)=
+-\sum_{k\in\mathcal B}\mu_k
+\frac{\bm r(t)-\bm r_k(t)}{\norm{\bm r(t)-\bm r_k(t)}^3},
+\]
+donde $\mathcal B$ incluye, como base, el Sol, los planetas y la Luna; las posiciones $\bm r_k(t)$ se obtendrán de efemérides JPL. La inclusión de asteroides masivos y correcciones adicionales se reservará para análisis de robustez. Esta elección no pretende replicar exactamente el modelo operacional de JPL; Sentry documenta una formulación operacional más rica, que incluye el Sol, planetas, Luna y 16 asteroides masivos como parte de su descripción simplificada \parencite{cneosSentryIntro}.
+
+Escribiendo el sistema de primer orden como $\dot{\bm{x}}=\bm f(\bm{x},t)$, la matriz de transición satisface
+\[
+\dot\Phi(t,t_0)=A(t)\Phi(t,t_0),
+\qquad
+A(t)=\frac{\partial\bm f}{\partial\bm x},
+\qquad
+\Phi(t_0,t_0)=I_6.
+\]
+En un régimen lineal, una covarianza inicial $C_0$ se transporta como
+\[
+C_t\approx \Phi(t,t_0)C_0\Phi(t,t_0)^\top.
+\]
+Esta ecuación será utilizada como herramienta computacional y también como objeto de evaluación.
+
+\subsection{Transporte de densidad: Liouville y Fokker--Planck}
+
+Cuando únicamente la condición inicial es aleatoria y la dinámica es determinista, la densidad es transportada por la ecuación de continuidad
+\[
+\frac{\partial p}{\partial t}+\nabla\cdot(p\bm f)=0.
+\]
+La ecuación de Fokker--Planck generaliza el problema al incluir un tensor de difusión asociado con fuerzas aleatorias. Acciarini, Greco y Vasile discuten explícitamente ambos casos en dinámica orbital y señalan la dificultad computacional de resolver la evolución completa de la densidad en sistemas no lineales \parencite{acciarini2024fokker}. El presente trabajo se restringe al caso determinista para aislar la linealización del flujo.
+
+\subsection{Plano objetivo y mapa predictivo}
+
+La comparación principal se realizará en el espacio del encuentro. Sea $g_t$ el mapa que lleva la condición inicial a las coordenadas $(\xi,\zeta)$ del plano objetivo asociado al encuentro terrestre, calculadas mediante una rutina estándar de geometría de aproximación y validadas contra las salidas de referencia disponibles. Se define el vector adimensional
+\[
+\bm Z=g_t(\bm x_0)=
+\begin{bmatrix}
+\xi/\Roplus\\
+\zeta/\Roplus
+\end{bmatrix}\in\R^2.
+\]
+La rama no lineal evalúa directamente $g_t(\bm X_0)$. La rama lineal utiliza el mapa afín
+\[
+\bm Z_L=
+ g_t(\xhat_0)+
+ Dg_t(\xhat_0)(\bm X_0-\xhat_0).
+\]
+Así se linealiza el \emph{mapa completo hasta el plano-b}, no solamente el estado orbital intermedio. Como diagnóstico adicional se calcularán discrepancias antes de la proyección para distinguir deformación dinámica y efectos de la transformación geométrica final.
+
+\subsection{Sensibilidad de un encuentro fechado por la trayectoria}
+Si la época de encuentro $T(u)$ depende del estado inicial $u$, la derivada a época fija omite un término. Sea $x(t,u)$ el flujo y $h(t,x)=0$ una sección regular. Para una rama aislada de encuentros con $h_t+h_x f\ne0$, la diferenciación implícita da
+\[
+ D_uT=-\frac{h_x\Phi}{h_t+h_xf},\qquad
+ D_u g=B_x\Phi+(B_t+B_x f)D_uT ,
+\]
+donde $g(u)=B(T(u),x(T(u),u))$ y las cantidades de la derecha se evalúan en el encuentro. Para un mínimo de distancia se puede usar $h=r_{\rm rel}\cdot v_{\rm rel}$ y comprobar que la derivada temporal total sea positiva. Si la proyección $B$ depende también de $u$ de forma explícita, se suma su derivada parcial. Los cambios de rama, mínimos degenerados y encuentros que desaparecen requieren registro propio.
+
+\paragraph{Control exacto de dos cuerpos.}
+En unidades con parámetro gravitatorio uno, una órbita circular de radio $r$ que parte de $(r,0)$ tiene posición $r(\cos(t/r^{3/2}),\sin(t/r^{3/2}))$. Su primer paso descendente por $y=0$ ocurre en $T(r)=\pi r^{3/2}$. En $r=1$ resulta $T'=3\pi/2$ y la derivada de la posición en el evento es $(-1,0)$. A tiempo fijo $t=\pi$ la segunda componente de la derivada es $3\pi/2$. El término $fD_uT$ la cancela exactamente. El ejemplo comprueba la implementación del tiempo móvil en una sección orbital sencilla. La proyección al plano-b de un acercamiento planetario requiere todavía su propia validación.
+
+\subsection{Energy Distance como métrica primaria}
+
+Para distribuciones $P$ y $Q$ en $\R^d$ con momentos de primer orden finitos, la distancia de energía caracteriza la igualdad en distribución \parencite{szekely2013energy}. Se adopta la convención
+\[
+\ED^2(P,Q)=
+2\E\norm{X-Y}
+-\E\norm{X-X'}
+-\E\norm{Y-Y'},
+\]
+donde $X,X'\sim P$ y $Y,Y'\sim Q$ son independientes. El estimador muestral tipo $V$ es
+\[
+\widehat{\ED}^{\,2}
+=
+\frac{2}{mn}\sum_{i=1}^{m}\sum_{j=1}^{n}\norm{X_i-Y_j}
+-\frac{1}{m^2}\sum_{i=1}^{m}\sum_{j=1}^{m}\norm{X_i-X_j}
+-\frac{1}{n^2}\sum_{i=1}^{n}\sum_{j=1}^{n}\norm{Y_i-Y_j}.
+\]
+\paragraph{Corrección para clones pareados.}
+Dentro de una fila del diseño se reutiliza la condición inicial. Sean $(X_i,Y_i)$ pares independientes e idénticamente distribuidos, permitiendo dependencia dentro de cada par. Para $n\ge2$ definimos
+\[
+ K_{ij}=\|X_i-Y_j\|+\|X_j-Y_i\|-\|X_i-X_j\|-\|Y_i-Y_j\|,\qquad
+ U_n=\frac{1}{n(n-1)}\sum_{i\ne j}K_{ij}.
+\]
+Por independencia entre clones, $\mathbb E U_n=\ED^2(P,Q)$. La versión empírica $V_n=n^{-2}\sum_{i,j}K_{ij}$ de la ecuación anterior es no negativa. Como $K_{ii}=2\|X_i-Y_i\|$, su sesgo exacto es
+\[
+ \mathbb E V_n-\ED^2(P,Q)
+ =\frac{2\mathbb E\|X_1-Y_1\|-\ED^2(P,Q)}{n}.
+\]
+Por ejemplo, con $X$ equiprobable en $\{-1,1\}$ e $Y=-X$ las marginales coinciden, pero $\mathbb E V_n=4/n$. Para clones independientes se informarán $\sqrt{V_n}$ como distancia empírica y $U_n$ con signo como control del cuadrado poblacional. Una realización de $U_n$ puede ser negativa. Suprimirla introduciría otro sesgo. Esta prueba requiere independencia entre pares. En cadenas MCMC la dependencia temporal se tratará por separado. Bajo igualdad de marginales el núcleo es degenerado, por lo que un intervalo de bootstrap ordinario exige validación específica antes de interpretarse.
+
+La elección de escala importa: la Energy Distance no es invariante ante reescalado arbitrario. Por eso la métrica principal se fija en $\bm Z=(\xi/\Roplus,\zeta/\Roplus)$, lo que hace explícita la geometría usada para medir discrepancias.
+
+\subsection{Realismo de covarianza y diagnósticos secundarios}
+
+Bajo gaussianidad y covarianza correctamente calibrada, la distancia de Mahalanobis
+\[
+M^2=(X-\mu)^\top C^{-1}(X-\mu)
+\]
+sigue una distribución $\chi^2_r$, donde $r$ es la dimensión o rango efectivo del espacio analizado. En el estado orbital completo $r=6$ si la covarianza es de rango completo; en el plano-b, $r=2$. La literatura de \textit{uncertainty realism} utiliza estadísticas de función de distribución como Cramér--von Mises y Kolmogorov--Smirnov para comparar la distribución empírica de Mahalanobis con la referencia teórica \parencite{cano2023covariance}. En este proyecto estas pruebas serán diagnósticas, no una distancia principal entre distribuciones.
+
+% =================================================
+\section{Diseño metodológico}
+% =================================================
+
+\subsection{Diseño cruzado 2 x 2}
+
+Se definen dos representaciones de la incertidumbre inicial:
+
+\begin{itemize}
+    \item $G$: aproximación gaussiana de Laplace de la posterior objetivo;
+    \item $P$: posterior no lineal de referencia muestreada numéricamente.
+\end{itemize}
+
+Y dos mapas de propagación:
+
+\begin{itemize}
+    \item $L$: mapa afín de primer orden hasta el plano-b;
+    \item $N$: integración y mapeo no lineal completo bajo el mismo modelo dinámico.
+\end{itemize}
+
+Esto produce cuatro distribuciones predictivas:
+\[
+\begin{array}{c|cc}
+& \text{Propagación lineal }L & \text{Propagación no lineal }N\\\hline
+\text{Laplace }G & p_{GL} & p_{GN}\\
+\text{Posterior }P & p_{PL} & p_{PN}
+\end{array}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={rounded corners=2mm,draw=Blue,fill=Sky!35,minimum width=38mm,minimum height=11mm,align=center,font=\small},
+  pred/.style={rounded corners=2mm,draw=Navy,fill=Light,minimum width=27mm,minimum height=10mm,align=center,font=\small\bfseries},
+  arr/.style={-{Latex[length=2.2mm]},thick,color=Gray}
+]
+\node[box] (data) at (0,3.1) {Observaciones $\bm y$\\MPC / sintéticas};
+\node[box] (g) at (-3.8,1.6) {$G$: aproximación de Laplace\\$\mathcal N(\xhat_0,H^{-1})$};
+\node[box] (p) at (3.8,1.6) {$P$: posterior\\no lineal de referencia};
+\node[pred] (gl) at (-5.7,0) {$p_{GL}$};
+\node[pred] (gn) at (-1.9,0) {$p_{GN}$};
+\node[pred] (pl) at (1.9,0) {$p_{PL}$};
+\node[pred] (pn) at (5.7,0) {$p_{PN}$};
+\draw[arr] (data) -- (g);
+\draw[arr] (data) -- (p);
+\draw[arr] (g) -- node[left,font=\scriptsize]{afín} (gl);
+\draw[arr] (g) -- node[right,font=\scriptsize]{no lineal} (gn);
+\draw[arr] (p) -- node[left,font=\scriptsize]{afín} (pl);
+\draw[arr] (p) -- node[right,font=\scriptsize]{no lineal} (pn);
+\node[align=center,font=\small\color{Gray}] at (0,-1.0) {Comparación en $\bm Z=(\xi/\Roplus,\zeta/\Roplus)$ mediante Energy Distance};
+\end{tikzpicture}
+\caption{Diseño cruzado de aproximación inferencial y propagación. Cada celda representa una distribución predictiva, no un único punto estimado.}
+\label{fig:design}
+\end{figure}
+
+No se interpretará este arreglo como un ANOVA clásico sobre medias de celda. Las respuestas principales son \emph{distancias entre distribuciones}. Los contrastes relevantes son:
+\[
+D_{\mathrm{prop}}^{(G)}=\ED(p_{GL},p_{GN}),
+\qquad
+D_{\mathrm{prop}}^{(P)}=\ED(p_{PL},p_{PN}),
+\]
+\[
+D_{\mathrm{OD}}^{(L)}=\ED(p_{GL},p_{PL}),
+\qquad
+D_{\mathrm{OD}}^{(N)}=\ED(p_{GN},p_{PN}).
+\]
+La modificación del efecto se resume mediante diferencias de contrastes, por ejemplo
+\[
+\Delta_{\mathrm{int,prop}}
+=D_{\mathrm{prop}}^{(G)}-D_{\mathrm{prop}}^{(P)},
+\]
+sin afirmar que una distancia total se descomponga aditivamente.
+
+\subsection{Variables respuesta}
+
+La respuesta primaria para estudiar la validez de la propagación lineal será
+\[
+\boxed{\ED_{\mathrm{prop}}=\ED\!\left(p_{GL},p_{GN}\right)},
+\]
+porque compara dos mapas aplicados a la misma distribución inicial gaussiana. La discrepancia de la tubería completa será
+\[
+\ED_{\mathrm{total}}=\ED\!\left(p_{GL},p_{PN}\right),
+\]
+y las otras distancias del diseño permitirán atribuir diferencias a la representación inferencial y a la propagación.
+
+No se fijará antes del piloto un umbral físico universal $\varepsilon$ para ``aceptable/no aceptable''. Si la institución exige una regla binaria, el umbral se preregistrará después de la calibración numérica inicial, combinando resolución Monte Carlo y relevancia en el plano objetivo, y no se ajustará usando los resultados finales.
+
+\subsection{Variables explicativas y covariables}
+
+Se distinguirán \textbf{factores manipulables} de \textbf{descriptores derivados}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Variables principales del diseño.}
+\begin{tabularx}{\textwidth}{@{}P{2.8cm}P{3.2cm}Y Y@{}}
+\toprule
+\textbf{Rol} & \textbf{Variable} & \textbf{Definición operacional} & \textbf{Observación}\\
+\midrule
+Respuesta primaria & $\ED_{\mathrm{prop}}$ & Energy Distance entre $p_{GL}$ y $p_{GN}$ en $\bm Z$ & Adimensional; comparación pura de propagación\\
+Respuesta secundaria & $\ED_{\mathrm{total}}$ & Energy Distance entre $p_{GL}$ y $p_{PN}$ & Efecto combinado de ambas aproximaciones\\
+Diagnóstico & $W_2$, cobertura, \mbox{CvM/KS}, forma & Medidas complementarias & No sustituyen la respuesta primaria\\
+Factor & $T$ & Longitud del arco observacional & Manipulado mediante truncamiento/simulación\\
+Factor & $n_{\mathrm{obs}}$ y cadencia & Número y distribución temporal de observaciones & No se confunde con $T$\\
+Factor & $\sigma_{\mathrm{ast}}$ & Precisión astrométrica simulada & Niveles fijados en el diseño sintético\\
+Factor de encuentro & $d$ & Distancia nominal de encuentro & Reportada en au o $\Roplus$\\
+Factor de encuentro & $\vinf$ & Velocidad hiperbólica de exceso & Disponible en SBDB para acercamientos\\
+Descriptor derivado & $\kappas$ & Condicionamiento de $J_s$ & No se trata como factor ortogonal a $T$\\
+Descriptor derivado & $\sigma_{\min}(J_s)$ & Información absoluta mínima & Complementa a $\kappas$\\
+Descriptor derivado & $\lambda_{\max}(C_s)$ & Mayor varianza local & Escala absoluta de incertidumbre\\
+Externo & \code{stretch}, \code{sigma_lov} & Diagnósticos LOV de Sentry & Comparación geométrica; no patrón oro de no linealidad\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La API de Sentry define \code{stretch} como el semieje mayor de la región local lineal en el plano objetivo por unidad de $\sigma_{\mathrm{LOV}}$, y \code{sigma_lov} como la coordenada a lo largo de la LOV. Se usarán solamente en casos procesados con método LOV y como diagnósticos geométricos externos, no como ``verdad'' de no linealidad \parencite{jplSentryAPI}.
+
+\subsection{Diseño sintético controlado}
+
+El experimento sintético será el componente principal para separar de forma controlada el origen de la discrepancia entre aproximaciones. Se seleccionará un conjunto de órbitas nominales de alta calidad que cubra diversidad de geometrías de encuentro. A partir de cada órbita se generarán observaciones ópticas sintéticas y se alterarán de forma controlada:
+
+\begin{itemize}
+    \item longitud del arco $T$;
+    \item número de noches y observaciones por noche;
+    \item cadencia temporal;
+    \item precisión astrométrica $\sigma_{\mathrm{ast}}$;
+    \item geometría relativa del encuentro $(d,\vinf)$, mediante selección estratificada de órbitas base y, cuando sea necesario, escenarios sintéticos perturbados.
+\end{itemize}
+
+Se propone una primera malla de $T\in\{1,2,3,7,14,30\}$ días y al menos tres niveles de precisión astrométrica; estos niveles podrán ajustarse tras el piloto para evitar combinaciones numéricamente degeneradas o astronómicamente irrelevantes. Cada escenario tendrá réplicas independientes de ruido observacional. La exploración $G\times L/N$ se realizará sobre una malla amplia, mientras que la fila $P$ se aplicará a un subconjunto estratificado de escenarios, con sobremuestreo deliberado cerca de la transición entre régimen casi lineal y régimen claramente no lineal.
+
+Esta estrategia de dos etapas evita gastar MCMC de alta precisión en miles de escenarios obvios y concentra el costo computacional donde aporta información sobre la frontera de adecuación.
+
+\subsection{Casos reales y validación externa}
+
+La validación con datos reales tendrá tres componentes:
+
+\begin{enumerate}[label=\textbf{R\arabic*.}]
+    \item \textbf{NEOs contemporáneos.} Se tomará una instantánea fechada de objetos con covarianza disponible en SBDB y acercamientos terrestres relevantes. La selección se basará en criterios reproducibles de longitud de arco, disponibilidad de observaciones MPC y geometría de encuentro, no en escoger únicamente casos que produzcan resultados llamativos.
+    \item \textbf{Resultados Sentry.} Cuando exista información pública, se registrará el campo \code{method} (IOBS, LOV o MC) y los campos específicos del método. La API documenta expresamente estas categorías y mantiene resultados especiales LOV o MC además del método IOBS predeterminado \parencite{jplSentryAPI}.
+    \item \textbf{Apophis como estudio histórico.} El artículo de Giorgini et al. documenta que la probabilidad estimada de impacto en 2029 alcanzó 2,7\% el 27 de diciembre de 2004 y cayó casi a cero ese mismo día cuando astrometría de predescubrimiento extendió el arco 96 días. El mismo trabajo reporta una corrección de aproximadamente $5\sigma$ por radar, una reducción al 7,3\% del volumen de incertidumbre pre-radar y una probabilidad histórica de 0,00224\% para 2036 \parencite{giorgini2008apophis}. El proyecto intentará reproducir la \emph{sensibilidad} a la extensión del arco, no exigir coincidencia exacta con el Sentry de 2004, pues ponderaciones, reducciones astrométricas y modelos pueden haber cambiado.
+\end{enumerate}
+
+\subsection{Obtención y congelamiento de datos}
+
+Las observaciones astrométricas se descargarán mediante la API del Minor Planet Center en ADES o MPC80 \parencite{mpcObsAPI}. Para cada corrida real se conservarán:
+
+\begin{itemize}
+    \item fecha y hora de descarga;
+    \item designación del objeto;
+    \item archivo bruto retornado por la API;
+    \item filtros temporales aplicados;
+    \item códigos de observatorio;
+    \item versión del código de análisis y hash de los archivos derivados.
+\end{itemize}
+
+De SBDB se almacenará la respuesta JSON usada para covarianza, acercamientos y parámetros de encuentro \parencite{jplSBDBAPI}. Las efemérides de validación se obtendrán mediante Horizons, cuya API permite especificar marco, unidades y escala de tiempo \parencite{jplHorizonsAPI}.
+
+% =================================================
+\section{Implementación matemática y computacional}
+% =================================================
+
+\subsection{Modelo de observación}
+
+Para cada observación se calculará la posición topocéntrica del observador y se resolverá iterativamente el tiempo de emisión mediante la corrección de tiempo de luz. La transformación final a ascensión recta y declinación se hará en un marco coherente con ICRF y con la convención de la observación. Las correcciones aparentes adicionales se fijarán de acuerdo con el tipo de astrometría y se validarán antes de iniciar la inferencia. Ninguna comparación de sub-segundo de arco se considerará válida mientras no se haya cerrado este presupuesto de referencia, unidades y escalas de tiempo.
+
+\subsection{Corrección diferencial}
+
+La actualización de Gauss--Newton tendrá la forma
+\[
+\delta\bm x = (J^\top WJ+H_\pi)^{-1}
+\left[J^\top W\bm r+\nabla\log\pi(\bm x)\right],
+\]
+con amortiguación o método trust-region cuando el paso lineal no reduzca la función objetivo. La convergencia se evaluará mediante cambio relativo en parámetros normalizados, gradiente y reducción de la función objetivo. Se evitará declarar convergencia únicamente porque el optimizador termine sin error.
+
+\subsection{Propagador y derivadas}
+
+Se usará un integrador adaptativo de alto orden con tolerancias controladas. La elección concreta se fijará después de un benchmark inicial entre esquemas disponibles en SciPy y, si se implementa un integrador propio, éste se tratará como objeto de validación independiente. Las derivadas para las ecuaciones variacionales se contrastarán contra diferencias finitas centradas o diferenciación compleja cuando sea aplicable.
+
+La validación numérica incluirá:
+
+\begin{enumerate}[label=\arabic*)]
+    \item caso de dos cuerpos con invariantes energéticos y de momento angular;
+    \item comparación de $\Phi$ contra sensibilidades por perturbación de condiciones iniciales;
+    \item estudio de convergencia al reducir tolerancias del integrador;
+    \item comparación de la trayectoria nominal con Horizons bajo una configuración de modelo tan equivalente como sea posible;
+    \item validación de la geometría del encuentro contra salidas de acercamiento de JPL cuando estén disponibles.
+\end{enumerate}
+
+\subsection{Muestreo de la posterior}
+
+La fila $P$ se construirá con muestreo de la posterior completa. En primera instancia se empleará un muestreador de conjunto afín-invariante, para el cual existe una implementación Python ampliamente utilizada \parencite{foremanmackey2013emcee}. La aceptación de una corrida exigirá diagnósticos de autocorrelación, tamaño efectivo de muestra, estabilidad entre inicializaciones y revisión gráfica de mezcla. Si se detectan modos separados o una geometría que impida mezcla adecuada, se activará una alternativa temperada/SMC.
+
+Para evitar introducir una diferencia de prior entre $G$ y $P$, la gaussiana $G$ será siempre la aproximación de Laplace de esa misma posterior.
+
+\subsection{Monte Carlo de propagación}
+
+Para una muestra inicial $\{\bm X_0^{(i)}\}_{i=1}^{N}$, se construirán pares
+\[
+\bm Z_L^{(i)}=g_t(\xhat_0)+Dg_t(\xhat_0)(\bm X_0^{(i)}-\xhat_0),
+\qquad
+\bm Z_N^{(i)}=g_t(\bm X_0^{(i)}).
+\]
+El uso de los mismos sorteos dentro de cada fila crea una comparación pareada. Su efecto sobre la varianza se cuantificará mediante réplicas. Monte Carlo será tratado como referencia numérica; su error se estimará empíricamente mediante aumentos secuenciales de $N$, réplicas y bootstrap apropiado. No se impondrá una tasa universal $O(N^{-1/2})$ a la Energy Distance en todos los regímenes.
+
+La documentación de Sentry explica por qué el muestreo Monte Carlo ingenuo no es adecuado para cuantificar de forma rutinaria probabilidades extremadamente pequeñas: caracterizar regiones de impacto puede requerir millones de órbitas virtuales; Sentry-II usa una exploración gruesa, pseudo-observaciones e \textit{importance sampling} para concentrar el cálculo \parencite{cneosSentryIntro,roa2021sentry}. En consecuencia, la probabilidad de impacto será una aplicación tardía y no la respuesta principal.
+
+\subsection{Error Monte Carlo y remuestreo}
+
+El protocolo distinguirá tres fuentes de error computacional:
+
+\begin{itemize}
+    \item \textbf{muestras i.i.d. de $G$:} bootstrap pareado por clon para contrastes $L/N$;
+    \item \textbf{muestras MCMC de $P$:} error Monte Carlo con tamaño efectivo y remuestreo por bloques o procedimiento equivalente que preserve dependencia;
+    \item \textbf{integración numérica:} diferencia entre soluciones con tolerancias decrecientes.
+\end{itemize}
+
+Una discrepancia solo se interpretará como evidencia de fallo de aproximación si excede de manera estable la resolución computacional estimada.
+
+% =================================================
+\section{Plan de análisis estadístico}
+% =================================================
+
+\subsection{Análisis descriptivo por escenario}
+
+Para cada escenario se reportarán:
+
+\begin{itemize}
+    \item $T$, $n_{\mathrm{obs}}$, cadencia y $\sigma_{\mathrm{ast}}$;
+    \item $\kappas$, $\sigma_{\min}(J_s)$ y escala de covarianza;
+    \item $d$ y $\vinf$;
+    \item $\ED_{\mathrm{prop}}$, $\ED_{\mathrm{total}}$ y distancias cruzadas;
+    \item intervalos bootstrap/Monte Carlo;
+    \item cobertura de elipses nominales al 50\%, 90\% y 95\%;
+    \item asimetría/curtosis en ejes principales del plano-b;
+    \item estadísticos Mahalanobis--CvM/KS;
+    \item método Sentry y diagnósticos LOV cuando existan.
+\end{itemize}
+
+\subsection{Superficie de respuesta}
+
+El objetivo no es forzar una frontera rectangular del tipo $T>T_0$ y $d>d_0$. Se ajustará una superficie flexible, inicialmente mediante un modelo aditivo generalizado o spline tensorial regularizado:
+\[
+\begin{aligned}
+\log(\ED_{\mathrm{prop}}+\epsilon_{\mathrm{num}})
+={}&\beta_0+s_1(\log T)+s_2(\log\kappas)+s_3(\log d)+s_4(\vinf)\\
+&+\operatorname{te}(\log\kappas,\log d)
++\operatorname{te}(\log d,\vinf)
++b_{\text{órbita}}+\varepsilon.
+\end{aligned}
+\]
+Aquí $b_{\text{órbita}}$ representa un efecto por órbita base o una estructura equivalente de agrupación. El conjunto final de términos se escogerá mediante validación cruzada y criterios de parsimonia; no se interpretarán interacciones que no estén sostenidas por el diseño.
+
+La correlación entre $T$ y $\kappas$ se tratará explícitamente: $T$ es un factor manipulable, mientras $\kappas$ es un descriptor derivado de la geometría informacional. Se evitará interpretar ambos como factores ortogonales.
+
+\subsection{Contrastes del diseño cruzado}
+
+Se estimarán, con intervalos de incertidumbre:
+\[
+D_{\mathrm{prop}}^{(G)},\quad
+D_{\mathrm{prop}}^{(P)},\quad
+D_{\mathrm{OD}}^{(L)},\quad
+D_{\mathrm{OD}}^{(N)}.
+\]
+Los contrastes
+\[
+\Delta_{\mathrm{int,prop}}
+=D_{\mathrm{prop}}^{(G)}-D_{\mathrm{prop}}^{(P)}
+\]
+y
+\[
+\Delta_{\mathrm{int,OD}}
+=D_{\mathrm{OD}}^{(L)}-D_{\mathrm{OD}}^{(N)}
+\]
+se interpretarán como modificación del efecto de una aproximación por el nivel de la otra. No se impondrá igualdad entre ambos ni aditividad de distancias.
+
+\subsection{Criterio de adecuación}
+
+Se reportará la discrepancia como variable continua. Adicionalmente, se propondrá una región práctica de adecuación solamente si los resultados muestran una separación estable entre:
+
+\begin{enumerate}[label=\alph*)]
+    \item discrepancia comparable con el piso numérico/Monte Carlo;
+    \item discrepancia estadísticamente detectable pero pequeña en escala del plano-b;
+    \item discrepancia que altera cobertura, forma de la distribución o conclusiones de encuentro.
+\end{enumerate}
+
+Si no aparece una frontera simple, la conclusión será que los umbrales marginales no son suficientes y que se requiere una regla multivariable.
+
+% =================================================
+\section{Validación, control de calidad y reproducibilidad}
+% =================================================
+
+\subsection{Jerarquía de validación}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Jerarquía de validación propuesta.}
+\begin{tabularx}{\textwidth}{@{}P{3cm}Y Y@{}}
+\toprule
+\textbf{Nivel} & \textbf{Prueba} & \textbf{Criterio}\\
+\midrule
+Unidades y marcos & Tests automáticos de conversiones, épocas y marcos & Ninguna magnitud se usa sin unidad explícita\\
+Dinámica simple & Dos cuerpos: energía y momento angular & Error decrece al endurecer tolerancia\\
+Variacionales & $\Phi$ vs. perturbaciones finitas & Error compatible con orden numérico esperado\\
+Observación & RA/Dec predicha vs. referencia & Residuales explicados por modelo/reducción, no por errores de marco\\
+Efemérides & Trayectoria nominal vs. Horizons & Diferencias documentadas con el modelo de fuerzas usado\\
+Plano-b & Geometría propia vs. referencias JPL & Coherencia de signos, unidades y distancia\\
+Monte Carlo & Duplicación de $N$ y réplicas & Estabilidad de $\ED$ dentro de error estimado\\
+MCMC & ESS, autocorrelación, múltiples inicializaciones & Mezcla suficiente para la precisión requerida\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reproducibilidad computacional}
+
+El repositorio del proyecto tendrá, como mínimo:
+
+\begin{verbatim}
+project/
+  data_raw/        # respuestas originales MPC/JPL, inmutables
+  data_processed/  # datos derivados con metadatos
+  src/
+    dynamics/
+    observations/
+    inference/
+    propagation/
+    bplane/
+    metrics/
+  experiments/
+  tests/
+  notebooks/       # solo exploración/figuras, no lógica crítica
+  results/
+  environment.yml  # o pyproject/lockfile
+  README.md
+\end{verbatim}
+
+Cada resultado final se asociará a un archivo de configuración, semilla pseudoaleatoria, versión de dependencias y hash del commit. Se conservarán las respuestas brutas de APIs para evitar que una actualización futura del catálogo impida reproducir el análisis.
+
+% =================================================
+\section{Caso de estudio histórico: Apophis}
+% =================================================
+
+Apophis ofrece un caso pedagógico excepcional porque ilustra cómo nueva información puede cambiar de forma abrupta la distribución orbital compatible con los datos. Giorgini et al. documentan cuatro hechos que sirven como referencia histórica \parencite{giorgini2008apophis}:
+
+\begin{enumerate}[label=\arabic*)]
+    \item la probabilidad estimada de impacto en 2029 alcanzó 2,7\% el 27 de diciembre de 2004;
+    \item observaciones de predescubrimiento extendieron el arco en 96 días y eliminaron el impacto de 2029 de la solución compatible;
+    \item mediciones radar posteriores produjeron una corrección de trayectoria de aproximadamente cinco desviaciones estándar y redujeron el volumen de la región de incertidumbre que entraba al encuentro a 7,3\% de la solución pre-radar;
+    \item el artículo reportó para ese momento una probabilidad de 0,00224\% para 2036 bajo el modelo dinámico estándar entonces utilizado.
+\end{enumerate}
+
+El mismo estudio demuestra por qué el presente anteproyecto condiciona sus conclusiones a un modelo dinámico fijo: las incertidumbres en aceleraciones relacionadas con radiación solar podían producir entre 82 y 4720 radios terrestres de desplazamiento de trayectoria hacia 2036; las efemérides planetarias hasta 23 radios terrestres; la aproximación de Tierra puntual 2,9; y asteroides no modelados 2,3 \parencite{giorgini2008apophis}.
+
+\begin{warningbox}[Uso correcto de Apophis en este proyecto]
+Apophis será un estudio de sensibilidad y validación histórica, no el criterio único de éxito. No se exigirá reproducir exactamente las cifras operacionales de 2004 porque el archivo astrométrico actual, los pesos, sesgos de catálogo y modelos pueden diferir de los empleados entonces. El objetivo será reconstruir la contracción de incertidumbre y el cambio de régimen al extender el arco.
+\end{warningbox}
+
+% =================================================
+\section{Fuentes de datos y herramientas}
+% =================================================
+
+\subsection{Datos}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Fuentes públicas de datos.}
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}P{3.6cm}Y@{}}
+\toprule
+\textbf{Fuente} & \textbf{Contenido} & \textbf{Uso en el proyecto}\\
+\midrule
+Minor Planet Center & Observaciones astrométricas ADES/MPC80 & Ajuste orbital y reconstrucciones por truncamiento temporal\\
+JPL SBDB API & Elementos, covarianza, acercamientos, $\vinf$, datos VI & Selección de casos, inicialización y validación\\
+JPL Sentry API & Impactores virtuales y método IOBS/LOV/MC & Comparación externa y estratificación de casos\\
+JPL Horizons & Efemérides, vectores, elementos, acercamientos & Validación de trayectoria nominal y geometría\\
+JPL CNEOS & Documentación metodológica de Sentry & Marco operacional y definiciones\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Software}
+
+La implementación será en Python. Se prevén NumPy y SciPy para álgebra y optimización; Astropy para tiempos, unidades y marcos; SPICE/efemérides JPL para posiciones de cuerpos; un muestreador MCMC reproducible; y Matplotlib para visualización. El código crítico de dinámica, observación, variacionales, plano-b y métricas tendrá pruebas unitarias. Se evitará depender de una biblioteca astronómica como ``caja negra'' sin validación cruzada.
+
+% =================================================
+\section{Alcance, supuestos y limitaciones}
+% =================================================
+
+\subsection{Alcance}
+
+El proyecto incluye:
+
+\begin{itemize}
+    \item astrometría óptica de arcos cortos como caso principal;
+    \item determinación orbital local y posterior no lineal;
+    \item propagación bajo un modelo dinámico determinista fijo;
+    \item ecuaciones variacionales y mapa de primer orden;
+    \item Monte Carlo no lineal como referencia computacional;
+    \item análisis en plano-b;
+    \item casos sintéticos controlados y casos reales públicos.
+\end{itemize}
+
+\subsection{Exclusiones deliberadas}
+
+No forman parte del objetivo central:
+
+\begin{itemize}
+    \item reproducir toda la infraestructura de Sentry-II o Aegis;
+    \item monitoreo de impacto en tiempo real;
+    \item estimación sistemática de parámetros físicos como Yarkovsky;
+    \item modelado de forma, rotación y propiedades térmicas del asteroide;
+    \item prometer probabilidades fiables de eventos extremadamente raros mediante Monte Carlo ingenuo;
+    \item resolver la ecuación de Fokker--Planck de alta dimensión como método principal.
+\end{itemize}
+
+\subsection{Limitaciones}
+
+\begin{enumerate}[label=\textbf{L\arabic*.}]
+    \item \textbf{Condicionamiento al modelo.} Las conclusiones describen el error de aproximación dentro del modelo dinámico adoptado; no incluyen automáticamente el error de modelo físico.
+    \item \textbf{Referencia Monte Carlo finita.} $p_{GN}$ y $p_{PN}$ son aproximaciones muestrales; su resolución se reportará.
+    \item \textbf{Posterior de referencia dependiente del prior.} $P$ no es una verdad objetiva; depende de la verosimilitud, el prior y el modelo. Por eso $G$ se deriva de la misma posterior.
+    \item \textbf{Métrica dependiente de escala.} La normalización por $\Roplus$ es una decisión explícita del protocolo.
+    \item \textbf{Catálogos dinámicos.} Los resultados de Sentry/SBDB cambian cuando llegan nuevas observaciones. Se conservarán instantáneas fechadas.
+    \item \textbf{Casos multimodales.} Una posterior muy compleja puede exigir SMC o temperado; el fracaso de mezcla de MCMC no se confundirá con estructura física real.
+\end{enumerate}
+
+% =================================================
+\section{Riesgos del proyecto y mitigación}
+% =================================================
+
+\begin{table}[H]
+\centering
+\small
+\caption{Matriz de riesgos técnicos.}
+\begin{tabularx}{\textwidth}{@{}P{3.3cm}P{1.8cm}P{1.8cm}Y@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Mitigación}\\
+\midrule
+Errores de unidades, marcos o tiempo & Media & Alto & Unidades explícitas, tests, comparación con Horizons\\
+No convergencia del ajuste en arcos extremos & Media & Alto & Continuación por arco, trust-region, exclusión documentada si no identificable\\
+MCMC con mezcla deficiente & Media & Alto & Múltiples inicializaciones, ESS, temperado/SMC de contingencia\\
+Costo excesivo de Monte Carlo & Media & Medio & Diseño secuencial, subconjunto adaptativo para fila $P$, paralelización\\
+Falta de casos LOV actuales & Alta & Bajo & Usar histórico/removidos cuando disponible; no depender de LOV para el resultado principal\\
+Cambios en APIs & Baja/Media & Medio & Congelar JSON/ADES y documentar versión\\
+Modelo dinámico insuficiente para horizonte largo & Media & Alto & Acotar horizonte, robustez con términos adicionales, no atribuir sesgo al método estadístico\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =================================================
+\section{Cronograma de trabajo}
+% =================================================
+
+El cronograma propuesto comprende 20 semanas y sigue una lógica de riesgos: primero se cierra la consistencia física y numérica; después se ejecuta el experimento estadístico.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+  hgrid,
+  vgrid,
+  x unit=0.38cm,
+  y unit chart=0.52cm,
+  title label font=\bfseries\scriptsize,
+  bar label font=\scriptsize,
+  group label font=\bfseries\scriptsize,
+  milestone label font=\scriptsize,
+  bar/.append style={fill=Blue!70},
+  group/.append style={fill=Navy},
+  milestone/.append style={fill=Gold}
+]{1}{20}
+\gantttitle{Semanas}{20}\\
+\gantttitlelist{1,...,20}{1}\\
+\ganttgroup{Fase I: fundamentos y datos}{1}{3}\\
+\ganttbar{Revisión bibliográfica y protocolo}{1}{3}\\
+\ganttbar{MPC/JPL: descarga y congelamiento}{2}{3}\\
+\ganttgroup{Fase II: OD y dinámica}{4}{8}\\
+\ganttbar{Modelo de observación y corrección diferencial}{4}{6}\\
+\ganttbar{Variacionales y propagador}{5}{8}\\
+\ganttbar{Validación contra Horizons}{7}{8}\\
+\ganttgroup{Fase III: fila G}{9}{12}\\
+\ganttbar{$p_{GL}$, $p_{GN}$ y plano-b}{9}{11}\\
+\ganttbar{Energy Distance y error MC}{10}{12}\\
+\ganttgroup{Fase IV: fila P}{13}{16}\\
+\ganttbar{MCMC/SMC y diagnósticos}{13}{15}\\
+\ganttbar{$p_{PL}$, $p_{PN}$ y contrastes}{14}{16}\\
+\ganttgroup{Fase V: síntesis}{17}{20}\\
+\ganttbar{Barrido y superficie de respuesta}{17}{18}\\
+\ganttbar{Casos reales / Apophis / Sentry}{17}{19}\\
+\ganttbar{Redacción, figuras y auditoría}{19}{20}\\
+\ganttmilestone{Versión final}{20}
+\end{ganttchart}}
+\caption{Cronograma tentativo de 20 semanas.}
+\end{figure}
+
+% =================================================
+\section{Productos y criterios de éxito}
+% =================================================
+
+\subsection{Productos}
+
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+    \item Código reproducible de determinación orbital, propagación lineal/no lineal y plano-b.
+    \item Conjunto congelado de escenarios sintéticos y casos reales con metadatos.
+    \item Matriz de resultados por escenario y cuatro distribuciones del diseño cruzado.
+    \item Superficie estimada de discrepancia predictiva con intervalos de incertidumbre.
+    \item Estudio histórico de Apophis centrado en el efecto de ampliar el arco observacional.
+    \item Documento final con discusión explícita de error numérico, Monte Carlo y modelo dinámico.
+\end{enumerate}
+
+\subsection{Criterios de éxito}
+
+El proyecto se considerará exitoso si cumple simultáneamente:
+
+\begin{itemize}
+    \item \textbf{Correctitud numérica:} propagador, variacionales y geometría validados con pruebas independientes.
+    \item \textbf{Trazabilidad estadística:} $G$ y $P$ corresponden a la misma distribución inferencial y el error Monte Carlo es cuantificado.
+    \item \textbf{Separación metodológica:} se estiman los cuatro contrastes del diseño sin atribuciones aditivas injustificadas.
+    \item \textbf{Resultado científico:} se caracteriza una región de adecuación o se demuestra que una regla simple no es suficiente.
+    \item \textbf{Reproducibilidad:} datos, configuración y código permiten regenerar las figuras y tablas principales.
+\end{itemize}
+
+Un hallazgo nulo también es válido: si, dentro del dominio estudiado y condicionado al modelo, la aproximación lineal presenta discrepancias menores que el piso de resolución o carece de patrón simple, el resultado se reportará como tal.
+
+% =================================================
+\section{Recursos y presupuesto}
+% =================================================
+
+El proyecto utiliza datos y software de acceso público. No requiere instrumentación astronómica propia ni licencias comerciales obligatorias.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Recursos mínimos.}
+\begin{tabularx}{\textwidth}{@{}P{4cm}Y P{2.7cm}@{}}
+\toprule
+\textbf{Recurso} & \textbf{Descripción} & \textbf{Costo base}\\
+\midrule
+Datos MPC/JPL & APIs y archivos públicos & Sin licencia\\
+Software científico & Python y bibliotecas abiertas & Sin licencia\\
+Cómputo & CPU multinúcleo; 16--32 GB RAM recomendados para barridos & Infraestructura institucional\\
+Almacenamiento & Datos brutos, cadenas MCMC, resultados & Decenas de GB\\
+Nube opcional & Solo si el barrido excede recursos locales & No requerida para viabilidad\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No se fija un valor monetario de nube porque depende del proveedor y del volumen final; el diseño está construido para ser ejecutable sin compra obligatoria de servicios.
+
+% =================================================
+\section{Consideraciones éticas y de integridad científica}
+% =================================================
+
+El proyecto no involucra participantes humanos, datos personales ni experimentación con seres vivos. Sus riesgos de integridad se concentran en reproducibilidad, comunicación de incertidumbre y uso responsable de cifras de impacto. Por ello:
+
+\begin{itemize}
+    \item las probabilidades históricas se presentarán con fecha y fuente;
+    \item no se comunicará una probabilidad experimental como predicción operacional vigente;
+    \item las discrepancias se atribuirán separadamente a aproximación, error numérico y modelo;
+    \item los resultados oficiales de JPL/ESA se usarán como referencia externa, no como etiquetas infalibles;
+    \item las decisiones de exclusión de escenarios y ajustes del protocolo quedarán registradas.
+\end{itemize}
+
+% =================================================
+\section{Resultados esperados y posibles escenarios de conclusión}
+% =================================================
+
+El proyecto contempla cuatro desenlaces científicamente informativos:
+
+\begin{enumerate}[label=\textbf{E\arabic*.}]
+    \item \textbf{Región lineal clara.} $\ED_{\mathrm{prop}}$ permanece cercana al piso computacional en una región amplia y crece de forma estable al acercarse a encuentros más no lineales.
+    \item \textbf{Dominancia de la inferencia.} El mayor error proviene de aproximar la posterior por una gaussiana, mientras la propagación lineal es aceptable una vez fijada la distribución inicial.
+    \item \textbf{Dominancia de la propagación.} La aproximación de Laplace es razonable, pero el mapa dinámico produce deformaciones significativas.
+    \item \textbf{Interacción compleja.} Ningún umbral marginal en $T$, $\kappas$, $d$ o $\vinf$ describe bien el comportamiento; la representación inicial modifica sustancialmente el efecto de propagación.
+\end{enumerate}
+
+Cualquiera de estos resultados responde la pregunta de investigación. La meta no es demostrar que la linealización ``falla'', sino establecer empíricamente su dominio de adecuación bajo condiciones controladas.
+
+% =================================================
+\section{Conclusión del anteproyecto}
+% =================================================
+
+Este anteproyecto formula un problema de estadística aplicada con una estructura matemática clara y una fuente de datos pública y reproducible. La contribución central consiste en no tratar la ``no linealidad orbital'' como una sola caja negra. Al construir una aproximación de Laplace y una posterior de referencia sobre la misma meta inferencial, y al cruzarlas con un mapa lineal y un mapa dinámico no lineal hasta el plano-b, es posible distinguir qué parte de la discrepancia proviene de la inferencia y qué parte de la propagación.
+
+La mecánica celeste aporta un escenario exigente: arcos cortos generan problemas inversos mal condicionados y los encuentros planetarios pueden deformar intensamente la incertidumbre. Al mismo tiempo, las APIs de MPC y JPL permiten verificar cada etapa con observaciones, covarianzas, efemérides y resultados operacionales públicos. La elección de Energy Distance evita depender de una estimación de densidad multivariada y convierte la comparación entre métodos en una variable respuesta cuantitativa.
+
+El proyecto conserva una delimitación estricta: todas las conclusiones se condicionan al modelo dinámico adoptado. El caso Apophis muestra por qué esta precaución no es retórica: los errores físicos de modelado pueden dominar a largo plazo \parencite{giorgini2008apophis}. Por ello, el producto final será una evaluación estadística de aproximaciones y no una afirmación operacional sobre impactos futuros.
+
+\begin{keybox}[Formulación final del aporte]
+\textbf{Separar y cuantificar el error introducido por la aproximación gaussiana de una misma distribución inferencial y el error introducido por la linealización del mapa orbital hasta el plano-b, caracterizando ambos en función de las condiciones observacionales y de encuentro, con control explícito del error numérico y Monte Carlo.}
+\end{keybox}
+
+% =================================================
+\appendix
+\section{Protocolo mínimo de pre-registro computacional}
+
+Antes de ejecutar el barrido principal se congelarán las siguientes decisiones:
+
+\begin{enumerate}
+    \item modelo dinámico base y efemérides;
+    \item época, marco y unidades internas;
+    \item modelo de error astrométrico y prior;
+    \item definición exacta de $S$ para normalización;
+    \item convención de coordenadas y signos del plano-b;
+    \item definición de $\ED$ y estimador usado;
+    \item algoritmo de MCMC/SMC y diagnósticos mínimos;
+    \item niveles definitivos del diseño sintético;
+    \item regla de aumento secuencial de $N$;
+    \item modelo de superficie de respuesta candidato y validación cruzada;
+    \item criterios de exclusión por fallos numéricos.
+\end{enumerate}
+
+\section{Diccionario de salidas por escenario}
+
+\begin{longtable}{@{}p{4cm}p{10.2cm}@{}}
+\toprule
+\textbf{Campo} & \textbf{Descripción}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Campo} & \textbf{Descripción}\\
+\midrule
+\endhead
+\code{scenario_id} & Identificador inmutable del escenario.\\
+\code{object_id} & Designación MPC/JPL u órbita sintética base.\\
+\code{data_snapshot} & Hash/fecha de archivos de entrada.\\
+$T$, $n_{\mathrm{obs}}$, cadencia & Diseño observacional.\\
+$\sigma_{\mathrm{ast}}$ & Error astrométrico usado.\\
+$\kappas$, $\sigma_{\min}(J_s)$ & Geometría informacional.\\
+$\lambda_{\max}(C_s)$, $\det(C_s)^{1/6}$ & Escala de incertidumbre.\\
+$d$, $\vinf$ & Geometría de encuentro.\\
+\code{method_sentry} & IOBS, LOV o MC si existe.\\
+$\widehat{\ED}_{\mathrm{prop}}$ & Respuesta primaria.\\
+$\widehat{\ED}_{\mathrm{total}}$ & Discrepancia de tubería completa.\\
+$D_{\mathrm{OD}}^{(L)}$, $D_{\mathrm{OD}}^{(N)}$ & Efecto de aproximación inferencial.\\
+$W_2$ & Distancia de Wasserstein complementaria.\\
+\code{coverage_50/90/95} & Cobertura empírica.\\
+\code{cvm}, \code{ks} & Diagnósticos Mahalanobis.\\
+\code{mc_error} & Error computacional estimado.\\
+\code{integrator_tol} & Tolerancias de integración.\\
+\code{mcmc_ess} & Tamaño efectivo de muestra.\\
+\code{status} & OK / fallo OD / fallo MCMC / fallo propagación, con razón.\\
+\bottomrule
+\end{longtable}
+
+\section{Lista de comprobación antes de interpretar un resultado}
+
+\begin{itemize}[label=$\square$]
+    \item ¿Las unidades y escalas de tiempo están documentadas?
+    \item ¿El ajuste converge desde más de una inicialización razonable?
+    \item ¿La matriz de sensibilidad está evaluada en parámetros normalizados?
+    \item ¿El propagador pasa el estudio de tolerancia?
+    \item ¿La matriz de transición coincide con diferencias finitas?
+    \item ¿La muestra MCMC tiene ESS suficiente y mezcla aceptable?
+    \item ¿La Energy Distance es mayor que su error computacional estimado?
+    \item ¿La convención del plano-b es idéntica en ambas ramas?
+    \item ¿Se usaron los mismos sorteos iniciales al comparar $L$ y $N$?
+    \item ¿El resultado depende de un único escenario atípico?
+    \item ¿Una discrepancia atribuida a ``no linealidad'' podría provenir del modelo físico?
+    \item ¿La fecha de los datos Sentry/SBDB está registrada?
+\end{itemize}
+
+% =================================================
+% BIBLIOGRAFIA
+% =================================================
+\newpage
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

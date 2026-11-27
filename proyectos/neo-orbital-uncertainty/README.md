@@ -1,12 +1,21 @@
 # Propagación de incertidumbre orbital para NEO
 
-Física y astronomía · Anteproyecto
+Física y astronomía · Anteproyecto revisado el 27 de noviembre de 2026
 
-Plantea cómo propagar incertidumbre en las órbitas de objetos cercanos a la Tierra cuando intervienen efectos no lineales. El material recuperado contiene el diseño de investigación y su bibliografía.
+[Leer el PDF revisado](revision/incertidumbre_orbital.pdf) · [Fuente LaTeX](revision/incertidumbre_orbital.tex) · [Controles exactos](revision/verificar_protocolo.py)
 
-## Lectura científica
+## Qué está demostrado
 
-El anteproyecto formula el problema de propagación de incertidumbre y organiza los antecedentes. La evaluación empírica requiere fijar órbitas, datos iniciales y un criterio para contrastar los métodos de propagación.
+- Cuando la época del encuentro depende del estado inicial, la derivada del mapa de encuentro incluye la variación temporal. El manuscrito deriva el término bajo la condición de transversalidad y muestra cómo cambia la sensibilidad orbital en un problema circular de dos cuerpos.
+- Para clones independientes entre sí y pareados entre los dos propagadores, se deriva el sesgo finito del estimador empírico del cuadrado de la distancia de energía. El artículo da un estimador insesgado mediante pares de índices distintos y precisa cómo informar sus posibles valores negativos.
+
+## Qué se comprobó
+
+Se comprobó simbólicamente el tiempo de paso y la derivada de la posición en una órbita circular. Se enumeraron las 508 muestras binarias de tamaños 2 a 8 para un ejemplo con marginales idénticas. El estimador empírico del cuadrado tiene esperanza 4/n y el corregido, cero.
+
+## Qué sigue abierto
+
+Faltan la validación del plano-b para encuentros planetarios, las pruebas de cobertura bajo cadenas dependientes y la estimación de la discrepancia con astrometría real. El caso circular y la enumeración binaria son controles metodológicos. Las probabilidades históricas citadas para Apophis corresponden a sus respectivas fechas.
 
 ## Material de trabajo
 
