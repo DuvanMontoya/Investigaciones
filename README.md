@@ -26,6 +26,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Órbitas de polígonos](proyectos/nested-polygon-orbits/README.md) | Tasa óptima cos(π/n), área orientada y límites normalizados por fase. |
 | [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Fuerza normal por apoyo corregida, intervalo exacto de remuestreo y condiciones de identificación para dos ángulos. |
 | [Rigidez inerte](proyectos/inert-rigidity/README.md) | Clasificación completa del espectro normalizado y resto de orden X^{2/3} log(2X) para la suma de complejidades. |
+| [Geometría de las medias](proyectos/geometry-of-means/README.md) | Criterio de monotonía sin regularidad previa, corrección de la curvatura y límites en la familia integral. |
 
 ## Un resultado que se puede repetir
 

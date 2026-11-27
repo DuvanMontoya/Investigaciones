@@ -1,22 +1,16 @@
 # De la semicircunferencia al espacio de fases de las medias
 
-Geometría y análisis · Obra de estudio
+La obra comienza con la construcción geométrica de las medias aritmética, geométrica y armónica de dos cantidades positivas. Estudia después qué propiedades de una media simétrica y homogénea pueden leerse en su perfil logarítmico η.
 
-Parte de una semicircunferencia para construir y comparar las medias aritmética, geométrica y armónica. Usa esa construcción para estudiar familias de medias y sus propiedades.
+[Leer la edición revisada (PDF)](revision/geometria_medias.pdf) · [Fuente LaTeX](revision/geometria_medias.tex)
 
-## Lectura científica
+## Qué está demostrado en la revisión
 
-El punto de partida admite una construcción con regla y compás. En una semicircunferencia de diámetro a + b, la altura sobre la división en segmentos a y b mide √(ab). La obra sigue esa figura desde las medias de dos positivos hasta familias más generales.
+- La monotonía en cada argumento equivale a que el perfil η sea 1-Lipschitz. La equivalencia cubre perfiles con vértices, como el de la media máximo, y prescinde de hipótesis de diferenciabilidad.
+- Para las medias de Gini, la condición clásica exacta de monotonía es **pq ≤ 0**, incluida la diagonal. Para la parametrización de Lehmer del manuscrito es **0 ≤ r ≤ 1**. La obra incluye la prueba y la referencia al resultado clásico.
+- Se corrige una afirmación de la edición original: el perfil normalizado y su logaritmo tienen la misma segunda derivada en la igualdad. Sus coeficientes de cuarto orden pueden diferir.
+- En la familia de medias definida por una distribución simétrica en [0,1], la curvatura en la igualdad es una varianza y el límite con un dato tendiendo a cero recupera la masa en el extremo 1. La media cuadrática queda fuera de esta familia porque su curvatura es 2.
 
-## Material de trabajo
+## Verificación y alcance
 
-- [Leer PDF](principal/obra_medias.pdf)
-- [Fuente LaTeX](principal/obra_medias.tex)
-
-## Versión conservada
-
-2026-06-05
-
-Único manuscrito original localizado. Obra didáctica con investigación exploratoria.
-
-[Ficha de procedencia de la versión](VERSION.md) · [Volver al perfil científico](../../README.md)
+El programa contrasta simbólicamente las derivadas de Gini, la expansión de cuarto orden y tres distribuciones discretas simétricas. La clasificación probada es escalar. El capítulo de operadores presenta la teoría de Kubo–Ando como antecedente. La obra no da un criterio intrínseco en términos de η para decidir la monotonía operatorial. [Verificador](revision/verificar_medias.py) · [Versión y procedencia](VERSION.md)

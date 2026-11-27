@@ -79,6 +79,7 @@ def main():
         run(closure / "revision", "verificar_cierre.py")
         run(PROJECTS / "galileo-dynamics/revision", "verificar_galileo.py")
         run(PROJECTS / "inert-rigidity/revision", "verificar_rigidez.py", "--completo")
+        run(PROJECTS / "geometry-of-means/revision", "verificar_medias.py")
 
 
 if __name__ == "__main__":
