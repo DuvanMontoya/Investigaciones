@@ -1,6 +1,6 @@
-# Reproducir resultados de veintiocho proyectos
+# Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y veintiocho controles de la revisión matemática en veintiocho proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y veintinueve controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -32,6 +32,7 @@ El programa reúne ocho verificadores originales y veintiocho controles de la re
 | Transporte intracelular | Doce ejecuciones de volúmenes finitos en tres mallas y dos horizontes. | [Verificador](../complementarios/intracellular-transport/revision/verificar_difusion.py) |
 | Trazo Board | Seis jacobianos por diferencias finitas en tres orientaciones y umbral de tamaño muestral. | [Verificador](../complementarios/trazo-board-protocol/revision/verificar_trazo.py) |
 | Auditoría del Baloto | Convolución entera de 99 distribuciones hipergeométricas sobre los sorteos archivados. | [Verificador](../complementarios/baloto-audit/revision/verificar_baloto.py) |
+| Anclaje de valuaciones | Cinco programas regeneran once tablas y se compara cada celda con la edición publicada. | [Verificador](../proyectos/valuation-anchoring/revision/verificar_tablas.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 
@@ -44,7 +45,7 @@ python -m pip install -r herramientas/requirements.txt
 python herramientas/reproducir.py
 ```
 
-Los dos programas de geometría utilizan la biblioteca estándar. Los de inferencia utilizan SymPy 1.14.0 y mpmath 1.3.0. La generación del certificado de geometría y la verificación de un certificado ya generado son operaciones distintas. Esta ejecución realiza la segunda.
+Las dependencias fijadas incluyen SymPy, mpmath y NumPy. La generación del certificado de geometría y la verificación de un certificado ya generado son operaciones distintas. Esta ejecución realiza la segunda.
 
 ## Integridad documental
 
