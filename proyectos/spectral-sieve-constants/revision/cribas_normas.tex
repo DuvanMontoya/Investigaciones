@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{teorema}{Teorema}
+\newcommand{\OO}{\mathcal O_K}
+\newcommand{\F}{\mathbb F}
+\title{Cribas sobre normas cuadráticas imaginarias\\[4pt]\large Factores locales, dependencia del radio y revisión numérica}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Para un radio entero fijo y la retícula completa de enteros de un cuerpo cuadrático imaginario se calcula la densidad de exclusión simultánea de divisores primos hasta una cota. El producto normalizado converge y puede variar con el radio incluso en el cuerpo de Gauss. Se recalcula por dos vías el valor de la expresión histórica asociada al discriminante y se corrigen las tres cifras visibles del borrador.
+\end{abstract}
+\section{Qué se cuenta}
+Sea $-D$ un discriminante fundamental negativo, $K=\mathbb Q(\sqrt{-D})$ y $1,\omega$ una base entera. Para $R\in\mathbb Z_{>0}$ escribimos $f_R(c)=4R^2-N_{K/\mathbb Q}(c)$.
+Para $H\in\mathbb N$ tomamos los $(2H+1)^2$ puntos $c=x+y\omega$ con $|x|,|y|\le H$. Sea $A_R(H,z)$ la proporción de puntos para los cuales ningún primo $p\le z$ divide $f_R(c)$. La variable contada es el punto de la retícula, con sus multiplicidades de norma.
+\begin{teorema}
+Si $\chi(p)=(\frac{-D}{p})$ es el símbolo de Kronecker y $\nu_p$ cuenta las soluciones de $N(c)=4R^2$ en $\OO/p\OO$, entonces
+\[
+\begin{array}{c|ccc}
+ &\chi(p)=1&\chi(p)=-1&\chi(p)=0\\\hline
+p\nmid2R&p-1&p+1&2p\\
+p\mid2R&2p-1&1&p
+\end{array}
+\]
+Para $z$ fijo se cumple $\lim_{H\to\infty}A_R(H,z)=\prod_{p\le z}(1-\nu_p/p^2)$ y
+\[
+\lim_{z\to\infty}\log z\lim_{H\to\infty} A_R(H,z)
+=e^{-\gamma}\prod_p\frac{1-\nu_p/p^2}{1-1/p}>0 .
+\]
+\end{teorema}
+\begin{proof}
+En el caso descompuesto el álgebra residual es $\F_p\times\F_p$ y la norma es el producto. Para cada valor objetivo no nulo hay $p-1$ elecciones del primer factor, que determinan el segundo. Para cero se obtiene la unión de los dos ejes de cardinal $2p-1$. En el caso inerte la norma multiplicativa de $\F_{p^2}$ es $u\mapsto u^{p+1}$, sobreyectiva por ciclicidad y con núcleo de orden $p+1$. Sólo el cero tiene norma cero.
+
+En el caso ramificado el álgebra es $\F_p[\epsilon]/(\epsilon^2)$ y el determinante de la multiplicación por $a+b\epsilon$ es $a^2$. Para objetivo cero se impone $a=0$ y $b$ es libre. Para objetivo no nulo el primo es impar, $a=\pm 2R$ y $b$ sigue libre. Esto también explica por qué el caso ramificado sobre $2$ siempre entra en la segunda fila.
+
+Con $m=\prod_{p\le z}p$, cada clase de coordenadas módulo $m$ tiene proporción límite $m^{-2}$ en la caja. El teorema chino del resto da el primer producto. Para $p\nmid 2RD$ el factor normalizado es
+\[
+1+\frac{\chi(p)}{p(p-1)} .
+\]
+Las desviaciones respecto de uno son absolutamente sumables. Todos los factores excepcionales son positivos por la tabla (el caso $2p$ sólo ocurre para $p>2$). El teorema del producto de Mertens, $\prod_{p\le z}(1-1/p)\sim e^{-\gamma}/\log z$, da el límite indicado.
+\end{proof}
+\paragraph{Un contraste exacto.} En $\mathbb Q(i)$ el primo $5$ se descompone. Al pasar de $R=1$ a $R=5$ sólo cambia su factor y el cociente entre los límites es $(1-9/25)/(1-4/25)=16/21$. Una expresión que dependa únicamente de $D$ no puede dar ambos límites.
+\section{Evaluación de la expresión histórica}
+Para el número de clases $h$ y el número de unidades $w$, el programa del borrador calcula
+\[
+E_D=\frac{2\pi e^{-\gamma}}{w\sqrt D}
+\sqrt{\frac{L(1,\chi)}{\zeta(2)}}\prod_{p\mid D}\frac p{p-1}.
+\]
+El número de clases se obtiene enumerando las formas primitivas reducidas de discriminante $-D$ con $|b|\le a\le c$, escogiendo $b\ge0$ en las fronteras. Se usa $L(1,\chi)=2\pi h/(w\sqrt D)$ y se contrasta mediante
+\[
+L(1,\chi)=-D^{-1}\sum_{a=1}^{D}\chi(a)\psi(a/D).
+\]
+En efecto, al agrupar la serie en clases módulo $D$ los términos constantes de la expansión en fracciones simples de la digamma $\psi$ se cancelan por $\sum_a\chi(a)=0$.
+\begin{center}
+\begin{tabular}{rrrc}\toprule
+$D$ & $h$ & $w$ & $E_D$ (redondeado)\\\midrule
+3 & 1 & 6 & 0.3087005614 \\
+4 & 1 & 4 & 0.6094091800 \\
+7 & 1 & 2 & 0.6608337925 \\
+11 & 1 & 2 & 0.4439327188 \\
+19 & 1 & 2 & 0.2827384537 \\
+43 & 1 & 2 & 0.1486232681 \\
+67 & 1 & 2 & 0.1056680635 \\
+163 & 1 & 2 & 0.0537651510 \\
+8 & 1 & 2 & 1.0248999898 \\
+15 & 2 & 2 & 0.8480409210 \\
+20 & 2 & 2 & 0.9112792746 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Los ocho primeros casos son los enumerados por el programa original. Los últimos tres son controles de esta edición, dos con $h=2$. El borrador daba $0.4626\ldots$, $0.72248736\ldots$ y $0.848857\ldots$ para $D=3,4,7$. Los dos métodos de evaluación de $L(1,\chi)$ concuerdan con error absoluto inferior a $10^{-74}$ a la precisión de trabajo. El archivo \texttt{constantes.csv} conserva 26 cifras significativas.
+\section{Alcance y cuestiones abiertas}
+El teorema establece una criba de divisores en dos límites sucesivos. Una deducción sobre valores primos necesitaría información uniforme al crecer $z$ con $H$. Falta definir cualquier estadística alternativa para la que $E_D$ sea una constante de densidad y demostrar esa identificación. También sigue sin identificarse la selección completa de los once casos anunciados en la versión histórica. El factor $w^{-1}$ por sí solo no explica las variaciones de $E_D$, como muestran los valores con $w=2$.
+\paragraph{Referencias.} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$}, 2.ª ed., Wiley, 2013, para formas reducidas y discriminantes. H. Davenport, \emph{Multiplicative Number Theory}, 3.ª ed., Springer, 2000, para fórmulas de clase y productos sobre primos.
+\end{document}

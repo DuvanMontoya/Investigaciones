@@ -1,12 +1,20 @@
 # Constantes espectrales de cribas sobre retículas cuadráticas imaginarias
 
-Teoría de números · Borrador incompleto
+Teoría de números · Revisión del 27 de noviembre de 2026
 
-Propone constantes de densidad para una criba sobre normas cuadráticas imaginarias. El borrador conserva una factorización propuesta, un esbozo de prueba y un programa para construir la tabla.
+[Leer el artículo revisado](revision/cribas_normas.pdf) · [Fuente LaTeX](revision/cribas_normas.tex)
 
-## Lectura científica
+## Qué está demostrado
 
-La tabla descrita en el resumen abarca once casos, mientras que el programa conservado enumera ocho. La fuente mantiene nombres de autor de ejemplo. Para evaluar la conjetura hacen falta la tabla histórica, la bibliografía y una demostración de la factorización propuesta.
+Para la norma en el anillo completo de enteros y un radio entero positivo fijo, el artículo calcula los factores locales en los tres tipos de primo. Demuestra la existencia y positividad de la densidad normalizada al hacer crecer primero la caja y después el límite de criba. En los enteros de Gauss, cambiar el radio de 1 a 5 multiplica esa constante por 16/21.
+
+## Qué se comprobó por cálculo
+
+Las tres primeras cifras de la tabla histórica difieren de las que produce su propia fórmula. Para los discriminantes −3, −4 y −7 la expresión da 0,308701, 0,609409 y 0,660834, respectivamente. Se cotejaron dos métodos para evaluar L(1,χ) y se comprobaron por enumeración 462 conteos locales. [Tabla recalculada](revision/constantes.csv) · [Verificador](revision/verificar_criba.py)
+
+## Qué sigue abierto
+
+La expresión del borrador depende sólo del discriminante. Su interpretación como densidad de otra estadística sigue sin demostración. Tampoco hay una estimación uniforme que permita deducir una densidad de valores primos. El programa histórico identifica ocho discriminantes. Los tres ejemplos adicionales de esta edición están documentados como nuevos.
 
 ## Material de trabajo
 

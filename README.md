@@ -28,6 +28,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Rigidez inerte](proyectos/inert-rigidity/README.md) | Clasificación completa del espectro normalizado y resto de orden X^{2/3} log(2X) para la suma de complejidades. |
 | [Geometría de las medias](proyectos/geometry-of-means/README.md) | Criterio de monotonía sin regularidad previa, corrección de la curvatura y límites en la familia integral. |
 | [Torre polar de medias](proyectos/polar-tower-of-means/README.md) | Transporte entre raíces sucesivas, caracterización por eliminación y caso poscrítico cúbico. |
+| [Cribas de normas cuadráticas](proyectos/spectral-sieve-constants/README.md) | Factores locales demostrados, dependencia del radio y corrección de tres valores del borrador. |
 
 ## Un resultado que se puede repetir
 
@@ -48,7 +49,7 @@ En la familia binomial negativa con soporte empírico en 0, 1 y 2, el verificado
 | [Anclaje de valuaciones en R²−c²](proyectos/valuation-anchoring/README.md) | Manuscrito v5 |
 | [Rigidez inerte y espectros parabólicos](proyectos/inert-rigidity/README.md) | Monografía de investigación |
 | [La Ley de Resonancia de Paridad para twists de E](proyectos/parity-resonance/README.md) | Manuscrito con corrección en el PDF |
-| [Constantes espectrales de cribas sobre retículas cuadráticas imaginarias](proyectos/spectral-sieve-constants/README.md) | Borrador |
+| [Constantes espectrales de cribas sobre retículas cuadráticas imaginarias](proyectos/spectral-sieve-constants/README.md) | Artículo revisado |
 | [Expresibilidad exacta del EMV de la binomial negativa](proyectos/negative-binomial-mle/README.md) | Manuscrito y verificador |
 | [Máxima verosimilitud beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Manuscrito |
 | [De la semicircunferencia al espacio de fases de las medias](proyectos/geometry-of-means/README.md) | Obra de estudio |
