@@ -3,7 +3,7 @@
 % ================================================================
 % MONOGRAFIA-ARTICULO: TEORIA DE GALOIS
 % Autor: Robert Duan Montoya Cardona
-% Compilacion recomendada: latexmk -pdf teoria_galois_frontera.tex
+% Compilacion recomendada: latexmk -pdf galois.tex
 % ================================================================
 
 \usepackage[T1]{fontenc}
@@ -1087,7 +1087,7 @@ El alternante es no nulo por separabilidad. En característica distinta de dos s
 \end{proof}
 
 \paragraph{El criterio en característica dos.}
-En $\F_2$, el polinomio $x^2+x+1$ tiene discriminante $1$, aunque Frobenius intercambia sus dos raíces. Para recuperar la paridad en característica dos, el discriminante de Berlekamp~\cite{Berlekamp1976} usa una ecuación de Artin--Schreier. Para raíces distintas ordenadas defínanse
+En característica dos el alternante de Vandermonde de un polinomio separable es invariante bajo todas las permutaciones. Por tanto pertenece a $K$ y el discriminante ordinario es un cuadrado. Por ejemplo, en $\F_2$ el polinomio $x^2+x+1$ tiene discriminante $1$, aunque Frobenius intercambia sus dos raíces. Para recuperar la paridad en característica dos, el discriminante de Berlekamp~\cite{Berlekamp1976} usa una ecuación de Artin--Schreier. Para raíces distintas ordenadas defínanse
 \[
  b=\sum_{i<j}\frac{\alpha_i}{\alpha_i+\alpha_j},\qquad
  B(f)=b^2+b=\sum_{i<j}\frac{\alpha_i\alpha_j}{(\alpha_i+\alpha_j)^2}\in K.
@@ -1106,7 +1106,7 @@ Sea $f\in\Z[x]$ mónico y separable. Para un primo $p$ que no divide $\Disc(f)$,
  \ol f= f_1\cdots f_r\in\F_p[x],
  \qquad \deg f_i=d_i,
 \]
-produce un elemento del grupo de Galois con tipo de ciclo $(d_1)\cdots(d_r)$. Este principio es una forma concreta del elemento de Frobenius y del teorema de Dedekind.
+en factores mónicos irreducibles produce un elemento del grupo de Galois con tipo de ciclo $(d_1)\cdots(d_r)$. En efecto, fijamos un primo sobre $p$ en el cuerpo de descomposición. Las raíces son enteras por monicidad y tienen reducciones distintas porque el discriminante es una unidad en ese primo. La inercia fija las reducciones y, por su distinción, fija las raíces. Así, el Frobenius residual $x\mapsto x^p$ levanta a un automorfismo del grupo de descomposición. Cada factor irreducible de grado $d_i$ agrupa una órbita residual de longitud $d_i$, y el levantamiento tiene las mismas órbitas sobre las raíces.
 
 \begin{example}
 Si $f$ permanece irreducible módulo un primo bueno, $G$ contiene un $n$-ciclo. Si factoriza como un factor lineal y uno irreducible de grado $n-1$, $G$ contiene un $(n-1)$-ciclo con un punto fijo.
@@ -1114,7 +1114,7 @@ Si $f$ permanece irreducible módulo un primo bueno, $G$ contiene un $n$-ciclo. 
 
 \subsection{Resolventes}
 
-Sea $G\leq S_n$ y sea $R(\alpha_1,\dots,\alpha_n)$ una expresión con estabilizador $H$. La resolvente asociada es, esquemáticamente,
+Sea $G\leq S_n$ un grupo ambiente y sea $R$ una expresión formal en $n$ indeterminadas, con estabilizador $H$ bajo $G$. La resolvente asociada, tras evaluar en las raíces, es
 \[
  \mathcal R_{G/H}(T)=\prod_{gH\in G/H}
  \left(T-g\cdot R(\alpha_1,\dots,\alpha_n)\right).
@@ -1179,18 +1179,115 @@ una convención útil de resolvente es
 \[
  R_f(y)=y^3-py^2-4ry+(4pr-q^2).
 \]
-Sus raíces pueden expresarse mediante las particiones de las cuatro raíces en dos pares. Para una cuártica irreducible en característica cero, la resolvente y la clase cuadrática del discriminante distinguen varios grupos transitivos. El patrón de grados $(1,2)$ deja dos posibilidades, $C_4$ y $D_4$ (de orden ocho). La elección exacta de resolvente varía entre textos; lo invariante es la acción sobre las tres particiones
+Si $a,b,c,d$ son las raíces de $f$, entonces las raíces de $R_f$ son
 \[
- \{12|34,\ 13|24,\ 14|23\}.
+ ab+cd,\quad ac+bd,\quad ad+bc .
 \]
+Sus funciones simétricas elementales son $p,-4r,q^2-4pr$, por
+expansión y las fórmulas de Viète. La diferencia de las dos primeras es
+$(a-d)(b-c)$ y las demás se obtienen permutando las raíces.
+Por tanto las tres son distintas cuando $f$ es separable y
+$\Disc(R_f)=\Disc(f)$. El grupo de Galois actúa así sobre las tres
+particiones $12|34$, $13|24$, $14|23$. El núcleo de la acción de $S_4$
+es el $V_4$ de las transposiciones dobles.
 
-% ================================================================
-\paragraph{Cómo decidir el caso ambiguo.}
-La acción de $S_4$ en las tres particiones tiene núcleo $V_4$, formado por la identidad y las tres transposiciones dobles. Si el patrón es $(1,2)$, la imagen tiene orden dos. Al fijar la única partición racional, $G$ queda contenido en su estabilizador diédrico de orden ocho. Por transitividad, $4$ divide $|G|$. Un subgrupo transitivo de orden cuatro es regular, y si fuera un grupo de Klein sus tres involuciones serían las tres transposiciones dobles, dando imagen trivial. Quedan así $C_4$ y $D_4$. En ambos casos el discriminante $\Delta$ no es cuadrado.
+\begin{theorem}[Clasificación de las cuárticas irreducibles]
+Sea $f=x^4+px^2+qx+r$ irreducible y separable sobre un cuerpo $K$
+de característica distinta de dos, y sea $\Delta=\Disc(f)$.
+\begin{enumerate}
+\item Si la resolvente se descompone en tres factores lineales, el grupo es $V_4$.
+\item Si la resolvente es irreducible, el grupo es $A_4$ cuando
+$\Delta$ es cuadrado y $S_4$ cuando $\Delta$ no es cuadrado.
+\item Si la resolvente tiene patrón $(1,2)$, sea $y$ su única raíz en $K$ y defínase
+\[
+ d_y=\begin{cases}
+ y-p,&y\ne p,\\
+ y^2-4r,&y=p .
+ \end{cases}
+\]
+Entonces $d_y\ne0$. El grupo es $C_4$ cuando $d_y\Delta$ es cuadrado
+en $K$ y $D_4$ de orden ocho en el caso contrario.
+\end{enumerate}
+\end{theorem}
 
-Sobre $K(\sqrt\Delta)$ el grupo pasa a $G\cap A_4$. Si $G=C_4$, un ciclo de longitud cuatro lo genera y su intersección con $A_4$ es el subgrupo de orden dos generado por su cuadrado. Sus dos órbitas dan dos factores cuadráticos. Si $G=D_4$, su intersección con $A_4$ es el $V_4$ transitivo de las transposiciones dobles y la cuártica sigue irreducible. Éste es un criterio suplementario efectivo.
+\begin{proof}
+En el primer caso, el grupo transitivo está contenido en $V_4$ y el
+orden es múltiplo de cuatro. En el segundo, el orden es múltiplo de
+tres por la acción sobre las particiones. Por transitividad en
+cuatro raíces su orden es múltiplo de cuatro, así que sólo puede
+ser 12 o 24. Un subgrupo de índice dos en $S_4$ es $A_4$,
+porque las transposiciones son conjugadas, generan $S_4$ y todo
+homomorfismo sobre $C_2$ les asigna el mismo valor no trivial.
+El discriminante distingue estos dos casos.
 
-Para $x^4-4x^2+2$, Eisenstein en dos, la resolvente es $(y+4)(y^2-8)$ y $\Delta=2048$. Sobre $\Q(\sqrt2)$ se obtienen los factores $x^2-2\pm\sqrt2$, luego $G=C_4$. Para $x^4-2$ la resolvente es $y(y^2+8)$ y $\Delta=-2048$, mientras el cálculo de la extensión de descomposición anterior da $D_4$. Ambos ejemplos tienen el mismo patrón racional de grados.
+En el patrón $(1,2)$, el grupo fija una partición y está contenido
+en su estabilizador diédrico de orden ocho. Su orden es múltiplo
+de cuatro. Si tiene orden cuatro y fuera un $V_4$, la acción
+regular en cuatro raíces haría que sus involuciones fueran
+transposiciones dobles. Entonces fijaría las tres particiones.
+Quedan $C_4$ y $D_4$.
+
+Escribamos $y=ab+cd$, $s=a+b=-c-d$, $A=ab$ y $B=cd$. Al comparar
+coeficientes en
+\[
+ f(x)=(x^2-sx+A)(x^2+sx+B)
+\]
+resulta $s^2=y-p$, $q=s(A-B)$ y $(A-B)^2=y^2-4r$.
+Al intercambiar los dos bloques cambian de signo $s$ y $A-B$.
+Si $s=0$, debe ser $A\ne B$ por separabilidad. Por tanto la
+extensión cuadrática que distingue los bloques es $K(\sqrt{d_y})$.
+Es cuadrática porque la transitividad obliga a que algún elemento
+intercambie ambos bloques. La otra extensión cuadrática es
+$K(\sqrt{\Delta})$, que distingue la paridad.
+En $C_4$, el generador es impar e intercambia los bloques, luego
+los dos caracteres coinciden. En $D_4$, una transposición dentro
+de un bloque es impar y conserva ambos bloques, luego difieren.
+Las dos extensiones cuadráticas coinciden si y sólo si
+$d_y\Delta$ es un cuadrado en $K$.
+\end{proof}
+
+El criterio usa únicamente la factorización de una cúbica y raíces
+cuadradas en $K$. Para otra formulación de la prueba clásica,
+véase Kappe y Warren~\cite{KappeWarren1989}. La misma distinción
+puede hacerse sobre $K(\sqrt{\Delta})$: en el caso $C_4$, el grupo
+par tiene dos órbitas de longitud dos y la cuártica se factoriza
+en dos cuadráticas. En el caso $D_4$, el grupo par es el $V_4$
+transitivo y la cuártica sigue irreducible.
+
+\begin{example}[Los cinco grupos transitivos sobre $\Q$]
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Cuártica & Grados de la resolvente & $\Delta$ & Grupo\\
+\midrule
+$x^4-10x^2+1$  & $(1,1,1)$ & $384^2$ & $V_4$\\
+$x^4-7x^2+3x+1$ & $(3)$ & $183^2$ & $A_4$\\
+$x^4-x-1$ & $(3)$ & $-283$ & $S_4$\\
+$x^4+5x+5$ & $(1,2)$ & $5\cdot55^2$ & $C_4$\\
+$x^4-8x^2+5x+1$ & $(1,2)$ & $101\cdot25^2$ & $D_4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La tercera cuártica es irreducible módulo dos y la cuarta es de
+Eisenstein en cinco. Las otras tienen término constante uno
+y carecen de raíces racionales. Una factorización integral en
+dos cuadráticas exigiría términos constantes iguales, ambos $1$
+o ambos $-1$. Al anular el coeficiente cúbico se anularía también
+el lineal, lo que descarta las filas segunda y quinta. En la primera
+fila, los coeficientes lineales opuestos de los factores exigirían
+un entero cuyo cuadrado fuera $8$ o $12$, lo que es imposible.
+
+En las dos últimas filas $d_y=5$, pues sus raíces racionales de
+la resolvente son $5$ y $-3$, respectivamente. El discriminante
+proporciona la clase cuadrática restante. Los ejemplos biquadráticos
+$x^4-4x^2+2$ y $x^4-2$, ambos de Eisenstein en dos, ilustran la
+segunda rama de la fórmula. Sus resolventes son
+$(y+4)(y^2-8)$ e $y(y^2+8)$, con clases de $d_y$ iguales a $2$ y $2$,
+y clases de $\Delta$ iguales a $2$ y $-2$, respectivamente.
+Finalmente, en las filas $V_4$ y $A_4$ ningún primo bueno puede
+dar una reducción irreducible: el grupo no contiene un $4$-ciclo,
+que es impar. Una reducción irreducible basta para certificar la irreducibilidad sobre $\Q$. Estos ejemplos muestran por qué el método puede quedarse sin un primo que la certifique.
+\end{example}
 
 \section{Resolubilidad por radicales y series de grupos}
 \label{sec:radicales}
@@ -1249,7 +1346,9 @@ Sea $K$ un cuerpo de característica cero y $f\in K[x]$. Entonces $f$ es resolub
 \begin{proof}[Arquitectura de la demostración]
 Supóngase que todas las raíces están contenidas en una torre obtenida adjuntando en cada paso una raíz $\alpha_i$ de $\alpha_i^{n_i}=a_i$ con $a_i$ en el cuerpo anterior. Se pueden omitir los radicandos nulos. Adjuntamos primero las raíces de la unidad de orden $\operatorname{mcm}(n_i)$, en una extensión abeliana de $K$. Construyamos inductivamente un sobrecuerpo $M$ de Galois y resoluble sobre $K$ que contenga las capas anteriores. Adjuntamos a $M$ las raíces $n_i$-ésimas de todos los conjugados de $a_i$ bajo $\Gal(M/K)$. El campo obtenido es normal sobre $K$, porque contiene todas las raíces de todos esos binomios. Sobre $M$, cada automorfismo multiplica cada radical seleccionado por una raíz de la unidad de $M$; esta acción inyecta el núcleo en un producto de grupos cíclicos. El nuevo grupo es una extensión de un grupo resoluble por un núcleo abeliano. Por inducción, el cuerpo de descomposición original corresponde a un cociente resoluble.
 
-Recíprocamente, sea $L/K$ el cuerpo de descomposición y supóngase $G=\Gal(L/K)$ resoluble. Tras adjuntar suficientes raíces de la unidad, se refina una serie normal de $G$ hasta obtener cocientes cíclicos. Por la correspondencia de Galois, esto produce una torre de extensiones cíclicas. La teoría de Kummer identifica cada extensión cíclica, bajo las raíces de la unidad apropiadas, con la adjunción de un radical. Por tanto, $L$ queda contenido en una extensión radical.
+Recíprocamente, sea $L/K$ el cuerpo de descomposición y supóngase que $G=\Gal(L/K)$ es resoluble. Adjuntamos una raíz de la unidad de orden $|G|$, obteniendo $K'$. La extensión $LK'/K'$ es de Galois y su grupo se inyecta por restricción en $G$. Una serie subnormal del grupo resoluble se refina hasta tener cocientes cíclicos, cada uno de orden divisor de $|G|$. La correspondencia de Galois da entonces una torre de extensiones cíclicas.
+
+Para un paso cíclico $M/F$ de grado $d$, sea $\sigma$ un generador y sea $\zeta\in F$ una raíz primitiva $d$-ésima de la unidad. La independencia lineal de automorfismos garantiza que el operador $\sum_{i=0}^{d-1}\zeta^{-i}\sigma^i$ no es cero. Su imagen contiene un elemento no nulo $z$ con $\sigma(z)=\zeta z$. Así $z^d\in F$ y $z$ tiene $d$ conjugados, por lo que $M=F(z)$. Cada paso es radical, incluido el paso inicial de adjuntar la raíz de la unidad. Por tanto $L$ está contenido en una extensión radical de $K$.
 \end{proof}
 
 \subsection{Por qué los grados hasta cuatro son especiales}
@@ -1287,7 +1386,8 @@ Módulo $2$ se tiene
  f(x)\equiv x^5+x+1
  =(x^2+x+1)(x^3+x^2+1).
 \]
-Como $2\nmid\Disc(f)$ y
+El factor cuadrático y el cúbico carecen de raíces en $\F_2$ y por
+tanto son irreducibles. Como $2\nmid\Disc(f)$ y
 \[
  \Disc(f)=2869,
 \]
@@ -1977,6 +2077,12 @@ manuscrito de 1984; publicado en Geometric Galois Actions, London Math. Soc. Lec
 D. Kaur y Z. Reichstein,
 \emph{Essential dimension of small finite groups},
 arXiv:2407.21449, 2024.
+
+\bibitem{KappeWarren1989}
+L.-C. Kappe y B. Warren,
+\emph{An Elementary Test for the Galois Group of a Quartic Polynomial},
+American Mathematical Monthly 96 (1989), 133--137.
+\href{https://doi.org/10.1080/00029890.1989.11972158}{doi:10.1080/00029890.1989.11972158}.
 
 \bibitem{LangAlgebra}
 S. Lang,

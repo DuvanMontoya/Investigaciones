@@ -39,7 +39,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Cálculo residual de escalas](proyectos/residual-scale-calculus/README.md) | Inversión de espectros de orden desconocido con un número óptimo de muestras y cotas explícitas frente a errores acotados. |
 | [Histonúmeros](proyectos/histonumbers/README.md) | Identidad polinómica, cotas de redondeo para 2 640 000 salidas y un contraejemplo subnormal para la fragilidad de primer orden. |
 | [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo de extinción en función del diámetro del dual y triangulaciones que lo minimizan para B3/S23 por lado. |
-| [Teoría de Galois](complementarios/galois-theory/README.md) | Criterio de paridad en característica dos, distinción de C₄ y D₄, y cálculo de la ramificación de la quíntica de grupo S₅. |
+| [Teoría de Galois](complementarios/galois-theory/README.md) | Clasificación de cuárticas por resolvente y dos clases cuadráticas, paridad en característica dos y ramificación de la quíntica de grupo S₅. |
 | [Evolución estelar](complementarios/stellar-evolution/README.md) | Virial con presión superficial, solución interior relativista de densidad uniforme y diez problemas cuantitativos verificados. |
 | [Medicina pública en Colombia](complementarios/public-medicine-colombia/README.md) | Cuatro tasas contrastadas con las universidades y cálculo corregido para cohortes con cero admitidos. |
 | [Transporte intracelular](complementarios/intracellular-transport/README.md) | Error exacto de la cuadratura y corrección de la cola de supervivencia en la malla. |

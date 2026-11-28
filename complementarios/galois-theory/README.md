@@ -6,7 +6,9 @@
 
 ## Qué está demostrado
 
-La factorización de la resolvente cúbica y el carácter de signo no bastan para distinguir C₄ de D₄. Se demuestra el criterio suplementario sobre el cuerpo cuadrático del discriminante, con dos ejemplos exactos. Se corrigió el signo del discriminante de xⁿ−a en grado par y se añadió el certificado de irreducibilidad módulo 3 para x⁵−x−1. El índice analítico se regeneró al compilar la monografía.
+La resolvente cúbica y el discriminante clasifican las cuárticas irreducibles salvo el caso ambiguo entre C₄ y D₄. La revisión completa la clasificación con una prueba cuadrática en el cuerpo base. Deduce la prueba a partir de la acción sobre dos pares de raíces y da ejemplos de los cinco grupos transitivos. El verificador comparó el criterio con el grupo calculado por SymPy en 1005 cuárticas irreducibles. Para los ejemplos con grupos V₄ y A₄ se demuestra además que la reducción es reducible en todo primo que no divide el discriminante.
+
+La revisión hace explícitos el paso del Frobenius residual al tipo de ciclo y la construcción por radicales de cada extensión cíclica al adjuntar raíces de la unidad. Se conserva el signo corregido del discriminante de xⁿ−a en grado par y el certificado de irreducibilidad módulo 3 de x⁵−x−1. El índice analítico vuelve a generarse al compilar.
 
 En característica dos, el discriminante ordinario de un polinomio separable siempre es cuadrado. La revisión demuestra el criterio de Berlekamp que detecta las permutaciones impares y lo aplica a dos cúbicas con grupos distintos. La prueba de x³ + tx + t sobre 𝔽₂(t) da S₃ usando el polo simple de t + 1. Se contrastaron todos los 62 polinomios mónicos separables de grados dos a seis sobre 𝔽₂.
 

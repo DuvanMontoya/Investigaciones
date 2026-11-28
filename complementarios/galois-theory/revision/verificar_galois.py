@@ -1,4 +1,5 @@
-from itertools import combinations
+from collections import Counter
+from itertools import combinations, product
 from math import lcm, isqrt
 
 import sympy as s
@@ -17,6 +18,75 @@ def verify_classical_examples():
     assert (s.Poly(x**9-x,x,modulus=3)%f).as_expr()==x**4+1
     assert f.is_irreducible and s.discriminant(x**5-x-1,x)==2869
     print("Nueve discriminantes simbólicos, dos resoluciones cuárticas y la quíntica comprobados.")
+
+
+
+def is_square_in_q(value):
+    value = s.Rational(value)
+    return value > 0 and isqrt(int(value.p))**2 == value.p and isqrt(int(value.q))**2 == value.q
+
+
+def classify_quartic(p, q, r):
+    f = x**4+p*x**2+q*x+r
+    disc = s.discriminant(f, x)
+    resolvent = s.Poly(y**3-p*y*y-4*r*y+4*p*r-q*q, y)
+    assert s.discriminant(resolvent, y) == disc
+    factors = resolvent.factor_list()[1]
+    degrees = sorted(factor.degree() for factor, multiplicity in factors)
+    if degrees == [1, 1, 1]:
+        return "V4"
+    if degrees == [3]:
+        return "A4" if is_square_in_q(disc) else "S4"
+    assert degrees == [1, 2]
+    line = next(factor for factor, multiplicity in factors if factor.degree() == 1)
+    y0 = -line.TC()/line.LC()
+    d = y0-p if y0 != p else y0**2-4*r
+    assert d != 0 and not is_square_in_q(d)
+    return "C4" if is_square_in_q(d*disc) else "D4"
+
+
+def check_quartic(p, q, r):
+    predicted = classify_quartic(p, q, r)
+    group, even = s.polys.numberfields.galois_group(x**4+p*x**2+q*x+r, x)
+    order = group.order()
+    if order == 4:
+        observed = "C4" if group.is_cyclic else "V4"
+    else:
+        observed = {8: "D4", 12: "A4", 24: "S4"}[order]
+    assert predicted == observed
+    assert even == (observed in {"V4", "A4"})
+    return predicted
+
+
+def verify_quartic_decision():
+    p, q, r = s.symbols("p q r")
+    f = x**4+p*x**2+q*x+r
+    resolvent = y**3-p*y**2-4*r*y+4*p*r-q*q
+    assert s.expand(s.discriminant(f, x)-s.discriminant(resolvent, y)) == 0
+    samples = [
+        (-10, 0, 1, "V4", 384**2),
+        (-7, 3, 1, "A4", 183**2),
+        (0, -1, -1, "S4", -283),
+        (0, 5, 5, "C4", 5*55**2),
+        (-8, 5, 1, "D4", 101*25**2),
+        (-4, 0, 2, "C4", 2048),
+        (0, 0, -2, "D4", -2048),
+    ]
+    for a, b, c, expected, disc in samples:
+        poly = s.Poly(x**4+a*x**2+b*x+c, x)
+        assert poly.is_irreducible and s.discriminant(poly, x) == disc
+        assert check_quartic(a, b, c) == expected
+        if expected in {"V4", "A4"}:
+            for prime in s.primerange(2, 98):
+                if disc % prime:
+                    assert not s.Poly(poly, modulus=prime).is_irreducible
+
+    counts = Counter()
+    for a, b, c in product(range(-8, 6), range(-5, 6), range(-4, 5)):
+        if s.Poly(x**4+a*x**2+b*x+c, x).is_irreducible:
+            counts[check_quartic(a, b, c)] += 1
+    assert counts == {"A4": 2, "C4": 2, "D4": 100, "S4": 884, "V4": 17}
+    print("Siete cuárticas modelo y clasificación en la malla:", sum(counts.values()), sorted(counts.items()))
 
 
 def binary_polynomial(bits):
@@ -109,6 +179,7 @@ def verify_quadratic_counts():
 
 if __name__ == "__main__":
     verify_classical_examples()
+    verify_quartic_decision()
     print(f"{verify_berlekamp()} polinomios separables verificados en característica dos.")
     verify_ramification()
     verify_quadratic_counts()
