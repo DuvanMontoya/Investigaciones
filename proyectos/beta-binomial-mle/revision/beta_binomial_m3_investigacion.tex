@@ -59,7 +59,7 @@ familia genérica. La incidencia de verosimilitud demuestra irreducibilidad geom
 monodromía no resoluble; un certificado adicional de discriminante determina el grupo
 geométrico $S_9$. Un teorema de Khovanskii excluye además fórmulas funcionales
 por cuadraturas en abiertos de frecuencias normalizadas, con una clase explícita de operaciones.
-Para todo $m\ge2$ se prueba que el número genérico de puntos críticos complejos es $m(5m-9)/2$, resolviendo las resonancias persistentes de los pesos. Se obtienen fórmulas racionales para muestras simétricas y para una
+Para todo $m\ge2$ se prueba que el número genérico de puntos críticos complejos es $m(5m-9)/2$, resolviendo las resonancias persistentes de los pesos. Se demuestra también que cada parámetro genera el cuerpo de la rama y que su grupo geométrico es no resoluble para todo $m\ge3$. Se obtienen fórmulas racionales para muestras simétricas y para una
 subfamilia asimétrica definida por una condición cúbica de compatibilidad. Se presentan
 representaciones convergentes mediante series e integrales y se delimitan sus diferencias
 respecto de una fórmula finita. Los antecedentes localizados impiden reivindicar novedad
@@ -1072,7 +1072,65 @@ Para $A$, hay $3m^2$ pares de rectas no paralelas y $m(m+1)/2$ triples. Cada tri
 La recta del infinito sin tres puntos y los $m$ excepcionales sin tres puntos son disjuntos en $U$, y cada uno tiene característica $-1$. Luego $\chi(U)=\chi(A)-1-m=m(5m-9)/2$. Al ser positiva, la cuenta también garantiza la existencia de ceros genéricos.
 \end{proof}
 
-Como comprobación independiente, el verificador elimina $a$ en las coordenadas $(a,s=a+b)$ para seis muestras, con $m=2,\ldots,7$. Tras retirar los factores en los polos de $s$ y las degeneraciones del coeficiente principal, los seis resultantes son libres de cuadrados y tienen los grados previstos. Estos ejemplos no determinan por sí solos el grupo de Galois general.
+Como comprobación independiente, el verificador elimina $a$ en las coordenadas $(a,s=a+b)$ para seis muestras, con $m=2,\ldots,7$. Tras retirar los factores en los polos de $s$ y las degeneraciones del coeficiente principal, los seis resultantes son libres de cuadrados y tienen los grados previstos. Estos ejemplos no determinan por sí solos el grupo de Galois general. La siguiente prueba de separación trabaja con los pesos genéricos.
+
+
+\subsection{Las coordenadas sí distinguen las ramas genéricas}
+Vamos a trabajar con pesos complejos normalizados, $N=1$. Para $m\ge4$ el cambio de los $m$ pesos libres a sus acumulados $c_0,\ldots,c_{m-1}$ es lineal afín e invertible. Pongamos $M=m-1$, $h=-b-M$, $s=a-h-M$ y
+\[
+ L(t)=\sum_{i=0}^{m-1}\frac1{t+i},\qquad
+ v(t)=\bigl(1/t,1/(t+1),\ldots,1/(t+M)\bigr).
+\]
+Como $d_{M-i}=1-c_i$ y $L(-t-M)=-L(t)$, las dos ecuaciones críticas en el abierto $A$ son
+\[
+               v(a)c=L(s),\qquad v(h)c=L(s)+L(h).
+\]
+Los nodos $a,h$ son distintos pues $a-h=s+M\ne0$.
+Para $r\le m$, las filas $v(t_1),\ldots,v(t_r)$ son independientes si los nodos son distintos y admisibles. En efecto, si una combinación de estas filas se anula, la función $\sum_j\lambda_j/(X+t_j)$ tiene ceros en $X=0,\ldots,m-1$. Su numerador tiene grado a lo sumo $r-1$. Es idénticamente cero, y sus residuos dan $\lambda_j=0$ para todo $j$.
+
+\begin{theorem}[Separación de parámetros y doble transitividad]
+Para $m\ge4$ la monodromía geométrica actúa doblemente transitivamente sobre los $d_m$ pares críticos genéricos. Dada cualquier función racional no constante $f(a,b)$ sobre $\C$, sus valores en esos pares son distintos para datos genéricos (el abierto permitido puede depender de $f$). En particular, cada una de $a,b,s,p=a/s$ y $\rho=1/(s+1)$ genera el cuerpo de la rama y tiene grado $d_m$ sobre el cuerpo de frecuencias. Estas cinco conclusiones sobre grados también valen para $m=2,3$ por los resultados anteriores.
+\end{theorem}
+\begin{proof}
+Consideremos un par ordenado de soluciones distintas $(a,h),(a',h')$ para los mismos pesos y sea $s'=a'-h'-M$. Sobre el abierto de las cuatro coordenadas en que todos los nodos son distintos, las cuatro filas de Cauchy tienen rango cuatro. La incidencia es allí un fibrado afín de dimensión de fibra $m-4$ sobre un abierto irreducible de dimensión cuatro: se pueden resolver cuatro de los $c_i$ con un menor de Cauchy invertible. Es irreducible de dimensión $m$ y se proyecta sobre toda esa base de pares de puntos.
+
+Hay que descartar componentes dominantes donde coincidan nodos de los dos pares. Con tres nodos distintos hay tres parámetros y las tres filas distintas tienen rango tres. La ecuación repetida impone además una condición no idéntica en esos parámetros:
+\begin{itemize}
+\item Si $a=a'$ o $h=h'$, exige $L(s)=L(s')$. Al variar uno de los nodos libres varía un solo lado.
+\item Si $a=h'$, exige $L(s)=L(s')+L(a)$. Al variar $h$ con $a,a'$ fijos, solo cambia el primer miembro. El caso $h=a'$ se deduce al intercambiar los pares.
+\end{itemize}
+La incidencia de cada uno de estos estratos tiene por tanto dimensión a lo sumo $2+(m-3)=m-1$. Con dos nodos distintos, excluida la diagonal de pares idénticos, solo queda $(a',h')=(h,a)$. Las dos compatibilidades implican $L(a)+L(h)=0$, no idéntica en los nodos independientes. Aquí la dimensión es a lo sumo $1+(m-2)=m-1$. Ninguno de estos estratos domina los pesos.
+
+El teorema de conteo da más de una solución simple genérica. Tras restringir los pesos a un abierto donde el recubrimiento de soluciones es finito y étale, el recubrimiento de pares ordenados distintos es por ello dominado por la única incidencia irreducible de cuatro nodos. Es conexo. Las componentes de tal recubrimiento corresponden a las órbitas de la monodromía en pares ordenados distintos, lo que prueba la doble transitividad.
+
+Para una $f$ fija, la igualdad $f(a,b)=f(a',b')$ es una condición propia en la base de cuatro nodos independientes. Su incidencia tiene dimensión a lo sumo $3+(m-4)=m-1$. Los polos de $f$ tampoco aparecen para datos genéricos: en una curva polar la incidencia de un solo punto tiene dimensión a lo sumo $1+(m-2)$. Así $f$ separa los $d_m$ puntos. La incidencia de un solo punto es irreducible por el mismo argumento de rango dos; en característica cero el número de valores distintos de $f$ es el grado de su polinomio mínimo sobre el cuerpo genérico. El argumento funciona sobre $\C$ y conserva los grados de las coordenadas racionales sobre $\Q$.
+\end{proof}
+
+\subsection{Obstrucción genérica por radicales para todos los tamaños}
+\begin{theorem}
+Para cualquier $m\ge3$, el grupo geométrico de la clausura normal del cuerpo de una rama crítica beta-binomial genérica no es resoluble. Por consiguiente, ninguna de las cinco coordenadas del teorema anterior admite una expresión genérica por radicales. La afirmación permite especializaciones particulares con soluciones racionales.
+\end{theorem}
+\begin{proof}
+El caso $m=3$ ya tiene grupo $S_9$. Para $m\ge4$ el grupo geométrico $G$ es doblemente transitivo y por tanto primitivo. Recordemos el argumento de tipo afín. En un grupo de permutaciones primitivo, fiel y resoluble, un subgrupo normal mínimo no trivial $V$ es abeliano elemental. Sus órbitas forman un sistema de bloques, luego es transitivo. Un grupo abeliano transitivo y fiel actúa regularmente. Su centralizador en las permutaciones es él mismo, pues una permutación conmutante queda determinada por la imagen de un punto. Otro subgrupo normal mínimo distinto lo centralizaría, lo que es imposible. Así $V$ es característico y el grado de la acción es una potencia prima.
+
+Para $m=2k\ge4$, $d_m=k(10k-9)$ y los dos factores tienen máximo común divisor $\gcd(k,9)$. Ambos son mayores que uno. Una potencia prima exige $k=3^u$ y $10k-9$ potencia de tres. Para $u=1$ el segundo factor es 21, para $u=2$ es 81, y para $u\ge3$ es nueve veces un entero mayor que uno coprimo con tres. Para $m$ impar, $m\ge5$, los factores $m$ y $(5m-9)/2$ tienen máximo común divisor $\gcd(m,9)$. En el único caso posible $m=3^u$, $u\ge2$, el segundo factor vale 18 para $u=2$ y para $u\ge3$ es nueve veces un entero mayor que uno coprimo con tres. Queda únicamente $m=18$, $d_m=729$.
+
+Supongamos $G$ resoluble en ese caso. Su subgrupo característico regular sería $V=(\mathbb F_3)^6$. Como $G$ es normal en el grupo aritmético genérico, este último normaliza $V$ y se sumerge en $\operatorname{AGL}(6,3)$: un normalizador permuta los puntos por una traslación seguida de un automorfismo de $V$. Pero $17$ no divide $3^6\prod_{j=0}^{5}(3^6-3^j)$.
+
+Exhibimos una órbita de longitud 17 para un elemento aritmético. En característica 23 tomemos los pesos de categorías, de cero a dieciocho,
+\[
+ (3,16,7,11,10,20,20,5,18,1,15,21,12,13,16,5,6,17,15).
+\]
+Suman uno módulo 23. Sea $g(z)$ mónico con coeficientes en orden \emph{ascendente}
+\[
+ (15,12,10,18,8,19,3,16,4,6,22,5,1,9,20,13,0,1).
+\]
+En $\mathbb F_{23}[z]$ se tiene $\gcd(g,z^{23}-z)=1$ y $z^{23^{17}}=z\bmod g$; dado que 17 es primo, $g$ es irreducible. En el cuerpo residual fijemos $a=1$, $b=z-1$. Todos los denominadores son unidades y la sustitución directa en ambos scores da cero. El determinante de su jacobiano, reducido a grado menor que 17, tiene coeficiente constante 12. El verificador adjunto reproduce estas identidades por aritmética polinómica exacta.
+
+Para pasar al grupo genérico, elíjanse en $\mathbb Z_{23}$ los primeros dieciocho pesos algebraicamente independientes sobre $\Q$ dentro de las clases indicadas; cada bola es no numerable y el cierre algebraico de un cuerpo generado por una lista finita de elementos sobre $\Q$ es numerable. El último peso se fija por normalización. Esto identifica el cuerpo racional de datos genéricos con un subcuerpo de $\mathbb Q_{23}$. Por Hensel multivariable en la extensión no ramificada de grado 17, cada uno de los 17 puntos conjugados simples tiene un único levantamiento con esa reducción. El Frobenius de la extensión permuta estos levantamientos en un ciclo de longitud 17, pues sus sumas $a+b$ reducen a las 17 raíces distintas de $g$. Una prolongación del Frobenius al cierre algebraico fija los pesos y actúa en las soluciones genéricas. Su restricción al cuerpo de descomposición genera una permutación de orden divisible por 17. Contradicción. Se usa aquí la correspondencia entre extensiones no ramificadas y cuerpos residuales descrita, por ejemplo, en J.~S. Milne, \emph{Algebraic Number Theory}, sección sobre extensiones no ramificadas de cuerpos locales.
+
+Concluimos que el grupo geométrico no es resoluble en todos los casos. Cada coordenada indicada genera el mismo cuerpo de rama, luego tiene la misma clausura normal. Esto excluye radicales sin determinar el grupo exacto para $m\ge4$.
+\end{proof}
 
 \section{Verificación, intentos descartados y estatus científico}
 
@@ -1113,7 +1171,7 @@ Fibra de frecuencias estacionarias & Segmento; extremos con una frecuencia cero;
 Galois por reducción modular & Tipos $(9)$, $(1,8)$, $(2,7)$. & Certifica $S_9$ y la obstrucción por radicales.\\
 Incidencia y monodromía & Irreducibilidad geométrica; discriminante modular y grupo $S_9$; aplicación de Khovanskii. & Excluye fórmulas funcionales en la clase definida de cuadraturas.\\
 Series GKZ/Lagrange y residuos & Representaciones exactas, ramas controladas. & No equivalen a una fórmula elemental finita.\\
-Grados en $m=4,5$ & Factores residuales de grados 22 y 40. & El teorema general cuenta pares críticos; el grupo general sigue abierto.\\\bottomrule
+Grados en $m=4,5$ & Factores residuales de grados 22 y 40. & El teorema general cuenta pares críticos; la identificación exacta del grupo para $m\ge4$ sigue abierta.\\\bottomrule
 \end{longtable}
 
 \subsection{Clasificación de las conclusiones}
@@ -1129,10 +1187,10 @@ no representabilidad funcional por las cuadraturas especificadas.
 y los certificados de Hessiana. Son verificables con los programas adjuntos; no se
 presentan como prueba formal comprobada por un asistente lógico.
 
-\textbf{Demostrado para todo $m\ge2$:} grado de verosimilitud $m(5m-9)/2$, entendido como número genérico de pares críticos complejos.
+\textbf{Demostrado para todo $m\ge2$:} grado de verosimilitud $m(5m-9)/2$, entendido como número genérico de pares críticos complejos y como grado de cada uno de los dos parámetros. Para $m\ge3$ se excluye la resolución genérica por radicales.
 
 \textbf{Pendiente:} originalidad; textos de Bertoli-Barsotti y del manuscrito anunciado
-por Berend et al.; grupos de Galois para $m\ge4$; clasificación completa de todas las
+por Berend et al.; identificación exacta de los grupos de Galois para $m\ge4$; clasificación completa de todas las
 especializaciones resolubles; otras clases
 de funciones especiales y representaciones no radicales de valores aislados.
 \end{resultado}

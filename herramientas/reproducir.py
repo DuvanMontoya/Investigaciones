@@ -67,6 +67,7 @@ def main():
 
         run(PROJECTS / "beta-binomial-mle/revision", "verificar_quintica.py")
         run(PROJECTS / "beta-binomial-mle/revision", "verificar_grado_general.py")
+        run(PROJECTS / "beta-binomial-mle/revision", "verificar_orbita_18.py")
         run(PROJECTS / "negative-binomial-mle/revision", "verificar_continuacion.py")
         run(PROJECTS / "negative-binomial-mle/revision", "verificar_extremos.py")
         run(PROJECTS / "negative-binomial-mle/revision", "verificar_frontera.py")

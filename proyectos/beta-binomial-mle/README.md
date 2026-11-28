@@ -12,9 +12,13 @@ Para tres ensayos, la clasificación interior requiere h > 0 y Δ > 0. La prueba
 
 Para m ≥ 2 y frecuencias genéricas, el sistema tiene exactamente **m(5m − 9)/2 pares críticos complejos simples**. La prueba resuelve los polos en el plano proyectivo, comprueba el rango del sistema sobre las curvas excepcionales y cuenta los ceros por la característica de Euler. Un cálculo independiente con resultantes reproduce los grados 1, 9, 22, 40, 63 y 91 para m de 2 a 7. [Verificador de los seis grados](revision/verificar_grado_general.py)
 
+## Qué determina el grado de cada parámetro
+
+Para datos genéricos, α, β, la concentración α + β, la media α/(α + β) y la correlación 1/(α + β + 1) distinguen por separado los pares críticos. Cada una genera una extensión del mismo grado. Para m ≥ 4 se demuestra la doble transitividad de la monodromía. Para todo m ≥ 3 se demuestra que el grupo geométrico no es resoluble, lo que excluye una fórmula genérica por radicales. El caso excepcional del argumento de divisibilidad, m = 18, se resuelve con una órbita de longitud 17 sobre un cuerpo de característica 23. [Certificado reproducible](revision/verificar_orbita_18.py)
+
 ## Cuestiones abiertas
 
-La prioridad bibliográfica y la clasificación de las especializaciones resolubles siguen abiertas. Para cuatro o más ensayos falta determinar el grupo de Galois general y establecer cuándo una sola coordenada distingue todos los pares. El grado complejo por sí solo tampoco cuenta los máximos físicos.
+La prioridad bibliográfica y la clasificación de las especializaciones resolubles siguen abiertas. Para cuatro o más ensayos sigue abierta la identificación exacta del grupo genérico. Las especializaciones pueden disminuir el grado. El grado complejo por sí solo tampoco cuenta los máximos físicos.
 
 [Leer la edición revisada](revision/beta_binomial_m3_investigacion.pdf) · [Fuente LaTeX](revision/beta_binomial_m3_investigacion.tex) · [Verificación de la revisión](revision/verificar_quintica.py)
 

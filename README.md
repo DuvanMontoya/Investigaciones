@@ -16,7 +16,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 
 | Manuscrito | Cambio comprobado |
 |---|---|
-| [Beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Grado de verosimilitud m(5m − 9)/2 para cualquier m ≥ 2 y certificados S₉ y S₅ para dos muestras de tres ensayos. |
+| [Beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Grado genérico m(5m − 9)/2 de cada parámetro para m ≥ 2 e imposibilidad de una fórmula genérica por radicales para m ≥ 3. |
 | [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Límite óptimo en la frontera de Poisson, refinamiento racional del contorno y EDO de la familia sobre 0, 1 y 2. |
 | [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Constante de Lipschitz óptima y vecindad suficiente de estabilidad ampliada para cuatro puntos. |
 | [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Identidad exacta de la discrepancia discreta, corrección del lema histórico y cota inferior 4AΔ²/3 para el segundo momento. |
