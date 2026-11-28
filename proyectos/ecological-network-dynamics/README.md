@@ -8,9 +8,11 @@ Redes y computación · Revisión del 27 de noviembre de 2026
 
 Se calcularon las similitudes de Jaccard entre los 54 sitios a partir de la matriz de taxones de los autores. Para predecir cada sitio se retiraron del entrenamiento los diez más similares. En la fragmentación simulada por eliminación aleatoria de nodos, añadir seis descriptores al modelo clásico elevó el R² de 0,8012 a 0,8698. En los dos escenarios de eliminación por grado también mejoró el ajuste, con una diferencia menor. Para las dos respuestas ambientales medidas, suelo gris y dióxido de nitrógeno, la firma empeoró la predicción en los tres protocolos evaluados. [Quince comparaciones](revision/resultados_transferencia.csv) · [Conteos para los 1431 pares](revision/similitud_sitios.csv) · [Verificador](revision/verificar_transferencia.py)
 
+Con el modelo entrenado exclusivamente en los 54 sitios de Zúrich, evaluamos las 12 redes de AquaNet seleccionadas en octubre. Todas son menores que la red de entrenamiento más pequeña. Al retirar nodos al azar, los perfiles reducen el error externo en las tres semillas. En la primera, el RMSE baja de 0,02146 a 0,01570. Para la retirada por grado inicial sube de 0,18242 a 0,20083. Seis pronósticos de cada modelo superan el máximo posible. Al acotar ambos modelos, el RMSE por grado pasa de 0,05090 a 0,03741 al añadir perfiles. Esta última comparación se diseñó después de observar las extrapolaciones. [Datos de las 66 redes](revision/transferencia_66_redes.csv) · [28 resultados externos](revision/transferencia_aquanet.csv) · [Verificador con reconstrucción opcional desde las fuentes](revision/verificar_aquanet.py)
+
 ## Qué sigue abierto
 
-Falta validar la transferencia a otra cuenca y predecir cambios ecológicos observados. Las interacciones locales se infirieron a partir de los taxones detectados y una red regional. Las pruebas de fragmentación simulan la retirada de nodos. El análisis de AquaNet conservado en el informe histórico cambia de signo al dejar fuera un hábitat completo y no se repitió en esta extensión.
+Falta contrastar la predicción con pérdidas de especies o cambios poblacionales observados y evaluar la retirada por grado en una colección seleccionada de antemano. En Zúrich las interacciones locales se infirieron mediante los taxones detectados y una red regional. En AquaNet hay dos redes por hábitat. Las tres semillas repiten las simulaciones en las mismas doce redes.
 
 ## Material de trabajo
 
