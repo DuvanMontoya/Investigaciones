@@ -106,6 +106,7 @@ def main():
         run(PROJECTS / "gaia-distance-profile-validation/revision", "verificar_prediccion.py")
         run(PROJECTS / "ecological-network-dynamics/revision", "verificar_transferencia.py")
         run(PROJECTS / "ecological-network-dynamics/revision", "verificar_aquanet.py")
+        run(PROJECTS / "ecological-network-dynamics/revision", "verificar_componentes.py")
         run(PROJECTS / "kendall-shape-dynamics/revision", "verificar_formas.py")
         run(PROJECTS / "tautochrone-spirals/revision", "verificar_tautocronas.py")
         run(PROJECTS / "prime-polygon-geometry/revision", "verificar_areas.py")
