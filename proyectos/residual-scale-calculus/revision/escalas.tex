@@ -4,13 +4,14 @@
 \usepackage[spanish]{babel}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
 \usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{teorema}{Teorema}
 \title{Cálculo residual en una escala fijada\\[3pt]\large Unicidad, contraejemplos y reconstrucción de espectros finitos}
 \author{Colección de investigaciones de Robert Duan Montoya Cardona}
 \date{27 de noviembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-Se precisan las hipótesis para que un filtro de Euler conserve el resto de una expansión asintótica. Se corrigen las afirmaciones sobre invariancia de la profundidad, productos y cancelaciones. Para sumas exactas de potencias se resuelve el problema de inversión planteado en la nota original mediante un procedimiento de Prony sobre muestras geométricas.
+Se precisan las hipótesis para que un filtro de Euler conserve el resto de una expansión asintótica. Se corrigen las afirmaciones sobre invariancia de la profundidad, productos y cancelaciones. Para sumas exactas de potencias, el rango de Hankel recupera el número de términos y un argumento de interpolación prueba que el número de muestras es óptimo. Para errores acotados se dan umbrales explícitos de recuperación del número de términos, los exponentes y los coeficientes.
 \end{abstract}
 \section{Representación y filtros}
 Fijemos $t=g(x)>0$ creciente, diferenciable, $g'\ne0$, con $t\to\infty$. Sea
@@ -20,7 +21,13 @@ Fijemos $t=g(x)>0$ creciente, diferenciable, $g'\ne0$, con $t\to\infty$. Sea
 \]
 La lista de exponentes y coeficientes, y la constante, son únicas para esta escala. Si se restan dos representaciones, al dividir por la mayor potencia cuyo coeficiente difiere se obtiene una constante distinta de cero a un lado y cero al otro. Eliminadas todas las potencias, coinciden las constantes por paso al límite.
 
-Escribamos $E=t\,d/dt=(g/g')d/dx$ y $P_A(E)=\prod_{\alpha\in A}(1-E/\alpha)$ con $\alpha>0$. Como $Et^\beta=\beta t^\beta$, cada potencia se multiplica por $P_A(\beta)$. Si $A$ contiene el espectro y $E^k r=o(1)$ para $0\le k\le |A|$, el filtro deja $L+o(1)$. La hipótesis sobre las derivadas sí importa: para $r=\sin(t^2)/t$ se tiene $Er=2t\cos(t^2)-\sin(t^2)/t$, aunque $r\to0$. En cambio, para identificar por límites sucesivos la expansión conocida como existente, basta $r=o(1)$: el exponente superior es $\lim_{t\to\infty}\log|F(t)|/\log t$ y su coeficiente es $\lim F(t)/t^{\beta_1}$. Se repite después de restarlo.
+Escribamos $E=t\,d/dt=(g/g')d/dx$ y $P_A(E)=\prod_{\alpha\in A}(1-E/\alpha)$ con $\alpha>0$. Como $Et^\beta=\beta t^\beta$, cada potencia se multiplica por $P_A(\beta)$. Si $A$ contiene el espectro y $E^k r=o(1)$ para $0\le k\le |A|$, el filtro deja $L+o(1)$. La hipótesis sobre las derivadas sí importa: para $r=\sin(t^2)/t$ se tiene $Er=2t\cos(t^2)-\sin(t^2)/t$, aunque $r\to0$. En cambio, para identificar por límites sucesivos la expansión conocida como existente, basta $r=o(1)$: el exponente superior es $\lim_{t\to\infty}\log|F(t)|/\log t$ y su coeficiente es $\lim F(t)/t^{\beta_1}$, siempre que la parte que queda diverja. Se repite después de restarlo y se toma el límite de la parte acotada para recuperar $L$.
+
+El desplazamiento geométrico $S_qF(t)=F(qt)$, $q>1$, da un filtro que sólo exige $r=o(1)$. Si se conoce un conjunto finito $A$ que contiene los exponentes, el operador
+\[
+ Q_A(S_q)=\prod_{\alpha\in A}\frac{q^\alpha I-S_q}{q^\alpha-1}
+\]
+fija constantes y anula las potencias $t^\alpha$ con $\alpha\in A$. Su aplicación al resto sigue siendo $o(1)$ porque es una combinación finita de $r(q^kt)$. Si $|r(t)|\le Ct^{-\kappa}$, el error resultante es a lo sumo $Ct^{-\kappa}\prod_{\alpha\in A}(q^\alpha+q^{-\kappa})/(q^\alpha-1)$, por expansión del producto y desigualdad triangular.
 
 \section{Cambios de escala, suma y producto}
 Si $\tilde t=Ct^p$ con $C,p>0$, los exponentes pasan a $\beta/p$ y los coeficientes a $cC^{-\beta/p}$. Una equivalencia asintótica de escalas más general puede alterar incluso el número de términos positivos. Para $F=t$ y $\tilde t=t+\sqrt t$ se tiene $\tilde t/t\to1$, pero
@@ -28,7 +35,7 @@ Si $\tilde t=Ct^p$ con $C,p>0$, los exponentes pasan a $\beta/p$ y los coeficien
  F=\tilde t+\tfrac12-\tfrac12\sqrt{1+4\tilde t}
  =\tilde t-\sqrt{\tilde t}+\tfrac12+o(1).
 \]
-Las profundidades respectivas son uno y dos.
+Las profundidades respectivas son uno y dos. Con $\tilde t=t+\log t$ se tiene $F=\tilde t-\log\tilde t+o(1)$. Después de quitar la potencia dominante queda una divergencia subpolinómica, de modo que $F$ carece de expansión finita del tipo fijado en esta nueva escala.
 
 En una diferencia se alinean los exponentes en la unión de los dos soportes, asignando coeficiente cero a los ausentes. El primer coeficiente distinto determina signo y orden de la divergencia. Si todos coinciden, el límite es la diferencia de las constantes. Contar profundidades no mide en general el número de capas comunes canceladas. Por ejemplo $F=t^3+t$, $G=t^3+t^2$ comparten y cancelan la capa dominante, pero $F-G=t-t^2$ conserva dos exponentes. Con soportes disjuntos la profundidad de la diferencia puede aumentar.
 
@@ -45,5 +52,52 @@ Si $n=0$ la primera muestra es $L$. En otro caso pongamos $z_j=q^{\beta_j}>1$, $
 \]
 El polinomio mónico $z^n+\sum_{k=0}^{n-1}a_kz^k$ es $\prod_j(z-z_j)$: los coeficientes de este producto satisfacen las ecuaciones de recurrencia y la solución del sistema es única. Sus raíces dan $\beta_j=\log z_j/\log q$. El sistema de Vandermonde con las primeras $n$ diferencias da $b_j$, de donde se recuperan los $c_j$ y finalmente $L=y_0-\sum_j c_jt_0^{\beta_j}$.
 \end{proof}
-Por ejemplo, para $F(t)=5+3t-2t^2$, $t_0=1$ y $q=2$ las muestras son $6,3,-15,-99,-459$. La recurrencia recupera $(z-2)(z-4)$. La inversión es una aplicación del método clásico de Prony a una escala logarítmica. Un resto desconocido $o(1)$ puede interpolar arbitrariamente un conjunto finito de puntos mediante funciones de soporte compacto y por eso invalida una garantía exacta basada sólo en esas muestras. Una estimación estable con ruido requiere cotas de amplitud, separación de nodos y control cuantitativo del resto.
+Por ejemplo, para $F(t)=5+3t-2t^2$, $t_0=1$ y $q=2$ las muestras son $6,3,-15,-99,-459$. La recurrencia recupera $(z-2)(z-4)$. La inversión es una aplicación del método clásico de Prony a una escala logarítmica.
+
+\subsection*{Número desconocido de términos y optimalidad}
+Si se dispone de una cota $n\le M$, bastan $2M+1$ muestras. Se forma $H_M=(d_{i+j})_{0\le i,j<M}$, de rango $n$. En efecto, se factoriza con la matriz rectangular $V_{ij}=z_j^i$, que tiene rango columna completo, y su traspuesta tiene rango fila completo. Los pesos diagonales son invertibles. Para rango cero, la expansión es constante. Para rango positivo, las primeras $2n+1$ muestras permiten aplicar el teorema. Sin cota de orden se puede añadir una suma no nula que se anule en cualquier ventana de $m$ muestras: basta tomar $m+1$ nodos nuevos mayores que uno y un vector no nulo del núcleo del Vandermonde rectangular.
+
+Para $n\ge1$, incluso cuando $n$ se conoce, las primeras $2n$ muestras no bastan. Elíjanse $2n+1$ nodos distintos $u_0=1<u_1<\cdots<u_{2n}$. Los pesos $w_i=1/\prod_{j\ne i}(u_i-u_j)$ son todos no nulos y satisfacen $\sum_i w_i u_i^k=0$ para $0\le k<2n$. Basta interpolar $X^k$ en los nodos y comparar el coeficiente de $X^{2n}$. Al pasar los últimos $n$ términos al otro miembro se obtienen dos expansiones con $n$ potencias positivas cada una, de soportes disjuntos, y los mismos $2n$ valores iniciales. Se usa $u_i=q^{\beta_i}$ para traducir la identidad a la escala original.
+
+\section{Cotas con errores de observación}
+Las muestras observadas $\hat y_k$ difieren de las de la parte exacta $L+\sum_j A_j z_j^k$, con $A_j=c_jt_0^{\beta_j}$, a lo sumo en $\varepsilon$ por muestra. Esta cota puede incluir tanto ruido de medición como resto asintótico. Supongamos $n\le M$, $1+a\le z_j\le B$, $|z_i-z_j|\ge\delta>0$ para $i\ne j$ y $|b_j|\ge w>0$, con $a>0$. Para un solo nodo se puede elegir cualquier $\delta>0$. Denotemos
+\[
+ K_M=\max\{1,((1+B)/\delta)^{M-1}\},\qquad
+ \gamma=\frac{w}{M K_M^2}.
+\]
+Si $M=0$, la estimación $\hat L=\hat y_0$ tiene error a lo sumo $\varepsilon$. Para $M\ge1$ se aplica el siguiente resultado.
+
+\begin{teorema}
+Si $4M\varepsilon<\gamma$, el orden $n$ es el número de valores singulares de $\hat H_M$ mayores que $2M\varepsilon$. Para $n\ge1$, sea $K=((1+B)/\delta)^{n-1}$, $\eta=2n^2 K^2\varepsilon$ y
+\[
+ R=\frac{(1+B)\eta}{w-\eta}.
+\]
+Si además $R<\min\{a,\delta/2\}$, el lápiz de Hankel de tamaño $n$ tiene $n$ raíces reales simples $\hat z_j>1$ que, ordenadas, cumplen $|\hat z_j-z_j|\le R$ y $|\hat\beta_j-\beta_j|\le R/\log q$.
+\end{teorema}
+
+\begin{proof}
+Usamos la norma espectral y la norma de máxima suma absoluta de fila, denotadas por $\|\cdot\|_2$ y $\|\cdot\|_\infty$. Para el Vandermonde cuadrado $V=(z_j^i)_{0\le i<n}$, las filas de $V^{-1}$ contienen los coeficientes de los polinomios de Lagrange. Su suma absoluta es a lo sumo $K$ porque el numerador tiene norma de coeficientes a lo sumo $(1+B)^{n-1}$ y el denominador tiene módulo al menos $\delta^{n-1}$. Así $\|V^{-1}\|_2\le\sqrt nK$. El bloque de orden $n$ de $H_M$ tiene valor singular mínimo al menos $w/(nK^2)$ por su factorización. Una submatriz por filas y columnas no puede tener un $j$-ésimo valor singular mayor que el de la matriz completa, por la caracterización por aproximaciones de rango menor que $j$. Por tanto $\sigma_n(H_M)\ge\gamma$. Toda diferencia $\hat d_k-d_k$ tiene módulo a lo sumo $2\varepsilon$, luego $\|\hat H_M-H_M\|_2\le2M\varepsilon$. La desigualdad de perturbación de valores singulares da el recuento anunciado, también para $n=0$.
+
+Con $D=\operatorname{diag}(b_j)$ y $Z=\operatorname{diag}(z_j)$, los dos bloques de orden $n$ sin ruido son $H_0=VDV^\top$ y $H_1=VZDV^\top$, donde $(H_s)_{ij}=d_{i+j+s}$. Tras multiplicar los bloques observados por $V^{-1}$ y $V^{-\top}$, resultan $D+G_0$ y $ZD+G_1$, con $\|G_s\|_2\le\eta$. Como $\eta<w$, el primer bloque es invertible y las raíces del lápiz son los autovalores de
+\[
+ (ZD+G_1)(D+G_0)^{-1}
+   =Z+(G_1-ZG_0)(D+G_0)^{-1}.
+\]
+La segunda suma tiene perturbación de norma a lo sumo $R$, usando $\|(D+G_0)^{-1}\|_2\le1/(w-\eta)$. Si un autovalor $\lambda$ queda a distancia mayor que $R$ de todo nodo, $(\lambda I-Z)^{-1}$ tiene norma menor que $1/R$ y la ecuación del autovector es imposible. Para obtener el número de raíces, se multiplica la perturbación por un parámetro entre cero y uno y se sigue la continuidad del multiconjunto de autovalores. Los discos disjuntos de radio $R$ conservan cada uno su única raíz. En el caso $R=0$ la matriz es diagonal. La realidad de la matriz obliga a que cada raíz sea real, puesto que su conjugada estaría en el mismo disco. Finalmente $\hat z_j>1$ y la derivada de $\log z$ en $z>1$ tiene módulo a lo sumo uno.
+\end{proof}
+
+Para recuperar amplitudes, se resuelve $\hat V\hat b=(\hat d_0,\ldots,\hat d_{n-1})^\top$ con los nodos estimados. Pongamos $J=0$ si $n=1$, y $J=(n-1)(B+R)^{n-2}$ si $n\ge2$. Usando la misma estimación de Lagrange y el teorema del valor medio resulta
+\[
+ \|\hat b-b\|_\infty\le
+ \left(\frac{1+B+R}{\delta-2R}\right)^{n-1}
+ \left(2\varepsilon+JR\sum_{j=1}^n|b_j|\right)=E_b.
+\]
+Las amplitudes y el residuo se obtienen por $\hat A_j=\hat b_j/(\hat z_j-1)$ y $\hat L=\hat y_0-\sum_j\hat A_j$. Se cumple
+\[
+ |\hat A_j-A_j|\le\frac{E_b+|A_j|R}{a-R},\qquad
+ |\hat L-L|\le\varepsilon+\sum_j|\hat A_j-A_j|.
+\]
+Estas cotas se refieren a las amplitudes en $t_0$. Los coeficientes de la escala original se obtienen por $\hat c_j=\hat A_j t_0^{-\hat\beta_j}$. Para orden cero basta $\hat L=\hat y_0$.
+
+\paragraph{Límites.} En cualquier ventana finita, un resto $o(1)$ sin una cota cuantitativa puede ajustar arbitrariamente las muestras mediante funciones suaves de soporte compacto. Tampoco hay recuperación uniforme del orden si las amplitudes se acercan a cero o si se permite que dos nodos se junten: sobre la ventana, $u^k-v^k\to0$ cuando $u-v\to0$. Las cotas anteriores son suficientes. Quedan por determinar las constantes óptimas y la elección de la malla cuando sólo se conoce un modelo estadístico del ruido. Para el marco general de Prony aproximado, véase Potts y Tasche (2010), \href{https://doi.org/10.1016/j.sigpro.2009.11.012}{\emph{Parameter estimation for exponential sums by approximate Prony method}}.
 \end{document}

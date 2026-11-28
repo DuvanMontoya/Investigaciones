@@ -36,7 +36,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Esfera de formas de Kendall](proyectos/kendall-shape-dynamics/README.md) | Ley estacionaria única, no atómica y de media cero para pasos independientes. Sincronización exponencial y reproducción de tres órbitas deterministas. |
 | [Espirales tautócronas](proyectos/tautochrone-spirals/README.md) | Tiempo mínimo, curvatura y clasificación de todas las ramas algebraicas para potenciales racionales. Ejemplo cúbico no radial con potencial algebraico. |
 | [Áreas máximas de polígonos primos](proyectos/prime-polygon-geometry/README.md) | Variación de segundo orden del triángulo óptimo y detección de modos diádicos puros invisibles a primer orden. |
-| [Cálculo residual de escalas](proyectos/residual-scale-calculus/README.md) | Reconstrucción de n exponentes a partir de 2n+1 muestras y contraejemplos a la invariancia y a la regla de cancelación. |
+| [Cálculo residual de escalas](proyectos/residual-scale-calculus/README.md) | Inversión de espectros de orden desconocido con un número óptimo de muestras y cotas explícitas frente a errores acotados. |
 | [Histonúmeros](proyectos/histonumbers/README.md) | Identidad polinómica certificada en todos los árboles y reevaluación de 2 640 000 salidas frente al objetivo racional. |
 | [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo exacto de extinción para B3/S23 por lado y corrección del diagnóstico de ciclos en el simulador. |
 | [Teoría de Galois](complementarios/galois-theory/README.md) | Criterio de paridad en característica dos, distinción de C₄ y D₄, y cálculo de la ramificación de la quíntica de grupo S₅. |
