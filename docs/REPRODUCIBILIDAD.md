@@ -1,10 +1,11 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y cuarenta y siete controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y cuarenta y ocho controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
 | Beta-binomial, tres ensayos | Cuatro programas comprueban eliminación, existencia y unicidad, especializaciones y monodromía. Se regeneran tres certificados JSON. | [Guía original y condiciones](../proyectos/beta-binomial-mle/principal/README.txt) |
+| Beta-binomial, inferencia y subfamilias | Colas condicionales exactas, rectas de EMV racional y cuárticas con grupos S₄ para cuatro y cinco ensayos simétricos. | [Verificador](../proyectos/beta-binomial-mle/revision/verificar_simetria_frontera.py) |
 | Binomial negativa | Identidades simbólicas y cinco soluciones calculadas por dos métodos, con 80 dígitos solicitados. | [Resultados y precisiones](../proyectos/negative-binomial-mle/reproduccion_local/README.md) |
 | Perfiles de distancia, multiplicidades | Actualización en matrices expandidas, ocho iteraciones en triángulos replicados y cotas racionales al añadir observaciones en las dinámicas libre y anclada. | [Verificador](../proyectos/distance-profile-dynamics/revision/verificar_replicacion.py) |
 | Perfiles de distancia | Cobertura de las 2 556 hojas del certificado racional de contracción en el régimen local de cuatro puntos. | [Verificador exacto](../proyectos/distance-profile-dynamics/principal/experiments/verificar_certificado_exacto.py) |

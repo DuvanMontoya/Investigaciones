@@ -422,6 +422,38 @@ $q_0=n_0/N$, $q_3=n_3/N$, $q_1=q_2=0$. Es un punto de la frontera $\rho=1$;
 todo parámetro positivo tiene $q_1,q_2>0$. Los casos de una sola masa y de muestra vacía
 son inmediatos. Queda probado el Teorema~\ref{thm:global}.
 
+\subsection{Calibración del criterio de existencia bajo la binomial}
+El Teorema~\ref{thm:global} decide dónde se encuentra el máximo. Para evaluar la evidencia estadística contra la frontera $\rho=0$ se necesita la distribución del criterio bajo esa hipótesis. Los contrastes de variabilidad binomial frente a alternativas beta-binomiales tienen como antecedente a Tarone \cite{tarone}. Aquí condicionamos exactamente para grupos de tres.
+
+\begin{proposition}
+Sean $T=\sum_i X_i$ y $K=\sum_i\binom{X_i}{2}$. Bajo grupos independientes $\operatorname{Binomial}(3,p)$ con $0<p<1$, dado $T=t$ se tiene
+\[
+ \Pr(K=k\mid T=t)=\frac{[z^t w^k](1+3z+3z^2w+z^3w^3)^N}{\binom{3N}{t}} .
+\]
+Para $0<t<3N$, la cola superior inclusiva de $K$ proporciona un contraste condicional unilateral del score de sobredispersión. Bajo esa misma hipótesis, para $p$ fijo y $N\to\infty$, la probabilidad de que el EMV beta-binomial sea interior converge a $1/2$.
+\end{proposition}
+\begin{proof}
+Dados $t$ éxitos, las $\binom{3N}{t}$ asignaciones a los ensayos etiquetados son equiprobables. Un grupo con $x$ éxitos aporta $\binom3x z^x w^{\binom x2}$. El producto sobre grupos da la fórmula. Como $K=n_2+3n_3=t-h$, se tiene $\Delta=3NK-t^2$. A total fijo, el score de \eqref{eq:boundaryscore} es creciente en $K$. Rechazar en la cola inclusiva de probabilidad a lo sumo $\gamma$ tiene tamaño condicional a lo sumo $\gamma$, incluidos los empates.
+
+Para el límite, escribamos $B_{ij}$ para los tres indicadores Bernoulli independientes del grupo $i$ bajo la hipótesis nula y
+\[
+ H_i(p)=\sum_{j<k}(B_{ij}-p)(B_{ik}-p).
+\]
+Los tres productos tienen media cero y son incorrelados, incluso cuando comparten un indicador, pues queda un factor independiente y centrado. De ahí $\operatorname{Var}(H_i)=3p^2(1-p)^2$. Con $\bar p=T/(3N)$,
+\[
+ \sum_iH_i(\bar p)=K-\frac{T^2}{3N}
+   =\sum_iH_i(p)-3N(\bar p-p)^2 .
+\]
+El último término es $O_{\Pr}(1)$ por la varianza de $\bar p$. El teorema central del límite aplicado a los $H_i(p)$ y la consistencia de $\bar p$ dan
+\[
+ \frac{g'(0)}{\sqrt{3N}}
+ =\frac{\sum_i H_i(\bar p)}{\sqrt{3N}\,\bar p(1-\bar p)}
+ \ \Longrightarrow\ \mathcal N(0,1).
+\]
+El cociente se usa en $0<T<3N$, evento de probabilidad tendiente a uno. Además, $\Pr(h=0)=(p^3+(1-p)^3)^N\to0$. El criterio de existencia y la continuidad de la ley normal en cero dan el límite enunciado.
+\end{proof}
+En las muestras $(3,1,2,5)$ y $(3,0,2,0)$ el máximo es interior en ambos casos. La primera tiene $(T,K)=(20,17)$ y cola exacta $5/3596\simeq0.00139$. La segunda tiene $(4,2)$ y cola $10/91\simeq0.10989$. Solo la primera rechaza la frontera al nivel del cinco por ciento con este contraste.
+
 \section{Eliminación exacta y recuperación racional}
 
 Ponga $x=\alpha$, $y=s-x=\beta$ y $J(s)=3s^2+6s+2=D'(s)$.
@@ -707,6 +739,37 @@ Hay infinitas muestras enteras de este tipo: parámetros racionales positivos pr
 probabilidades racionales, y basta elegir un múltiplo común de sus denominadores.
 El principio de ajustar exactamente una distribución empírica dentro del modelo es conocido;
 su aplicación no se presenta por sí sola como un descubrimiento.
+
+\subsection{Todas las muestras racionales con ambos estimadores racionales}
+La condición cúbica anterior hace coincidir la distribución ajustada con las frecuencias empíricas. Para clasificar también los ajustes racionales que difieren de las frecuencias, describimos explícitamente la fibra de los scores de la Sección~\ref{sec:stats}.
+
+\begin{theorem}\label{thm:rationalfibres}
+Para $x,y>0$, escriba $q=q(x,y)$ y $u_i=(x+i)(y+2-i)$ para $0\le i\le2$. Defina
+\[
+ v=(-u_0,\ u_0+2u_1,\ -2u_1-u_2,\ u_2).
+\]
+Las frecuencias normalizadas con EMV interior $(x,y)$ son exactamente los puntos del segmento $f=q+\lambda v$ con
+\[
+ \max\!\left(-\frac{q_1}{u_0+2u_1},-\frac{q_3}{u_2}\right)
+ \le\lambda\le
+ \min\!\left(\frac{q_0}{u_0},\frac{q_2}{2u_1+u_2}\right).
+\]
+Por tanto, todas las frecuencias racionales con ambos estimadores interiores racionales se obtienen tomando $x,y$ racionales positivos y $\lambda$ racional en ese intervalo. Para una muestra dada con EMV interior esto equivale a que $Q$ tenga una raíz racional positiva.
+\end{theorem}
+\begin{proof}
+Para las categorías sucesivas $i,i+1$, la diferencia entre sus scores individuales tiene coordenadas $1/(x+i)$ y $-1/(y+2-i)$, por \eqref{eq:prob}. Si $e_i$ son los cuatro vectores coordenados, $v$ es la suma de $(e_{i+1}-e_i)u_i$ con pesos $1,-2,1$. Como la segunda diferencia de una función afín es cero, $v$ anula ambos scores y su suma de componentes es cero. El punto $q$ es estacionario en sus propios parámetros por $\sum_i\nabla q_i=0$. El rango tres de \eqref{eq:fiber} demuestra que se ha obtenido toda la recta. Imponer $f_i\ge0$ da los extremos escritos. Tampoco en los extremos puede ocurrir $h=0$: el cero de $f_1$ exigiría $\lambda<0$ y el de $f_2$, $\lambda>0$. La clasificación del Teorema~\ref{thm:global}, junto con la inexistencia de críticos cuando $\Delta\le0$, identifica el máximo único en toda la fibra. Para $x,y$ racionales, $q$ y $v$ son racionales y $v_0\ne0$ recupera $\lambda$ de $f_0$. Finalmente, \eqref{eq:recover} transforma una raíz positiva racional en ambos estimadores racionales, y la suma de dos estimadores racionales es una raíz racional.
+\end{proof}
+Por ejemplo, $(x,y)=(1,2)$ da $q=(4,3,2,1)/10$ y $v=(-4,16,-18,6)$. Al tomar $\lambda=1/180$ las frecuencias son $(34,35,9,12)/90$. El ajuste es racional aunque las probabilidades ajustadas difieren de las frecuencias.
+
+\begin{corollary}[Dos comportamientos aritméticos densos]
+En la región de frecuencias normalizadas con EMV interior para tres ensayos, tanto las muestras de EMV racional como las muestras en que cada estimador tiene clausura normal $S_9$ son densas en la topología euclídea relativa.
+\end{corollary}
+\begin{proof}
+Para el primer conjunto, represente cualquier punto como $q+\lambda v$. Acercar $\lambda$ ligeramente a cero lleva al interior relativo del segmento con las cuatro frecuencias positivas. La continuidad de las fórmulas permite aproximar después $x,y,\lambda$ por racionales conservando esa positividad. Multiplicar por un denominador común produce conteos enteros.
+
+Para el segundo conjunto sea $L=31\cdot61\cdot67$ y $n^*=(3,1,2,5)$. Dada cualquier frecuencia objetivo $f$, use los conteos $n_i^{(j)}=n_i^*+L\lfloor j f_i\rfloor$. Su normalización tiende a $f$ y por continuidad conserva eventualmente las condiciones estrictas $h>0$ y $\Delta>0$ cuando valen en $f$. En cada primo del certificado, los conteos son congruentes a $n^*$ y $N\equiv11$. En \eqref{eq:Q} la división polinómica por $9N(2s+1)^2$ conmuta con esas reducciones porque su coeficiente principal es una unidad. La nónica conserva por ello sus tres tipos separables y tiene grupo $S_9$ por la prueba del Teorema~\ref{thm:galois}. También aquí los numeradores $sA-cB$ y $s(B-A)-cB$ tienen grado seis para cualquier constante $c$, pues $0<t<3N$. Ninguno puede anularse en una raíz de grado nueve. La maximalidad del estabilizador $S_8$ vuelve a dar grado nueve y clausura normal $S_9$ para cada parámetro.
+\end{proof}
+La densidad es una afirmación sobre aproximación. La frecuencia relativa de cada comportamiento en un esquema de muestreo es otra cuestión.
 
 \subsection{Frecuencias nulas y reducción de grado}
 
@@ -1027,6 +1090,38 @@ $m$ & Frecuencias & Grado del factor residual observado\\\midrule
 \end{center}
 La tabla cuenta raíces de eliminantes especializados. El siguiente cálculo demuestra el número genérico de \emph{pares críticos complejos} para todo $m$. El grado de una coordenada de un par requiere además que esa coordenada separe los pares de una fibra genérica.
 
+\subsection{Clasificación completa de la muestra simétrica para cuatro y cinco ensayos}
+Con $m=4$ denotemos las frecuencias por $(a,b,c,b,a)$ y con $m=5$ por $(a,b,c,c,b,a)$, siempre no negativas y con $N>0$. La media de la distribución empírica es $m/2$. Para cada concentración $s>0$, el máximo respecto a $p$ está en $1/2$ y es único: los factores que dependen de $p$ en cada masa son $sp+j$ y $s(1-p)+j$; la suma de sus logaritmos tiene segunda derivada negativa y la reflexión deja invariante la verosimilitud.
+
+\begin{theorem}
+Si $b+c>0$, existe un EMV interior si y solo si $c<6a$ para cuatro ensayos, o $c<5a+b$ para cinco. Cuando existe, su concentración es la única raíz positiva de una ecuación de grado cuatro y $\widehat\alpha=\widehat\beta=\widehat s/2$. En los demás casos con $b+c>0$, el supremo se obtiene en el límite binomial $p=1/2$. Si $b=c=0$, solo hay observaciones extremas y la distribución que maximiza en el cierre asigna masa $1/2$ a cada extremo.
+\end{theorem}
+\begin{proof}
+Sustituyendo $p=1/2$ en las masas beta-binomiales, los numeradores de $(q_0,q_1,q_2)$, con denominador común $16(s+1)(s+3)$ para $m=4$, son
+\[
+ ((s+4)(s+6),\ 4s(s+4),\ 6s(s+2)).
+\]
+Para $m=5$ el denominador es $32(s+1)(s+3)$ y los numeradores son $((s+6)(s+8),5s(s+6),10s(s+2))$. La reflexión da las masas restantes. Multipliquemos la derivada de la log-verosimilitud respecto de $s$ por $s(s+1)(s+2)(s+3)(s+u)(s+v)$, donde $(u,v)=(4,6)$ o $(6,8)$, respectivamente. El factor es positivo. El polinomio resultante tiene los siguientes coeficientes, de mayor a menor potencia. Cada triple es el producto escalar con $(a,b,c)$.
+\begin{center}
+\begin{tabular}{crr}\toprule
+Potencia & $m=4$ & $m=5$\\\midrule
+4 & $(-12,0,2)$ & $(-20,-4,4)$\\
+3 & $(-108,12,26)$ & $(-220,-28,68)$\\
+2 & $(-300,120,114)$ & $(-660,92,372)$\\
+1 & $(-264,336,204)$ & $(-600,552,744)$\\
+0 & $(0,288,144)$ & $(0,576,576)$\\\bottomrule
+\end{tabular}
+\end{center}
+En las cuatro primeras filas, dividamos por el valor absoluto del coeficiente de $a$. El de $a$ pasa a $-1$ y los de $b,c$ aumentan estrictamente de arriba abajo, como se comprueba por multiplicación cruzada. Así, si $b+c>0$, los cuatro valores normalizados son estrictamente crecientes y el término constante es positivo. Si el coeficiente principal es negativo, la regla de Descartes y el cambio de signo entre cero e infinito dan una sola raíz positiva simple. La derivada cambia de positiva a negativa y el máximo es global. Si el coeficiente principal es cero o positivo, la derivada permanece positiva y el perfil crece hacia el modelo binomial. Si $b=c=0$, todos los coeficientes no constantes son negativos y el perfil decrece hacia el interior desde $s=0$. La simetría y el máximo único en $p$ para cada $s$ completan la clasificación.
+\end{proof}
+
+Por tanto, sobre esta subfamilia el EMV interior se puede expresar por radicales. El grado cuatro se alcanza ya con $(a,b,c)=(1,1,2)$. Tras eliminar el contenido y elegir signo principal positivo, los dos polinomios son
+\[
+ 2s^4+11s^3-12s^2-120s-144,\qquad
+ s^4+7s^3-11s^2-90s-108 .
+\]
+Ambos tienen grupo $S_4$ sobre $\Q$. Para el primero, las reducciones en $7,5$ son separables de tipos $(4),(1,3)$; para el segundo lo son en $11,7$. El verificador comprueba las factorizaciones en los cuerpos finitos. Así el grupo contiene un ciclo de cuatro y otro de tres. Su orden es múltiplo de doce y divide 24. Un subgrupo de índice dos de $S_4$ contiene todos los ciclos de tres y, por tanto, $A_4$, que estos generan. El ciclo de cuatro es impar y excluye ese subgrupo. La clasificación completa anterior se refiere a frecuencias simétricas; las pruebas para datos genéricos de la sección siguiente consideran el espacio completo.
+
 \subsection{Grado de verosimilitud para cualquier número de ensayos}
 \begin{theorem}[Número de puntos críticos para datos genéricos]
 Para $m\ge2$, fuera de un subconjunto algebraico propio de los pesos complejos $(n_0,\ldots,n_m)$, las dos ecuaciones de score tienen, en el complemento de sus rectas polares, exactamente
@@ -1204,7 +1299,7 @@ Grupos en $m=4,5,6$ & Seis fibras simples con tipos de Frobenius certificados. &
 \begin{resultado}
 \textbf{Demostrado en este informe:} clasificación completa de existencia y unicidad para
 $m=3$; reducción nónica con recuperación racional positiva; grupo genérico $S_9$;
-ejemplos enteros con grupos $S_9$ y $S_5$ que impiden radicales para ambos parámetros; subfamilias racionales;
+ejemplos enteros con grupos $S_9$ y $S_5$ que impiden radicales para ambos parámetros; parametrización completa de los EMV interiores racionales y densidad de dos comportamientos aritméticos; contraste condicional exacto de sobredispersión para tres ensayos; clasificación de las muestras simétricas con cuatro y cinco ensayos mediante cuárticas;
 convergencia y rama de la serie e integral concretas; irreducibilidad geométrica y
 no representabilidad funcional por las cuadraturas especificadas.
 
@@ -1300,6 +1395,8 @@ las conclusiones de Galois y las identidades no dependen de ellos.
 
 \begingroup\raggedright
 \begin{thebibliography}{99}
+\bibitem{tarone} R. E. Tarone (1979), \emph{Testing the goodness of fit of the binomial distribution}, Biometrika 66, 585--590. \href{https://doi.org/10.1093/biomet/66.3.585}{Artículo}. \href{https://doi.org/10.1093/biomet/77.3.665-b}{Corrección editorial de 1990}.
+
 \bibitem{griffiths} D. A. Griffiths (1973).
 \emph{Maximum Likelihood Estimation for the Beta-Binomial Distribution and an Application
 to the Household Distribution of the Total Number of Cases of a Disease}.

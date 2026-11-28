@@ -66,6 +66,7 @@ def main():
         run(PROJECTS / "nested-polygon-orbits/revision", "verificar_espectro.py")
 
         run(PROJECTS / "beta-binomial-mle/revision", "verificar_quintica.py")
+        run(PROJECTS / "beta-binomial-mle/revision", "verificar_simetria_frontera.py")
         run(PROJECTS / "beta-binomial-mle/revision", "verificar_grado_general.py")
         run(PROJECTS / "beta-binomial-mle/revision", "verificar_orbita_18.py")
         run(PROJECTS / "beta-binomial-mle/revision", "verificar_grupos_simétricos.py")

@@ -8,6 +8,18 @@ Con tres ensayos por observación, el informe reduce el problema de máxima vero
 
 Para tres ensayos, la clasificación interior requiere h > 0 y Δ > 0. La prueba cubre también las fronteras. Para los conteos (3, 1, 2, 5), la concentración y ambos parámetros generan un cuerpo de grado nueve con clausura normal de grupo S₉. Para (3, 0, 2, 0), la revisión prueba grado cinco y grupo S₅ para los tres estimadores. El grado cae aunque persiste la obstrucción por radicales.
 
+## Máximo interior y evidencia de sobredispersión
+
+Para tres ensayos, el informe deduce la distribución exacta del score condicionando en el total de éxitos. Las dos muestras con grupos S₉ y S₅ tienen máximo interior, pero sus probabilidades de cola son 5/3596 y 10/91. Solo la primera rechaza la frontera binomial al 5 %. Bajo una binomial con probabilidad de éxito fija entre cero y uno, la probabilidad de obtener un máximo interior tiende a 1/2 al crecer el número de grupos.
+
+## Cuatro y cinco ensayos con frecuencias simétricas
+
+Para conteos (a,b,c,b,a) con cuatro ensayos, el máximo es interior exactamente cuando b+c > 0 y c < 6a. Para (a,b,c,c,b,a) con cinco, la segunda condición es c < 5a+b. En ambos casos la concentración es la única raíz positiva de una cuártica y los dos parámetros son iguales. El informe demuestra que el grado llega a cuatro y que ambos ejemplos con (a,b,c) = (1,1,2) tienen grupo S₄. [Verificador de las cuárticas y de las probabilidades exactas](revision/verificar_simetria_frontera.py)
+
+## Clasificación de las muestras con EMV racional para tres ensayos
+
+Para cada pareja racional positiva (α, β), el artículo escribe el segmento completo de frecuencias cuyo máximo se alcanza en esa pareja, incluidos sus extremos. Al variar la pareja y el parámetro racional del segmento se obtienen todas las muestras de estimadores interiores racionales. Por ejemplo, los conteos (34,35,9,12) dan exactamente (1,2), aunque sus frecuencias difieren de las probabilidades ajustadas. Tanto los ajustes racionales como los de grupo S₉ son densos en la región de máximo interior. La densidad aquí mide posibilidad de aproximación, sin asignar probabilidades a esos ajustes.
+
 ## Número de puntos críticos para cualquier número de ensayos
 
 Para m ≥ 2 y frecuencias genéricas, el sistema tiene exactamente **m(5m − 9)/2 pares críticos complejos simples**. La prueba resuelve los polos en el plano proyectivo, comprueba el rango del sistema sobre las curvas excepcionales y cuenta los ceros por la característica de Euler. Un cálculo independiente con resultantes reproduce los grados 1, 9, 22, 40, 63 y 91 para m de 2 a 7. [Verificador de los seis grados](revision/verificar_grado_general.py)
