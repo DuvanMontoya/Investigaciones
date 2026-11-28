@@ -29,7 +29,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Geometría de las medias](proyectos/geometry-of-means/README.md) | Criterios de monotonía y convergencia, y cotas globales óptimas para medias operatoriales con dos momentos fijados. |
 | [Torre polar de medias](proyectos/polar-tower-of-means/README.md) | Clasificación poscrítica para toda cuaterna concíclica, cálculo para los cinco sólidos platónicos y transporte entre raíces sucesivas. |
 | [Cribas de normas cuadráticas](proyectos/spectral-sieve-constants/README.md) | Criba uniforme con caja y límite crecientes, dos momentos de la constante al variar el radio y varianza positiva. |
-| [Rotadores autogravitantes](proyectos/self-gravitating-rotators/README.md) | Estabilidad de la primera llegada, contraste cuantitativo para Haumea y sensibilidad del atlas completo. |
+| [Rotadores autogravitantes](proyectos/self-gravitating-rotators/README.md) | Unicidad del tercer semieje de Jacobi, período nominal de equilibrio para Haumea y control independiente de cinco politropos. |
 | [Incertidumbre orbital](proyectos/neo-orbital-uncertainty/README.md) | Derivada de una llegada a tiempo móvil y estimador insesgado de la distancia de energía al cuadrado para clones pareados. |
 | [Validación astronómica con Gaia](proyectos/gaia-distance-profile-validation/README.md) | Cotejo de 150 fuentes de Híades, cruce con espectroscopía terrestre y reproducción del agrupamiento de Pléyades. |
 | [Redes ecológicas](proyectos/ecological-network-dynamics/README.md) | Validación en 54 sitios tras retirar las diez comunidades más similares y comparación con un control de igual tamaño. |

@@ -33,6 +33,53 @@ def check_scales():
         assert abs(float(poly[n]["beta_over_q_over_3"]) - k*(5-n)/2) < 4e-9
 
 
+def lane_emden_inverse(n, intervals):
+    """Integrate at fixed enthalpy, with theta=(1-u^2)^2, up to u=1."""
+    def slope(u, state):
+        if u == 0:
+            return (0.0, 0.0, 0.0)
+        y, v, w = state
+        scale = 4*(1-u*u)/(u*y*v)
+        density = (1-u*u)**(2*n)
+        return ((8*(1-u*u)/v-2*y)/u, (density-3*v)*scale, (density-5*w)*scale)
+
+    def advance(base, step, rate):
+        return tuple(value+step*change for value, change in zip(base, rate))
+
+    state = (12.0, 1/3, 1/5)
+    h = 1/intervals
+    for i in range(intervals):
+        u = i/intervals
+        k1 = slope(u, state)
+        k2 = slope(u+h/2, advance(state, h/2, k1))
+        k3 = slope(u+h/2, advance(state, h/2, k2))
+        k4 = slope((i+1)/intervals, advance(state, h, k3))
+        state = tuple(value+h*(a+2*b+2*c+d)/6
+                      for value, a, b, c, d in zip(state, k1, k2, k3, k4))
+    y, v, w = state
+    xi = math.sqrt(y)
+    k = 2*w/(3*v)
+    return xi, -xi*v, k, (5-n)*k/2
+
+
+def check_polytropes():
+    table = Path(__file__).with_name("politropos_revisados.csv")
+    with table.open(encoding="utf8", newline="") as handle:
+        revised = list(csv.DictReader(handle))
+    original = rows("polytrope_beta_correction.csv")
+    assert [r["n"] for r in revised] == [r["n"] for r in original]
+    fields = ("xi1", "theta_prime_surface", "k", "beta_over_q_over_3")
+    for saved, old in zip(revised, original):
+        n = float(old["n"])
+        coarse = lane_emden_inverse(n, 1024)
+        fine = lane_emden_inverse(n, 2048)
+        assert all(abs(a-b) < 2e-10 for a, b in zip(coarse, fine))
+        for key, value in zip(fields, fine):
+            assert abs(value-float(saved[key])) < 6e-11
+            assert f"{value:.6f}" == f"{float(old[key]):.6f}"
+    assert abs(lane_emden_inverse(1,2048)[1]+1/math.pi) < 1e-11
+
+
 def jacobi(c):
     axes = (mp.mpf(1161), mp.mpf(852), mp.mpf(c))
     a, b, c = axes
@@ -55,6 +102,14 @@ def check_haumea():
     rho = 4.006e21/(4*math.pi*1161*852*513*1e9/3)
     qomega = (math.tau/(3600*3.9155))**2/(2*math.pi*G*rho)
     assert abs(qomega-0.251398) < 5e-7
+
+    c_eq = mp.findroot(residual, (570, 572))
+    q_eq = jacobi(c_eq)[0]
+    rho_eq = mp.mpf("4.006e21")/(4*mp.pi*1161*852*c_eq*10**9/3)
+    period_eq = 2*mp.pi/mp.sqrt(2*mp.pi*G*rho_eq*q_eq)/3600
+    mass_eq = mp.mpf("4.006e21")*(period_eq/mp.mpf("3.9155"))**2
+    assert abs(period_eq-mp.mpf("4.88117619")) < mp.mpf("1e-8")
+    assert abs(mass_eq/mp.mpf("6.225661e21")-1) < mp.mpf("1e-7")
 
 
 def smooth(s, a, b):
@@ -89,6 +144,7 @@ def check_grid():
 
 if __name__ == "__main__":
     check_scales()
+    check_polytropes()
     check_haumea()
-    print("Escalas, dos politropos y equilibrio nominal comprobados.")
+    print("Escalas, cinco politropos y período y masa del equilibrio de Jacobi comprobados.")
     print("Atlas de 128721 puntos. Margen menor o igual a 0,02 en", check_grid())

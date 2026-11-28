@@ -540,6 +540,15 @@ La expresión $\alpha(n)=3/(5-n)$ es la del politropo esférico no rotante; aqu�
 
 Para $n=1$ se dispone de un control analítico. Al sustituir $\theta=\sin\xi/\xi$ y $\xi_1=\pi$ en \eqref{eq:k_laneemden}, dos integraciones por partes dan $\int_0^\pi \xi^3\sin\xi\,\dd\xi=\pi^3-6\pi$. Así, $k=\frac23(1-6/\pi^2)$ y $\beta/(q/3)=\frac43(1-6/\pi^2)$ en la aproximación esférica.
 
+Como control independiente para los cinco índices, cambiamos la variable de integración a $\theta=(1-u^2)^2$, $0\le u\le1$. Así se llega a la superficie en $u=1$ y la densidad adimensional es $(1-u^2)^{2n}$. Sea $m=-\xi^2\theta'$, $J=\int_0^\xi t^4\theta(t)^n\,\mathrm dt$, y pongamos $y=(\xi/u)^2$, $v=m/\xi^3$, $w=J/\xi^5$. Derivando e imponiendo la expansión central $\theta=1-\xi^2/6+O(\xi^4)$ se obtiene
+\[
+ y'=\frac{8(1-u^2)/v-2y}{u},\quad
+ v'=S[(1-u^2)^{2n}-3v],\quad w'=S[(1-u^2)^{2n}-5w],
+ \qquad S=\frac{4(1-u^2)}{uyv},
+\]
+donde estas tres primas son respecto de $u$. Los valores centrales son $(12,1/3,1/5)$ y las derivadas iniciales son cero por paridad. En la superficie se recuperan $\xi_1=\sqrt y$, $\theta'(\xi_1)=-\xi_1 v$ y $k=2w/(3v)$.
+Dos integraciones RK4 con 1024 y 2048 pasos difieren en menos de $2\cdot10^{-10}$ en los cuatro indicadores tabulados en el CSV revisado. Esta comparación entre resoluciones es un control numérico. Para $n=1/2$ resulta $k=0.3259310823$ y $\beta/(q/3)=0.7333449352$; en el CSV de origen el segundo valor era $0.7333445272$. Los valores de la tabla impresa coinciden a seis decimales en ambas integraciones.
+
 \begin{longtable}{c c c c}
 \caption{Corrección politrópica calculada por integración de Lane--Emden.}\label{tab:poly}\\
 \toprule
@@ -644,6 +653,30 @@ El residuo evalúa la geometría nominal adoptada. El período y la masa permite
  Q_\Omega=\frac{(2\pi/P)^2}{2\pi G\rho}=0.251398.
 \]
 Un equilibrio homogéneo con esos datos exigiría $Q_a=Q_b=Q_\Omega$. Manteniendo fijos $a=1161$ km y $b=852$ km, la condición geométrica $Q_b-Q_a=0$ tiene una raíz entre $571.08$ y $571.09$ km en el semieje $c$. El cambio de signo en este intervalo se verifica mediante los integrales elípticos de Carlson, con $A_i=(2abc/3)R_D(a_j^2,a_k^2,a_i^2)$ para índices distintos. Esta raíz ilustra la sensibilidad geométrica. Su uso como estimación observacional requeriría la verosimilitud conjunta de la forma, la orientación y la fotometría.
+
+\begin{proposition}[Unicidad del tercer semieje a dos ejes fijados]
+Para $a>b>0$ hay exactamente un $c\in(0,b)$ que cumple la condición geométrica de Jacobi $Q_a=Q_b$. Satisface $c<ab/\sqrt{a^2+b^2}$.
+\end{proposition}
+\begin{proof}
+Escribamos $A=a^2$, $B=b^2$ y $C=c^2$. Al restar las integrales para $A_i$ y eliminar factores positivos, el signo de $Q_b-Q_a$ es el signo de
+\[
+ \frac{AB}{C}-A-B-\frac{\int_0^\infty u\,w_C(u)\,\mathrm du}{\int_0^\infty w_C(u)\,\mathrm du},
+ \qquad
+ w_C(u)=\frac{u}{[(A+u)(B+u)(C+u)]^{3/2}}.
+\]
+En efecto, el numerador común bajo la integral antes de normalizar es
+$AB(C+u)-C(A+u)(B+u)=u[AB-C(A+B+u)]$.
+La media ponderada de $u$ crece estrictamente con $C$: su derivada es la covarianza de $u$ con $-3/[2(C+u)]$, dos funciones estrictamente crecientes. Esta covarianza es positiva por la identidad con dos copias independientes. Para $C>0$ se puede derivar por dominación local; al tender $C$ a cero, $w_0$ y $u w_0$ son integrables en ambos extremos y dominan. Por tanto la expresión es continua, estrictamente decreciente y pasa de $+\infty$ a un valor negativo ya en $C=AB/(A+B)<B$. Esto prueba las dos afirmaciones.
+\end{proof}
+
+En la única solución para los dos ejes nominales de Haumea se obtiene
+$c=571.08487$ km, $Q_a=Q_b=0.18008200$ y, a masa fija,
+$\rho=1692.97\,\mathrm{kg\,m^{-3}}$. El período que exige ese equilibrio
+es $P_J=4.88118$ h. Si se fija en cambio el período adoptado de $3.9155$ h,
+la masa necesaria es $6.22566\cdot10^{21}$ kg, frente a $4.006\cdot10^{21}$ kg
+en la tabla. En el modelo homogéneo, variar solo el semieje menor no
+reconcilia los ejes mayores, la masa y el período nominales.
+La comparación utiliza valores puntuales; cuantificar la incertidumbre requiere ajustar los datos de ocultación y fotometría.
 
 Como índice auxiliar de forma puede calcularse
 \begin{equation}
