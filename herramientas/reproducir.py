@@ -71,6 +71,7 @@ def main():
         run(PROJECTS / "negative-binomial-mle/revision", "verificar_frontera.py")
         run(PROJECTS / "distance-profile-dynamics/revision", "verificar_tabla.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_tablas.py")
+        run(PROJECTS / "valuation-anchoring/revision", "verificar_discrepancia.py")
         run(PROJECTS / "parity-resonance/revision", "verificar_signos.py")
         run(PROJECTS / "daoi-independence/revision", "verificar_daoi.py")
 

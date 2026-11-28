@@ -17,17 +17,17 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | Manuscrito | Cambio comprobado |
 |---|---|
 | [Beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Certificado de grupo S₅ para una muestra con dos frecuencias nulas, con recuperación exacta de ambos estimadores. |
-| [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Demostración de simplicidad de la raíz física y EDO racional para toda la familia de composiciones fijas sobre 0, 1 y 2. |
+| [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Límite óptimo en la frontera de Poisson, refinamiento racional del contorno y EDO de la familia sobre 0, 1 y 2. |
 | [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Constante de Lipschitz óptima y vecindad suficiente de estabilidad ampliada para cuatro puntos. |
-| [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Cota inferior del segundo momento mejorada a 4AΔ²/3 y once tablas de auditoría regeneradas. |
+| [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Identidad exacta de la discrepancia discreta, corrección del lema histórico y cota inferior 4AΔ²/3 para el segundo momento. |
 | [Signos locales y globales de twists cuadráticos](proyectos/parity-resonance/README.md) | Corrección del signo en primos impares y enumeración de los 3042 parámetros libres de cuadrados hasta 5000. |
 | [Desigualdad de independencia](proyectos/daoi-independence/README.md) | Supremo exacto por radicales para p = 1 en el régimen admisible y verificación simbólica del error de cuarto orden. |
 | [Cierre certificado](proyectos/certified-integration-closure/README.md) | Reducción para pesos racionales y prueba de no elementalidad de la primitiva de exp(x²) cos(2x). |
 | [Órbitas de polígonos](proyectos/nested-polygon-orbits/README.md) | Tasa óptima cos(π/n), área orientada y límites normalizados por fase. |
-| [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Fuerza normal por apoyo corregida, intervalo exacto de remuestreo y condiciones de identificación para dos ángulos. |
+| [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Cuatro fases cotejadas sobre las mismas diez trayectorias y equivalencia local entre distorsión del reloj y arrastre. |
 | [Rigidez inerte](proyectos/inert-rigidity/README.md) | Clasificación completa del espectro normalizado y resto de orden X^{2/3} log(2X) para la suma de complejidades. |
 | [Geometría de las medias](proyectos/geometry-of-means/README.md) | Criterio de monotonía sin regularidad previa, corrección de la curvatura y límites en la familia integral. |
-| [Torre polar de medias](proyectos/polar-tower-of-means/README.md) | Transporte entre raíces sucesivas, caracterización por eliminación y caso poscrítico cúbico. |
+| [Torre polar de medias](proyectos/polar-tower-of-means/README.md) | Transporte entre raíces sucesivas y clasificación de las órbitas críticas en los cinco sólidos platónicos. |
 | [Cribas de normas cuadráticas](proyectos/spectral-sieve-constants/README.md) | Factores locales demostrados, dependencia del radio y corrección de tres valores del borrador. |
 | [Rotadores autogravitantes](proyectos/self-gravitating-rotators/README.md) | Estabilidad de la primera llegada, contraste cuantitativo para Haumea y sensibilidad del atlas completo. |
 | [Incertidumbre orbital](proyectos/neo-orbital-uncertainty/README.md) | Derivada de una llegada a tiempo móvil y estimador insesgado de la distancia de energía al cuadrado para clones pareados. |

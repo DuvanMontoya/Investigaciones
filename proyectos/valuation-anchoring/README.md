@@ -12,9 +12,15 @@ Se revisaron el paso de los truncamientos al segundo momento y las hipótesis de
 
 [Artículo revisado](revision/anclaje_valuaciones.pdf) · [Fuente LaTeX](revision/anclaje_valuaciones.tex) · [Tablas de la nueva ejecución](revision/resultados/README.md)
 
+## Corrección del lema discreto de agosto
+
+Para cualquier primo impar, el número de fallos locales en el intervalo se obtiene exactamente de la suma alternada de los dígitos de 2(R/pᵐ) − 1 en base p. El error de la aproximación de Haar a la densidad tiene orden a lo sumo logarítmico dividido por R. Se exhibe una familia que alcanza ese orden y refuta la cota histórica incluso para el primo 3 fijo. El control independiente enumera 2495 intervalos, coteja las diez filas de agosto y verifica 300 ejemplos de la familia.
+
+[Manuscrito histórico corregido](revision/anclaje_historico.pdf) · [LaTeX](revision/anclaje_historico.tex) · [Verificador](revision/verificar_discrepancia.py). Se señalan en el PDF las figuras históricas pendientes de recuperación.
+
 ## Cuestiones abiertas
 
-El primer momento determina la nueva cota inferior, pero la varianza respecto del modelo local requiere además un momento mixto. Tampoco se obtiene uniformidad en el discriminante ni una evaluación efectiva del valor exacto de VΔ. La revisión de esta edición se concentró en los momentos globales. El historial incluye la auditoría de un manuscrito anterior y sus conclusiones se aplican a esa versión.
+El primer momento determina la nueva cota inferior, pero la varianza respecto del modelo local requiere además un momento mixto. Tampoco se obtiene uniformidad en el discriminante ni una evaluación efectiva del valor exacto de VΔ. La revisión incluye los momentos globales y la relación entre el conteo discreto y las densidades locales en primos impares. El historial incluye la auditoría de un manuscrito anterior y sus conclusiones se aplican a esa versión.
 
 ## Lectura científica
 

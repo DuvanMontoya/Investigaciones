@@ -6,6 +6,7 @@
 \usepackage{csquotes}
 \usepackage{mathtools,amssymb,amsthm}
 \usepackage{newtxtext,newtxmath}
+\ifdefined\pdfmapfile\pdfmapfile{+txfonts.map}\fi
 \usepackage{microtype}
 \usepackage[a4paper,margin=2.65cm,headheight=14pt]{geometry}
 \usepackage{booktabs,longtable,array,tabularx}
@@ -961,6 +962,25 @@ La suma $1+k$ es impar exactamente cuando $k$ es par; por tanto
 \]
 La probabilidad total de fallo es $2^{-m-1}(2/3)=1/(3\cdot2^m)$.
 \end{proof}
+
+\subsection{Corrección de la transferencia de Haar a un intervalo finito}
+Para $p$ primo impar, $R=p^m u\ge2$, $p\nmid u$, denotemos por $F_p(R)$ la cantidad de $1\le c<R$ con $v_p(R^2-c^2)$ impar. Si $N=\sum_{i=0}^s d_i p^i$ está escrito en base $p$, ponemos $D_p(N)=\sum_{i=0}^s(-1)^id_i$.
+\begin{theorem}[Discrepancia digital exacta]
+Para $N=2u-1$ se tiene
+\[
+ F_p(R)=\frac{N-D_p(N)}{p+1},\qquad
+ F_p(R)-(R-1)\frac{2}{p^m(p+1)}
+ =\frac{2/p^m-1-D_p(N)}{p+1}.
+\]
+\end{theorem}
+\begin{proof}
+Si $p^m\nmid c$, las dos valuaciones de $R-c$ y $R+c$ coinciden, así que su suma es par. Para $c=p^mb$ con $1\le b<u$, a lo sumo uno de $u-b,u+b$ es divisible por $p$, pues $p$ es impar y no divide a $u$. Estos pares recorren una sola vez $1,\ldots,2u-1$ salvo $u$, cuya valuación es cero. Por tanto los fallos corresponden exactamente a enteros de este intervalo con valuación impar. Su número vale $\sum_{j\ge1}(-1)^{j-1}\lfloor N/p^j\rfloor$. La contribución del dígito $d_i$ a la suma es $d_i(p^i-(-1)^i)/(p+1)$ por la fórmula de la progresión geométrica. La segunda identidad se obtiene por resta; la predicción de Haar usa las dos clases disjuntas próximas a las raíces y la suma alternada de sus medidas.
+\end{proof}
+Como $|D_p(N)|\le(p-1)(1+\lfloor\log_p N\rfloor)$, el error en la densidad es $O((1+\log_p(2u))/(R-1))$, con constante absoluta. El orden logarítmico en el numerador es necesario, incluso con $p$ y $m$ fijos. En efecto, para
+\[
+ u_n=1+\sum_{j=1}^n p^{2j},\qquad R_n=p^m u_n
+\]
+se tiene $D_p(2u_n-1)=1+2n$. Para $p=3$ y $m=0$ el error en el conteo es exactamente $-n/2$, recuperando las diez filas de la auditoría de agosto y explicando su crecimiento para todo $n$. Para la densidad de valuación par el error cambia de signo. Por tanto la tasa $O(p^{m+1}/R)$ del lema histórico, con $p,m$ fijos, falla en general. La densidad de Haar del lugar y los resultados globales que dispongan de pruebas independientes conservan su interpretación original.
 
 \section{Lugares ramificados en los campos de clase uno}\label{sec:ramified}
 
