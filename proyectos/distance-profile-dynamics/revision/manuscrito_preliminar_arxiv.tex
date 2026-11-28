@@ -36,6 +36,15 @@ If $L_{ij}=\sum_k |d_{ik}-d_{jk}|$ denotes the taxicab distance between rows $i$
 \OO_n(D)_{ij}=\frac{L_{ij}-2d_{ij}}{n-2}.
 \end{equation}
 
+\paragraph{Relation to earlier distance-profile methods.}
+Dubnov et al.~\cite{Dubnov2002} already iterated comparisons between distance profiles for pairwise clustering. Their probabilistic construction normalizes the profiles and uses Jensen--Shannon divergence. Dubey et al.~\cite{Dubey2024} compare distributions of distances by Wasserstein transport. Diffusion distances~\cite{CoifmanLafon2006} and network role similarity~\cite{Jin2014} provide other ways of comparing relational descriptions.
+
+For fixed $i,j$, choose a witness $K$ uniformly among the other $n-2$ indices and let $\mu_i^{ij},\mu_j^{ij}$ be the laws of $d_{iK},d_{jK}$. The cost in \eqref{eq:operator} uses the \emph{same} witness in both coordinates. This joint law is one feasible coupling for the transport problem, so
+\[
+ W_1(\mu_i^{ij},\mu_j^{ij})\le \mathbb E|d_{iK}-d_{jK}|=\OO_n(D)_{ij}.
+\]
+Equality can fail even in a vertex-transitive graph. For adjacent vertices on the cycle of length four with unit edges, the two remaining witnesses give profiles $(2,1)$ and $(1,2)$ in cyclic order. The marginal laws coincide and the transport cost is zero, while the aligned cost is one. The example isolates the information supplied by witness identity.
+
 \begin{proposition}\label{prop:metric}
 For every symmetric hollow dissimilarity matrix $D$, $\OO_n(D)$ is a pseudometric. If $D$ itself is a pseudometric, then $0\le\OO_n(D)\le D$ entrywise.
 \end{proposition}
@@ -264,5 +273,7 @@ Open problems include a short proof of the local contraction, four-point attract
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}
 \bibitem{CoifmanLafon2006} R. R. Coifman and S. Lafon, ``Diffusion maps,'' \emph{Applied and Computational Harmonic Analysis} \textbf{21} (2006), 5--30, \href{https://doi.org/10.1016/j.acha.2006.04.006}{doi:10.1016/j.acha.2006.04.006}.
 \bibitem{Jin2014} R. Jin, V. E. Lee and L. Li, ``Scalable and axiomatic ranking of network role similarity,'' \emph{ACM Transactions on Knowledge Discovery from Data} \textbf{8}(1) (2014), \href{https://doi.org/10.1145/2518176}{doi:10.1145/2518176}.
+\bibitem{Dubnov2002} S. Dubnov, R. El-Yaniv, Y. Gdalyahu, E. Schneidman, N. Tishby and G. Yona, \emph{A new nonparametric pairwise clustering algorithm based on iterative estimation of distance profiles}, Machine Learning \textbf{47} (2002), 35--61. \href{https://doi.org/10.1023/A:1013631728342}{doi:10.1023/A:1013631728342}.
+\bibitem{Dubey2024} P. Dubey, Y. Chen and H.-G. M\"uller, \emph{Metric statistics: exploration and inference for random objects with distance profiles}, Annals of Statistics \textbf{52} (2024), 757--792. \href{https://doi.org/10.1214/24-AOS2368}{doi:10.1214/24-AOS2368}.
 \end{thebibliography}
 \end{document}

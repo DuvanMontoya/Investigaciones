@@ -8,6 +8,8 @@ Geometría y análisis · Manuscrito v0.2 y código
 
 El operador lleva disimilitudes a pseudométricas. La constante de Lipschitz 2 es óptima incluso para métricas. Para cuatro puntos, la contracción local en tres iteraciones tiene razón óptima 1/2. La revisión prueba que X₀ > 17Y₀/2 basta para mantener la separación y obtener un límite positivo de tipo 3+1. El certificado abarca 2 556 ramas terminales. Las 28 medias descriptivas de la tabla se cotejaron con las 30 semillas de cada escenario.
 
+La revisión también identifica dos antecedentes directos del uso de perfiles. El manuscrito demuestra que el coste de alinear testigos acota por arriba el transporte óptimo entre las dos distribuciones de distancias, con desigualdad estricta ya en el ciclo de cuatro vértices. [Dubnov et al. (2002)](https://doi.org/10.1023/A:1013631728342) · [Dubey et al. (2024)](https://doi.org/10.1214/24-AOS2368)
+
 ## Efecto exacto de las copias
 
 La revisión deduce la actualización para multiplicidades arbitrarias. Para tres puntos, con distancias ordenadas A ≤ B ≤ C, repetir cada punto dos o más veces da el límite (0, B − A, B − A) y una fórmula para cada iteración. El triángulo de lados 1, 2 y 1 + √2 converge a cero con una observación por punto y a (0, 1, 1) cuando se duplican. Esta diferencia afecta a la partición final aun si las ubicaciones son idénticas. [Verificador con matrices expandidas](revision/verificar_replicacion.py)
