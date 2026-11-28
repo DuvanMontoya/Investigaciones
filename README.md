@@ -40,7 +40,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Histonúmeros](proyectos/histonumbers/README.md) | Identidad polinómica certificada en todos los árboles y reevaluación de 2 640 000 salidas frente al objetivo racional. |
 | [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo exacto de extinción para B3/S23 por lado y corrección del diagnóstico de ciclos en el simulador. |
 | [Teoría de Galois](complementarios/galois-theory/README.md) | Criterio de paridad en característica dos, distinción de C₄ y D₄, y cálculo de la ramificación de la quíntica de grupo S₅. |
-| [Evolución estelar](complementarios/stellar-evolution/README.md) | Teorema virial con presión superficial y luminosidad de Eddington para opacidad especificada. |
+| [Evolución estelar](complementarios/stellar-evolution/README.md) | Virial con presión superficial, solución interior relativista de densidad uniforme y diez problemas cuantitativos verificados. |
 | [Medicina pública en Colombia](complementarios/public-medicine-colombia/README.md) | Cuatro tasas contrastadas con las universidades y cálculo corregido para cohortes con cero admitidos. |
 | [Transporte intracelular](complementarios/intracellular-transport/README.md) | Error exacto de la cuadratura y corrección de la cola de supervivencia en la malla. |
 | [Trazo Board](complementarios/trazo-board-protocol/README.md) | Incertidumbre axial y transversal para dos estimadores de la punta. |

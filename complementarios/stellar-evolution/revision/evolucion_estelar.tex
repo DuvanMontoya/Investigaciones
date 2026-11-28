@@ -5,7 +5,7 @@
 % ------------------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[spanish,es-nodecimaldot,es-ucroman]{babel}
 \usepackage{lmodern,amssymb}
 \usepackage{microtype}
 \usepackage{geometry}
@@ -1041,7 +1041,7 @@ En estrellas de mayor masa, el núcleo alcanza la ignición del helio antes de h
 \centering
 \begin{tikzpicture}[>=Latex]
 \begin{axis}[
- width=0.9\textwidth,height=6.8cm,
+ width=0.87\textwidth,height=6.8cm,
  xlabel={Temperatura central (escala arbitraria)},ylabel={Respuesta cualitativa},
  xmin=0,xmax=10,ymin=0,ymax=10,axis y line=left,grid=major,grid style={GrisLinea!45},
  ytick={2,5,8},yticklabels={presión,expansión,tasa nuclear}
@@ -1414,12 +1414,26 @@ Si el núcleo colapsado puede alcanzar un nuevo equilibrio, forma una \concepto{
 
 Una estrella de neutrones contiene aproximadamente una masa solar o más en un radio del orden de una decena de kilómetros. Su densidad media es comparable a densidades nucleares. El nombre ``estrella de neutrones'' es útil, pero incompleto: la materia puede incluir protones, electrones, muones y, en el núcleo profundo, fases exóticas aún debatidas.
 
-En relatividad general, el equilibrio hidrostático se describe por la ecuación de Tolman--Oppenheimer--Volkoff:
+El equilibrio relativista de la esfera obedece a la ecuación de Tolman--Oppenheimer--Volkoff,
 \begin{equation}
 \frac{\dd P}{\dd r}=-\frac{G\left(\rho+P/c^2\right)\left(m+4\pi r^3P/c^2\right)}{r^2\left(1-2Gm/(rc^2)\right)}.
 \label{eq:TOV}
 \end{equation}
-Comparada con la ecuación newtoniana, presión y energía gravitan, y aparece el factor de compactación relativista.
+Aquí $\rho=\varepsilon/c^2$ es la densidad total de energía expresada en unidades de masa, $r$ es el radio areal y $\dd m/\dd r=4\pi r^2\rho$. Se supone simetría esférica, equilibrio estático y presión isótropa. Las condiciones son $m(0)=0$, presión central finita y $P(R)=0$ al empalmar con el vacío. Para cerrar el sistema en una estrella real se necesita una ecuación de estado.
+
+\subsection*{Control exacto con densidad uniforme}
+La solución interior de Schwarzschild \cite{SchwarzInterior} permite cotejar los factores de la \cref{eq:TOV}. Tomemos $\rho$ constante, $M=4\pi\rho R^3/3$, $u=2GM/(Rc^2)$ y $x=r/R$. Con $p=P/(\rho c^2)$ la ecuación se reduce a
+\[
+ \frac{\dd p}{\dd x}=-\frac{ux}{2}\frac{(1+p)(1+3p)}{1-ux^2}.
+\]
+Al separar variables e integrar desde $x=1$, donde $p=0$, se obtiene
+\[
+ \frac{1+3p}{1+p}=\frac{\sqrt{1-ux^2}}{\sqrt{1-u}},
+ \qquad
+ p(x)=\frac{\sqrt{1-ux^2}-\sqrt{1-u}}
+ {3\sqrt{1-u}-\sqrt{1-ux^2}} .
+\]
+El denominador es mínimo en el centro. Para $0<u<8/9$ permanece positivo en toda la esfera. Cuando $u$ tiende a $8/9$ por debajo, la presión central diverge aunque la superficie todavía está fuera del radio de Schwarzschild. En el límite débil $p(0)=u/4+O(u^2)$, que devuelve $P_c=3GM^2/(8\pi R^4)$ al primer orden. Este cálculo controla el equilibrio de una esfera idealizada. La masa máxima de una estrella de neutrones requiere su ecuación de estado y un análisis de estabilidad.
 
 \section{Púlsares y magnetars}
 
@@ -1441,7 +1455,7 @@ Por masa solar, $r_s\approx2.95\ \mathrm{km}$. El Sol no es un agujero negro por
 \begin{tikzpicture}
 \begin{axis}[
  width=0.93\textwidth,height=7.4cm,xmode=log,ymode=log,
- xmin=0.2,xmax=50,ymin=1,xmax=50,ymax=2e6,
+ xmin=0.2,xmax=50,ymin=1,ymax=2e6,
  xlabel={Masa $M/\Msun$},ylabel={Radio aproximado (km)},
  grid=both,minor grid style={GrisLinea!20},major grid style={GrisLinea!50},
 ]
@@ -1496,18 +1510,18 @@ Si el Sol fuera reemplazado instantáneamente por un agujero negro de una masa s
 \label{chap:binarias}
 % ============================================================
 
-Una gran fracción de las estrellas, especialmente las masivas, pertenece a sistemas múltiples \cite{Eggleton}. En una binaria cercana, hablar de la evolución de ``una estrella aislada'' puede ser una aproximación pobre. Una compañera puede donar masa, retirar una envoltura, transferir momento angular o fusionarse.
+La encuesta de estrellas galácticas de tipo O de Sana et al. documenta una alta frecuencia de binariedad e interacción en esa población \cite{Sana2012}. En una binaria cercana, hablar de la evolución de ``una estrella aislada'' puede ser una aproximación pobre. Una compañera puede donar masa, retirar una envoltura, transferir momento angular o fusionarse.
 
 \section{Lóbulos de Roche}
 
 En el marco que gira con una binaria, cada estrella posee una región de dominio gravitatorio aproximado llamada \concepto{lóbulo de Roche}. Si una estrella se expande y llena su lóbulo, la materia puede fluir por el punto interno de Lagrange $L_1$.
 
-Una aproximación útil para el radio del lóbulo de Roche de una componente es la fórmula de Eggleton:
+Una aproximación útil para el radio del lóbulo de Roche de una componente es la fórmula de Eggleton \cite{Eggleton}:
 \begin{equation}
 \frac{R_L}{a}\simeq \frac{0.49q^{2/3}}{0.6q^{2/3}+\ln(1+q^{1/3})},
 \label{eq:roche}
 \end{equation}
-donde $q=M_1/M_2$ y $a$ es la separación orbital.
+donde $q=M_1/M_2$, $a$ es la separación para una órbita circular y $R_L$ es el radio de la esfera de igual volumen que el lóbulo de la componente 1.
 
 \begin{figure}[H]
 \centering
@@ -1962,7 +1976,7 @@ Con factores estructurales apropiados, explica por qué una estrella de masa sol
 
 \section{Ejemplo 4: tiempo de vida por la relación masa--luminosidad}
 
-Si una estrella tiene $M=5\Msun$ y usamos $L\sim M^{3.5}\Lsun$,
+Si una estrella tiene $M=5\Msun$ y usamos $L/\Lsun\sim(M/\Msun)^{3.5}$,
 \begin{equation}
 \frac{L}{\Lsun}\sim5^{3.5}\approx280.
 \end{equation}
@@ -2039,7 +2053,7 @@ Afirmación incorrecta & Corrección física\\
 ``El hierro explota.'' & El núcleo de hierro deja de proporcionar energía por fusión y pierde soporte; la explosión involucra colapso, choque, neutrinos y dinámica multidimensional.\\
 ``Una supernova crea todos los elementos.'' & Diferentes isótopos proceden de quema hidrostática, AGB, supernovas, rayos cósmicos, novas y fusiones de objetos compactos.\\
 ``Una enana blanca es una estrella pequeña normal.'' & Es materia degenerada compacta, con relación masa--radio inversa y sin fusión sostenida principal.\\
-``Los agujeros negros succionan todo.'' & A distancia, una masa negra ejerce el mismo campo gravitatorio global que otra masa equivalente; caer requiere una trayectoria y pérdida de energía apropiadas.\\
+``Los agujeros negros succionan todo.'' & En simetría esférica, dos cuerpos de igual masa tienen el mismo campo exterior en el vacío. Una partícula que cae radialmente puede cruzar el horizonte conservando su energía. En un disco, el transporte de momento angular facilita la acreción.\\
 ``La masa inicial determina exactamente el final.'' & Es el factor principal, pero composición, rotación, vientos, estructura del núcleo y binariedad cambian rutas y fronteras.\\
 ``El diagrama H--R muestra el recorrido temporal de una estrella de manera directa.'' & Muestra estados de muchas estrellas. Las trayectorias se infieren con modelos y poblaciones; una estrella individual recorre solo ciertas regiones.\\
 \bottomrule
@@ -2221,7 +2235,7 @@ A. Heger, C. L. Fryer, S. E. Woosley, N. Langer y D. H. Hartmann, ``How Massive 
 H.-T. Janka, ``Explosion Mechanisms of Core-Collapse Supernovae'', \emph{Annual Review of Nuclear and Particle Science}, 62, 407--451, 2012. DOI: \href{https://doi.org/10.1146/annurev-nucl-102711-094901}{10.1146/annurev-nucl-102711-094901}.
 
 \bibitem{Thielemann2011}
-F.-K. Thielemann, R. Hirschi, M. Liebendörfer y R. Diehl, ``Massive Stars and their Supernovae'', en \emph{Lecture Notes in Physics 812}, Springer, 2011. DOI: \href{https://doi.org/10.1007/978-3-642-12698-7_8}{10.1007/978-3-642-12698-7\_8}.
+F.-K. Thielemann, R. Hirschi, M. Liebendörfer y R. Diehl, ``Massive Stars and their Supernovae'', en \emph{Astronomy with Radioactivities}, Lecture Notes in Physics 812, Springer, 2011, pp.~153--231. \href{https://doi.org/10.1007/978-3-642-12698-7_4}{doi:10.1007/978-3-642-12698-7\_4}.
 
 \bibitem{MassiveReview2021}
 S. Ekström, ``Massive Star Modeling and Nucleosynthesis'', \emph{Frontiers in Astronomy and Space Sciences}, 8, 617765, 2021. DOI: \href{https://doi.org/10.3389/fspas.2021.617765}{10.3389/fspas.2021.617765}.
@@ -2255,6 +2269,12 @@ A. Bressan et al., ``Red Giant evolution and specific problems'', \emph{EPJ Web 
 
 \bibitem{Eggleton}
 P. P. Eggleton, ``Approximations to the radii of Roche lobes'', \emph{The Astrophysical Journal}, 268, 368--369, 1983. DOI: \href{https://doi.org/10.1086/160960}{10.1086/160960}.
+
+\bibitem{SchwarzInterior}
+K. Schwarzschild (1916), \emph{Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit nach der Einsteinschen Theorie}, Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften, 424--434. \href{https://arxiv.org/abs/physics/9912033}{Traducción del trabajo original}.
+
+\bibitem{Sana2012}
+H. Sana et al. (2012), \emph{Binary Interaction Dominates the Evolution of Massive Stars}, Science 337, 444--446. \href{https://doi.org/10.1126/science.1223344}{doi:10.1126/science.1223344}.
 
 \bibitem{Chandrasekhar}
 S. Chandrasekhar, \emph{An Introduction to the Study of Stellar Structure}, University of Chicago Press, 1939; reedición Dover, 1957.
