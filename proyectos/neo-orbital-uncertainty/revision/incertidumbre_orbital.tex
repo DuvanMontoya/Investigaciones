@@ -256,7 +256,7 @@ Las hipótesis se plantean como afirmaciones contrastables, evitando imponer de 
 \begin{enumerate}[label=\textbf{H\arabic*.},leftmargin=*,itemsep=0.45em]
     \item \textbf{Error de propagación.} Para un mismo modelo inferencial inicial, existen regímenes de encuentro en los que la discrepancia entre el \textit{pushforward} lineal y el no lineal supera de forma sistemática el error computacional de referencia; esta discrepancia depende de la geometría del encuentro, especialmente de la distancia de aproximación y de $\vinf$.
     \item \textbf{Error de aproximación inferencial.} En arcos observacionales suficientemente cortos o geométricamente desfavorables, la discrepancia entre la aproximación gaussiana de Laplace y la distribución inferencial no lineal permanece visible incluso después de usar la misma propagación, y no queda determinada por un único indicador de condicionamiento.
-    \item \textbf{Modificación del efecto.} El efecto de linealizar la propagación depende de la representación inferencial inicial; por tanto, la diferencia entre propagación lineal y no lineal bajo $G$ no tiene por qué coincidir con la misma diferencia bajo $P$. La interacción se evaluará mediante contrastes entre distancias, no mediante una supuesta suma aditiva de componentes.
+    \item \textbf{Modificación del efecto.} El efecto de linealizar la propagación depende de la representación inferencial inicial; por tanto, la diferencia entre propagación lineal y no lineal bajo $G$ no tiene por qué coincidir con la misma diferencia bajo $P$. La interacción se medirá mediante diferencias de longitudes y mediante la distancia entre las mezclas diagonales de las cuatro distribuciones.
 \end{enumerate}
 
 % =================================================
@@ -321,11 +321,11 @@ donde $\mathcal O_j$ identifica el observatorio y contiene la información geom�
 \[
 \bm{r}_j(\bm{x}_0)=
 \begin{bmatrix}
-(\alpha_j^{\mathrm{obs}}-\alpha_j^{\mathrm{mod}})\cos\delta_j\\
+\operatorname{wrap}_{(-\pi,\pi]}(\alpha_j^{\mathrm{obs}}-\alpha_j^{\mathrm{mod}})\cos\delta_j\\
 \delta_j^{\mathrm{obs}}-\delta_j^{\mathrm{mod}}
 \end{bmatrix},
 \]
-lo que evita que la escala en ascensión recta dependa artificialmente de la declinación. Si $R_j$ es la matriz de covarianza observacional, la función de ajuste es
+donde $\delta_j$ es la declinación de referencia. La diferencia angular envuelta evita saltos entre $0$ y $2\pi$. La expresión es de primer orden. Cerca del polo se proyectarán las direcciones unitarias sobre una base tangente regular y se expresará la covarianza en esa misma base. Si $R_j$ es la matriz de covarianza observacional, la función de ajuste es
 \[
 \chi^2(\bm{x}_0)=\sum_{j=1}^{m}\bm{r}_j(\bm{x}_0)^\top R_j^{-1}\bm{r}_j(\bm{x}_0).
 \]
@@ -338,14 +338,14 @@ Para que la comparación $G$ frente a $P$ represente solamente una aproximación
 p(\bm{x}_0\mid\bm{y})\propto
 \exp\!\left[-\frac12\chi^2(\bm{x}_0)\right]\pi(\bm{x}_0),
 \]
-donde $\pi(\bm{x}_0)$ es un prior explícito. El prior será suficientemente regular para hacer propia la distribución y se fijará antes del barrido principal. Si $\xhat_0$ denota el máximo a posteriori, la aproximación de Laplace es
+donde $\pi(\bm{x}_0)$ es un prior explícito. Se elegirá un prior propio con normalización posterior finita y positiva. Se fijará antes del barrido principal. Si $\xhat_0$ denota el máximo a posteriori, la aproximación de Laplace es
 \[
 G:\qquad \bm{X}_0\sim
 \mathcal N\!\left(\xhat_0,H^{-1}\right),
 \qquad
 H=\nabla^2[-\log p(\bm{x}_0\mid\bm y)]\big|_{\xhat_0}.
 \]
-En un régimen donde la aproximación de Gauss--Newton sea adecuada,
+La gaussiana requiere un modo interior y una hessiana positiva definida. Si el modo está en la frontera o la hessiana es singular o indefinida, se registrará la limitación de la celda $G$. Una regularización cambiaría la aproximación y debe identificarse. En un régimen donde la aproximación de Gauss--Newton sea adecuada,
 \[
 H\approx J^\top WJ+H_{\pi},
 \]
@@ -432,6 +432,17 @@ donde $g(u)=B(T(u),x(T(u),u))$ y las cantidades de la derecha se evalúan en el 
 \paragraph{Control exacto de dos cuerpos.}
 En unidades con parámetro gravitatorio uno, una órbita circular de radio $r$ que parte de $(r,0)$ tiene posición $r(\cos(t/r^{3/2}),\sin(t/r^{3/2}))$. Su primer paso descendente por $y=0$ ocurre en $T(r)=\pi r^{3/2}$. En $r=1$ resulta $T'=3\pi/2$ y la derivada de la posición en el evento es $(-1,0)$. A tiempo fijo $t=\pi$ la segunda componente de la derivada es $3\pi/2$. El término $fD_uT$ la cancela exactamente. El ejemplo comprueba la implementación del tiempo móvil en una sección orbital sencilla. La proyección al plano-b de un acercamiento planetario requiere todavía su propia validación.
 
+\paragraph{Patrón hiperbólico para las dos coordenadas del plano.}
+En dos cuerpos sean $\mu>0$, $\bm h=\bm r\times\bm v$, $\bm e=\bm v\times\bm h/\mu-\bm r/\|\bm r\|$ y $v_\infty=\sqrt{\|\bm v\|^2-2\mu/\|\bm r\|}$. Supongamos energía positiva y momento angular no nulo. Pongamos $e=\|\bm e\|$, $\hat p=\bm e/e$ y $\hat q=\hat h\times\hat p$. En la asíntota de entrada la anomalía verdadera satisface $\cos\nu=-1/e$, $\sin\nu<0$. Al sustituir en la velocidad perifocal resulta
+\[
+ \hat S=(\hat p+\sqrt{e^2-1}\,\hat q)/e,\qquad
+ \bm B=\hat S\times\bm h/v_\infty,\qquad
+ \|\bm B\|^2=r_p^2+2\mu r_p/v_\infty^2 .
+\]
+La segunda fórmula usa $\bm h=\bm B\times(v_\infty\hat S)$ con $\bm B\perp\hat S$. La tercera usa conservación de energía y momento angular en el periastro. Para un polo fijo transversal a la asíntota, adoptamos $\hat T=(\hat S\times\hat k)/\|\hat S\times\hat k\|$, $\hat R=\hat S\times\hat T$. Se contrastan las componentes con signo $(\bm B\cdot\hat T,\bm B\cdot\hat R)$. La comparación de normas por sí sola deja indetectadas permutaciones de ejes. Se incluirá la derivada de la base móvil y se documentará la elección de una carta alternativa cuando la asíntota se alinee con el polo.
+
+Para $\mu=r_p=v_\infty=1$, con periastro en el eje $x$ y velocidad en $+y$, se tiene $e=2$ y $\|\bm B\|=\sqrt3$. Una rotación de la órbita en torno a $\hat S$ con coseno $3/5$ y seno $4/5$, tomando $\hat k$ en $+z$, da componentes $(3\sqrt3/5,4\sqrt3/5)$. El verificador las reconstruye desde tres estados cartesianos y comprueba $\partial\|\bm B\|/\partial r_p=2/\sqrt3$ a velocidad de exceso fija. Este patrón comprueba el límite kepleriano. La comparación con efemérides perturbadas requiere validar épocas, marcos y selección de la rama.
+
 \subsection{Energy Distance como métrica primaria}
 
 Para distribuciones $P$ y $Q$ en $\R^d$ con momentos de primer orden finitos, la distancia de energía caracteriza la igualdad en distribución \parencite{szekely2013energy}. Se adopta la convención
@@ -462,15 +473,32 @@ Por independencia entre clones, $\mathbb E U_n=\ED^2(P,Q)$. La versión empíric
 \]
 Por ejemplo, con $X$ equiprobable en $\{-1,1\}$ e $Y=-X$ las marginales coinciden, pero $\mathbb E V_n=4/n$. Para clones independientes se informarán $\sqrt{V_n}$ como distancia empírica y $U_n$ con signo como control del cuadrado poblacional. Una realización de $U_n$ puede ser negativa. Suprimirla introduciría otro sesgo. Esta prueba requiere independencia entre pares. En cadenas MCMC la dependencia temporal se tratará por separado. Bajo igualdad de marginales el núcleo es degenerado, por lo que un intervalo de bootstrap ordinario exige validación específica antes de interpretarse.
 
+\paragraph{Comparación entre cadenas independientes.}
+Con $J\ge2$ trayectorias Monte Carlo independientes entre sí de longitudes prefijadas $m_j\ge1$, escribimos $Z_{js}=(X_{js},Y_{js})$. Para el núcleo $K$ anterior,
+\[
+ U_{\mathrm{cad}}=\binom J2^{-1}\sum_{j<k}\frac{1}{m_jm_k}\sum_{s=1}^{m_j}\sum_{t=1}^{m_k}K(Z_{js},Z_{kt}).
+\]
+Si cada tiempo retenido tiene las marginales objetivo, cada sumando entre cadenas tiene esperanza $\ED^2$ por independencia. El promedio es insesgado aun con autocorrelación dentro de cada trayectoria. Con una sola cadena, omitir la diagonal no garantiza esa identidad. Por ejemplo, sea $X_s$ una cadena estacionaria simétrica en $\{-1,1\}$ con probabilidad de quedarse $(1+\rho)/2$, e $Y_s=-X_s$. Entonces $K(Z_s,Z_t)=4X_s X_t$. Para $n$ observaciones de esa cadena,
+\[
+ \E U_n=\frac{8}{n(n-1)}\sum_{h=1}^{n-1}(n-h)\rho^h
+\]
+aunque las marginales son iguales. Para $\rho=1/2$, $n=4$, el sesgo vale $17/12$. Las inicializaciones dispersas por sí solas no aseguran estacionariedad. Se informarán el descarte inicial y la sensibilidad a ese descarte.
+
 La elección de escala importa: la Energy Distance no es invariante ante reescalado arbitrario. Por eso la métrica principal se fija en $\bm Z=(\xi/\Roplus,\zeta/\Roplus)$, lo que hace explícita la geometría usada para medir discrepancias.
 
 \subsection{Realismo de covarianza y diagnósticos secundarios}
 
-Bajo gaussianidad y covarianza correctamente calibrada, la distancia de Mahalanobis
+Cuando se conocen la media $\mu$ y la covarianza $C$, $D^2=(X-\mu)^\top C^+(X-\mu)$ sigue $\chi^2_r$ para $X$ gaussiano con esa media y covarianza. Aquí $C^+$ es la pseudoinversa y $r$ el rango exacto en el subespacio soporte. Seleccionar el rango a partir de los mismos datos exige recalibración.
+
+\paragraph{Parámetros estimados con clones gaussianos.}
+Sobre un soporte fijo de dimensión $r$, sean $n>r+1$ clones independientes, $\bar X$ su media y $S$ su covarianza con divisor $n-1$. Para un clon adicional independiente y para uno de los empleados en el ajuste, respectivamente,
 \[
-M^2=(X-\mu)^\top C^{-1}(X-\mu)
+ \frac{n(n-r)}{r(n+1)(n-1)}D_{\mathrm{nuevo}}^2\sim F_{r,n-r},
+ \qquad \frac{n}{(n-1)^2}D_i^2\sim\operatorname{Beta}\!\left(\frac r2,\frac{n-r-1}{2}\right).
 \]
-sigue una distribución $\chi^2_r$, donde $r$ es la dimensión o rango efectivo del espacio analizado. En el estado orbital completo $r=6$ si la covarianza es de rango completo; en el plano-b, $r=2$. La literatura de \textit{uncertainty realism} utiliza estadísticas de función de distribución como Cramér--von Mises y Kolmogorov--Smirnov para comparar la distribución empírica de Mahalanobis con la referencia teórica \parencite{cano2023covariance}. En este proyecto estas pruebas serán diagnósticas, no una distancia principal entre distribuciones.
+Ambas distancias se calculan respecto de $\bar X,S$. En la primera, $X_{\rm nuevo}-\bar X$ es normal con covarianza $(1+1/n)C$, independiente de $(n-1)S$, que es Wishart con $n-1$ grados de libertad. La forma cuadrática normal con Wishart inversa da la ley $F$ de Hotelling (\href{https://doi.org/10.1214/aoms/1177732979}{Hotelling, 1931}). Para la segunda, sea $H$ la proyección sobre las columnas de la matriz de clones centrados. Entonces $D_i^2=(n-1)H_{ii}$. En el complemento de la constante, de dimensión $n-1$, el espacio columna gaussiano es un subespacio uniforme de dimensión $r$. El vector coordenado proyectado fuera de la constante tiene norma al cuadrado $1-1/n$. La fracción capturada por el subespacio es el cociente de una suma de $r$ cuadrados normales independientes entre la suma de los $n-1$ cuadrados, que da la beta indicada.
+
+Con diez clones en dos dimensiones, los umbrales del 95\,\% son $5.9915$ con parámetros conocidos, $4.6584$ para un clon empleado en el ajuste y $11.0360$ para uno nuevo. Aplicar el primero al clon nuevo con parámetros estimados da cobertura $0.84938$. Las distancias internas son dependientes, pues $\sum_iD_i^2=(n-1)r$. Al calibrar KS o Cramér--von Mises se simulará el procedimiento completo, incluidos el reajuste y los datos compartidos. Se distinguirá la fracción de clones en una elipse de la cobertura del estado verdadero al repetir la generación de observaciones e inferencia. Estos diagnósticos complementan las distancias entre distribuciones \parencite{cano2023covariance}.
 
 % =================================================
 \section{Diseño metodológico}
@@ -685,7 +713,7 @@ El protocolo distinguirá tres fuentes de error computacional:
 
 \begin{itemize}
     \item \textbf{muestras i.i.d. de $G$:} bootstrap pareado por clon para contrastes $L/N$;
-    \item \textbf{muestras MCMC de $P$:} error Monte Carlo con tamaño efectivo y remuestreo por bloques o procedimiento equivalente que preserve dependencia;
+    \item \textbf{muestras MCMC de $P$:} comparación entre trayectorias independientes cuando estén disponibles, con la incertidumbre estimada mediante réplicas del cálculo completo o bloques que preserven la dependencia. Se calibrará por separado el caso de marginales iguales;
     \item \textbf{integración numérica:} diferencia entre soluciones con tolerancias decrecientes.
 \end{itemize}
 
@@ -703,7 +731,7 @@ Para cada escenario se reportarán:
     \item $T$, $n_{\mathrm{obs}}$, cadencia y $\sigma_{\mathrm{ast}}$;
     \item $\kappas$, $\sigma_{\min}(J_s)$ y escala de covarianza;
     \item $d$ y $\vinf$;
-    \item $\ED_{\mathrm{prop}}$, $\ED_{\mathrm{total}}$ y distancias cruzadas;
+    \item $\ED_{\mathrm{prop}}$, $\ED_{\mathrm{total}}$ y distancias cruzadas, incluido el contraste de mezclas diagonales;
     \item intervalos bootstrap/Monte Carlo;
     \item cobertura de elipses nominales al 50\%, 90\% y 95\%;
     \item asimetría/curtosis en ejes principales del plano-b;
@@ -747,6 +775,17 @@ y
 =D_{\mathrm{OD}}^{(L)}-D_{\mathrm{OD}}^{(N)}
 \]
 se interpretarán como modificación del efecto de una aproximación por el nivel de la otra. No se impondrá igualdad entre ambos ni aditividad de distancias.
+
+\paragraph{Interacción entre cambios de distribución.}
+Definamos $A=p_{GL}$, $B=p_{GN}$, $C=p_{PL}$ y $D=p_{PN}$, y denotemos por $d_{UV}$ la distancia de energía entre $U,V$. Dos desplazamientos de igual magnitud pueden corresponder a cambios opuestos. Como contraste secundario registraremos
+\[
+ I=2\,\ED\!\left((A+D)/2,(B+C)/2\right).
+\]
+Para leyes de primer momento finito, $I=0$ exactamente cuando $B-A=D-C$ como medidas con signo: las dos mezclas diagonales son entonces iguales. Por bilinealidad de la integral doble y por la definición de distancia de energía,
+\[
+ I^2=d_{AB}^2+d_{AC}^2+d_{DB}^2+d_{DC}^2-d_{AD}^2-d_{BC}^2 .
+\]
+En efecto, para $\sigma=A+D-B-C$ la expresión izquierda es $-\iint\|x-y\|\,d\sigma(x)d\sigma(y)$; expandir y agrupar en parejas da la derecha. Por ejemplo, tomando $A=D=\delta_0$, $B=C=\delta_1$, los cuatro lados valen $\sqrt2$ y ambas diferencias de longitudes se anulan, mientras que $I=2\sqrt2$. El ejemplo exhibe la información adicional del contraste de mezclas. Se calculará con igual peso por celda, incluso si los tamaños muestrales difieren. La identidad sigue valiendo para las medidas empíricas con esa ponderación. La calibración de su incertidumbre debe conservar el pareamiento y la estructura de cadenas.
 
 \subsection{Criterio de adecuación}
 
@@ -1110,6 +1149,7 @@ $\widehat{\ED}_{\mathrm{total}}$ & Discrepancia de tubería completa.\\
 $D_{\mathrm{OD}}^{(L)}$, $D_{\mathrm{OD}}^{(N)}$ & Efecto de aproximación inferencial.\\
 $W_2$ & Distancia de Wasserstein complementaria.\\
 \code{coverage_50/90/95} & Cobertura empírica.\\
+\code{interaction_energy} & Dos veces la distancia de energía entre las mezclas diagonales, con igual peso por celda.\\
 \code{cvm}, \code{ks} & Diagnósticos Mahalanobis.\\
 \code{mc_error} & Error computacional estimado.\\
 \code{integrator_tol} & Tolerancias de integración.\\

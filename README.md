@@ -30,7 +30,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Torre polar de medias](proyectos/polar-tower-of-means/README.md) | Clasificación poscrítica para toda cuaterna concíclica, cálculo para los cinco sólidos platónicos y transporte entre raíces sucesivas. |
 | [Cribas de normas cuadráticas](proyectos/spectral-sieve-constants/README.md) | Criba uniforme con caja y límite crecientes, dos momentos de la constante al variar el radio y varianza positiva. |
 | [Rotadores autogravitantes](proyectos/self-gravitating-rotators/README.md) | Unicidad del tercer semieje de Jacobi, período nominal de equilibrio para Haumea y control independiente de cinco politropos. |
-| [Incertidumbre orbital](proyectos/neo-orbital-uncertainty/README.md) | Derivada de una llegada a tiempo móvil y estimador insesgado de la distancia de energía al cuadrado para clones pareados. |
+| [Incertidumbre orbital](proyectos/neo-orbital-uncertainty/README.md) | Patrón hiperbólico del plano de encuentro, cobertura exacta de elipses gaussianas estimadas y comparación entre cadenas independientes. |
 | [Validación astronómica con Gaia](proyectos/gaia-distance-profile-validation/README.md) | Cotejo de 150 fuentes de Híades, cruce con espectroscopía terrestre y reproducción del agrupamiento de Pléyades. |
 | [Redes ecológicas](proyectos/ecological-network-dynamics/README.md) | Validación en 54 sitios tras retirar las diez comunidades más similares y comparación con un control de igual tamaño. |
 | [Esfera de formas de Kendall](proyectos/kendall-shape-dynamics/README.md) | Prueba de no estacionariedad uniforme y reproducción de un millón de cifras de cada una de tres constantes. |
