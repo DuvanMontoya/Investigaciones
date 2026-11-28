@@ -24,6 +24,7 @@
 \setlist{nosep,leftmargin=*}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
+\usepackage{needspace}
 
 % -------------------------------------------------
 % Matematicas
@@ -57,6 +58,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[backend=biber,style=apa,sortcites=true,sorting=nyt,maxcitenames=2,maxbibnames=99,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
 \addbibresource{../principal/references.bib}
+\addbibresource{referencias_revision.bib}
 
 % -------------------------------------------------
 % Paleta visual
@@ -280,6 +282,7 @@ Cuantificar, condicionado a un modelo dinámico determinista fijo, la pérdida d
 \end{enumerate}
 
 % =================================================
+\Needspace{6\baselineskip}
 \section{Justificación y aporte}
 % =================================================
 
@@ -432,6 +435,119 @@ donde $g(u)=B(T(u),x(T(u),u))$ y las cantidades de la derecha se evalúan en el 
 \paragraph{Control exacto de dos cuerpos.}
 En unidades con parámetro gravitatorio uno, una órbita circular de radio $r$ que parte de $(r,0)$ tiene posición $r(\cos(t/r^{3/2}),\sin(t/r^{3/2}))$. Su primer paso descendente por $y=0$ ocurre en $T(r)=\pi r^{3/2}$. En $r=1$ resulta $T'=3\pi/2$ y la derivada de la posición en el evento es $(-1,0)$. A tiempo fijo $t=\pi$ la segunda componente de la derivada es $3\pi/2$. El término $fD_uT$ la cancela exactamente. El ejemplo comprueba la implementación del tiempo móvil en una sección orbital sencilla. La proyección al plano-b de un acercamiento planetario requiere todavía su propia validación.
 
+\Needspace{6\baselineskip}
+\paragraph{Hessiano del encuentro.}
+Definimos $F(t,u)=h(t,x(t,u),u)$ y $Y(t,u)=B(t,x(t,u),u)$.
+Así se permite también una dependencia explícita de la sección o
+de la proyección en los parámetros. Suponemos que ambas funciones
+son de clase $C^3$ en torno a $(T(u_0),u_0)$ y que $F_t\ne0$.
+Las derivadas de la misma rama se evalúan en $(T(u),u)$. Para
+direcciones $a,b$ en el espacio de condiciones iniciales,
+\begin{align}
+ T_a&=-F_a/F_t,\nonumber\\
+ T_{ab}&=-\frac{F_{ab}+F_{ta}T_b+F_{tb}T_a+F_{tt}T_aT_b}{F_t},
+ \label{eq:hessiano-encuentro}\\
+ g_{ab}&=Y_{ab}+Y_{ta}T_b+Y_{tb}T_a+Y_{tt}T_aT_b+Y_tT_{ab}.
+ \nonumber
+\end{align}
+Los subíndices de $F,Y$ son derivadas a tiempo fijo o en la dirección
+temporal indicada. Las dos primeras identidades se obtienen al
+diferenciar $F(T(u),u)=0$ una vez y luego otra. La tercera sigue
+de la regla de la cadena para $g=Y(T(u),u)$. El término $T_{ab}$
+puede incluir hasta tres potencias inversas de $F_t$.
+
+Para calcular los términos a tiempo fijo en un flujo $\dot x=f(t,x)$,
+se integran $U_a=D_ux[a]$ y $V_{ab}=D_u^2x[a,b]$ junto con el nominal.
+Diferenciar la ecuación diferencial da
+\[
+ \dot U_a=f_xU_a,\qquad
+ \dot V_{ab}=f_xV_{ab}+f_{xx}[U_a,U_b].
+\]
+Cuando $u$ es el estado cartesiano inicial, $U_a(t_0)=a$ y
+$V_{ab}(t_0)=0$. Para una contribución gravitatoria
+$A(y)=-\mu y/\|y\|^3$ y $y\ne0$, su segundo diferencial es
+\[
+ D^2 A(y)[a,b]
+ =\frac{3\mu}{r^5}\bigl[a(y\cdot b)+b(y\cdot a)+y(a\cdot b)\bigr]
+ -\frac{15\mu}{r^7}\,y(y\cdot a)(y\cdot b),\qquad r=\|y\|.
+\]
+Se obtiene derivando $DA(y)[a]=-\mu a/r^3+3\mu y(y\cdot a)/r^5$.
+La propagación con tensores de transición se sitúa en el marco
+de \textcite{park2006nonlinear}. Aquí la ecuación
+\eqref{eq:hessiano-encuentro} incorpora la fecha de la sección en
+la derivada de la salida.
+
+Para comprobar los términos mixtos, usemos las órbitas circulares
+anteriores y la sección $y=b$, con $0<b<r$. La rama descendente tiene
+\[
+ T(r,b)=r^{3/2}\bigl[\pi-\arcsin(b/r)\bigr],\qquad
+ g(r,b)=\bigl(-\sqrt{r^2-b^2},b\bigr).
+\]
+La primera coordenada de salida tiene hessiano
+\[
+ D^2 g_1(r,b)=\frac{1}{(r^2-b^2)^{3/2}}
+ \begin{pmatrix}b^2&-rb\\-rb&r^2\end{pmatrix}.
+\]
+En el mismo ejemplo, $F_t=-\sqrt{r^2-b^2}/r^{3/2}$.
+Para $b>0$ fijo, la curvatura en la dirección radial crece como
+$(r-b)^{-3/2}$ al acercarse a la tangencia. Así, aun con un flujo
+regular, el abandono de la condición transversal puede amplificar
+el error de linealización.
+
+\paragraph{Error de propagación sobre una rama.}
+Sea $u=u_0+\epsilon Z$, con $\mathbb E Z=0$, $\|Z\|\le R$ y
+covarianza $\Sigma$. Supongamos que la bola de radio $\epsilon R$
+permanece en una misma carta y rama regular. Denotemos $J=Dg(u_0)$,
+$H=D^2g(u_0)$ y definamos
+\[
+ L=g(u_0)+\epsilon JZ,\qquad
+ Q=L+\tfrac12\epsilon^2H[Z,Z].
+\]
+Sean $M_2,M_3$ cotas en la bola para las normas de operador de
+$D^2g,D^3g$, respectivamente. Por Taylor a lo largo del segmento
+radial, el mismo clon permite acoplar las tres salidas y da
+\begin{align*}
+ \mathbb E\|g(u)-L\|
+ &\le \tfrac12 M_2\epsilon^2\mathbb E\|Z\|^2,\\
+ \mathbb E\|g(u)-Q\|
+ &\le \tfrac16 M_3\epsilon^3\mathbb E\|Z\|^3,\\
+ \mathbb E g(u)
+ &=g(u_0)+\tfrac12\epsilon^2(H:\Sigma)+\mathcal R,\qquad
+ \|\mathcal R\|\le \tfrac16 M_3\epsilon^3\mathbb E\|Z\|^3 .
+\end{align*}
+La contracción $(H:\Sigma)_i=\sum_{a,b}\partial_{ab}g_i(u_0)\Sigma_{ab}$
+da el desplazamiento de la media que omite la rama lineal. Los
+dos primeros miembros también acotan la distancia de Wasserstein
+de orden uno, que es el ínfimo de la distancia media sobre todos
+los acoplamientos, entre las respectivas leyes. Para el diagnóstico
+$W_2$ se aplica Taylor en el mismo acoplamiento y se toma la
+raíz del error cuadrático medio. Se obtienen las mismas potencias
+de $\epsilon$, con $\mathbb E\|Z\|^2$ y $\mathbb E\|Z\|^3$
+reemplazados por $(\mathbb E\|Z\|^4)^{1/2}$ y
+$(\mathbb E\|Z\|^6)^{1/2}$, respectivamente.
+
+En la convención de distancia de energía al cuadrado usada a
+continuación, para cualquier acoplamiento $(X,Y)$ se cumple
+$\ED^2(\mathcal L(X),\mathcal L(Y))\le 2\mathbb E\|X-Y\|$.
+Para probarlo se toma una copia independiente $(X',Y')$ y se
+agrupan los cuatro términos como
+\[
+ (\|X-Y'\|-\|X-X'\|)+(\|Y-X'\|-\|Y-Y'\|).
+\]
+Cada diferencia se acota por $\|X'-Y'\|$. Así, las cotas locales
+también controlan directamente la magnitud cuadrática usada en
+los contrastes del estudio. Para clones de soporte no acotado
+se tendría que controlar además la masa que sale de la bola
+y su contribución a la distancia de energía.
+
+Para el control circular con $r_0=1{,}01$, $b=1$ y dos clones de
+igual peso $r_0\pm10^{-3}$, el error absoluto medio de $g_1$
+es $1{,}76014\times10^{-4}$ en la rama lineal y
+$8{,}85546\times10^{-6}$ en la cuadrática. Al dividir dos veces
+el incremento por dos, los cocientes sucesivos de errores se
+aproximan a cuatro y ocho, respectivamente. Se usó la expresión
+cerrada de $g_1$ y sesenta cifras de trabajo.
+
 \paragraph{Patrón hiperbólico para las dos coordenadas del plano.}
 En dos cuerpos sean $\mu>0$, $\bm h=\bm r\times\bm v$, $\bm e=\bm v\times\bm h/\mu-\bm r/\|\bm r\|$ y $v_\infty=\sqrt{\|\bm v\|^2-2\mu/\|\bm r\|}$. Supongamos energía positiva y momento angular no nulo. Pongamos $e=\|\bm e\|$, $\hat p=\bm e/e$ y $\hat q=\hat h\times\hat p$. En la asíntota de entrada la anomalía verdadera satisface $\cos\nu=-1/e$, $\sin\nu<0$. Al sustituir en la velocidad perifocal resulta
 \[
@@ -439,7 +555,18 @@ En dos cuerpos sean $\mu>0$, $\bm h=\bm r\times\bm v$, $\bm e=\bm v\times\bm h/\
  \bm B=\hat S\times\bm h/v_\infty,\qquad
  \|\bm B\|^2=r_p^2+2\mu r_p/v_\infty^2 .
 \]
-La segunda fórmula usa $\bm h=\bm B\times(v_\infty\hat S)$ con $\bm B\perp\hat S$. La tercera usa conservación de energía y momento angular en el periastro. Para un polo fijo transversal a la asíntota, adoptamos $\hat T=(\hat S\times\hat k)/\|\hat S\times\hat k\|$, $\hat R=\hat S\times\hat T$. Se contrastan las componentes con signo $(\bm B\cdot\hat T,\bm B\cdot\hat R)$. La comparación de normas por sí sola deja indetectadas permutaciones de ejes. Se incluirá la derivada de la base móvil y se documentará la elección de una carta alternativa cuando la asíntota se alinee con el polo.
+La segunda fórmula usa $\bm h=\bm B\times(v_\infty\hat S)$ con $\bm B\perp\hat S$. La tercera usa conservación de energía y momento angular en el periastro. Para un polo fijo transversal a la asíntota, adoptamos $\hat T=(\hat S\times\hat k)/\|\hat S\times\hat k\|$, $\hat R=\hat S\times\hat T$. Se contrastan las componentes con signo $(\bm B\cdot\hat T,\bm B\cdot\hat R)$. La comparación de normas por sí sola deja indetectadas permutaciones de ejes. La derivada de la base móvil se obtiene con
+$D(v/\|v\|)[a]=(I-\hat v\hat v^\top)a/\|v\|$. En particular,
+para polo fijo y una variación $d\hat S$,
+\[
+ d\hat T=\frac{(I-\hat T\hat T^\top)(d\hat S\times\hat k)}
+               {\|\hat S\times\hat k\|},\qquad
+ d\hat R=d\hat S\times\hat T+\hat S\times d\hat T.
+\]
+Por tanto la primera componente varía como
+$d\bm B\cdot\hat T+\bm B\cdot d\hat T$, con expresión análoga
+para la segunda. Se debe elegir otra carta cuando la asíntota
+se alinee con el polo.
 
 Para $\mu=r_p=v_\infty=1$, con periastro en el eje $x$ y velocidad en $+y$, se tiene $e=2$ y $\|\bm B\|=\sqrt3$. Una rotación de la órbita en torno a $\hat S$ con coseno $3/5$ y seno $4/5$, tomando $\hat k$ en $+z$, da componentes $(3\sqrt3/5,4\sqrt3/5)$. El verificador las reconstruye desde tres estados cartesianos y comprueba $\partial\|\bm B\|/\partial r_p=2/\sqrt3$ a velocidad de exceso fija. Este patrón comprueba el límite kepleriano. La comparación con efemérides perturbadas requiere validar épocas, marcos y selección de la rama.
 

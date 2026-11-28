@@ -2,6 +2,7 @@
 from fractions import Fraction
 from math import log
 
+import mpmath as mp
 import numpy as np
 from itertools import product
 
@@ -39,6 +40,101 @@ def check_event():
     assert partial + velocity*dt == state.subs(t, t_event).diff(r).subs(r, 1)
     assert partial + velocity*dt == sp.Matrix([-1, 0])
 
+
+def check_event_hessian():
+    r, b, t = sp.symbols("r b t", positive=True)
+    phase = t/r**sp.Rational(3, 2)
+    state = sp.Matrix([r*sp.cos(phase), r*sp.sin(phase)])
+    section = state[1]-b
+    observed = state
+    params = (r, b)
+    event = r**sp.Rational(3, 2)*(sp.pi-sp.asin(b/r))
+    assert sp.simplify(section.subs(t, event)) == 0
+    cases = [(5, 3), (13, 5), (17, 8)]
+    for radius, height in cases:
+        point = {r: radius, b: height, t: event.subs({r: radius, b: height})}
+
+        def at(expr, *variables):
+            return sp.simplify(sp.diff(expr, *variables).subs(point))
+
+        transverse = at(section, t)
+        assert sp.simplify(transverse+sp.sqrt(radius**2-height**2)/radius**sp.Rational(3, 2)) == 0
+        first = {a: -at(section, a)/transverse for a in params}
+        for a, c in product(params, repeat=2):
+            mixed = -(at(section, a, c)+at(section, t, a)*first[c]
+                      +at(section, t, c)*first[a]+at(section, t, t)*first[a]*first[c])/transverse
+            assert sp.simplify(mixed-at(event, a, c)) == 0
+            output = at(observed, a, c)+at(observed, t, a)*first[c]
+            output += at(observed, t, c)*first[a]+at(observed, t, t)*first[a]*first[c]
+            output += at(observed, t)*mixed
+            fitted = sp.Matrix([-sp.sqrt(r**2-b**2), b])
+            assert sp.simplify(output-at(fitted, a, c)) == sp.zeros(2, 1)
+
+    x, y, z = sp.symbols("x y z", real=True)
+    gravity_point = sp.Matrix([x, y, z])
+    force = -gravity_point/gravity_point.norm()**3
+    inputs = sp.eye(3)
+    test_point = sp.Matrix([2, -3, 6])
+    subs = dict(zip(gravity_point, test_point))
+    distance = test_point.norm()
+    for i, j in product(range(3), repeat=2):
+        a, c = inputs[:, i], inputs[:, j]
+        expected = 3*(a*test_point.dot(c)+c*test_point.dot(a)+test_point*a.dot(c))/distance**5
+        expected -= 15*test_point*test_point.dot(a)*test_point.dot(c)/distance**7
+        assert force.diff(gravity_point[i], gravity_point[j]).subs(subs)-expected == sp.zeros(3, 1)
+
+
+def check_local_error():
+    with mp.workdps(60):
+        b, r = mp.mpf(1), mp.mpf("1.01")
+        h = mp.sqrt(r*r-b*b)
+        center = -h
+        first = -r/h
+        second = b*b/h**3
+        linear_errors, quadratic_errors = [], []
+        for eps in (mp.mpf("0.001"), mp.mpf("0.0005"), mp.mpf("0.00025")):
+            directions = (-1, 1)
+            exact = [-mp.sqrt((r+eps*d)**2-b*b) for d in directions]
+            linear = [center+eps*d*first for d in directions]
+            quadratic = [y+eps**2*second/2 for y in linear]
+            errors = lambda model: mp.fsum(abs(x-y) for x, y in zip(exact, model))/2
+            linear_errors.append(errors(linear))
+            quadratic_errors.append(errors(quadratic))
+            assert abs(mp.fsum(exact)/2-center-eps**2*second/2) < quadratic_errors[-1]
+        for coarse, fine in zip(linear_errors, linear_errors[1:]):
+            assert 4 < coarse/fine < mp.mpf("4.02")
+        for coarse, fine in zip(quadratic_errors, quadratic_errors[1:]):
+            assert 8 < coarse/fine < mp.mpf("8.04")
+
+
+def check_moving_basis():
+    direction = np.array([0.5, np.sqrt(3)/2, 0])
+    impact = np.array([np.sqrt(3)/2, -0.5, 0])
+    pole = np.array([0.0, 0.0, 1.0])
+
+    def coord(system_direction, system_impact):
+        raw = np.cross(system_direction, pole)
+        tangent = raw/np.linalg.norm(raw)
+        radius = np.cross(system_direction, tangent)
+        return np.array([system_impact @ tangent, system_impact @ radius])
+
+    def rotate(vector, axis, angle):
+        return (np.cos(angle)*vector+np.sin(angle)*np.cross(axis, vector)
+                +(1-np.cos(angle))*axis*(axis @ vector))
+
+    raw = np.cross(direction, pole)
+    tangent = raw/np.linalg.norm(raw)
+    radius = np.cross(direction, tangent)
+    axes = np.array([[1, 0, 0], [0, 1, 0], [1, -2, 3]])
+    for axis in axes/np.linalg.norm(axes, axis=1, keepdims=True):
+        ds, db = np.cross(axis, direction), np.cross(axis, impact)
+        dt = (np.eye(3)-np.outer(tangent, tangent)) @ np.cross(ds, pole)/np.linalg.norm(raw)
+        dr = np.cross(ds, tangent)+np.cross(direction, dt)
+        expected = np.array([db @ tangent+impact @ dt, db @ radius+impact @ dr])
+        h = 1e-5
+        plus = coord(rotate(direction, axis, h), rotate(impact, axis, h))
+        minus = coord(rotate(direction, axis, -h), rotate(impact, axis, -h))
+        np.testing.assert_allclose((plus-minus)/(2*h), expected, atol=2e-10)
 
 def check_hyperbola():
     root = sp.sqrt(3)
@@ -126,8 +222,12 @@ def check_interaction():
 if __name__ == "__main__":
     check_energy()
     check_event()
+    check_event_hessian()
+    check_local_error()
+    check_moving_basis()
     check_hyperbola()
     check_chain_bias()
     check_ellipses()
     check_interaction()
+    print("Hessianos de encuentro y gravedad, órdenes del error y base móvil comprobados.")
     print("Derivadas orbitales, plano hiperbólico, distancias entre cadenas y elipses verificadas.")
