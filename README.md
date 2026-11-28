@@ -20,7 +20,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Mínimo exacto y supremo infinito a media y varianza fijas, integral real para media hasta uno y tres regímenes de cola cerca de la frontera de Poisson. |
 | [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Efecto exacto de replicar observaciones, solución de los triángulos replicados y estabilidad local certificada para cuatro puntos. |
 | [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Descenso exacto en ocho campos, refutación de la ley puntual histórica, identidad de discrepancia y cota gaussiana V₋₄ ≥ 12A₋₄²/7. |
-| [Signos locales y globales de twists cuadráticos](proyectos/parity-resonance/README.md) | Corrección del signo en primos impares y enumeración de los 3042 parámetros libres de cuadrados hasta 5000. |
+| [Signos locales y globales de twists cuadráticos](proyectos/parity-resonance/README.md) | Densidades de acierto 2/3 y 1/2, sesgo del predictor y comprobación directa en 3042 curvas elípticas. |
 | [Desigualdad de independencia](proyectos/daoi-independence/README.md) | Supremo exacto por radicales para p = 1 en el régimen admisible y verificación simbólica del error de cuarto orden. |
 | [Cierre certificado](proyectos/certified-integration-closure/README.md) | Reducción para pesos racionales y prueba de no elementalidad de la primitiva de exp(x²) cos(2x). |
 | [Órbitas de polígonos](proyectos/nested-polygon-orbits/README.md) | Tasa óptima cos(π/n), área orientada y límites normalizados por fase. |

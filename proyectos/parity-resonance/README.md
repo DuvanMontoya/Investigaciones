@@ -14,7 +14,11 @@ La edición revisada del manuscrito histórico corrige el teorema local, el tipo
 
 **Comprobado en el intervalo.** Entre los 724 enteros libres de cuadrados entre 2 y 5000 compuestos exclusivamente de primos inertes, el predictor coincide en 357 casos (49,31 %). El conteo utiliza la fórmula clásica del signo global; no estima el rango algebraico.
 
-**Abierto.** Se desconoce la muestra exacta de la cifra histórica superior al 99 %. Una densidad asintótica para una familia infinita y una afirmación sobre rangos algebraicos necesitarían argumentos adicionales.
+**Densidades demostradas.** La proporción de coincidencias tiende a **2/3** entre todos los representantes positivos libres de cuadrados y a **1/2** al exigir que todos sus primos sean inertes. En esta segunda familia el signo medio del predictor es asintótico a −π/(4 log X). La prueba utiliza el teorema de Selberg–Delange para distinguir el sesgo del predictor de su tasa de acierto.
+
+**Comprobación independiente.** PARI/GP calculó el signo directamente en 3042 curvas y la reducción en 5611 pares de curva y primo impar. Una criba separada hasta un millón da 405283 aciertos entre 607926 representantes y 56499 entre 113070 compuestos exclusivamente de primos inertes. Para repetir el cálculo de las curvas se ejecuta `gp -q -f verificar_curvas.gp` desde la carpeta de revisión. [Programa PARI/GP](revision/verificar_curvas.gp)
+
+**Abierto.** Se desconoce qué muestra originó la cifra histórica superior al 99 %. Los resultados publicados se refieren al signo de la ecuación funcional. Determinar la distribución de los rangos algebraicos requiere argumentos adicionales.
 
 ## Material histórico
 

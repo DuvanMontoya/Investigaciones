@@ -16,7 +16,7 @@ Para un primo inerte en \(\mathbb Q(i)\), las valuaciones pares dan siempre
 signo positivo. El producto de los factores impares omite el lugar 2 y el
 infinito. Se precisa la diferencia mediante los twists por 3 y por 7 y se
 cuantifica en todas las clases cuadráticas positivas de representante libre
-de cuadrados hasta 5000. Las fórmulas de signos utilizadas son clásicas.
+de cuadrados hasta 5000. Las fórmulas de signos utilizadas son clásicas. Demostramos que las tasas límite son $2/3$ para todos los representantes y $1/2$ cuando todos sus primos son inertes. En la segunda población el predictor tiene signo medio asintótico a $-\pi/(4\log X)$.
 \end{abstract}
 
 \section{Reducción a una clase cuadrática}
@@ -91,14 +91,58 @@ Todos los representantes &2028&3042&\(2/3\)\\
 Solo primos inertes &357&724&\(49{,}31\,\%\)\\\bottomrule
 \end{tabular}
 \end{center}
+Una segunda criba hasta $10^6$ da $405283/607926$ y $56499/113070$, respectivamente. Como comprobación independiente de la fórmula por clases, \texttt{verificar\_curvas.gp} construye cada una de las 3042 curvas con $n\le5000$ y calcula sus signos con \texttt{ellrootno} en PARI/GP. Los 5611 pares $(n,p)$ de mala reducción impar dan el signo previsto y tipo $I_0^*$ con número de Tamagawa cuatro en \texttt{elllocalred}. La comprobación incluye por separado el signo en el lugar dos.
+
 El programa \texttt{verificar\_signos.py} usa división entera y la fórmula
 clásica módulo 8. Esta comprobación es exhaustiva en el intervalo indicado.
 El programa Sage y las muestras que sustentaban la cifra histórica superior
 al 99\,\% no están disponibles. Ninguna de las dos poblaciones aquí definidas
-sustenta esa cifra. Una ley de densidad para una población infinita requeriría
-especificar la población y demostrar una estimación asintótica.
+sustenta esa cifra.
+\section{Dos poblaciones, dos densidades}
+Para $n=2^e u$ libre de cuadrados, con $u$ impar y $e\in\{0,1\}$, tenemos $H(n)=\chi_4(u)$, donde $\chi_4$ es el carácter no principal módulo cuatro. En $n$ par, la fórmula del signo global da $W(E_n)=\chi_4(u)$. En $n$ impar, los signos coinciden exactamente en $n\equiv1,7\bmod8$. Escribamos $\chi_8(n)=(2/n)$ para el carácter que vale $+1$ en $1,7\bmod8$ y $-1$ en $3,5\bmod8$. En los impares $H(n)W(E_n)=\chi_8(n)$.
 
+\begin{teo}[Todos los representantes positivos]
+Hasta $X$ hay $6X/\pi^2+O(\sqrt X)$ representantes positivos libres de cuadrados y $4X/\pi^2+O(\sqrt X)$ coincidencias. La tasa tiende a $2/3$.
+\end{teo}
+\begin{proof}
+Para una clase impar $a\bmod8$ usamos $\mathbf1_{\rm libre}(n)=\sum_{d^2\mid n}\mu(d)$. Como $d$ es impar, $d^2\equiv1\bmod8$. La suma para esa clase es
+\[
+ \frac X8\sum_{d\ {\rm impar}}\frac{\mu(d)}{d^2}+O(\sqrt X)
+ =\frac X{\pi^2}+O(\sqrt X).
+\]
+Hay $O(\sqrt X)$ errores de redondeo y la cola del término principal cuesta $O(\sqrt X)$. El producto sobre primos impares vale $1/[(1-2^{-2})\zeta(2)]=8/\pi^2$. Los pares son el doble de los impares libres hasta $X/2$, en total $2X/\pi^2+O(\sqrt X)$; todos aciertan. A ellos se añaden dos de las cuatro clases impares.
+\end{proof}
+
+\begin{teo}[Representantes con todos los primos inertes]
+Sea $\mathcal I$ el conjunto de enteros libres de cuadrados con todos sus primos divisores congruentes con tres módulo cuatro, y $I(X)$ su número hasta $X$. Incluir o excluir el uno da los mismos equivalentes. En esta población la tasa de coincidencia es $1/2+O_B((\log X)^{-B})$ para cada $B>0$ fijo. Sin embargo, el signo del propio predictor tiene un sesgo:
+\[
+ \frac{1}{I(X)}\sum_{\substack{n\le X\\n\in\mathcal I}}H(n)
+ =-\frac{\pi}{4\log X}+O((\log X)^{-2}).
+\]
+\end{teo}
+\begin{proof}
+Incluyamos el uno. Sea $f=\mathbf1_{\mathcal I}$. Las tres funciones multiplicativas $f$, $f\chi_8$ y $f\chi_4$ están acotadas en módulo por uno y se anulan en potencias primas de exponente al menos dos. En los primos sus medias ponderadas por $\log p$ son $\rho=1/2,0,-1/2$, respectivamente: se suman las clases $3,7\bmod8$ con los valores del carácter correspondiente. El teorema de los números primos en progresiones de módulo fijo da $\sum_{p\le x}(g(p)-\rho)\log p=O_A(x/(\log x)^A)$ para cada $A>0$ y cada una de estas funciones $g$.
+
+Aplicamos el teorema 1.2 de de la Bretèche y Tenenbaum \cite{sd}. La condición de su clase $\mathcal F(1,3/4)$ sobre $\sum_{v\le p\le w}|g(p)|/p$ se sigue de Mertens. La condición de sumabilidad se reduce a $\sum_p p^{-3/2}<\infty$. Eligiendo $A$ arbitrariamente grande, el teorema da la expansión de la suma hasta cualquier orden fijo en potencias decrecientes de $\log X$. Para $\rho=0$ todos los coeficientes se anulan por el factor $1/\Gamma(-j)$ en su fórmula (1.10). Por tanto $\sum_{n\le X}f(n)\chi_8(n)=O_A(X/(\log X)^A)$ para todo $A$.
+
+Para calcular los otros dos coeficientes principales, pongamos $P(s)=\prod_{p\equiv3(4)}(1-p^{-2s})$ y $F_\pm(s)=\prod_{p\equiv3(4)}(1\pm p^{-s})$. Son las series de $f$ y $f\chi_4$ respectivamente ($\Re s>1$). La comparación de factores en cada primo da
+\[
+ F_+(s)^2=\frac{\zeta(s)}{L(s,\chi_4)}(1-2^{-s})P(s),
+ \qquad F_-(s)F_+(s)=P(s).
+\]
+Si $a=[P(1)/(2L(1,\chi_4))]^{1/2}>0$, los factores regulares en uno tras retirar $\zeta(s)^{1/2}$ y $\zeta(s)^{-1/2}$ valen $a$ y $P(1)/a$, respectivamente. Por la fórmula del coeficiente principal en el mismo teorema,
+\begin{align*}
+ I(X)&=\frac{aX}{\sqrt{\pi\log X}}\big(1+O(1/\log X)\big),\\
+ \sum_{n\le X}f(n)\chi_4(n)
+ &=\frac{P(1)X}{a\Gamma(-1/2)(\log X)^{3/2}}\big(1+O(1/\log X)\big).
+\end{align*}
+El cociente de coeficientes es $-P(1)/(2a^2)=-L(1,\chi_4)=-\pi/4$, usando la serie de la arcotangente. Esto da el sesgo del predictor. Para su acierto, el indicador en $\mathcal I$ es $(1+\chi_8(n))/2$. La estimación con $\rho=0$, dividida por $I(X)$, da la primera afirmación.
+\end{proof}
+Las dos densidades se refieren al signo de la ecuación funcional en poblaciones precisas. La composición de la muestra histórica y la distribución de los rangos algebraicos son preguntas distintas.
+
+\enlargethispage{2\baselineskip}
 \begin{thebibliography}{9}
+\bibitem{sd} R. de la Bretèche y G. Tenenbaum, \emph{Remarks on the Selberg--Delange method}, Acta Arithmetica 200 (2021), 349--369, teorema 1.2 y fórmula (1.10). \href{https://tenenb.perso.math.cnrs.fr/PPP/On-SD.pdf}{Texto de los autores}.
 \bibitem{rohrlich} D. E. Rohrlich, \emph{Elliptic curves and the Weil--Deligne
 group}, CRM Proceedings and Lecture Notes 4 (1994), 125--157.
 \bibitem{tian} Y. Tian, \emph{Congruent numbers and Heegner points},
