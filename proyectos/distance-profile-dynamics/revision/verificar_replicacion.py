@@ -1,6 +1,7 @@
 """Compara la dinámica sobre copias con las fórmulas del artículo."""
 from fractions import Fraction
 from itertools import combinations_with_replacement
+from random import Random
 
 
 def profile(matrix):
@@ -25,6 +26,45 @@ def compressed(matrix, counts):
 
 def triangle(a, b, c):
     return [[0, a, b], [a, 0, c], [b, c, 0]]
+
+
+def check_extensions():
+    rng = Random(13731)
+    for n in (3, 4, 7):
+        for h in (1, 2, 4):
+            size = n + h
+            alpha = Fraction(h, size - 2)
+            beta = 1 - alpha
+            # An equilateral space with h distinct leaves attached at point zero.
+            tree = [[0 if i == j else (1 if max(i,j) < n or min(i,j) == 0 else 2)
+                     for j in range(size)] for i in range(size)]
+            assert profile(tree)[0][1] == alpha
+            assert profile([row[:n] for row in tree[:n]])[0][1] == 0
+            for repeat in range(4):
+                points = [(rng.randrange(11), rng.randrange(11)) for _ in range(size)]
+                full = [[sum(abs(x - y) for x, y in zip(a, b)) for b in points]
+                        for a in points]
+                anchor = [row[:] for row in full]
+                small_anchor = [row[:n] for row in anchor[:n]]
+                diam = max(map(max, small_anchor))
+                for lam in (Fraction(1), Fraction(1, 4), Fraction(2, 5)):
+                    full = [row[:] for row in anchor]
+                    small = [row[:] for row in small_anchor]
+                    bound = Fraction(0)
+                    for step in range(5):
+                        old = [row[:n] for row in full[:n]]
+                        f, restricted, s = profile(full), profile(old), profile(small)
+                        for i in range(n):
+                            for j in range(i):
+                                extra = sum(abs(full[i][k] - full[j][k]) for k in range(n, size))
+                                assert f[i][j] == beta * restricted[i][j] + alpha * extra / h
+                        full = [[(1-lam)*a + lam*b for a,b in zip(ar, br)] for ar,br in zip(anchor, f)]
+                        small = [[(1-lam)*a + lam*b for a,b in zip(ar, br)] for ar,br in zip(small_anchor, s)]
+                        bound = lam * (2*beta*bound + alpha*diam)
+                        error = max(abs(small[i][j] - full[i][j]) for i in range(n) for j in range(i))
+                        assert error <= min(diam, bound)
+                        if lam < Fraction(1, 2):
+                            assert bound <= lam * alpha * diam / (1 - 2*lam*beta)
 
 
 def check():
@@ -53,3 +93,4 @@ def check():
 
 if __name__ == "__main__":
     check()
+    check_extensions()

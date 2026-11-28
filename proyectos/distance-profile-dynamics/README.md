@@ -12,6 +12,10 @@ El operador lleva disimilitudes a pseudométricas. La constante de Lipschitz 2 e
 
 La revisión deduce la actualización para multiplicidades arbitrarias. Para tres puntos, con distancias ordenadas A ≤ B ≤ C, repetir cada punto dos o más veces da el límite (0, B − A, B − A) y una fórmula para cada iteración. El triángulo de lados 1, 2 y 1 + √2 converge a cero con una observación por punto y a (0, 1, 1) cuando se duplican. Esta diferencia afecta a la partición final aun si las ubicaciones son idénticas. [Verificador con matrices expandidas](revision/verificar_replicacion.py)
 
+## Qué cambia al añadir observaciones
+
+Si se añaden h puntos a los n originales conservando sus distancias, el cambio de la distancia de perfiles de una pareja en una iteración es a lo sumo h/(n+h−2) veces su distancia inicial. El manuscrito demuestra que se alcanza la igualdad en una métrica estricta. También da una cota para varias iteraciones, otra uniforme para el límite anclado y un criterio suficiente para que una tanda de consultas conserve los k vecinos de una observación. En Pléyades se aplicó a quince vecinos con las coordenadas fijadas en entrenamiento. [Aplicación en Gaia](../gaia-distance-profile-validation/README.md)
+
 ## Cuestiones abiertas
 
 Siguen abiertos el umbral óptimo de la vecindad estable, las cuencas de atracción completas, las tasas en dimensión superior y una prueba corta de la contracción sin enumeración. Los experimentos de agrupamiento usan el número de clases conocido.

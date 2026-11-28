@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,geometry}
-\geometry{margin=24mm}
+\geometry{hmargin=24mm,vmargin=21mm}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
 \usepackage{enumitem}
@@ -17,11 +17,11 @@
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \title{Iterated Leave-Two-Out Distance Profiles on Finite Metric Spaces:\\Fixed Points and Certified Local Contraction}
 \author{Scientific collection of Robert Duan Montoya Cardona}
-\date{Revised edition of the research draft dated 9 October 2026}
+\date{27 November 2026; original research draft dated 9 October 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a nonlinear operator that replaces each pairwise distance by the mean absolute difference between the two corresponding distance profiles, excluding both endpoints. We prove that it sends symmetric hollow dissimilarities to pseudometrics; on pseudometrics its iterates decrease monotonically, and their limiting fixed points have at most two zero-distance equivalence classes. The operator is invariant under uniform off-diagonal translation and is Lipschitz with sharp constant two in the supremum norm. In four points, one invariant family reduces to Euclid's subtractive algorithm and exhibits discontinuous asymptotic behavior near balanced binary fixed points. For an unbalanced $3+1$ fixed point, we derive an explicit optimal local decay inequality, $Y_{t+3}\le Y_t/2$, supported by a complete set of independently checkable rational linear-programming dual certificates. We derive the exact update for arbitrary replication counts and solve all uniformly replicated three-point trajectories. We also describe a contraction-based anchored regularization and report preliminary clustering experiments, including failures. The originality of the exact operator and its results remains to be established by a comprehensive literature review.
+We study a nonlinear operator that replaces each pairwise distance by the mean absolute difference between the two corresponding distance profiles, excluding both endpoints. We prove that it sends symmetric hollow dissimilarities to pseudometrics; on pseudometrics its iterates decrease monotonically, and their limiting fixed points have at most two zero-distance equivalence classes. The operator is invariant under uniform off-diagonal translation and is Lipschitz with sharp constant two in the supremum norm. In four points, one invariant family reduces to Euclid's subtractive algorithm and exhibits discontinuous asymptotic behavior near balanced binary fixed points. For an unbalanced $3+1$ fixed point, we derive an explicit optimal local decay inequality, $Y_{t+3}\le Y_t/2$, supported by a complete set of independently checkable rational linear-programming dual certificates. We derive the exact update for arbitrary replication counts and solve all uniformly replicated three-point trajectories. For an isometric sample extension we prove a sharp pairwise one-step bound, finite-time estimates and a uniform anchored bound. A score-gap condition certifies nearest-neighbor stability for individually arriving observations. The originality of the exact operator and its results remains to be established by a comprehensive literature review.
 \end{abstract}
 \noindent\textbf{Keywords:} finite metric spaces; pseudometrics; nonlinear iterations; distance profiles; computer-assisted proof; clustering.\\
 \noindent\textbf{Status:} mathematical research draft, not peer reviewed. The rational certificate and verification code are distributed with the accompanying experimental project.
@@ -119,7 +119,7 @@ If $Y_0=0$, the binary pseudometric is fixed and the claim is immediate. Otherwi
 
 On a chamber described by $Az\le b$, $Y_t=c^\top z+c_0$. The inequality $Y_t\le1$ follows from any explicitly provided rational dual multiplier $\lambda\ge0$ satisfying
 $A^\top\lambda=c$ and $c_0+b^\top\lambda\le1$.
-A complete finite enumeration builds 36 branches at depth 1, certifying 12, then 864 branches at depth 2, certifying 816, and finally 1728 branches at depth 3, certifying all 1728. These 2556 terminal branches cover the whole parameter polytope. The accompanying `certificado\_q\_mitad.json` records sparse rational dual multipliers for each terminal branch. An independent verifier reconstructs the affine recurrences and every inequality with Python's exact rational arithmetic, verifies $A^\top\lambda=c$ and the dual bound without numerical optimization, and checks coverage of the entire ternary-depth sign tree (branching number 36). Its recorded result is 2556 valid branches, maximum upper bound $1$. At a terminal branch of depth one or two the bound persists through step three, because Proposition~\ref{prop:metric} makes every internal edge nonincreasing on physical trajectories. This proves $Y_3\le1=Y_0/2$ and, by homogeneity and the recurrence, \eqref{eq:q}.
+A complete finite enumeration builds 36 branches at depth 1, certifying 12, then 864 branches at depth 2, certifying 816, and finally 1728 branches at depth 3, certifying all 1728. These 2556 terminal branches cover the whole parameter polytope. The accompanying `certificado\_q\_mitad.json` records sparse rational dual multipliers for each terminal branch. An independent verifier reconstructs the affine recurrences and every inequality with Python's exact rational arithmetic, verifies $A^\top\lambda=c$ and the dual bound without numerical optimization, and checks coverage of the entire depth-three sign tree (branching number 36). Its recorded result is 2556 valid branches, maximum upper bound $1$. At a terminal branch of depth one or two the bound persists through step three, because Proposition~\ref{prop:metric} makes every internal edge nonincreasing on physical trajectories. This proves $Y_3\le1=Y_0/2$ and, by homogeneity and the recurrence, \eqref{eq:q}.
 
 For sharpness, $u=(h,0,0)$, $x=(s+h,s,s)$ with $h=1,s=10$ gives $Y_0,Y_1,Y_2,Y_3=2,2,2,1$.
 This example has a zero internal edge. For strict metrics, add $\varepsilon E$
@@ -149,7 +149,7 @@ The displayed neighborhood is sufficient; its threshold is not claimed optimal.
 \end{proof}
 
 \begin{remark}
-The exact dual certificates furnish a machine-checkable proof contingent on the correctness of the transparent combinatorial encoding and arithmetic verifier. An independent human and code audit is still necessary prior to publication.
+The exact dual certificates furnish a machine-checkable proof contingent on the correctness of the transparent combinatorial encoding and arithmetic verifier. The accompanying verifier allows the recurrence, sign chambers and coverage checks to be audited separately.
 \end{remark}
 
 \section{Replicated observations}
@@ -197,6 +197,49 @@ is complete. Banach's theorem gives a unique limit $R_*$ satisfying $(1-\lambda)
 \]
 A distinct multiscale metric is $\rho_T=\sum_{t=0}^T w_tD_t$ with $w_t\ge0$, $w_0>0$, and $\sum_t w_t=1$.
 
+\section{Adding observations to a fixed metric sample}
+Let $S$ contain $n\ge3$ points and let $S^+$ be an isometric extension by $h\ge1$ points. All original pairwise distances are retained. Write
+$\alpha=h/(n+h-2)$ and $\beta=1-\alpha$. For any pseudometric $F$ on $S^+$, denote its restriction by $F|_S$.
+\begin{theorem}[One step and a sharp pairwise bound]
+For $i,j\in S$, $i\ne j$, put $W_{ij}=h^{-1}\sum_{k\in S^+\setminus S}|F_{ik}-F_{jk}|$. Then
+\[
+ \OO_{n+h}(F)_{ij}=\beta\OO_n(F|_S)_{ij}+\alpha W_{ij},
+ \qquad
+ |\OO_{n+h}(F)_{ij}-\OO_n(F|_S)_{ij}|\le\alpha F_{ij}.
+\]
+For every $n,h$ the constant $\alpha$ is attained on a strict metric extension.
+\end{theorem}
+\begin{proof}
+Split the defining sum into the $n-2$ old witnesses and the $h$ new ones.
+Both averages lie in $[0,F_{ij}]$ by the reverse triangle inequality.
+For equality, give the original $n$ points mutual distance one. Attach $h$ distinct leaves to $i$, each by an edge of length one, using the shortest-path metric of the enlarged graph. All original witnesses contribute zero on $(i,j)$. Each leaf is one unit from $i$ and two from $j$, and contributes one. This realizes the bound exactly.
+\end{proof}
+\begin{corollary}[Finite time and anchored limits]
+Let $M$ be the diameter of the original sample. Let $e_t$ be the maximum discrepancy on original pairs when iterating independently on $S$ and $S^+$ from the same restricted initial distances. Then
+\[
+ e_t\le M\min\left\{1,\ \alpha\sum_{k=0}^{t-1}(2\beta)^k\right\}.
+\]
+For the anchored dynamics \eqref{eq:anchored}, anchored to the respective initial samples with the same $\lambda<1/2$, the limiting discrepancy satisfies
+\[
+ e_*\le \frac{\lambda\alpha}{1-2\lambda\beta}M.
+\]
+\end{corollary}
+\begin{proof}
+Write $D_t,F_t$ for the two iterates. Original pairwise distances in both are bounded above by their common initial values. This follows from entrywise decrease for the free iteration and from the invariant set for the anchored iteration. Subtract $\OO_n(D_t)_{ij}$ in the one-step identity. The difference for the old-witness term is bounded by $2e_t$ using Proposition~\ref{prop:gauge}. The difference $|W_{ij}-\OO_n(D_t)_{ij}|$ is at most $M$, since both quantities lie between zero and the initial distance of that pair. Thus $e_{t+1}\le2\beta e_t+\alpha M$, with $e_0=0$ and $e_t\le M$. This gives the finite sum, including the case $2\beta=1$. The anchors agree on original pairs, so in the anchored case the whole right-hand side of the recursion is multiplied by $\lambda$. Passing to the two fixed points and solving yields the second bound.
+\end{proof}
+
+\paragraph{One query or a batch.}
+For $m\ge2$ fixed references and one query $x$ let $s_j$ be its profile distance to reference $j$, computed using the $m-1$ other references. Suppose $h$ further queries arrive and the base metric remains fixed. By the one-step identity every joint score lies in
+\[
+ \frac{(m-1)s_j}{m-1+h}\ \le\ s_j^{+}\ \le\
+ \frac{(m-1)s_j+h d(x,j)}{m-1+h}.
+\]
+In particular, let $J$ be the first $k<m$ references under the individual score. If
+\[
+ \max_{j\in J}\big[(m-1)s_j+h d(x,j)\big]
+ < (m-1)\min_{\ell\notin J}s_\ell ,
+\]
+then every member of $J$ precedes every outsider for all such batches. This is a sufficient certificate. Overlapping intervals can still produce the same neighbors in an observed batch. An independent recalibration of the coordinates can also change the base metric and falls outside the bound.
 \section{Exploratory clustering evidence and limitations}
 We evaluated average-linkage hierarchical clustering on raw Euclidean distances $D_0$, on $\OO_n^2(D_0)$, and on the fixed multiscale mixture $0.5D_0+0.3D_1+0.2D_2$. A standard spectral-clustering baseline used a ten-nearest-neighbor graph. Each synthetic row below is the average adjusted Rand index (ARI) over 30 randomly seeded datasets with 120 observations. The number of clusters was set to the \emph{true} number of classes for evaluation; this is not automatic selection of class count.
 \begin{center}\small
@@ -215,9 +258,10 @@ Eight added noise dimensions & 0.000 & 0.001 & 0.000 & 0.530\\\bottomrule
 The circles result depends strongly on geometry: at inner-to-outer radius ratio $0.40$, two iterations gave mean ARI $1.00$ over 20 seeds for noise $0.035$, whereas at ratio $0.46$ the mean was $0.135$. A five-neighbor spectral graph also yielded ARI $1.00$ in the latter case: spectral-10 is therefore \emph{not} a tuned spectral baseline. Outlier contamination and duplication of observations change results substantially. The transformation is transductive, and it costs $O(n^3)$ time per iteration; the optimized implementation uses $O(n^2)$ memory. The experiments do not establish general superiority or original algorithmic novelty.
 
 \section{Research agenda}
-Several mathematical questions remain: a human-readable proof of the sharp contraction bound avoiding extensive case enumeration; a complete classification of four-point attraction basins; quantitative rates for higher $n$; and a stability theory for data-dependent sample size. Applied work must evaluate unsupervised class-count determination, genuine held-out protocols, tuned spectral and density baselines, sample duplication, and adversarial or noisy perturbations. The possibility that this operator or its properties have previously been studied requires thorough searches of the mathematical literature.
+Open problems include a short proof of the local contraction, four-point attraction basins, rates for larger samples and uniform-in-time extension bounds for free iterates. Clustering still requires held-out evaluation with an estimated class count and tuned baselines. Originality requires a broader literature review.
 
-\begin{thebibliography}{9}
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
 \bibitem{CoifmanLafon2006} R. R. Coifman and S. Lafon, ``Diffusion maps,'' \emph{Applied and Computational Harmonic Analysis} \textbf{21} (2006), 5--30, \href{https://doi.org/10.1016/j.acha.2006.04.006}{doi:10.1016/j.acha.2006.04.006}.
 \bibitem{Jin2014} R. Jin, V. E. Lee and L. Li, ``Scalable and axiomatic ranking of network role similarity,'' \emph{ACM Transactions on Knowledge Discovery from Data} \textbf{8}(1) (2014), \href{https://doi.org/10.1145/2518176}{doi:10.1145/2518176}.
 \end{thebibliography}

@@ -76,6 +76,13 @@ Perfiles & .755539 & .125160 & .766772 & .125070\\\bottomrule
 \end{center}
 Los perfiles mejoran el Brier euclídeo en las tres repeticiones. Su AUC cae en dos y sube en una. Frente al radio, la diferencia de Brier medio es $+0.000041$ y la de AUC media es $-0.015594$. En el protocolo espacial, los perfiles mejoran el Brier un 7,03\,\% frente a la euclídea y un 3,57\,\% frente al radio. La prevalencia puede obtener AUC inferior a $0.5$ porque la constante de entrenamiento varía entre pliegues y la puntuación agrupa pliegues. Los sectores comparten cúmulo, catálogo e instrumento. Sigue pendiente evaluar el procedimiento prefijado en otro cúmulo y comprobar si anticipa multiplicidad medida independientemente.
 
+\subsection*{Qué cambia al predecir un lote}
+Mantenemos el ajuste y la escala del entrenamiento. Para cada consulta $x$, incorporar otras $h$ consultas añade $h$ testigos al perfil de cada candidato. Si $s_j=\delta_S(x,j)$, cada nuevo término está entre cero y $d(x,j)$, por la desigualdad triangular. Para los quince primeros vecinos $J$, basta que
+\[
+ \max_{j\in J}\{(m-1)s_j+h d(x,j)\}<(m-1)\min_{\ell\notin J}s_\ell
+\]
+para preservar el conjunto, pues los dos lados acotan por arriba y por abajo los numeradores rivales. Con una consulta adicional arbitraria, la desigualdad se cumple en 193, 221 y 231 de las 319 estrellas en las tres repeticiones y en 214 al usar sectores. Al añadir todo el pliegue de prueba, el criterio suficiente deja de certificar casos. Calculando los perfiles completos, los quince vecinos se conservan en 200, 205, 228 y 184 estrellas, respectivamente. La probabilidad pronosticada se conserva en 291, 292, 300 y 285. Un cambio de vecinos puede mantener el número de positivos.
+\clearpage
 \section{Reproducción y procedencia}
 La carpeta de esta edición incluye las dos respuestas Gaia, la correspondencia de identificadores de Torres, la clasificación de las 319 fuentes y los resultados de cada semilla. El verificador contrasta estas tablas y ofrece una opción para volver a consultar las tres tablas espectroscópicas originales, verificar su SHA-256 y repetir la unión por identificador. La tabla de astrometría contiene cinco coordenadas y los pliegues por identificador. El verificador de predicción inductiva reproduce las seis parejas AUC/Brier del contraste transductivo de vecinos frente a la tabla previa y las dieciséis parejas del análisis inductivo. La opción \texttt{-{}-fuentes} coteja las dos huellas Git, repite la selección con el lector original y compara las coordenadas y particiones de cada fila.
 

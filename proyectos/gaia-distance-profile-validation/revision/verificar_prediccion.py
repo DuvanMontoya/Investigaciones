@@ -111,7 +111,41 @@ def check_operator():
     assert np.allclose(first, standardize(astrometry[:5], astrometry[5:6])[1])
 
 
-def evaluate(data, labels):
+def batch_effect(refs, queries, cross, individual, labels):
+    m = len(refs)
+    h = len(queries) - 1
+    among_queries = euclidean(queries, queries)
+    counts = np.zeros(4, dtype=int)
+    for i, score in enumerate(individual):
+        order = np.argsort(score, kind="stable")
+        chosen = order[:15]
+        cutoff = (m - 1) * score[order[15]]
+        # Una holgura positiva evita declarar el certificado en empates numéricos.
+        upper = (m - 1) * score[chosen]
+        one = np.max(upper + cross[i, chosen]) < cutoff - 1e-10
+        all_new = np.max(upper + h * cross[i, chosen]) < cutoff - 1e-10
+        witnesses = np.arange(len(queries)) != i
+        extra = np.abs(among_queries[i, witnesses, None] - cross[witnesses]).sum(axis=0)
+        joint = ((m - 1) * score + extra) / (m - 1 + h)
+        if i == 0:
+            # Cotejo directo en la matriz conjunta, sin la descomposición de testigos.
+            both = np.vstack((refs, queries))
+            d = euclidean(both, both)
+            for j in range(m):
+                witness = np.arange(len(both))
+                witness = witness[(witness != j) & (witness != m)]
+                direct = np.mean(np.abs(d[m, witness] - d[j, witness]))
+                assert abs(direct - joint[j]) < 1e-10
+        assert np.all(np.abs(joint - score) <= h * cross[i] / (m - 1 + h) + 1e-10)
+        joint_chosen = np.argsort(joint, kind="stable")[:15]
+        same_set = np.array_equal(np.sort(chosen), np.sort(joint_chosen))
+        same_prediction = labels[chosen].sum() == labels[joint_chosen].sum()
+        assert not all_new or same_set
+        counts += [one, all_new, same_set, same_prediction]
+    return counts
+
+
+def evaluate(data, labels, batch_results):
     raw = np.array([[float(r[k]) for k in ASTROMETRY] for r in data])
     historical = read(HERE / "pleyades_validacion.csv")
     # Esta rama transductiva sirve para cotejar cada partición con la publicación previa.
@@ -126,6 +160,7 @@ def evaluate(data, labels):
     partitions.append(("sectores", np.floor(5 * angle / (2 * np.pi)).astype(int)))
     for protocol, folds in partitions:
         assert set(folds) == set(range(5))
+        totals = np.zeros(4, dtype=int)
         pred = {method: np.zeros(len(raw)) for method in METHODS}
         archive_pred = {name: np.zeros(len(raw)) for name in ("original_knn15", "operador_knn15")}
         for fold in range(5):
@@ -136,12 +171,17 @@ def evaluate(data, labels):
             reference_radii = np.linalg.norm(refs, axis=1)
             radii = np.abs(np.linalg.norm(queries, axis=1)[:, None] - reference_radii)
             pred["prevalencia"][test] = labels[train].mean()
+            individual = profiles(euclidean(refs, refs), cross)
+            totals += batch_effect(refs, queries, cross, individual, labels[train])
             for method, dist in (("radio", radii), ("euclidea", cross),
-                                 ("perfiles", profiles(euclidean(refs, refs), cross))):
+                                 ("perfiles", individual)):
                 pred[method][test] = nearest(labels[train], dist)
             if protocol != "sectores":
                 for method, dist in (("original_knn15", full_d), ("operador_knn15", full_op)):
                     archive_pred[method][test] = nearest(labels[train], dist[np.ix_(test, train)])
+        batch_results.append(dict(zip(("protocolo", "garantia_uno", "garantia_lote",
+                                       "vecinos_identicos", "prediccion_identica"),
+                                      (protocol, *map(str, totals)))))
         for method, values in archive_pred.items():
             if protocol != "sectores":
                 old, = [r for r in historical if r["semilla"] == protocol and r["metodo"] == method]
@@ -164,7 +204,9 @@ def main():
     assert [r["source_id"] for r in data] == [r["source_id"] for r in groups]
     labels = np.array([int(float(r["ruwe"]) > 1.4) for r in groups])
     assert len(set(r["source_id"] for r in data)) == 319 and labels.sum() == 63
-    assert list(evaluate(data, labels)) == read(SCORES)
+    batch_results = []
+    assert list(evaluate(data, labels, batch_results)) == read(SCORES)
+    assert batch_results == read(HERE / "pleyades_efecto_lote.csv")
     print("319 estrellas, tres particiones estratificadas y cinco sectores del cielo comprobados.")
 
 
