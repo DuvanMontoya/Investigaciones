@@ -1,0 +1,33 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[hmargin=23mm,vmargin=18mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Proyecto Galileo: qué se puede contrastar en la fase I}
+\author{Revisión del archivo de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+
+
+\section*{Alcance y procedencia}
+Esta nota revisa el informe histórico de la fase I, conservado como PDF y código Python. Reutiliza las doce observaciones históricas de alcance horizontal, las diez liberaciones de la rampa moderna y las tres medias fotométricas del archivo. La tabla moderna es idéntica en las cuatro fases. En el trabajo moderno, los autores del artículo son Ishaan Sharma, Blaise DeMairo y Alexander Liddawi \cite{sharma}.
+\section*{Validación histórica sin reajuste numérico}
+Para $D_i=c\sqrt{H_i}+e_i$, el estimador de mínimos cuadrados es $\hat c=\sum_jD_j\sqrt{H_j}/\sum_j H_j$. Si se retira el punto $i$,
+\[
+ D_i-\hat c_{-i}\sqrt{H_i}
+ =\frac{D_i-\hat c\sqrt{H_i}}{1-H_i/\sum_j H_j}.
+\]
+La identidad resulta al restar $D_i\sqrt{H_i}$ del numerador y $H_i$ del denominador. El cociente muestra por qué un punto de gran altura puede tener un error al retirarlo mayor que el residuo del ajuste completo. Las unidades son las \emph{punti} de la tabla de origen.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Configuración & Alturas & Error de ajuste & Error al retirar cada altura\\\midrule
+Con plataforma & 5 & 13,760 & 16,925\\
+Sin plataforma & 7 & 43,723 & 51,921\\\bottomrule
+\end{tabular}\end{center}
+El verificador reproduce los doce residuos de validación por eliminación directa y por la identidad. Las cinco alturas con plataforma y las siete sin plataforma pertenecen a montajes distintos. El peor desempeño del modelo de raíz en el segundo montaje admite efectos geométricos de salida.
+\section*{Datos modernos y límite de las tres medias}
+Las 159 filas modernas incluyen diez orígenes y 149 tiempos positivos. En validación por liberación, entrenar y evaluar sobre las mismas diez trayectorias en sucesivas fases compara modelos sobre una muestra compartida. Para las tres medias del estudio fotométrico, las cantidades $2s/\bar t^2$ son 1,969, 3,056 y 4,193 m/s$^2$. Interpretarlas como aceleraciones requiere que cada distancia y tiempo se midan desde el mismo origen con salida desde reposo. Además, $2s/\bar t^2$ y la media de $2s/t_i^2$ difieren, por convexidad de $t^{-2}$; bajo esas hipótesis la primera es una cota inferior para la segunda. Los tiempos individuales faltan para cuantificar la diferencia.
+\begin{thebibliography}{1}\bibitem{sharma} I. Sharma, B. DeMairo y A. Liddawi, \emph{Analyzing Galileo's distance-time relationship for rolling motion on an inclined plane}. \url{https://doi.org/10.64804/yzsmqz88}.\end{thebibliography}
+\end{document}

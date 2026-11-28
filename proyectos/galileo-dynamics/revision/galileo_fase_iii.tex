@@ -1,0 +1,432 @@
+% !TeX program = lualatex
+% PROYECTO GALILEO — FASE III
+% Fuente LaTeX completa y modificable. Reproducir con:
+%   lualatex -interaction=nonstopmode articulo.tex
+%   biber articulo
+%   lualatex -interaction=nonstopmode articulo.tex
+%   lualatex -interaction=nonstopmode articulo.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[Scale=0.88]
+\setmathfont{Latin Modern Math}
+\usepackage[margin=20.6mm,top=23.2mm,bottom=22mm,headheight=15pt,headsep=10pt]{geometry}
+\usepackage{mathtools,graphicx,booktabs,tabularx,array,multirow,siunitx}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor,microtype,enumitem,titlesec,fancyhdr,caption}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing,positioning}
+\usepackage{xurl}\usepackage{hyperref,bookmark,csquotes}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=5]{biblatex}
+\addbibresource{../historia/fase-III/referencias.bib}
+\definecolor{ink}{HTML}{17304B}
+\definecolor{bluegray}{HTML}{516172}
+\definecolor{sea}{HTML}{148A91}
+\definecolor{warm}{HTML}{C47D2A}
+\definecolor{cream}{HTML}{F5F8F9}
+\definecolor{linegray}{HTML}{DCE5E9}
+\definecolor{alert}{HTML}{A14E52}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,pdftitle={De Galileo a una cinemática por energía y disipación: un programa de pruebas falsables},pdfauthor={Proyecto Galileo: análisis reproducible},pdfsubject={Mecánica, dinámica de rodadura, identificación, metrología}}
+\captionsetup{font=small,labelfont={sf,bf},justification=raggedright,singlelinecheck=false,skip=7pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{sea}}{\thesubsubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{17pt}{8pt}
+\titlespacing*{\subsection}{0pt}{13pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{bluegray} PROYECTO GALILEO \quad\textcolor{sea}{/}\quad FASE III}
+\fancyhead[R]{\sffamily\scriptsize\color{bluegray} INVESTIGACIÓN REPRODUCIBLE}
+\fancyfoot[L]{\sffamily\scriptsize\color{bluegray} 27 OCT 2026}
+\fancyfoot[R]{\sffamily\scriptsize\color{bluegray} \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\chaplead}[1]{\begin{tcolorbox}[enhanced,colback=cream,colframe=cream,boxrule=0pt,arc=1mm, left=3mm,right=3mm,top=2.2mm,bottom=2.2mm,borderline west={2.2pt}{0pt}{sea}]\small\color{ink}#1\end{tcolorbox}}
+\newtcolorbox{resultbox}[1][]{enhanced,colback=cream,colframe=linegray,boxrule=.6pt,arc=1mm,left=3mm,right=3mm,top=3mm,bottom=3mm,#1}
+\newcommand{\noteline}[1]{{\small\color{bluegray}#1}}
+\newcommand{\ev}[1]{\textsf{#1}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\Loo}{\mathrm{LOTO}}
+\newcommand{\Ms}{\mathrm{ms}}
+\newcommand{\etal}{\emph{et al.}}
+\newcommand{\shadowline}{\noindent\textcolor{linegray}{\rule{\linewidth}{0.6pt}}}
+\renewcommand{\arraystretch}{1.24}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{6mm}
+\noindent\begin{minipage}[t]{.72\linewidth}
+{\sffamily\footnotesize\bfseries\color{sea} NOTA TÉCNICA DE INVESTIGACIÓN \quad / \quad VERSIÓN 3.0}
+\end{minipage}\hfill{\sffamily\footnotesize\color{bluegray} 27 OCTUBRE 2026}\par
+\vspace{8mm}
+\noindent{\sffamily\color{ink}\fontsize{27}{33}\selectfont\bfseries
+De Galileo a una\par
+cinemática por energía\par
+y disipación\par}
+\vspace{5mm}
+{\sffamily\color{bluegray}\fontsize{13}{18}\selectfont
+Una formulación general, intuitiva y falsable del movimiento de rodadura; contraste con mediciones históricas y contemporáneas\par}
+\vspace{9mm}
+\noindent\textcolor{sea}{\rule{\linewidth}{2.1pt}}
+\vspace{8mm}
+\begin{resultbox}
+{\sffamily\bfseries\color{ink} Pregunta central}\par
+¿Existe una desviación reproducible de la cinemática cuadrática que sobreviva al control independiente de la geometría, la inercia, las fuerzas disipativas y los errores de tiempo? Presentamos un marco común para formular la pregunta, derivamos sus soluciones límite y lo confrontamos con tres registros históricos y modernos, más una referencia independiente sobre rodadura irregular.
+\end{resultbox}
+\vspace{8mm}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{ink}}p{32mm}X@{}}
+Estado científico & Estudio de modelos e identificación; no se proclama una nueva ley fundamental.\\
+Datos usados & 149 tiempos de 10 recorridos (2026), siete observaciones históricas (1961), tres medias instrumentales (2026).\\
+Prueba externa & Evidencia publicada sobre umbrales e histéresis en objetos irregulares (2025), utilizada como contraste conceptual.\\
+Entregables & Este manuscrito en \LaTeX{}, su PDF compilado, fuentes, datos públicos, cálculos, gráficos y un protocolo de falsación.\\
+\end{tabularx}
+\vfill
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[very thick,ink] (0,.05)--(6.2,1.65);
+\draw[sea,thick,-{Stealth[length=2.3mm]}] (1.5,.44)--(3.05,.84);
+\draw[warm,thick,dashed] (1.52,.48) .. controls (3.2,1.6) and (4.7,1.3) .. (6.1,.14);
+\draw[ink,fill=white,line width=1.1pt] (1.25,.68) circle(.21);
+\node[font=\sffamily\scriptsize,bluegray,anchor=west] at (6.4,.85) {gravedad + forma + pérdidas};
+\node[font=\sffamily\scriptsize,bluegray,anchor=west] at (6.4,.40) {\(\longrightarrow\) trayectoria verificable};
+\end{tikzpicture}
+\clearpage
+
+\section*{Resumen}
+Se propone una síntesis operativa de la cinemática de Galileo mediante el balance de energía de una coordenada de movimiento con masa efectiva, potencial geométrico y fuerzas disipativas. Se derivan las soluciones exactas para arrastre lineal y cuadrático, cuyo límite sin pérdidas es la parábola $s=\frac12 a_0t^2$. Esta síntesis \emph{no constituye una teoría fundamental nueva}: reúne herramientas de mecánica clásica para hacer explícitas hipótesis que la fórmula escolar omite. Se analiza un conjunto abierto con 149 observaciones válidas de diez recorridos sobre una canaleta (Sharma, DeMairo y Liddawi, 2026), siete observaciones de un reloj de agua histórico reproducidas por Harvard Project Physics y tres medias de un sistema de fototransistores (Satta y colaboradores, 2026). El arrastre cuadrático reduce marginalmente el error al dejar fuera recorridos completos en béisbol ($62,261\to62,087$~ms), pero el intervalo bootstrap exploratorio de mejora incluye cero; para ping-pong, el mejor ajuste coincide con el caso sin arrastre. La tabla de 1961 favorece predictivamente el exponente galileano frente a un exponente libre. Las medias publicadas por el estudio instrumental no permiten reconstruir una trayectoria sincronizada. Se demuestra una no identificabilidad de parámetros dinámicos y de calibración temporal y se define un protocolo de réplica instrumental independiente.
+
+\textbf{Palabras clave:} Galileo; rodadura; mecánica clásica; arrastre; Lambert $W$; $\log\cosh$; identificabilidad; inferencia; validación fuera de muestra; incertidumbre.
+\begin{resultbox}
+{\sffamily\bfseries\color{ink} Los cuatro resultados que sobreviven a la auditoría}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item La \textbf{parábola es el caso límite exacto}, no la única familia física posible.
+\item La relación $s\propto t^2$ es \textbf{competitiva} en dos conjuntos independientes; ninguna corrección probada demuestra mejora reproducible.
+\item Una discrepancia entre aceleración observada e ideal \textbf{no identifica la causa} sin medir por separado ángulo, contacto y pérdidas.
+\item Hay movimientos verdaderamente no cuadráticos por \textbf{efectos geométricos clásicos}, incluso con umbrales y transiciones \cite{qian2025}.
+\end{enumerate}
+\end{resultbox}
+
+\section{Objetivo, alcance y criterio de descubrimiento}
+\chaplead{La propuesta no es reemplazar una parábola por una curva que se le parezca. Es definir una ley \emph{más amplia y comprobable} que recupere la parábola exactamente cuando sus hipótesis son válidas y que haga predicciones independientes cuando dejan de serlo.}
+
+Galileo mostró que, para movimiento uniformemente acelerado desde el reposo, la distancia es proporcional al cuadrado del tiempo. La reconstrucción moderna se escribe $s(t)=a_0t^2/2$. La expresión no afirma que \emph{todo} objeto sobre \emph{toda} pista mantenga aceleración constante. La mecánica contemporánea ya distingue rodadura, deslizamiento, resistencia aerodinámica, deformación e irregularidad geométrica \cite{goldstein,galileo1638}.
+
+Separamos cuatro preguntas lógicamente diferentes: (i) si una curva alternativa reproduce las mismas observaciones; (ii) si hay fuerzas adicionales que hacen variar la aceleración; (iii) si un modelo dinámico derivado de esas fuerzas predice mejor ensayos \emph{no vistos}; y (iv) si subsiste algún residuo incompatible con modelos clásicos calibrados de forma independiente. Solo la última podría abrir una cuestión física fundamental. Ninguno de los datos existentes satisface hoy ese nivel de prueba.
+
+\section{Trazabilidad de las evidencias y tamaño muestral real}
+Se utiliza una jerarquía explícita de fuentes.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{43mm}X@{}}
+\toprule
+\textbf{Fuente} & \textbf{Datos usados} & \textbf{Qué permite concluir}\\
+\midrule
+Sharma \etal{} (2026) \cite{sharma2026,sharmadata2026} & 149 parejas posición--tiempo, 10 recorridos (5+5), canaleta declarada de $24^\circ$ & Estimar curvas $t(s)$ y error predictivo por recorrido; no calibrar por separado todas las fuerzas.\\
+Settle (1961) vía Harvard Project Physics \cite{settle1961,harvard1968} & 7 parejas distancia--volumen de reloj de agua & Contrastar potencias si el caudal es aproximadamente constante; no obtener tiempos SI sin calibración de flujo.\\
+Satta \etal{} (2026) \cite{satta2026} & 3 medias de intervalo, fototransistores & Revisar coherencia de resúmenes; no inferir aceleración a partir de marcas sincronizadas inexistentes.\\
+Qian, Jung y Mahadevan (2025) \cite{qian2025,qiandata} & Resultados publicados de cuerpos irregulares & Contraste externo conceptual: transiciones, histéresis y tiempos de demora en mecánica clásica.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Independencia:} 149 filas no equivalen a 149 experimentos. Los residuos dentro de una misma trayectoria están correlacionados. Toda validación principal excluye un recorrido \emph{entero}; cualquier intervalo de incertidumbre debe construirse a partir de los diez recorridos o, por objeto, de los cinco recorridos existentes.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.95\linewidth]{../historia/fase-III/figuras/02_datos_2026.png}
+\caption{Datos experimentales abiertos de Sharma \etal{} (2026). Los 149 puntos de distancia positiva incluyen 75 de béisbol y 74 de ping-pong; las líneas son ajustes de la ley galileana, no trayectorias adicionales. Fuente: \cite{sharmadata2026}.}\end{figure}
+
+\subsection{Auditoría antes de ajustar}
+Los registros de ping-pong contienen \textbf{ocho disminuciones} de tiempo al pasar a marcas espaciales posteriores dentro de un mismo recorrido. Este patrón no es admisible como tiempo acumulado exacto de un objeto que avanza, aunque puede aparecer por el procedimiento de digitalización, la estimación de video o el emparejamiento de marcas. Los puntos se preservaron íntegros: no se repararon con interpolaciones ficticias. La resolución nominal de 60 fotogramas/s es $\sim16,7$ ms por imagen; imprimir tres cifras decimales no equivale automáticamente a una incertidumbre temporal de 1 ms. Los datos originales y una auditoría fila a fila acompañan este manuscrito.
+
+\section{Una formulación unificada y físicamente interpretable}
+\chaplead{Proponemos trabajar primero con \emph{energía, posición y velocidad}, no escoger de antemano una familia de curvas. Las funciones parabólica, exponencial y $\log\cosh$ aparecen como soluciones exactas de un mismo marco dinámico.}
+
+\subsection{Balance de energía para una trayectoria unidimensional}
+Sea $s$ la coordenada de avance a lo largo de una pista, $v=\dot s\ge 0$, $U(s)$ el potencial gravitatorio, y $M(s)>0$ la \emph{masa efectiva} de traslación más rotación en un modelo reducido, que puede depender del contacto y de la geometría. Si $D(s,v)\ge0$ es la fuerza disipativa tangencial, el balance local es
+\begin{equation}
+\boxed{\frac{\dd}{\dd t}\left[\tfrac12M(s)v^2+U(s)\right]=-D(s,v)\,v.}
+\label{eq:energia}
+\end{equation}
+Siempre que $v>0$, definir $w(s)=v(s)^2$ permite escribir
+\begin{equation}
+\boxed{\frac{\dd}{\dd s}\left[\tfrac12M(s)w(s)\right]=-U'(s)-D\bigl(s,\sqrt{w(s)}\bigr),\qquad
+ t(s)=\int_0^s\frac{\dd u}{\sqrt{w(u)}}.}
+\label{eq:maestra}
+\end{equation}
+
+La ecuación \eqref{eq:maestra} es nuestra \emph{forma operativa de referencia}. El procedimiento conceptual consiste en: medir geometría y masa efectiva; caracterizar disipación de manera independiente; resolver una ecuación de primer orden para $w(s)$; integrar el tiempo; comparar predicciones con trayectorias reservadas. No es una ley nueva sino una formulación accesible del balance clásico; su ventaja es \textbf{separar las hipótesis físicas del ajuste matemático}.
+
+\textbf{Dominio de validez.} Si hay deslizamiento, impactos, discontinuidades, velocidad que cambia de signo o varios grados de libertad acoplados, la reducción escalar puede fallar: hay que volver a ecuaciones para posición, orientación y velocidades. El punto $v=0$ exige tratar la integral de manera impropia o utilizar directamente las ecuaciones temporales; no debe dividirse por $v$ en reposo sin justificar el límite.
+
+\subsection{Caso canónico y fuerzas adicionales}
+En una pista recta con masa efectiva constante $M=m+I/r_c^2$, ángulo $\theta$, resistencia constante de referencia $F_0$ y arrastres lineal y cuadrático,
+\begin{equation}
+\boxed{\dot v=a_0-bv-cv^2,\quad \dot s=v,\qquad
+\begin{aligned}
+a_0&=\frac{mg\sin\theta-F_0}{M},\\
+b&=\frac{k_1}{M},\qquad c=\frac{k_2}{M}.
+\end{aligned}}
+\label{eq:riccati}
+\end{equation}
+Se requiere $a_0>0$, $b,c\ge0$, condiciones iniciales $s(0)=v(0)=0$ y ausencia de transiciones de contacto en el tramo considerado. Dimensiones: $[a_0]=\mathrm{m}/\mathrm{s}^2$, $[b]=\mathrm{s}^{-1}$ y $[c]=\mathrm{m}^{-1}$.
+
+Una forma útil \emph{sin elegir una función especial} es parametrizar la solución mediante la velocidad:
+\begin{equation}
+\boxed{t(v)=\int_0^v\frac{\dd u}{a_0-bu-cu^2},\qquad
+s(v)=\int_0^v\frac{u\,\dd u}{a_0-bu-cu^2}.}
+\label{eq:velparam}
+\end{equation}
+Estos integrales elementales muestran cómo cambiar de forma intuitiva de un modelo a otro: $b=c=0$ (Galileo), $b>0$ (lineal), $c>0$ (cuadrático), $b,c>0$ (mixto). La parametrización solo es válida antes de alcanzar la velocidad terminal, donde el denominador se anula.
+
+\section{Tres soluciones exactas anidadas}
+\subsection{Sin resistencia: el teorema de Galileo}
+Con $b=c=0$, $v(t)=a_0t$ y
+\begin{equation}
+\boxed{s_G(t)=\frac12a_0t^2,\qquad t_G(s)=\sqrt{\frac{2s}{a_0}}.}
+\label{eq:galileo}
+\end{equation}
+La unicidad procede de integrar $\ddot s=a_0$ con las dos condiciones iniciales. Por ello, \emph{una curva genuinamente diferente no puede satisfacer exactamente estas mismas condiciones en todos los tiempos}. Las observaciones finitas no bastan por sí solas para establecer la constancia de la aceleración.
+
+\subsection{Resistencia lineal: exponencial y Lambert \(W\)}
+Para $c=0$, $b>0$,
+\begin{equation}
+\boxed{s_\ell(t)=\frac{a_0}{b^2}\bigl(bt-1+e^{-bt}\bigr).}
+\label{eq:lineal}
+\end{equation}
+La inversión exacta para $s\ge0$ puede escribirse con la \emph{rama principal} $W_0$ de Lambert:
+\begin{equation}
+\boxed{t_\ell(s)=\frac{1+\frac{b^2s}{a_0}+W_0\!\left(-e^{-1-b^2s/a_0}\right)}{b}.}
+\label{eq:lambert}
+\end{equation}
+La rama principal produce $t\ge0$ y, para $s=0$, $W_0(-e^{-1})=-1$. La familia \emph{no} debe interpretarse como arrastre medido: el parámetro $b$ requiere un experimento de identificación. Su expansión temporal es
+\[s_\ell(t)=\tfrac12a_0t^2-\tfrac16a_0bt^3+O(t^4),\]
+que muestra cómo surge una corrección cúbica desde fuerzas clásicas ordinarias.
+
+\subsection{Resistencia cuadrática: la función \(\log\cosh\)}
+Para $b=0$, $c>0$,
+\begin{equation}
+\boxed{s_q(t)=\frac1c\log\cosh\!\bigl(\sqrt{a_0c}\,t\bigr),\quad
+ t_q(s)=\frac{\operatorname{arcosh}(e^{cs})}{\sqrt{a_0c}}.}
+\label{eq:logcosh}
+\end{equation}
+Y cerca del reposo,
+\begin{equation}
+s_q(t)=\frac12a_0t^2-\frac1{12}a_0^2c\,t^4+O(t^6),\quad
+ t_q(s)=\sqrt{\frac{2s}{a_0}}\left(1+\frac{cs}{6}+O((cs)^2)\right).
+\end{equation}
+En ambos modelos, la parábola se recupera exactamente por los límites $b\to0$ o $c\to0$. Esta es la mejora conceptual: no se sustituye Galileo, se le da una familia física de extensión.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.91\linewidth]{../historia/fase-III/figuras/01_familias_teoricas.png}
+\caption{Comparación \textbf{teórica}, no experimental, entre soluciones anidadas con los mismos valores iniciales $a_0=1$~m/s$^2$, $b=0,6$~s$^{-1}$ y $c=0,5$~m$^{-1}$ para cada alternativa. Su separación creciente muestra dónde una medición puede distinguir modelos.}\end{figure}
+
+\subsection{Dos números sin dimensiones que controlan la desviación}
+Para una distancia de referencia $L$, los efectos disipativos se resumen en
+\begin{equation}
+\boxed{\Pi_1=b\sqrt{\frac{2L}{a_0}},\qquad \Pi_2=2cL.}
+\label{eq:Pi}
+\end{equation}
+$\Pi_1\ll1$ y $\Pi_2\ll1$ predicen proximidad a la parábola en el intervalo $[0,L]$; si alguno es del orden de uno, la forma temporal puede separarse significativamente. Estos parámetros indican \emph{cuándo} medir, no prueban \emph{por sí mismos} la existencia de resistencia física.
+
+\section{Rodadura irregular: por qué una única curva no es universal}
+\chaplead{En cuerpos no perfectamente circulares o esféricos, la geometría cambia el brazo de palanca de la gravedad. Puede aparecer detención, reinicio y bifurcación sin modificar la física fundamental.}
+
+Qian, Jung y Mahadevan (PNAS, 2025) desarrollaron un análisis teórico y experimental de cilindros y esferas irregulares; reportaron umbrales y, según el régimen dinámico, histéresis y órbitas periódicas \cite{qian2025}. Cerca de un umbral de desprendimiento, una forma normal genérica de la dinámica reducida es
+\begin{equation}
+\dot q=A\delta+B(q-q_c)^2,\qquad \delta=\alpha-\alpha_c,\quad A,B>0.
+\end{equation}
+El tiempo de paso por una región cercana al cuello es
+\begin{equation}
+T_\mathrm{demora}\simeq\int_{-\infty}^{\infty}\frac{\dd y}{A\delta+By^2}
+=\boxed{\frac{\pi}{\sqrt{AB}}\,\delta^{-1/2}}\quad (\delta>0).
+\label{eq:lag}
+\end{equation}
+Este argumento de \emph{forma normal} explica el exponente crítico $-1/2$, pero no equivale a ajustar nuevamente los archivos experimentales originales de los autores. Aquellos datos y códigos se encuentran publicados aparte \cite{qiandata}. Para objetos irregulares en tres dimensiones, el estado puede requerir rotaciones $SO(3)$, momento angular y contacto variable; nuestra ecuación escalar de energía es solo un punto de partida, no una teoría completa de tales estados.
+
+\section{Método de inferencia: competir en datos no utilizados para ajustar}
+En el conjunto abierto de 2026 la variable experimental más directamente observada es el tiempo correspondiente a distancias espaciales nominales. Para no invertir arbitrariamente los errores se ajustó
+\begin{equation}
+\min_{\boldsymbol\phi}\sum_{i}\big[t_i-t(s_i;\boldsymbol\phi)\big]^2.
+\label{eq:ls}
+\end{equation}
+Cinco familias se compararon en igualdad de procedimiento: Galileo ($t=C\sqrt{s}$); desfase temporal ($t=t_0+C\sqrt{s}$); potencia libre ($t=Cs^q$); solución inversa de arrastre lineal; solución inversa de arrastre cuadrático. En las familias de resistencia se impusieron coeficientes no negativos y se respetó el límite en resistencia cero. Para cada objeto se practicó \emph{leave-one-trial-out}: entrenar con cuatro recorridos y predecir el quinto. Como diagnóstico separado se entrenó con $s\le60$ pulgadas y se extrapoló a $s>60$ pulgadas, con un propósito diferente al de la validación por ensayo.
+
+\subsection{Resultado: el mejor ajuste no equivale a mejor teoría}
+\begin{table}[htbp]\centering
+\caption{Error cuadrático medio de predicción, raíz (RMSE) en milisegundos, retirando un recorrido completo. Menor es mejor. Los resultados de arrastre del ping-pong convergen al límite de resistencia cero.}
+\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Familia} & \textbf{Béisbol (ms)} & \textbf{Ping-pong (ms)}\\\midrule
+Galileo, un parámetro & 62,261 & \textbf{136,548}\\
+Galileo + desfase temporal & \textbf{61,754} & 138,680\\
+Potencia libre & 62,425 & 138,530\\
+Arrastre lineal exacto & 62,308 & 136,548\\
+Arrastre cuadrático exacto & 62,087 & 136,548\\\bottomrule
+\end{tabular}
+\end{table}
+
+El menor RMSE agregado en béisbol corresponde a $t_0+C\sqrt{s}$, pero ese modelo \textbf{no} constituye una nueva dinámica: modifica el origen o retraso del reloj. Entre las alternativas físicas, el arrastre cuadrático reduce el error de 62,261 a 62,087 ms, una ventaja \textbf{de solo 0,174 ms o 0,28\%}. Para el ping-pong, el óptimo de ambas resistencias físicas se encuentra en el borde $b=c=0$; por tanto, la preferencia por complejidad adicional carece de sustento.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../historia/fase-III/figuras/03_validacion.png}
+\caption{Comparación de error predictivo por conjuntos de recorridos independientes. En béisbol, el modelo de desfase gana en RMSE global, pero corresponde a una hipótesis instrumental. Fuente de los puntos: \cite{sharmadata2026}.}\end{figure}
+
+\subsection{Bootstrap, extrapolación y advertencia sobre significancia}
+La reducción de RMSE del modelo cuadrático en béisbol fue $+0,174$ ms. Remuestreando con reposición los \textbf{cinco errores por recorrido} (10.000 selecciones agrupadas, misma selección en ambos modelos) se obtuvo un intervalo de percentiles exploratorio de $[-0,327;\,+0,634]$ ms. Incluye cero. Dado el número limitado de recorridos, \emph{no se interpreta como un intervalo frecuentista confirmatorio}; además se compararon varias familias, lo que refuerza la necesidad de una muestra independiente.
+
+Como control más exigente de \emph{extrapolación espacial}, el entrenamiento en los primeros 60 pulgadas y predicción en las restantes 30 dio 29,077 ms para Galileo, 27,278 ms para arrastre cuadrático y 55,380 ms para el desfase temporal en béisbol. La elección de una familia según mejora en un criterio puede fallar en otro; es indispensable preespecificar el objetivo predictivo y evitar escoger el ganador después de ver los datos de prueba.
+
+\section{Contraste histórico independiente: siete datos del reloj de agua}
+La siguiente tabla reproduce las siete observaciones que Harvard Project Physics atribuye al experimento reconstruido por Thomas B. Settle \cite{harvard1968,settle1961}. La variable \emph{volumen de agua}, en mililitros, no es directamente un tiempo en segundos: para usarla como reloj proporcional hace falta suponer caudal aproximadamente constante.
+
+\begin{table}[htbp]\centering
+\caption{Pares históricos de distancia y volumen. La fila original contiene además una razón distancia/volumen$^2$ redondeada, que se conserva en los CSV.}
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+\multicolumn{7}{c}{Distancia en pies}\\
+15 & 13 & 10 & 7 & 5 & 3 & 1\\\midrule
+\multicolumn{7}{c}{Volumen en mL}\\
+90 & 84 & 72 & 62 & 52 & 40 & 23,5\\\bottomrule
+\end{tabular}
+\end{table}
+
+El ajuste en las unidades originales produce
+\begin{equation}
+\boxed{V(d)=23,2655\,d^{0,498543}};
+\qquad d\propto V^{2,00584}.
+\end{equation}
+No se estimó aquí error estándar instrumental ni la estabilidad del caudal: los siete puntos no son suficientes para afirmar una constante física más precisa.
+
+\begin{table}[htbp]\centering
+\caption{Predicción de volumen mediante validación dejando fuera un punto; unidades: mL. El segundo modelo ajusta el exponente en los datos de entrenamiento.}
+\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{Modelo} & \textbf{RMSE en ajuste} & \textbf{RMSE fuera de muestra}\\\midrule
+$V=C\sqrt{d}$, Galileo & 0,600 & \textbf{0,728}\\
+$V=Cd^q$, potencia libre & \textbf{0,598} & 0,763\\
+$V=C\sqrt d+Dd$ & 0,600 & 0,767\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.87\linewidth]{../historia/fase-III/figuras/04_settle_1961.png}
+\caption{Los ajustes son casi indistinguibles visualmente en siete observaciones. La comparación externa por exclusión de un punto favorece la menor complejidad. Los puntos fueron transcritos de la tabla educativa basada en Settle (1961) \cite{harvard1968}.}\end{figure}
+
+\section{Auditoría de tiempos electrónicos: tres medias no son una trayectoria}
+Satta y colaboradores (2026) publican promedios 579, 600 y 606 ms asociados a distancias de 33, 55 y 77 cm, respectivamente \cite{satta2026}. La descripción experimental hace referencia a intervalos y no aporta aquí la correspondencia entre una misma liberación y tres marcas de tiempo completas. \textbf{Por tanto, estas medias no deben restarse para reconstruir velocidades sucesivas de una esfera individual.}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{../historia/fase-III/figuras/06_satta_medias.png}
+\caption{Representación de las tres medias publicadas. No se dibujan barras de error: no se ha reconstruido la dispersión estadística de los registros individuales. No trazamos una curva cinemática ajustada a tiempos no sincronizados.}\end{figure}
+
+\textit{Reducción al absurdo condicional.} \emph{Si} los promedios fueran tiempos acumulados de la misma trayectoria (supuesto no justificado), los desplazamientos de 0,22 m en $0,021$ y $0,006$ s implicarían velocidades de tramo de 10,48 y 36,67 m/s, incompatibles con el montaje gravitacional descrito. El objetivo de este cálculo no es atribuir esas velocidades al dispositivo sino demostrar que \textbf{la interpretación temporal es decisiva}. La prueba se resuelve pidiendo las marcas crudas y sus definiciones, nunca postulando una fuerza extraordinaria.
+
+\section{El problema central de identificabilidad}
+\subsection{Inclinación y pérdidas: una curva de soluciones equivalentes}
+Una esfera que rueda sin deslizar con radio de contacto efectivo $r_c$ y pérdida longitudinal modelada como $\mu_{\mathrm{eq}}mg\cos\theta$ satisface condicionalmente
+\begin{equation}
+\label{eq:mu}
+ a=\frac{g(\sin\theta-\mu_{\mathrm{eq}}\cos\theta)}{1+I/(m r_c^2)},\qquad
+ \mu_{\mathrm{eq}}(\theta)=\frac{\sin\theta-a(1+I/(m r_c^2))/g}{\cos\theta}.
+\end{equation}
+Para una aceleración ajustada $a$ existe una \emph{familia continua} de pares $(\theta,\mu_{\mathrm{eq}})$ compatibles, incluso antes de considerar radio de contacto, masa efectiva o calibración del reloj.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.96\linewidth]{../historia/fase-III/figuras/05_no_identificabilidad.png}
+\caption{Ejemplo condicionado a la geometría ideal de dos bordes, con anchos y radios nominales. El parámetro $\mu_{\mathrm{eq}}$ agrega efectos de pérdida, no equivale a un coeficiente tribológico realmente medido. Una aceleración aislada no permite identificar el ángulo y las pérdidas a la vez.}\end{figure}
+
+\subsection{El reloj puede producir un término cúbico aparente}
+Incluso si la trayectoria real es perfectamente galileana, un sesgo no lineal del reloj $\tau=t+\epsilon t^2$ induce, tras invertir localmente $t=\tau-\epsilon\tau^2+O(\epsilon^2\tau^3)$,
+\begin{equation}
+\boxed{s(\tau)=\tfrac12a_0\tau^2-a_0\epsilon\tau^3+O(\epsilon^2\tau^4).}
+\label{eq:clock}
+\end{equation}
+El mismo patrón de residuos que sugeriría una fuerza dependiente del tiempo puede surgir de un instrumento sesgado. Una corrección espacial no lineal produce degeneraciones semejantes. \textbf{Una desviación cúbica estadísticamente significativa no es suficiente para proclamar una nueva dinámica.}
+
+\subsection{Hasta qué orden se confunden reloj y arrastre}
+Partiendo del reposo, para un reloj $\tau=t+\epsilon t^2$ y una aceleración verdadera constante $a$ se obtiene por reversión de series
+\[
+ s_{\rm reloj}(\tau)=\tfrac12a\tau^2-a\epsilon\tau^3+\tfrac52a\epsilon^2\tau^4+O(\tau^5).
+\]
+Con reloj ideal y arrastre lineal $\dot v=a-\lambda v$, la expansión de la solución exacta da
+\[
+ s_{\rm arrastre}(\tau)=\tfrac12a\tau^2-a\lambda\tau^3/6+a\lambda^2\tau^4/24+O(\tau^5).
+\]
+Al igualar el término cúbico se exige $\lambda=6\epsilon$. Los coeficientes de cuarto orden difieren entonces en $a\epsilon^2$. Esta diferencia solo identifica los dos modelos restringidos si puede resolverse experimentalmente. Si el reloj admite además un término $\eta t^3$, el coeficiente de cuarto orden de la posición cambia en $-a\eta$ y $\eta=\epsilon^2$ imita también ese orden. Las 745 predicciones archivadas de la fase III proceden de los mismos diez recorridos de las fases anteriores. Ningún ajuste de estas tablas mide de forma independiente la no linealidad del reloj.
+
+\subsection{Qué habría que medir para romper las degeneraciones}
+Se deben determinar \emph{independientemente}: ángulo local de la pista, radio y geometría de contacto, masa y momento de inercia, condición de rodadura/deslizamiento, arrastre respecto a la velocidad, trazado del reloj y relación entre coordenadas de imagen y longitudes físicas. Solo entonces se podrá predecir $t(s)$ \emph{sin volver a ajustar} esos parámetros con el mismo registro que se pretende explicar.
+
+\section{Protocolo de falsación preespecificado}
+\chaplead{Objetivo: producir una serie nueva donde Galileo, el marco clásico disipativo y una posible corrección residual compitan en predicción ciega. La mejora en la muestra de entrenamiento no contará como descubrimiento.}
+
+\subsection{Configuración y controles}
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Pista y ángulos:} medir perfiles geométricos y tres ángulos, por ejemplo $5^\circ$, $10^\circ$ y $15^\circ$, con inclinómetro calibrado o método geométrico independiente; registrar incertidumbre y deriva. No utilizar el valor nominal del soporte como sustituto de la inclinación real.
+\item \textbf{Objetos:} al menos dos esferas de masas, radios y momentos de inercia verificados, y una pieza cilíndrica de control. Registrar orientación inicial; medir $I$ por métodos físicos independientes y el perfil real de apoyo.
+\item \textbf{Trayectorias:} video de alta velocidad con escala espacial y corrección de perspectiva; segunda temporización independiente por barreras ópticas sincronizadas. Medir simultáneamente la rotación para distinguir rodadura sin deslizamiento de deslizamiento y rebotes.
+\item \textbf{Pérdidas:} caracterizar aceleración y desaceleración en un tramo horizontal, resistencia del aire con controles de objeto y velocidad, y dependencia con temperatura/superficie. Registrar signos de deformación y contactos intermitentes.
+\item \textbf{Diseño piloto:} dos objetos $\times$ tres ángulos $\times$ dos superficies $\times$ 30 recorridos: 360 trayectorias por montaje como punto de partida de planificación, \emph{no tamaño de muestra garantizado}. Recalcular potencia estadística tras un piloto sin acceder al conjunto confirmatorio.
+\item \textbf{Replicación:} reproducir el diseño por otro operador y con un segundo sistema de cronometraje; publicar datos crudos, estimaciones de calibración, criterios de exclusión y código.
+\end{enumerate}
+
+\subsection{Tres hipótesis y criterio de decisión}
+\begin{tabularx}{\linewidth}{@{}p{20mm}X@{}}
+\toprule
+\textbf{Hipótesis} & \textbf{Consecuencia falsable}\\\midrule
+$H_G$ & $s(t)=\tfrac12a_0t^2$ dentro del intervalo predefinido, con un único $a_0$ por condición y reloj calibrado.\\
+$H_C$ & La trayectoria queda explicada por el modelo clásico con geometría, $I$, fuerzas y tiempo \emph{calibrados externamente}, dentro de incertidumbre predeterminada.\\
+$H_R$ & Se observa residuo sistemático frente a $H_C$ que tiene el mismo signo, escala y dependencia con variables físicas en experimentos independientes, y que una corrección adicional predice sin reajustarse.\\\bottomrule
+\end{tabularx}
+
+La regla de éxito no será simplemente $p<0,05$: exigiremos mejora de predicción en un conjunto ciego (por ejemplo, un 20\% de trayectorias de cada configuración), chequeo de calibraciones, intervalo de incertidumbre metrológica y reproducción con otro aparato. El tamaño de efecto mínimo interesante y la potencia se fijarán \emph{tras un piloto} y \emph{antes} del estudio confirmatorio. El presupuesto de error deberá seguir una guía de propagación de incertidumbre compatible con JCGM \cite{gum}.
+
+\subsection{Por qué esta prueba sería más poderosa que elegir funciones arbitrarias}
+Una función de siete grados puede interpolar siete puntos, pero no predice necesariamente el octavo. Las soluciones físicas anteriores restringen formas, dimensiones, signos y límites asintóticos. Con parámetros medidos externamente, el conjunto de predicciones posibles se hace considerablemente menor: esa restricción es precisamente lo que transforma una curva flexible en una hipótesis científica falsable.
+
+\section{Discusión: qué ampliamos y qué no}
+La aportación de esta fase no es haber encontrado un defecto en los fundamentos de la mecánica contemporánea. Las teorías actuales no dependen de asumir aceleración constante en cualquier escenario; incorporan fuerzas generales, grados de libertad y geometría. La ecuación galileana es una solución particular de esas descripciones. Atribuir dificultades actuales de la física avanzada directamente a un supuesto error de Galileo carece, por ahora, de fundamento experimental.
+
+Sí podemos aportar un \emph{lenguaje de trabajo más intuitivo}: para cada experimento se enuncian cinco componentes ---potencial, inercia, contacto, pérdidas y reloj---, se predice una trayectoria y se confronta con una muestra reservada. Frente a enseñar solamente $s\propto t^2$, este esquema obliga a reconocer qué se ha medido y qué se ha supuesto. Este enfoque puede aplicarse a rodadura sobre superficies irregulares, control robótico o diseño experimental; su formalización general ya pertenece a la tradición de mecánica analítica y energética.
+
+\begin{resultbox}
+{\sffamily\bfseries\color{ink} Conclusión científica verificable}\par
+\textbf{No se ha demostrado una desviación de las leyes clásicas.} Los datos independientes de 1961 favorecen un exponente compatible con 2 y los de 2026 no confirman una ventaja estable de las soluciones con arrastre. Sí se ha construido una familia unificada con soluciones exactas, una auditoría reproducible y una prueba experimental capaz de distinguir dinámica real de errores instrumentales. Este es un avance metodológico y conceptual, no la confirmación de una nueva teoría fundamental.
+\end{resultbox}
+
+\section{Reproducibilidad y límites}
+Todo el contenido de la fase III está disponible como fuente modificable. El código \texttt{src/analisis\_fase3.py} y el verificador independiente \texttt{src/validar\_ecuaciones.py} requieren Python con \texttt{numpy}, \texttt{pandas}, \texttt{scipy} y \texttt{matplotlib}; al ejecutarlo regenera métricas, tablas y seis figuras. Los 149 pares no se inventaron: se conservaron las 159 filas originales, incluidas diez referencias de origen y un tiempo ausente; el script selecciona 149 observaciones de distancia positiva con tiempo conocido. La tabla histórica se transcribió de una fuente secundaria reproducida, y las tres medias del experimento instrumental son estadísticas agregadas, no registros crudos. En la presente fase \textbf{no se ejecutó ningún experimento físico nuevo}, ni se implementó la reestimación de los datos experimentales del artículo de PNAS: ese artículo se utiliza como contraste bibliográfico independiente.
+
+Las decisiones de optimización, el conjunto de modelos y la selección histórica se realizaron durante el análisis exploratorio. No se registraron previamente. Por lo tanto, las comparaciones y los percentiles del bootstrap son \emph{exploratorios}; se requiere un registro prospectivo del análisis para un resultado confirmatorio. La falta de datos independientes de geometría e instrumentación impide separar dinámicamente $a_0$, fricción y sesgo de reloj.
+
+\appendix
+\section{Derivaciones y controles formales}
+\subsection{Del principio energético a la ecuación de primer orden}
+Para $E=\tfrac12M(s)v^2+U(s)$ y trabajo disipativo $\dot E=-D(s,v)v$, la regla de la cadena da
+\[\left(\tfrac12M'(s)v^2+M(s)\dot v+U'(s)\right)v=-D(s,v)v.\]
+Para $v>0$, usando $\dot v=v\,\dd v/\dd s=\tfrac12\dd(v^2)/\dd s$, resulta
+\[\frac{\dd}{\dd s}\left[\frac12M(s)v^2\right]=-U'(s)-D(s,v).\]
+Se obtiene así \eqref{eq:maestra}. Si $M(s)$ es constante, $U'(s)=-mg\sin\theta$ y $D=F_0+k_1v+k_2v^2$, recuperamos la ecuación diferencial \eqref{eq:riccati}.
+
+\subsection{Inversión por Lambert $W$ y dominio físico}
+De $s=a_0b^{-2}(bt-1+e^{-bt})$ escribimos $X=1+b^2s/a_0$, $y=bt$, $e^{-y}=X-y$. Con $z=y-X$ resulta $z e^z=-e^{-X}$. Por definición $z=W_0(-e^{-X})$. Elegimos $W_0$ porque para $s>0$ da la rama temporal creciente $y>0$; la segunda rama real no satisface la evolución temporal requerida desde el origen con velocidad creciente. El límite $b\to0$ reproduce $t=\sqrt{2s/a_0}$.
+
+\subsection{Inversión de $\log\cosh$ y expansión}
+Partiendo de $s=c^{-1}\log\cosh(\sqrt{a_0c}\,t)$, se obtiene $\cosh(\sqrt{a_0c}\,t)=e^{cs}$ y por inversión monotónica sobre $t\ge0$ resulta \eqref{eq:logcosh}. La serie $\log\cosh z=z^2/2-z^4/12+O(z^6)$ da $s=\tfrac12a_0t^2-\tfrac1{12}a_0^2ct^4+O(t^6)$.
+
+\subsection{Equivalencia de ángulo y pérdida: demostración corta}
+Despejando $\mu_{\mathrm{eq}}$ de \eqref{eq:mu} para un $a$ observado obtenemos una curva $\mu_{\mathrm{eq}}(\theta)$ de infinitas soluciones. Por tanto, una sola aceleración medida no identifica ambos parámetros; ni un menor RMSE en ajuste resuelve esa falta de identificabilidad. Una medición independiente de $\theta$ rompe una degeneración pero no las asociadas a $M$, contacto, pérdidas de velocidad y reloj.
+
+\section{Archivos, fuentes y ejecución exacta}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{54mm}X@{}}\toprule
+\textbf{Archivo o carpeta} & \textbf{Contenido y función}\\\midrule
+\texttt{articulo.tex} / \texttt{referencias.bib} & Manuscrito íntegro y bibliografía con DOI y URLs.\\
+\path{datos/sharma_2026_149_mediciones.csv} & Transcripción de filas originales; 159 filas con origen y faltantes; 149 utilizadas.\\
+\path{datos/settle1961_project_physics_tabla.csv} & Siete filas transcritas de Harvard Project Physics.\\
+\path{datos/satta2026_solo_medias_publicadas.csv} & Tres medias publicadas, etiquetadas como resúmenes no sincronizados.\\
+\texttt{src/analisis\_fase3.py} & Ajuste físico, LOTO, extrapolación, bootstrap por ensayos, métricas, figuras y auditoría.\\
+\texttt{src/validar\_ecuaciones.py} & Pruebas de inversión exacta, condiciones límite y conteos; resultados en JSON.\\
+\texttt{tablas/} / \texttt{../historia/fase-III/figuras/} & Exportaciones CSV/JSON y seis gráficos diferenciados por origen empírico/teórico.\\\bottomrule\end{tabularx}
+
+\textbf{Regenerar resultados:} desde la raíz del proyecto ejecutar:
+\begin{quote}\small\ttfamily
+python src/analisis\_fase3.py\\
+python src/validar\_ecuaciones.py
+\end{quote}
+\textbf{Compilar el artículo:} ejecutar \texttt{lualatex articulo.tex}, \texttt{biber articulo} y \texttt{lualatex articulo.tex} dos veces más. El PDF distribuido se compiló directamente desde este \LaTeX{}.
+
+\clearpage
+\printbibliography[heading=bibintoc,title={Referencias verificables}]
+\end{document}

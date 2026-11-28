@@ -19,7 +19,14 @@ Los 159 tiempos transcritos coinciden, por objeto, ensayo y distancia, con la fu
 
 ## Qué sigue abierto
 
-Faltan medidas independientes de inercia, geometría de contacto, pérdidas y reloj. Los diez recorridos comparten pista y ángulo. La causa física del desacuerdo sigue indeterminada. Las fases I–III conservan su contenido histórico y su revisión detallada queda pendiente.
+Faltan medidas independientes de inercia, geometría de contacto, pérdidas y reloj. Los diez recorridos comparten pista y ángulo. La causa física del desacuerdo sigue indeterminada. La revisión histórica coteja las cuatro transcripciones y 1341 residuos publicados de las fases II y III. Sus diez recorridos son los mismos. Para ping-pong, dar el mismo peso a cada marca da 136,5479 ms de error y dar igual peso a cada liberación da 136,5049 ms. El modelo de reloj cuadrático y el arrastre lineal pueden coincidir hasta tercer orden, y un reloj cúbico puede imitar también el cuarto. Queda pendiente una calibración independiente que permita distinguirlos.
+
+## Fases históricas revisadas
+
+- [Fase I, nota sobre las doce alturas y las tres medias](revision/galileo_fase_i.pdf) · [LaTeX](revision/galileo_fase_i.tex)
+- [Fase II, el peso de cada liberación](revision/galileo_fase_ii.pdf) · [LaTeX](revision/galileo_fase_ii.tex)
+- [Fase III, reloj y arrastre a cuarto orden](revision/galileo_fase_iii.pdf) · [LaTeX](revision/galileo_fase_iii.tex)
+- [Verificación independiente de las tres fases](revision/verificar_historia.py)
 
 ## Material de trabajo
 

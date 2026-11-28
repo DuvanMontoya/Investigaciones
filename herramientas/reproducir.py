@@ -81,6 +81,7 @@ def main():
         compare(result, checks / "verification.json", ignore_python_version=True)
         run(closure / "revision", "verificar_cierre.py")
         run(PROJECTS / "galileo-dynamics/revision", "verificar_galileo.py")
+        run(PROJECTS / "galileo-dynamics/revision", "verificar_historia.py")
         run(PROJECTS / "inert-rigidity/revision", "verificar_rigidez.py", "--completo")
         run(PROJECTS / "geometry-of-means/revision", "verificar_medias.py")
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_torre.py")
