@@ -18,6 +18,12 @@ En ocho de los nueve discriminantes de Heegner, multiplicar el radio por el prim
 
 El descenso determina la fracción de cada momento que proviene de los radios con una valuación dada. Para Δ = −4 se obtiene **V₋₄ ≥ 12A₋₄²/7**. Para los otros siete campos, el artículo da la cota en función del primo ramificado. La cuestión abierta es la concentración para casi todo radio. Un programa independiente enumera normas mediante las ocho formas cuadráticas y contrasta cortes y momentos hasta R = 1024. [Prueba y fórmulas](revision/anclaje_valuaciones.pdf) · [Verificación](revision/verificar_descenso_ramificado.py)
 
+## Edición del 25 de julio
+
+La revisión identifica la ley global promediada de esta edición con el teorema de primer momento de la v5. Para el factor de respuesta local, el promedio de su potencia de exponente real s es finito exactamente cuando s > −1. En el umbral s = −1 crece como una constante explícita por log X. El único primo ramificado determina ese crecimiento. Se recalcularon las 45 celdas de la tabla para los nueve campos. La concentración del conteo normalizado en un conjunto de radios de densidad uno sigue abierta.
+
+[Edición de julio revisada](revision/anclaje_edicion_julio.pdf) · [LaTeX](revision/anclaje_edicion_julio.tex) · [Verificador](revision/verificar_edicion_julio.py)
+
 ## Corrección del lema discreto de agosto
 
 Para cualquier primo impar, el número de fallos locales en el intervalo se obtiene exactamente de la suma alternada de los dígitos de 2(R/pᵐ) − 1 en base p. El error de la aproximación de Haar a la densidad tiene orden a lo sumo logarítmico dividido por R. Se exhibe una familia que alcanza ese orden y refuta la cota histórica incluso para el primo 3 fijo. El control independiente enumera 2495 intervalos, coteja las diez filas de agosto y verifica 300 ejemplos de la familia.

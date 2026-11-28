@@ -76,6 +76,7 @@ def main():
         run(PROJECTS / "distance-profile-dynamics/revision", "verificar_tabla.py")
         run(PROJECTS / "distance-profile-dynamics/revision", "verificar_replicacion.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_tablas.py")
+        run(PROJECTS / "valuation-anchoring/revision", "verificar_edicion_julio.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_descenso_ramificado.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_discrepancia.py")
         run(PROJECTS / "parity-resonance/revision", "verificar_signos.py")

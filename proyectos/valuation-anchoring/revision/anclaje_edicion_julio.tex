@@ -1,0 +1,1103 @@
+% !TeX program = pdflatex
+\documentclass[11pt,oneside]{article}
+
+% -----------------------------------------------------------------------------
+% Paquetes y estilo
+% -----------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage[final]{microtype}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue!45!black,
+  pdftitle={Anclaje de valuaciones en la familia R2-c2},
+  pdfauthor={Robert Duan Montoya Cardona}
+}
+
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt plus 0.8pt minus 0.4pt}
+\setlength{\jot}{6pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.045}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.60em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35\baselineskip}{0.65\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.05\baselineskip}{0.50\baselineskip}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Anclaje de valuaciones en $R^2-c^2$}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\sisetup{round-mode=places,round-precision=6,group-separator={}}
+
+% -----------------------------------------------------------------------------
+% Entornos
+% -----------------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{corollary}[theorem]{Corolario}
+\newtheorem{conjecture}[theorem]{Conjetura}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\newtheorem{example}[theorem]{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observación}
+\newtheorem{warning}[theorem]{Advertencia}
+
+% Nombres españoles para referencias cruzadas
+\crefname{theorem}{teorema}{teoremas}
+\Crefname{theorem}{Teorema}{Teoremas}
+\crefname{proposition}{proposición}{proposiciones}
+\Crefname{proposition}{Proposición}{Proposiciones}
+\crefname{lemma}{lema}{lemas}
+\Crefname{lemma}{Lema}{Lemas}
+\crefname{corollary}{corolario}{corolarios}
+\Crefname{corollary}{Corolario}{Corolarios}
+\crefname{conjecture}{conjetura}{conjeturas}
+\Crefname{conjecture}{Conjetura}{Conjeturas}
+\crefname{definition}{definición}{definiciones}
+\Crefname{definition}{Definición}{Definiciones}
+\crefname{example}{ejemplo}{ejemplos}
+\Crefname{example}{Ejemplo}{Ejemplos}
+\crefname{remark}{observación}{observaciones}
+\Crefname{remark}{Observación}{Observaciones}
+\crefname{warning}{advertencia}{advertencias}
+\Crefname{warning}{Advertencia}{Advertencias}
+\crefname{figure}{figura}{figuras}
+\Crefname{figure}{Figura}{Figuras}
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+\crefname{equation}{ecuación}{ecuaciones}
+\Crefname{equation}{Ecuación}{Ecuaciones}
+\crefname{section}{sección}{secciones}
+\Crefname{section}{Sección}{Secciones}
+
+\numberwithin{equation}{section}
+
+% -----------------------------------------------------------------------------
+% Notación
+% -----------------------------------------------------------------------------
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\vp}{v_p}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Heegner}{\mathcal H}
+\newcommand{\MRC}{M_R(c)}
+\newcommand{\lambdaLoc}{\lambda_{p,\Delta}^{(m)}}
+\newcommand{\Hloc}{H_{\Delta}^{\mathrm{loc}}}
+\newcommand{\Cnorm}{\mathcal C_\Delta}
+\newcommand{\BDelta}{\mathcal B_\Delta}
+\newcommand{\SDelta}{\mathfrak S_\Delta}
+
+% -----------------------------------------------------------------------------
+% Título
+% -----------------------------------------------------------------------------
+\title{\textbf{Anclaje de valuaciones en la familia $R^2-c^2$:}\\[3pt]
+\large densidades $p$-ádicas exactas, normas cuadráticas imaginarias y un programa global}
+\author{Robert Duan Montoya Cardona}
+\date{Edición del 25 de julio de 2026, revisada el 27 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Sea $K=\Q(\sqrt{\Delta})$ un campo cuadrático imaginario de discriminante fundamental $\Delta<0$ y sea
+\[
+M_R(c)=R^2-c^2=(R-c)(R+c),\qquad 1\le c\le R-1.
+\]
+Estudiamos la estructura local de la condición $M_R(c)\in \Norm_{K/\Q}(\mathcal O_K)$.
+El mecanismo central es un \emph{anclaje de valuaciones}: para todo primo impar, la posible anomalía de
+$\vp(M_R(c))$ se concentra en la única capa $\vp(c)=\vp(R)$. A partir de este principio calculamos densidades de Haar exactas.
+Para un primo impar inerte,
+\[
+\Prob\bigl(\vp(M_R(c))\text{ es impar}\bigr)=\frac{2}{p^{\vp(R)}(p+1)},
+\]
+y, cuando $2$ es inerte,
+\[
+\Prob\bigl(v_2(M_R(c))\text{ es par}\bigr)=1-\frac{1}{3\cdot 2^{v_2(R)}}.
+\]
+También obtenemos fórmulas cerradas en los lugares ramificados de los nueve campos cuadráticos imaginarios de número de clase uno.
+
+Separamos rigurosamente tres niveles que no deben confundirse: norma local, norma de ideal y norma de un entero algebraico.
+Damos un criterio con grupo de clases para discriminantes generales y demostramos que, en número de clase uno, la representabilidad integral equivale a la paridad de los exponentes inertes. Con las densidades locales definimos un único factor de respuesta $\Hloc(R)$ mediante cocientes respecto al estrato base. Asimismo, evaluamos rigurosamente el producto local base por un teorema de tipo Mertens y obtenemos una constante explícita $\BDelta$. Esta constante es la normalización del modelo local, no una constante global ya demostrada.
+
+La ley de promedio para $N_\Delta(R)$ formulada en la edición de julio se deduce del primer momento de la v5. Calculamos además el umbral de existencia de los momentos reales de $\Hloc(R)$. El promedio del inverso crece como una constante por $\log X$ debido al único primo ramificado.
+
+\end{abstract}
+
+\medskip
+\noindent\textbf{Palabras clave.} Normas cuadráticas imaginarias; densidades $p$-ádicas; formas cuadráticas binarias; grupo de clases; criba de paridad; productos de Mertens.
+
+\noindent\textbf{MSC 2020.} 11R11, 11E25, 11N32, 11S15.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% =============================================================================
+\section{Introducción}
+% =============================================================================
+
+El origen geométrico de la familia es elemental. Al cortar la esfera
+\[
+x^2+y^2+z^2=R^2
+\]
+por el plano $z=c$, el radio cuadrado de la sección es $R^2-c^2$. La pregunta aritmética consiste en determinar cuándo ese entero es una norma en un campo cuadrático imaginario.
+
+El problema combina dos estructuras distintas. Por un lado, el conjunto de normas está gobernado por la descomposición de los primos y, en número de clase mayor que uno, por la clase de los ideales primos. Por otro lado, los valores $R^2-c^2$ no son enteros aleatorios: se descomponen como dos formas lineales ligadas por
+\[
+(R-c)+(R+c)=2R.
+\]
+Esta identidad crea correlaciones locales fuertes y hace que la valuación de $R$ controle de manera determinista la distribución de las valuaciones de $M_R(c)$.
+
+\subsection{Resultados del artículo}
+
+Los resultados se organizan en cinco bloques.
+
+\begin{enumerate}
+\item Se obtiene un criterio exacto, formulado en el grupo de clases, para que un entero positivo sea norma de un entero algebraico. En número de clase uno, el criterio se reduce a exigir exponentes pares en todos los primos inertes.
+
+\item Para todo primo impar se demuestra el principio de la capa crítica y se calcula la distribución exacta de la paridad de $\vp(M_R(c))$. El resultado es independiente del campo; su interpretación como condición de norma se activa cuando $p$ es inerte.
+
+\item Se calculan las densidades locales de norma en todos los lugares no triviales de los nueve discriminantes de número de clase uno
+\[
+\Heegner=\{-3,-4,-7,-8,-11,-19,-43,-67,-163\}.
+\]
+Esto incluye los casos ramificados impares y los dos casos ramificados en $2$, $\Delta=-4$ y $\Delta=-8$.
+
+\item Se define el factor completo de respuesta local
+\[
+\Hloc(R)=\prod_{p\mid R}
+\frac{\lambda_{p,\Delta}^{(\vp(R))}}{\lambda_{p,\Delta}^{(0)}},
+\]
+sin alternar entre definiciones incompatibles. El producto es finito, los primos split aportan $1$ y los factores ramificados forman parte de la misma definición.
+
+\item Se demuestra una asintótica de Mertens para el producto de densidades locales base. Esta asintótica produce una constante explícita $\BDelta$, pero no prueba una fórmula para $N_\Delta(R)$. La ley global promediada emplea además el primer momento de la v5. La tabla experimental permite contrastar las fórmulas en una muestra finita.
+\end{enumerate}
+
+\subsection{Alcance lógico}
+
+Conviene fijar desde el comienzo qué se demuestra y qué no.
+
+\begin{center}
+\begin{tabularx}{0.95\linewidth}{>{\raggedright\arraybackslash}p{0.34\linewidth}X}
+\toprule
+\textbf{Afirmación} & \textbf{Estatus en este artículo}\\
+\midrule
+Criterio de norma integral con grupo de clases & Teorema\\
+Densidades locales para primos inertes & Teorema\\
+Densidades ramificadas en los campos de $\Heegner$ & Teorema\\
+Factor de respuesta $\Hloc(R)$ & Definición respaldada por identidades locales exactas\\
+Asintótica del producto local truncado & Teorema de Mertens\\
+Promedio de $N_\Delta(R)$ & Corolario del primer momento de la v5\\
+Concentración en un conjunto de densidad uno & Abierta\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+La distinción es esencial. Las densidades para un conjunto finito de primos se multiplican exactamente bajo la medida producto. El conteo global, en cambio, exige controlar simultáneamente infinitas condiciones de paridad a lo largo de dos formas lineales correlacionadas. Esa transición no se obtiene de la equidistribución elemental de raíces congruenciales.
+
+% =============================================================================
+\section{Normas integrales y grupo de clases}
+% =============================================================================
+
+Sea $\Delta<0$ un discriminante fundamental, $K=\Q(\sqrt\Delta)$ y $\mathcal O_K$ su anillo de enteros. Escribimos $\chi_\Delta$ para el carácter cuadrático de Kronecker. Para un primo $p$:
+\[
+\chi_\Delta(p)=
+\begin{cases}
+ 1,&p\text{ split},\\
+-1,&p\text{ inerte},\\
+ 0,&p\text{ ramificado}.
+\end{cases}
+\]
+
+\subsection{Norma de elemento frente a norma de ideal}
+
+La condición estudiada es
+\[
+n\in \Norm_{K/\Q}(\mathcal O_K)
+:=\{\Norm_{K/\Q}(\alpha):\alpha\in\mathcal O_K\}.
+\]
+No basta con que exista un ideal de norma $n$: el ideal correspondiente debe ser principal. Tampoco basta invocar un principio local--global para normas racionales, pues aquí se exige un generador integral.
+
+\begin{proposition}[Criterio con grupo de clases]
+\label{prop:class-criterion}
+Sea
+\[
+n=\prod_{p\,\mathrm{split}}p^{e_p}
+  \prod_{q\,\mathrm{inerte}}q^{f_q}
+  \prod_{r\mid\Delta}r^{g_r}.
+\]
+Para cada primo split $p$, elija uno de los dos ideales primos $\mathfrak p_p\mid p$; para cada primo ramificado $r$, escriba $(r)=\mathfrak r_r^2$. Entonces $n$ es norma de un entero de $K$ si y solo si:
+\begin{enumerate}
+\item $f_q$ es par para todo primo inerte $q$;
+\item existen enteros $a_p$, $0\le a_p\le e_p$, tales que
+\begin{equation}
+\label{eq:class-condition}
+\prod_{p\,\mathrm{split}}[\mathfrak p_p]^{\,2a_p-e_p}
+\prod_{r\mid\Delta}[\mathfrak r_r]^{\,g_r}=1
+\qquad\text{en }\Cl(\mathcal O_K).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suponga primero que $n=\Norm(\alpha)$. La factorización de $(\alpha)$ sobre un primo split $p$ tiene la forma
+$\mathfrak p_p^{a_p}\overline{\mathfrak p}_p^{e_p-a_p}$. Sobre un primo ramificado $r$ aparece $\mathfrak r_r^{g_r}$. Si $q$ es inerte, el único ideal primo sobre $q$ es $(q)$ y su norma es $q^2$; por tanto $f_q$ debe ser par y el exponente ideal es $f_q/2$. Al pasar al grupo de clases, los factores inertes desaparecen porque $(q)$ es principal, mientras que
+$[\overline{\mathfrak p}_p]=[\mathfrak p_p]^{-1}$. Como $(\alpha)$ es principal, resulta \eqref{eq:class-condition}.
+
+Recíprocamente, suponga que se cumplen las dos condiciones. Forme el ideal
+\[
+\mathfrak a=
+\prod_{p\,\mathrm{split}}
+\mathfrak p_p^{a_p}\overline{\mathfrak p}_p^{e_p-a_p}
+\prod_{q\,\mathrm{inerte}}(q)^{f_q/2}
+\prod_{r\mid\Delta}\mathfrak r_r^{g_r}.
+\]
+Su norma es $n$ y \eqref{eq:class-condition} implica que $\mathfrak a$ es principal, digamos $\mathfrak a=(\alpha)$. Como $K$ es imaginario cuadrático,
+$\Norm(\alpha)=\alpha\overline\alpha>0$, y por consiguiente $\Norm(\alpha)=n$.
+\end{proof}
+
+\begin{corollary}[Criterio en número de clase uno]
+\label{cor:h1-criterion}
+Si $h(\Delta)=1$, entonces, para todo $n\ge1$,
+\[
+n\in\Norm_{K/\Q}(\mathcal O_K)
+\quad\Longleftrightarrow\quad
+\vp(n)\equiv0\pmod2
+\quad\text{para todo }p\text{ inerte}.
+\]
+\end{corollary}
+
+\begin{proof}
+Cuando el grupo de clases es trivial, la condición \eqref{eq:class-condition} es automática. La condición inerte sigue siendo necesaria y, por la proposición, también suficiente.
+\end{proof}
+
+\begin{example}[Por qué el carácter no basta si $h(\Delta)>1$]
+\label{ex:minus20}
+Para $K=\Q(\sqrt{-5})$ se tiene $\Delta=-20$ y
+\[
+\Norm(a+b\sqrt{-5})=a^2+5b^2.
+\]
+El primo $3$ es split, pues $x^2+5\equiv x^2-1\pmod3$ tiene raíces. Sin embargo,
+$a^2+5b^2=3$ no tiene soluciones enteras. Así, la condición ``todos los primos inertes aparecen con exponente par'' no caracteriza las normas principales cuando el grupo de clases no es trivial.
+\end{example}
+
+\subsection{El conteo y el indicador multiplicativo en clase uno}
+
+Para $R\ge2$ definimos
+\[
+N_\Delta(R)=\#\{1\le c\le R-1:M_R(c)\in\Norm_{K/\Q}(\mathcal O_K)\}.
+\]
+Si $\Delta\in\Heegner$, introducimos
+\[
+b_\Delta(n)=
+\prod_{\chi_\Delta(p)=-1}\1_{\{\vp(n)\ \mathrm{par}\}}.
+\]
+Por el \Cref{cor:h1-criterion},
+\begin{equation}
+\label{eq:N-indicator}
+N_\Delta(R)=\sum_{c=1}^{R-1}b_\Delta\bigl((R-c)(R+c)\bigr).
+\end{equation}
+La función $b_\Delta$ es multiplicativa. La dificultad global no está en definirla, sino en promediarla sobre dos formas lineales cuya suma es fija.
+
+% =============================================================================
+\section{Grupos locales de normas}
+% =============================================================================
+
+Para cada primo $p$ y $m=\vp(R)$ definimos la densidad local verdadera
+\begin{equation}
+\label{eq:lambda-def}
+\lambda_{p,\Delta}^{(m)}
+=
+\mu_p\bigl\{c\in\Zp:M_R(c)\in \Norm_{K_p/\Q_p}(K_p^\times)\cup\{0\}\bigr\},
+\end{equation}
+donde $\mu_p$ es la medida de Haar normalizada. El punto $M_R(c)=0$ tiene medida cero y se incluye solo para evitar excepciones notacionales.
+
+Los siguientes hechos sobre grupos locales de normas son estándar; pueden deducirse del índice dos del grupo de normas y del símbolo de Hilbert, o de la teoría de extensiones locales \cite{SerreLocalFields}.
+
+\begin{proposition}[Grupos locales relevantes]
+\label{prop:local-norm-groups}
+Se cumplen las siguientes descripciones.
+\begin{enumerate}
+\item Si $p$ es split, todo elemento de $\Q_p^\times$ es norma.
+\item Si $p$ es inerte, $K_p/\Q_p$ es cuadrática no ramificada y
+\[
+x\in\Norm(K_p^\times)\quad\Longleftrightarrow\quad \vp(x)\text{ es par}.
+\]
+\item Si $\Delta=-p$ con $p$ impar, entonces $p\equiv3\pmod4$, el lugar $p$ es ramificado y, para $x=p^k u$ con $u\in\Z_p^\times$,
+\[
+x\in\Norm(K_p^\times)
+\quad\Longleftrightarrow\quad
+u\bmod p\text{ es un cuadrado}.
+\]
+\item En $\Q_2(i)$,
+\[
+2^k u\in\Norm(\Q_2(i)^\times)
+\quad\Longleftrightarrow\quad u\equiv1\pmod4.
+\]
+\item En $\Q_2(\sqrt{-2})$,
+\[
+2^k u\in\Norm(\Q_2(\sqrt{-2})^\times)
+\quad\Longleftrightarrow\quad u\equiv1\text{ o }3\pmod8.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}
+Las condiciones ramificadas no deben multiplicarse ingenuamente con el criterio inerte como si fueran eventos globales independientes. En número de clase uno, el criterio global del \Cref{cor:h1-criterion} ya es exacto. Las densidades ramificadas se usarán para medir la \emph{respuesta de la familia} cuando cambia $\vp(R)$, no para recontar una obstrucción independiente.
+\end{remark}
+
+% =============================================================================
+\section{La capa crítica en primos impares}
+% =============================================================================
+
+\subsection{Descomposición por valuaciones}
+
+\begin{lemma}[Distribución de la valuación]
+\label{lem:haar-valuation}
+Si $X$ es Haar-uniforme en $\Zp$, entonces, para $k\ge0$,
+\[
+\Prob(\vp(X)=k)=\frac{p-1}{p^{k+1}},
+\qquad
+\Prob(\vp(X)\ge k)=p^{-k}.
+\]
+\end{lemma}
+
+\begin{proof}
+La bola $p^k\Zp$ tiene medida $p^{-k}$. La primera identidad se obtiene restando las medidas de $p^k\Zp$ y $p^{k+1}\Zp$.
+\end{proof}
+
+\begin{lemma}[Principio de la capa crítica]
+\label{lem:critical-layer}
+Sea $p$ impar y escriba $R=p^m r$, con $r\in\Z_p^\times$. Si $t=\vp(c)\ne m$, entonces
+\[
+\vp(R-c)=\vp(R+c)=\min\{t,m\}
+\]
+y, por tanto,
+\[
+\vp(M_R(c))=2\min\{t,m\}.
+\]
+Si $t=m$ y $c=p^m u$, con $u\in\Z_p^\times$, entonces
+\[
+\vp(M_R(c))=2m+\vp(r^2-u^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Si $t<m$, entonces
+$R\pm c=p^t(p^{m-t}r\pm u)$ y el término entre paréntesis es una unidad. Si $t>m$, entonces
+$R\pm c=p^m(r\pm p^{t-m}u)$ y nuevamente el término entre paréntesis es una unidad. En la capa $t=m$ basta factorizar $p^{2m}$ en $R^2-c^2$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+>=Latex,
+box/.style={draw=black!70,rounded corners=2pt,minimum width=3.55cm,minimum height=1.15cm,align=center,font=\small}
+]
+\node[box,fill=green!10] (a) at (0,0) {$\vp(c)<m$\\$\vp(M_R(c))=2\vp(c)$\\paridad forzosamente par};
+\node[box,fill=orange!16] (b) at (4.65,0) {$\vp(c)=m$\\capa crítica\\única fuente de anomalía};
+\node[box,fill=green!10] (c) at (9.30,0) {$\vp(c)>m$\\$\vp(M_R(c))=2m$\\paridad forzosamente par};
+\draw[->,thick] (a)--(b);
+\draw[->,thick] (b)--(c);
+\draw[decorate,decoration={brace,amplitude=4pt},gray!75]
+(3.1,1.0)--(6.2,1.0) node[midway,above=5pt,font=\small]{masa $(p-1)p^{-m-1}$};
+\end{tikzpicture}
+\caption{La anomalía de paridad está anclada en una única capa de valuación.}
+\label{fig:critical-layer}
+\end{figure}
+
+\subsection{Distribución cerca de las dos raíces}
+
+\begin{lemma}[Levantamiento de raíces simples]
+\label{lem:root-lifting}
+Sea $p$ impar, $r\in\Z_p^\times$ fijo y $U$ Haar-uniforme en $\Z_p^\times$. Para todo $j\ge1$,
+\[
+\Prob\bigl(\vp(r^2-U^2)=j\bigr)=\frac{2}{p^j}.
+\]
+Además,
+\[
+\Prob\bigl(\vp(r^2-U^2)\ge j\bigr)
+=\frac{2}{(p-1)p^{j-1}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Módulo $p^j$, la congruencia $U^2\equiv r^2$ tiene exactamente las dos soluciones $U\equiv\pm r$, pues ambas raíces son simples. Entre las $\varphi(p^j)=(p-1)p^{j-1}$ clases unidades, la probabilidad de divisibilidad por $p^j$ es por tanto
+$2/\varphi(p^j)$. La probabilidad de valuación exacta $j$ se obtiene restando los niveles $j$ y $j+1$.
+\end{proof}
+
+\begin{theorem}[Densidad de paridad para todo primo impar]
+\label{thm:odd-inert-density}
+Sea $p\ge3$, $m=\vp(R)$ y $c$ Haar-uniforme en $\Z_p$. Entonces
+\begin{align}
+\Prob\bigl(\vp(M_R(c))\text{ es impar}\bigr)
+&=\frac{2}{p^m(p+1)},\label{eq:odd-failure}\\
+\Prob\bigl(\vp(M_R(c))\text{ es par}\bigr)
+&=1-\frac{2}{p^m(p+1)}.\label{eq:odd-success}
+\end{align}
+Si $p$ es inerte, la segunda probabilidad es exactamente $\lambda_{p,\Delta}^{(m)}$.
+\end{theorem}
+
+\begin{proof}
+Por el \Cref{lem:critical-layer}, una valuación impar solo puede aparecer cuando $\vp(c)=m$. La masa de esa capa es $(p-1)p^{-m-1}$. Condicionado a ella, escribimos $c=p^mU$ y usamos el \Cref{lem:root-lifting}:
+\[
+\Prob\bigl(\vp(r^2-U^2)\text{ impar}\bigr)
+=\sum_{j\ge0}\frac{2}{p^{2j+1}}
+=\frac{2p}{p^2-1}.
+\]
+Multiplicando,
+\[
+\frac{p-1}{p^{m+1}}\cdot\frac{2p}{p^2-1}
+=\frac{2}{p^m(p+1)}.
+\]
+El caso inerte se interpreta mediante el apartado 2 de la \Cref{prop:local-norm-groups}.
+\end{proof}
+
+\begin{remark}
+Para $m=0$, el factor local inerte es
+\[
+\lambda_{p,\Delta}^{(0)}=\frac{p-1}{p+1}=1-\frac{2}{p}+O(p^{-2}).
+\]
+Como los primos inertes tienen densidad de Dirichlet $1/2$, el producto de estos factores tiene dimensión efectiva uno y decrece como $1/\log x$.
+\end{remark}
+
+% =============================================================================
+\section{El lugar \texorpdfstring{$2$}{2} cuando es inerte}
+% =============================================================================
+
+Si $\Delta$ es impar fundamental, $2$ es split para $\Delta\equiv1\pmod8$ e inerte para $\Delta\equiv5\pmod8$.
+
+\begin{lemma}[Suma y diferencia de unidades $2$-ádicas]
+\label{lem:2adic-pair}
+Si $a,b\in\Z_2^\times$, entonces exactamente uno de $a-b$ y $a+b$ tiene valuación $1$; el otro tiene valuación al menos $2$.
+\end{lemma}
+
+\begin{proof}
+Si $a\equiv b\pmod4$, entonces $a-b\equiv0\pmod4$ y $a+b\equiv2\pmod4$. Si $a\equiv-b\pmod4$, los papeles se invierten.
+\end{proof}
+
+\begin{theorem}[Densidad en el caso $2$ inerte]
+\label{thm:two-inert-density}
+Suponga que $2$ es inerte en $K$ y sea $m=v_2(R)$. Entonces
+\begin{equation}
+\label{eq:two-inert}
+\lambda_{2,\Delta}^{(m)}
+=\Prob\bigl(v_2(M_R(c))\text{ es par}\bigr)
+=1-\frac{1}{3\cdot2^m}.
+\end{equation}
+En particular, $\lambda_{2,\Delta}^{(0)}=2/3$.
+\end{theorem}
+
+\begin{proof}
+Escriba $R=2^m r$ con $r$ impar. Si $v_2(c)\ne m$, el mismo argumento del \Cref{lem:critical-layer} da una valuación par. La capa crítica tiene masa $2^{-m-1}$. En ella, $c=2^m u$ con $u$ impar y
+\[
+v_2(M_R(c))=2m+v_2(r-u)+v_2(r+u).
+\]
+Por el \Cref{lem:2adic-pair}, las dos valuaciones son $1$ y $k\ge2$. Condicionado a cualquiera de las dos ramas módulo $4$, la distribución de $k$ es
+\[
+\Prob(k=j)=2^{-(j-1)},\qquad j\ge2.
+\]
+La suma $1+k$ es impar exactamente cuando $k$ es par. Por tanto,
+\[
+\Prob(\text{fallo}\mid v_2(c)=m)
+=\sum_{\substack{j\ge2\\j\text{ par}}}2^{-(j-1)}
+=\frac23.
+\]
+La probabilidad total de fallo es $2^{-m-1}(2/3)=1/(3\cdot2^m)$.
+\end{proof}
+
+% =============================================================================
+\section{Lugares ramificados en los campos de número de clase uno}
+% =============================================================================
+
+\subsection{Ramificación impar}
+
+Los discriminantes impares de $\Heegner$ son $\Delta=-p$ con
+$p\in\{3,7,11,19,43,67,163\}$, todos congruentes con $3$ módulo $4$.
+
+\begin{lemma}[Carácter de $1-x^2$]
+\label{lem:character-sum}
+Sea $p\equiv3\pmod4$ y $\chi$ el carácter cuadrático módulo $p$. Entonces
+\[
+\sum_{x\in\F_p}\chi(1-x^2)=1.
+\]
+En particular, entre las $p-3$ clases $x\in\F_p^\times\setminus\{\pm1\}$, exactamente $(p-3)/2$ producen $1-x^2$ cuadrado y $(p-3)/2$ producen no cuadrado.
+\end{lemma}
+
+\begin{proof}
+Para un polinomio cuadrático no degenerado $ax^2+bx+c$, la suma de carácter es $-\chi(a)$. Aquí $a=-1$ y $\chi(-1)=-1$, de modo que la suma vale $1$. El término $x=0$ aporta $1$ y los términos $x=\pm1$ aportan $0$; por tanto la suma sobre las unidades distintas de $\pm1$ es cero.
+\end{proof}
+
+\begin{theorem}[Densidad en el primo ramificado impar]
+\label{thm:odd-ramified-density}
+Sea $\Delta=-p\in\Heegner$ impar, $m=\vp(R)$ y $c$ Haar-uniforme en $\Z_p$. Entonces
+\begin{equation}
+\label{eq:odd-ramified}
+\lambda_{p,-p}^{(m)}=\frac{p+1}{2p^{m+1}}.
+\end{equation}
+Por consiguiente,
+\[
+\frac{\lambda_{p,-p}^{(m)}}{\lambda_{p,-p}^{(0)}}=p^{-m}.
+\]
+\end{theorem}
+
+\begin{proof}
+Escriba $R=p^m r$ y $c=p^t u$, con $r,u$ unidades.
+
+Si $t<m$, entonces
+\[
+M_R(c)=p^{2t}\bigl(p^{2(m-t)}r^2-u^2\bigr)
+\]
+y la unidad residual es $-u^2$ módulo $p$. Como $p\equiv3\pmod4$, $-1$ no es cuadrado, así que el valor no es norma local.
+
+Si $t>m$, la unidad residual es $r^2$, que es cuadrado; hay éxito seguro. Esta región tiene medida $p^{-m-1}$.
+
+En la capa $t=m$, después de dividir por el cuadrado $p^{2m}r^2$, el problema es decidir si la unidad residual de $1-x^2$ es cuadrada, con $x=u/r$ Haar-uniforme en $\Z_p^\times$. Si $x\not\equiv\pm1\pmod p$, el \Cref{lem:character-sum} da éxito en exactamente la mitad de las $p-3$ clases no singulares. Si $x\equiv1\pmod p$, escriba $x=1+p^k a$ con $k\ge1$ y $a$ unidad; la unidad residual de $1-x^2$ es congruente con $-2a$ módulo $p$, que es cuadrada con probabilidad $1/2$. La rama $x\equiv-1$ es idéntica. Por tanto, la probabilidad de éxito dentro de la capa crítica es
+\[
+\frac{p-3}{2(p-1)}+\frac{2}{p-1}\cdot\frac12=\frac12.
+\]
+La capa crítica tiene medida $(p-1)p^{-m-1}$. Sumando sus éxitos con la región $t>m$,
+\[
+\lambda_{p,-p}^{(m)}
+=p^{-m-1}+\frac12\frac{p-1}{p^{m+1}}
+=\frac{p+1}{2p^{m+1}}.
+\]
+\end{proof}
+
+\subsection{El caso gaussiano \texorpdfstring{$\Delta=-4$}{Delta = -4}}
+
+\begin{lemma}[Unidades residuales en las ramas singulares]
+\label{lem:two-adic-residual}
+Sea $X$ Haar-uniforme en $\Z_2^\times$ y fije $\varepsilon\in\{1,-1\}$.
+Condicionado a $X\equiv\varepsilon\pmod4$, escriba
+\[
+X=\varepsilon+2^k a,\qquad k\ge2,\quad a\in\Z_2^\times.
+\]
+Para cada valor de $k$, la variable $a$ es Haar-uniforme en $\Z_2^\times$. La parte impar de $1-X^2$ es
+\[
+U_{1,k}(a)=-a\bigl(1+2^{k-1}a\bigr)\quad(\varepsilon=1),\qquad
+U_{-1,k}(a)=a\bigl(1-2^{k-1}a\bigr)\quad(\varepsilon=-1).
+\]
+En particular, $U_{\varepsilon,k}(a)$ es uniforme entre las clases impares módulo $4$ y también entre las clases impares módulo $8$.
+\end{lemma}
+
+\begin{proof}
+La parametrización $a\mapsto \varepsilon+2^k a$ identifica, después de condicionar a la valuación exacta $k$, la medida normalizada de la rama con la medida de Haar sobre $\Z_2^\times$. Las fórmulas para $U_{\varepsilon,k}$ se obtienen factorizando $1-X^2$.
+
+Módulo $4$, si $k=2$ el factor $1\pm2a$ es congruente con $3$; si $k\ge3$ es congruente con $1$. Por tanto, $a\mapsto U_{\varepsilon,k}(a)$ permuta las dos clases impares módulo $4$. Módulo $8$, para $k=2$ la aplicación es $a\mapsto\mp a(1\pm2a)$; para $k=3$ es multiplicación por una unidad fija congruente con $\pm5$; y para $k\ge4$ es multiplicación por $\pm1$. En los tres casos se obtiene una permutación de las cuatro clases impares módulo $8$.
+\end{proof}
+
+\begin{theorem}[Densidad ramificada en $\Q_2(i)$]
+\label{thm:minus4-density}
+Para $m=v_2(R)$,
+\begin{equation}
+\label{eq:minus4-density}
+\lambda_{2,-4}^{(m)}=\frac{3}{2^{m+2}}.
+\end{equation}
+En particular, $\lambda_{2,-4}^{(0)}=3/4$ y el cociente de respuesta es $2^{-m}$.
+\end{theorem}
+
+\begin{proof}
+Escriba $R=2^m r$ con $r$ impar. Si $v_2(c)<m$, la unidad residual de $R^2-c^2$ es $3$ módulo $4$, de modo que no es norma en $\Q_2(i)$. En la región $v_2(c)\ge m$, escriba $c=2^m x$; su medida es $2^{-m}$ y el factor $2^{2m}$ es una norma. Basta, pues, calcular la probabilidad base para $r^2-x^2$. Multiplicar $x$ por $r^{-1}$ preserva Haar y $r^2$ es un cuadrado, así que tomamos $r=1$.
+
+Si $x$ es par, $1-x^2\equiv1\pmod4$ y hay éxito; esta región aporta $1/2$. Si $x$ es impar, pertenece a una de las ramas $x\equiv\varepsilon\pmod4$, $\varepsilon\in\{1,-1\}$. Por el \Cref{lem:two-adic-residual}, condicionado a la profundidad $k$, la parte impar de $1-x^2$ es uniforme en las dos clases impares módulo $4$. En consecuencia, es congruente con $1$ módulo $4$ con probabilidad $1/2$. La región impar aporta $(1/2)(1/2)=1/4$. La probabilidad base es $3/4$, y multiplicando por $2^{-m}$ se obtiene \eqref{eq:minus4-density}.
+\end{proof}
+
+\subsection{El caso \texorpdfstring{$\Delta=-8$}{Delta = -8}}
+
+\begin{theorem}[Densidad ramificada en $\Q_2(\sqrt{-2})$]
+\label{thm:minus8-density}
+Para $m=v_2(R)$,
+\begin{equation}
+\label{eq:minus8-density}
+\lambda_{2,-8}^{(m)}=
+\begin{cases}
+\dfrac12,&m=0,\\[5pt]
+\dfrac{3}{2^{m+1}},&m\ge1.
+\end{cases}
+\end{equation}
+Por tanto, el cociente respecto al estrato base es $1$ para $m=0$ y $3/2^m$ para $m\ge1$.
+\end{theorem}
+
+\begin{proof}
+Las unidades que son normas son las clases $1$ y $3$ módulo $8$.
+
+Suponga primero que $R$ es impar. Tras multiplicar por el cuadrado $R^{-2}$ podemos tomar $R=1$. Si $c=2k$ es par, entonces
+$1-c^2\equiv1$ o $5\pmod8$ según la paridad de $k$, y la mitad de los casos son normas. Si $c$ es impar, pertenece a una de las dos ramas módulo $4$. El \Cref{lem:two-adic-residual} demuestra que, incluso después de fijar la valuación profunda, la parte impar de $1-c^2$ es uniforme entre las cuatro clases impares módulo $8$. Exactamente dos de ellas, $1$ y $3$, son normas. Por tanto la probabilidad condicional vuelve a ser $1/2$, y $\lambda_{2,-8}^{(0)}=1/2$.
+
+Sea ahora $m\ge1$. En la rama $c$ impar, de masa $1/2$, se tiene
+\[
+R^2-c^2\equiv
+\begin{cases}
+3\pmod8,&m=1,\\
+7\pmod8,&m\ge2.
+\end{cases}
+\]
+La primera clase es norma y la segunda no. En la rama $c$ par, escribiendo $c=2c_1$,
+\[
+R^2-c^2=4\bigl((R/2)^2-c_1^2\bigr),
+\]
+y $4$ es una norma. Por tanto
+\[
+\lambda_{2,-8}^{(m)}
+=\frac12\1_{\{m=1\}}+\frac12\lambda_{2,-8}^{(m-1)}.
+\]
+Con el valor base $1/2$, esta recurrencia da $3/4$ para $m=1$ y $3/2^{m+1}$ para $m\ge2$.
+\end{proof}
+
+% =============================================================================
+\section{El factor completo de respuesta local}
+% =============================================================================
+
+\begin{definition}[Respuesta local normalizada]
+\label{def:local-response}
+Para $\Delta\in\Heegner$, un primo $p$ y $m\ge0$, definimos
+\[
+h_{p,\Delta}(m)=
+\frac{\lambda_{p,\Delta}^{(m)}}{\lambda_{p,\Delta}^{(0)}}.
+\]
+El factor completo de respuesta de $R$ es
+\begin{equation}
+\label{eq:H-complete}
+\Hloc(R)=\prod_{p\mid R}h_{p,\Delta}(\vp(R)).
+\end{equation}
+\end{definition}
+
+Esta definición es única y finita. No se multiplican densidades base una segunda vez: solo se comparan estratos $m>0$ con el estrato $m=0$.
+
+\begin{corollary}[Tabla explícita de respuestas]
+\label{cor:response-table}
+Para $m\ge0$,
+\[
+h_{p,\Delta}(m)=
+\begin{cases}
+1,&p\text{ split},\\[3pt]
+\dfrac{p^m(p+1)-2}{p^m(p-1)},&p\ge3\text{ inerte},\\[8pt]
+\dfrac{3\cdot2^m-1}{2^{m+1}},&p=2\text{ inerte},\\[8pt]
+p^{-m},&\Delta=-p\in\Heegner\text{ impar},\\[3pt]
+2^{-m},&(p,\Delta)=(2,-4),\\[3pt]
+1,&(p,\Delta,m)=(2,-8,0),\\[3pt]
+3/2^m,&(p,\Delta)=(2,-8),\ m\ge1.
+\end{cases}
+\]
+\end{corollary}
+
+\begin{proposition}[Significado exacto para un conjunto finito de lugares]
+\label{prop:finite-local-product}
+Sea $S$ un conjunto finito de primos y equipe $\prod_{p\in S}\Z_p$ con la medida producto. La densidad de los vectores $(c_p)_{p\in S}$ que satisfacen simultáneamente las condiciones locales de norma es
+\[
+\Lambda_{\Delta,S}(R)=\prod_{p\in S}\lambda_{p,\Delta}^{(\vp(R))}.
+\]
+En particular,
+\[
+\frac{\Lambda_{\Delta,S}(R)}{\Lambda_{\Delta,S}(R_0)}
+=\prod_{p\in S}
+\frac{\lambda_{p,\Delta}^{(\vp(R))}}
+     {\lambda_{p,\Delta}^{(\vp(R_0))}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Cada condición depende solo de la coordenada $p$-ádica correspondiente. La afirmación es la definición de la medida producto.
+\end{proof}
+
+\begin{warning}
+La \Cref{prop:finite-local-product} no autoriza a reemplazar el conteo global por un producto infinito. Cuando el conjunto de primos crece con $R$, deben controlarse uniformemente las colas, las correlaciones de paridad y la geometría del intervalo $1\le c<R$.
+\end{warning}
+
+% =============================================================================
+\section{El producto local base y la constante de Mertens}
+% =============================================================================
+
+Definimos el producto truncado de densidades base
+\begin{equation}
+\label{eq:base-product}
+\mathcal P_\Delta(x)=\prod_{p\le x}\lambda_{p,\Delta}^{(0)},
+\qquad \Delta\in\Heegner.
+\end{equation}
+Los factores split valen $1$ y los factores ramificados son finitos. La divergencia logarítmica proviene de los primos impares inertes.
+
+\begin{theorem}[Asintótica de Mertens del modelo local]
+\label{thm:mertens-local}
+Para $\Delta\in\Heegner$,
+\begin{equation}
+\label{eq:mertens-local}
+\mathcal P_\Delta(x)\sim\frac{\BDelta}{\log x},
+\end{equation}
+donde
+\begin{equation}
+\label{eq:BDelta}
+\boxed{
+\BDelta=
+2e^{-\gamma}L(1,\chi_\Delta)
+\left(1-\frac{\chi_\Delta(2)}{2}\right)
+\lambda_{2,\Delta}^{(0)}
+\prod_{\substack{p\mid\Delta\\p\ge3}}
+\frac{\lambda_{p,\Delta}^{(0)}}{1-1/p}.
+}
+\end{equation}
+Aquí el producto vacío vale $1$.
+\end{theorem}
+
+\begin{proof}
+Para los primos impares inertes,
+\[
+\lambda_{p,\Delta}^{(0)}=\frac{1-1/p}{1+1/p}.
+\]
+Por consiguiente,
+\begin{align}
+\prod_{\substack{3\le p\le x\\\chi_\Delta(p)=-1}}
+\frac{1-1/p}{1+1/p}
+&=
+\frac{
+\displaystyle\prod_{3\le p\le x}(1-1/p)
+\displaystyle\prod_{3\le p\le x}(1-\chi_\Delta(p)/p)^{-1}
+}{
+\displaystyle\prod_{\substack{p\mid\Delta\\3\le p\le x}}(1-1/p)
+}.
+\label{eq:euler-exact}
+\end{align}
+La fórmula de Mertens sin el primo $2$ da
+\[
+\prod_{3\le p\le x}(1-1/p)
+\sim\frac{2e^{-\gamma}}{\log x}.
+\]
+Además, por la convergencia del producto de Euler de un carácter no principal en $s=1$ (equivalentemente, por el teorema de los números primos en progresiones aritméticas) \cite{Davenport},
+\[
+\prod_{p\ge3}(1-\chi_\Delta(p)/p)^{-1}
+=L(1,\chi_\Delta)\left(1-\frac{\chi_\Delta(2)}2\right).
+\]
+Multiplicando \eqref{eq:euler-exact} por el factor base en $2$ y por las densidades de los primos impares ramificados se obtiene \eqref{eq:BDelta}.
+\end{proof}
+
+\begin{remark}[Qué representa $\BDelta$]
+La constante $\BDelta$ es rigurosa: normaliza el producto de las densidades locales base. No se sigue de ello que
+$N_\Delta(R)\sim\BDelta R/\log R$. La constante de un conteo global puede contener un factor adicional de correlación, y ese factor debe derivarse de un teorema o formularse como conjetura.
+\end{remark}
+
+Para $h(\Delta)=1$, la fórmula de clase analítica es
+\[
+L(1,\chi_\Delta)=\frac{2\pi}{w_\Delta\sqrt{|\Delta|}},
+\qquad
+w_{-3}=6,\quad w_{-4}=4,\quad w_\Delta=2\text{ en los demás casos}.
+\]
+Esto produce los valores de la \Cref{tab:B-values}.
+
+\begin{table}[htbp]
+\centering
+\caption{Constante rigurosa del producto local base. Los valores no son estimaciones de una constante global.}
+\label{tab:B-values}
+\begin{tabular}{r S[table-format=1.6] r S[table-format=1.6] r S[table-format=1.6]}
+\toprule
+{$\Delta$}&{$\BDelta$}&{$\Delta$}&{$\BDelta$}&{$\Delta$}&{$\BDelta$}\\
+\midrule
+-3   &0.678917&-4  &0.661454&-7   &0.444455\\
+-8   &0.623625&-11 &0.638195&-19  &0.449623\\
+-43  &0.281798&-67 &0.222022&-163 &0.139863\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{El problema global y la barrera de correlación}
+% =============================================================================
+
+Para $\Delta\in\Heegner$ definimos el observable completamente normalizado
+\begin{equation}
+\label{eq:Cnorm}
+\Cnorm(R)=
+\frac{N_\Delta(R)\log R}{\Hloc(R)R}.
+\end{equation}
+
+\subsection{Ley global promediada}
+
+\begin{corollary}[Ley global promediada]
+\label{conj:averaged-global}
+Para cada $\Delta\in\Heegner$ existe una constante $C_\Delta>0$ tal que
+\begin{equation}
+\label{eq:averaged-conjecture}
+\sum_{2\le R\le X}N_\Delta(R)
+\sim
+C_\Delta
+\sum_{2\le R\le X}\Hloc(R)\frac{R}{\log R}.
+\end{equation}
+Equivalentemente, el promedio ponderado de $\Cnorm(R)$ tiende a $C_\Delta$.
+\end{corollary}
+\begin{proof}
+En número de clase uno cada ideal es principal. Contar los valores
+representados, sin multiplicidad, coincide por tanto con el conteo de
+normas de ideales. El teorema de primer momento de la v5~\cite{v5}
+da $\sum_{R\le X}N_\Delta(R)\sim A_\Delta X^2/\log X$ con $A_\Delta>0$.
+El teorema de momentos locales que sigue, con $s=1$, da una media
+$M_\Delta(1)>0$ para $\Hloc(R)$. Por sumación parcial la suma ponderada
+del lado derecho de \eqref{eq:averaged-conjecture}, antes de multiplicar
+por la constante, es asintótica a $M_\Delta(1)X^2/(2\log X)$.
+Por tanto $C_\Delta=2A_\Delta/M_\Delta(1)$.
+\end{proof}
+
+\begin{remark}[Un posible fortalecimiento]
+Queda por determinar si $\Cnorm(R)$ converge a $C_\Delta$ sobre un subconjunto de enteros de densidad natural uno. La evidencia finita presentada más adelante no basta para distinguir esa posibilidad de oscilaciones aritméticas persistentes.
+\end{remark}
+
+Con la constante anterior se define el factor de correlación
+\[
+\SDelta:=\frac{C_\Delta}{\BDelta}.
+\]
+Para $\Delta=-4$ la v5 da, por ejemplo, $C_{-4}=3/4$. El cociente de las dos constantes se refiere a un promedio ponderado.
+
+\subsection{Momentos reales del factor de respuesta}
+\begin{theorem}\label{thm:momentos-respuesta}
+Sea $p$ el único primo ramificado en uno de los nueve campos. Escribamos
+$h_q(k)=h_{q,\Delta}(k)$ y $\kappa=3$ si $\Delta=-8$, $\kappa=1$ en los
+demás casos, de modo que $h_p(k)=\kappa p^{-k}$ para $k\ge1$.
+Para todo $s>-1$ existe la media
+\[
+ M_\Delta(s)=\lim_{X\to\infty}\frac1X\sum_{R\le X}\Hloc(R)^s
+ =\prod_q \left[(1-q^{-1})\sum_{j\ge0} h_q(j)^s q^{-j}\right]>0 ,
+\]
+donde cada suma pertenece al factor del primo $q$.
+Para $s=-1$ la media truncada es asintótica a
+\[
+ \frac{K_\Delta}{\kappa\log p}\log X,\qquad
+ K_\Delta=(1-p^{-1})\prod_{q\ne p}
+ \left[(1-q^{-1})\sum_{j\ge0}h_q(j)^{-1}q^{-j}\right].
+\]
+Para $s<-1$ tiene orden $X^{-s-1}$, con constantes dependientes del campo y de $s$.
+\end{theorem}
+\begin{proof}
+Sea $f(R)=\Hloc(R)^s$ y $g=f*\mu$, convolución con la función de Möbius.
+Para un primo inerte impar $q$ la tabla da
+$h_q(j)-h_q(j-1)=2q^{-j}$ para $j\ge1$, con $1\le h_q(j)\le2$.
+Por el teorema del valor medio $|g(q^j)|\ll_s q^{-j}$.
+Los primos descompuestos no contribuyen. En el único primo ramificado,
+$\sum_{j\ge1}|g(p^j)|/p^j$ converge para $s>-1$, y en el lugar
+diádico inerte los factores están acotados. Se obtiene
+$\sum_n|g(n)|/n<\infty$. Insertar $f(n)=\sum_{d\mid n}g(d)$ y usar
+$\lfloor X/d\rfloor/X\le1/d$ da la media por convergencia dominada.
+El producto es positivo, pues sus factores son positivos y difieren
+de uno en una serie absolutamente sumable.
+
+Para $s=-1$ restrinjamos primero a radios primos con $p$. El mismo argumento,
+anulando la función en los múltiplos de $p$, da
+$T(Y)=\sum_{n\le Y,\,p\nmid n}\Hloc(n)^{-1}\sim K_\Delta Y$.
+Para $j=v_p(R)\ge1$, la contribución a la media es
+$\kappa^{-1}T(X/p^j)/(X/p^j)$. Hay $\lfloor\log_p X\rfloor$ estratos.
+Para todo $Y_0$ fijo solo $O(\log_p(2Y_0))$ tienen $X/p^j<Y_0$.
+El promedio de estos cocientes tiende a $K_\Delta$ y el estrato $j=0$
+aporta $O(1)$, lo que prueba la equivalencia. Finalmente, si $s<-1$,
+los factores no ramificados elevados a $s$ son a lo sumo uno. Sumar las
+cotas $O(p^{-j(s+1)})$ sobre $j\le\log_p X$ da la cota superior, y el
+único radio $R=p^{\lfloor\log_p X\rfloor}$ ya da la inferior.
+\end{proof}
+
+
+\subsection{Por qué los resultados locales no cierran el problema}
+
+La identidad \eqref{eq:N-indicator} contiene una función multiplicativa sensible a la paridad de exponentes. Para un conjunto fijo de módulos, el teorema chino del resto controla exactamente las frecuencias. Sin embargo, el conteo exige imponer condiciones en todos los primos inertes que pueden dividir $(R-c)(R+c)$. La transición de un conjunto fijo a un conjunto creciente es precisamente donde aparece la barrera de paridad de las cribas.
+
+Resultados de tipo Nair--Tenenbaum y su versión uniforme respecto al discriminante debida a Henriot proporcionan cotas superiores para funciones multiplicativas sobre valores polinomiales; sus conclusiones son desigualdades, no fórmulas asintóticas con constante principal \cite{Henriot}. En problemas análogos de correlación de sumas de dos cuadrados se formulan conjeturas de tipo Hardy--Littlewood y se estudian factores locales en anillos de residuos de potencias primas \cite{Smilansky,FKR}. La v5 utiliza el promedio sobre el radio para obtener el primer momento. La concentración al fijar el radio requiere información adicional.
+
+\begin{remark}
+Una serie de Dirichlet asociada a un conjunto finito de valores de $c$ es un polinomio de Dirichlet y, por tanto, una función entera. Para abordar \eqref{eq:averaged-conjecture} mediante análisis complejo se necesitaría construir una familia generadora genuinamente infinita y demostrar propiedades uniformes; no se usa aquí una factorización meromorfa formal.
+\end{remark}
+
+% =============================================================================
+\section{Experimento exacto y reproducible}
+% =============================================================================
+
+El objetivo del experimento es comprobar una consecuencia finita y modesta: si $\Hloc(R)$ captura la respuesta de los estratos locales, entonces debería reducir la dispersión del observable crudo
+\[
+C_{\mathrm{raw},\Delta}(R)=\frac{N_\Delta(R)\log R}{R}.
+\]
+No se extrapola un límite ni se ajusta una ley universal de cola.
+
+\subsection{Núcleo inerte y algoritmo exacto}
+
+Para $\Delta\in\Heegner$ definimos el núcleo inerte cuadrado-libre
+\[
+\kappa_\Delta(n)=
+\prod_{\substack{\chi_\Delta(p)=-1\\\vp(n)\text{ impar}}}p.
+\]
+
+\begin{proposition}[Identidad algorítmica]
+\label{prop:kernel-algorithm}
+Para $\Delta\in\Heegner$,
+\begin{equation}
+\label{eq:kernel-count}
+N_\Delta(R)
+=
+\#\{1\le c<R:\kappa_\Delta(R-c)=\kappa_\Delta(R+c)\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Para cada primo inerte, la paridad de su exponente en $(R-c)(R+c)$ es la suma módulo $2$ de las paridades en los dos factores. Todas esas sumas son cero si y solo si los dos vectores de paridades coinciden, equivalencia que se codifica mediante la igualdad de los núcleos cuadrado-libres. El \Cref{cor:h1-criterion} concluye.
+\end{proof}
+
+La identidad permite calcular todos los núcleos hasta $2R$ mediante una criba de menor factor primo y evaluar \eqref{eq:kernel-count} sin factorizar números de tamaño $R^2$.
+
+\subsection{Diseño del experimento}
+
+Se usó la malla
+\[
+R_j=10007+997j,\qquad R_j\le199437,
+\]
+con $191$ valores para cada discriminante. La tabla resume los $100$ puntos con $R\ge100000$. Se reportan mediana e intervalo intercuartílico (IQR), métricas robustas frente a estratos raros de valuación alta.
+
+\begin{table}[htbp]
+\centering
+\caption{Dispersión cruda y después de la respuesta local completa. La última columna es $\mathrm{IQR}_{\mathrm{loc}}/\mathrm{IQR}_{\mathrm{raw}}$.}
+\label{tab:experiment}
+\begin{tabular}{r S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]}
+\toprule
+{$\Delta$}&{$\operatorname{med}(C_{\rm raw})$}&{$\operatorname{IQR}(C_{\rm raw})$}&{$\operatorname{med}(\Cnorm)$}&{$\operatorname{IQR}(\Cnorm)$}&{cociente}\\
+\midrule
+-3   &0.818&0.730&0.822&0.090&0.123\\
+-4   &0.780&0.478&0.823&0.085&0.178\\
+-7   &0.570&0.352&0.547&0.027&0.076\\
+-8   &0.874&0.361&0.764&0.037&0.102\\
+-11  &0.953&0.309&0.773&0.016&0.053\\
+-19  &0.739&0.367&0.554&0.010&0.028\\
+-43  &0.505&0.281&0.347&0.007&0.024\\
+-67  &0.407&0.238&0.270&0.005&0.022\\
+-163 &0.232&0.142&0.157&0.004&0.026\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En esta ventana finita, la normalización reduce el IQR entre aproximadamente $82\%$ y $98\%$, según el discriminante. Esto respalda el papel de $\Hloc(R)$ como corrector de estratos locales. No demuestra la existencia de $C_\Delta$, no fija su valor y no excluye oscilaciones de escala mayor.
+
+\subsection{Reproducibilidad}
+
+La tabla se puede regenerar desde la definición de $\kappa_\Delta$ con
+\texttt{verificar\_edicion\_julio.py}. Para cada una de las cinco columnas
+y los nueve campos el programa compara las cifras redondeadas a tres
+decimales. Emplea cuantiles con interpolación lineal entre estadísticos
+ordenados y calcula el cociente de IQR antes de redondear.
+
+\section{Consecuencias y agenda de investigación}
+% =============================================================================
+
+\subsection{Qué queda establecido}
+
+El trabajo deja cerrados los siguientes hechos.
+
+\begin{enumerate}
+\item La anomalía de valuación en primos impares está concentrada en la capa $\vp(c)=\vp(R)$.
+\item Las densidades inertes \eqref{eq:odd-success} y \eqref{eq:two-inert} son exactas.
+\item Las densidades ramificadas \eqref{eq:odd-ramified}, \eqref{eq:minus4-density} y \eqref{eq:minus8-density} completan todos los lugares no triviales de los campos de $\Heegner$.
+\item El criterio global correcto para discriminantes generales requiere el grupo de clases; en clase uno se reduce exactamente a paridad inerte.
+\item El factor $\Hloc(R)$ está definido de una sola manera y utiliza cocientes locales, por lo que no duplica factores base.
+\item La constante $\BDelta$ es la constante rigurosa del producto local truncado, no una constante global postulada.
+\end{enumerate}
+
+\subsection{La cuestión puntual}
+El primer momento establece el promedio ponderado. Para el control de
+fluctuaciones se necesita comparar $N_\Delta(R)$ con la predicción local
+radio por radio, por ejemplo mediante un momento mixto. En el caso
+gaussiano, $N_{-4}(2^j)=0$ y $N_{-4}(5\cdot2^j)=2$ para $j\ge0$
+\cite{v5}. Las dos sucesiones tienen densidad cero y dejan abierta
+la cuestión de una ley en un conjunto de densidad uno.
+
+Para $h(\Delta)>1$, el paso previo es incorporar el criterio de clases de la \Cref{prop:class-criterion}. En ese régimen, el indicador de normas principales deja de estar descrito únicamente por $\chi_\Delta$ y puede presentar cancelaciones entre clases de ideales asociadas a primos distintos.
+
+% =============================================================================
+\section{Conclusión}
+% =============================================================================
+
+La familia $R^2-c^2$ posee una estructura local excepcionalmente rígida. El defecto de paridad no se distribuye de manera difusa: queda anclado a la valuación de $R$ y puede calcularse exactamente. Esta rigidez se extiende a los lugares ramificados y produce un factor completo de respuesta local para todos los campos cuadráticos imaginarios de número de clase uno.
+
+La ley global de promedio se obtiene combinando el primer momento de la v5 con la media del factor local. Los momentos negativos del propio factor local revelan la importancia de los estratos de alta valuación ramificada. Queda por determinar la concentración del conteo normalizado para casi todos los radios.
+
+\begin{thebibliography}{99}
+
+\bibitem{v5}
+R.~D. Montoya Cardona, \emph{Anclaje de valuaciones, artículo global v5}.
+\href{https://github.com/DuvanMontoya/Investigaciones/blob/main/proyectos/valuation-anchoring/revision/anclaje_valuaciones.pdf}{Edición revisada, primer momento y ley global normalizada}.
+
+\bibitem{Cox}
+D.~A. Cox.
+\newblock \emph{Primes of the Form $x^2+ny^2$: Fermat, Class Field Theory, and Complex Multiplication}.
+\newblock 2nd ed., Wiley, 2013.
+
+\bibitem{Davenport}
+H.~Davenport.
+\newblock \emph{Multiplicative Number Theory}.
+\newblock 3rd ed., revised by H.~L. Montgomery, Springer, 2000.
+
+\bibitem{FKR}
+T.~Freiberg, P.~Kurlberg and L.~Rosenzweig.
+\newblock Poisson distribution for gaps between sums of two squares and level spacings for toral point scatterers.
+\newblock \emph{Communications in Number Theory and Physics} 11 (2017); arXiv:1701.01157.
+
+\bibitem{Henriot}
+K.~Henriot.
+\newblock Nair--Tenenbaum bounds uniform with respect to the discriminant.
+\newblock \emph{Mathematical Proceedings of the Cambridge Philosophical Society} 152 (2012), 405--424.
+
+\bibitem{IwaniecKowalski}
+H.~Iwaniec and E.~Kowalski.
+\newblock \emph{Analytic Number Theory}.
+\newblock American Mathematical Society, 2004.
+
+\bibitem{Neukirch}
+J.~Neukirch.
+\newblock \emph{Algebraic Number Theory}.
+\newblock Springer, 1999.
+
+\bibitem{SerreLocalFields}
+J.-P.~Serre.
+\newblock \emph{Local Fields}.
+\newblock Springer, 1979.
+
+\bibitem{Smilansky}
+Y.~Smilansky.
+\newblock Sum of two squares: pair correlation and distribution in short intervals.
+\newblock \emph{International Journal of Number Theory} 9 (2013); arXiv:1208.2419.
+
+\end{thebibliography}
+
+\end{document}
