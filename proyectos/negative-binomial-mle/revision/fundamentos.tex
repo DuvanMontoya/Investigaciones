@@ -118,7 +118,7 @@ Se demuestra una integral real explícita del EMV para todo soporte finito sobre
 \toprule
 Resultado & Alcance de la demostración\\\midrule
 Trascendencia y simplicidad & Toda raíz positiva y finita de la ecuación de verosimilitud; muestra entera no nula.\\[4pt]
-Frontera de Poisson & Cota inferior óptima para cada media límite, incluso con soportes crecientes. El control de las colas de tercer orden da el límite.\\[4pt]
+Frontera de Poisson & Cota inferior óptima para cada media límite, incluso con soportes crecientes. La medida de colas reescaladas clasifica los límites finitos e infinitos.\\[4pt]
 Máximo único por positividad & $0<\mu\leq1$ y sobredispersión; sin límite sobre el mayor conteo observado.\\[4pt]
 Integral real de fase & Todo soporte finito con $v>\mu$ y $0<\mu\le1$.\\[4pt]
 Construcción integral general & Todas las muestras no nulas; incluye comparación con el límite de Poisson.\\[4pt]
@@ -1104,6 +1104,131 @@ En el segundo caso ponemos $r=ck$. La suma converge a $\int_0^1(c+x)^{-1}\,\math
 En el tercer caso tomamos $r=c/\sqrt{kp_k}$. Entonces $r\to\infty$ y $r/k\to0$. La suma está acotada por $1/r+\log(1+k/r)$ y $r^3p_k=c^2r/k$, así que su contribución tiende a cero. El logaritmo multiplicado por $r^3$ tiende a $c^2$. Ahora el cambio de signo ocurre en $c=\sqrt B$, lo que prueba los dos equivalentes.
 \end{proof}
 
+\clearpage
+\subsection{Caracterización por las colas en la escala de la raíz}
+Para una sucesión que satisface $\Delta_n\to0^+$, la escala natural
+de $r$ es $1/\Delta_n$. La medida siguiente incorpora la posición
+y el peso de las colas en esa escala:
+\begin{equation}\label{eq:medida-cola-reescalada}
+ M_n=\sum_{j\ge0}\frac{j^2a_{n,j}}{1+\Delta_n j}\,\delta_{\Delta_n j}.
+\end{equation}
+Aquí $\delta_x$ es una masa unitaria en $x$. Se considera el intervalo
+compactificado $[0,\infty]$, por ejemplo con la coordenada $x/(1+x)$.
+Esto permite registrar masa que se desplaza a posiciones cada vez
+mayores.
+
+\begin{theorem}[Límites con colas generales]\label{thm:cola-reescalada}
+Supongamos que los histogramas $X_n$ convergen en distribución a $X_0$,
+que $\mu_n\to\mu_0>0$ y que $\Delta_n=(v_n-\mu_n)/2\to0^+$.
+Escribamos $z_n=\Delta_n\rh_n$.
+\begin{enumerate}
+\item Si $M_n([0,\infty])\to\infty$, entonces $z_n\to\infty$.
+Esto sucede en particular si $v_0<\mu_0$ o si $\E X_0^3=\infty$.
+\item Si $M_n$ converge débilmente a una medida finita $M$, entonces
+$v_0=\mu_0$ y $\E X_0^3<\infty$. Sea
+$C_{2,0}=\sum_j j^2\Pr(X_0>j)$, $B_0=C_{2,0}-\mu_0^3/3$ y
+$M_*=M-C_{2,0}\delta_0$. La medida $M_*$ es no negativa. Si
+$M_*(\{\infty\})\ge1$, entonces $z_n\to\infty$. Si
+$M_*(\{\infty\})<1$, entonces $z_n$ tiende a la única solución
+positiva $z$ de
+\begin{equation}\label{eq:limite-cola-reescalada}
+ 1=\frac{B_0}{z}+
+     \int_{[0,\infty]}\frac{1+x}{z+x}\,\mathrm dM_*(x).
+\end{equation}
+En el punto $\infty$ el integrando vale uno.
+\end{enumerate}
+Todo límite de una subsucesión de $z_n$ se obtiene aplicando uno
+de los dos casos a una subsucesión adicional.
+\end{theorem}
+
+\begin{proof}
+La identidad \eqref{eq:exacttail}, con $r=u/\Delta_n$ y $u>0$ fijo,
+se transforma en
+\begin{equation}\label{eq:score-cola-reescalada}
+ \frac{r^2S_n(r)}{\Delta_n}=-1+
+    \int_{[0,\infty]}\frac{1+x}{u+x}\,\mathrm dM_n(x)
+       -\int_0^{\mu_n}\frac{t^2}{u+\Delta_nt}\,\mathrm dt .
+\end{equation}
+El primer núcleo es continuo y está acotado inferiormente por
+$\min(1,1/u)$ en el compacto. La última integral converge a
+$\mu_0^3/(3u)$. Si la masa de $M_n$ crece sin cota hacia infinito,
+el score resulta positivo en $u/\Delta_n$ para todo $u$ fijo,
+finalmente. El score tiene un único cero positivo y signo negativo
+después de él por el criterio general de sobredispersión
+\cite{simonsenactual}. Por tanto $z_n>u$ finalmente para cada $u$.
+
+Los segundos momentos de $X_n$ convergen a $\mu_0^2+\mu_0$.
+Eso acota las colas del primer momento y da $\E X_0=\mu_0$;
+el lema de Fatou da $v_0\le\mu_0$. Si la desigualdad es estricta,
+la identidad $\sum_jja_{n,j}=(\E X_n^2-\E X_n)/2$ muestra que para
+cada $J$ queda en $j>J$ una masa asintótica de al menos
+$(\mu_0-v_0)/2$ bajo los pesos $ja_{n,j}$. Al multiplicarla por
+$j/(1+\Delta_n j)$, cada factor es al menos $J/(1+\Delta_n J)$.
+Hacer $n\to\infty$ y luego $J\to\infty$ prueba la divergencia de
+la masa de $M_n$. Si $\E X_0^3=\infty$, la contribución de
+cualquier conjunto finito de índices converge a
+$\sum_{j\le J}j^2a_{0,j}$ y esas sumas crecen sin cota.
+Así se obtiene de nuevo la divergencia.
+
+Si $M_n\to M$ y $M$ es finita, cada suma parcial de los pesos
+$j^2a_{0,j}$ se incorpora en el átomo de $M$ en cero. En efecto,
+las posiciones $\Delta_n j$ tienden a cero para los índices fijos
+y todas las demás masas son no negativas. Al aumentar el conjunto
+finito se obtiene $M\ge C_{2,0}\delta_0$. Ya sabemos que
+$v_0=\mu_0$ y $\E X_0^3<\infty$, así que Cauchy--Schwarz da
+$B_0\ge\mu_0^2/6>0$. Para $u>0$, el límite de
+\eqref{eq:score-cola-reescalada} es el miembro derecho de
+\eqref{eq:limite-cola-reescalada} menos uno.
+Ese miembro es continuo y estrictamente decreciente, pues
+$B_0>0$ y los núcleos son decrecientes. Tiende a infinito cuando
+$u\downarrow0$ y a $M_*(\{\infty\})$ cuando $u\to\infty$ por
+convergencia dominada en $u\ge1$. Si este último valor es al
+menos uno, todo $u$ fijo queda por debajo del estimador reescalado,
+finalmente. Si es menor que uno, dos puntos a ambos lados de la
+única raíz límite dan scores de signo opuesto para $n$ grande y
+encierran $z_n$. Esto prueba la convergencia. Para el enunciado
+sobre subsucesiones, de cualquier sucesión de masas totales se
+extrae una subsucesión que diverge a infinito o está acotada.
+En el segundo caso, la compacidad débil de las medidas finitas
+de masa acotada en $[0,\infty]$ da una subsucesión convergente.
+\end{proof}
+
+La hipótesis de control uniforme de los cubos da $M_*=0$, con
+lo cual se recupera $z=B_0$. Una masa adicional a escala
+$\Delta_n j\to0$ sí puede cambiar el límite, porque añade su
+contribución al numerador de $1/z$.
+
+\paragraph{Ejemplo con dos escalas de conteos extremos.}
+Fijemos una fracción racional $c\in[0,1]$, $\Delta_n=1/n$,
+$k=n$, $\ell=n^2$ y masas
+\[
+ p_k=\frac{2(1-c)}{n k(k-2)},\qquad
+ p_\ell=\frac{2c}{n\ell(\ell-2)}.
+\]
+Ponemos masa $(1-kp_k-\ell p_\ell)/2$ en el valor $2$ y
+completamos la probabilidad en cero, para $n$ suficientemente grande.
+La media vale uno y $2\Delta_n=\E X_n^2-2=2/n$, de modo que
+la ley límite tiene masas iguales en $0$ y $2$ y $B_0=1/6$.
+En \eqref{eq:medida-cola-reescalada} la contribución del conteo
+$k$ converge, por sumas de Riemann, a densidad
+$2(1-c)x^2/(1+x)$ en $[0,1]$. La de $\ell$ converge a una
+masa $c$ en $\infty$. En cualquier intervalo acotado de $x$,
+su contribución es $O(n^3p_\ell)=O(n^{-2})$, y su masa total
+es asintótica a $n p_\ell\ell^2/2$ cuando $c>0$ y nula cuando $c=0$.
+Para verlo, $j^2/(1+j/n)=nj-n^2j/(n+j)$ y el segundo término
+acumula a lo sumo $n^2\ell$, frente a un término principal
+de orden $n\ell^2$.
+Por tanto, para $c<1$ el límite satisface
+\[
+ 1=c+\frac1{6z}+2(1-c)\int_0^1\frac{x^2}{z+x}\,\mathrm dx,
+\]
+mientras que para $c=1$ se tiene $z_n\to\infty$.
+El verificador compara estas ecuaciones límite con los ceros de los
+scores de histogramas racionales. Para $c=0,1/3,2/3$, los límites
+son aproximadamente $0.411149$, $0.535504$ y $0.862593$.
+Con $n=120\,000$, el mayor error absoluto al comparar los tres
+estimadores reescalados con esos límites es menor que $4\times10^{-5}$.
+
 \chapterpage{17 · Generalización sin restringir la media}{Primero separar raíces con un polinomio}\label{sec:general}
 Ahora permitimos \textbf{cualquier muestra no nula de enteros no negativos}, con cualquier $K$ y cualquier $\mu>0$. La idea es separar el problema trascendente en intervalos usando solamente raíces algebraicas de $D=S'$.
 \subsection{Construir una lista finita y exacta}
@@ -1385,7 +1510,7 @@ Para muestras sobredispersas observadas en $\{0,1,2\}$,
 \]
 con $Q$ definido en \eqref{eq:Q}. El máximo es único, la fórmula es exacta y sus límites e integrando dependen solo de los datos.
 \end{resultbox}
-El teorema~\ref{thm:extremos-momentos} identifica el mínimo del estimador a dos momentos fijos y prueba que su supremo es infinito. El teorema~\ref{thm:fase-atomos} extiende la integral real a soportes con átomos y acota el error de puntos medios. En la frontera, el teorema~\ref{thm:colas-frontera} identifica un límite bajo control de colas y la proposición~\ref{prop:atipico} describe tres tasas para un conteo extremo.
+El teorema~\ref{thm:extremos-momentos} identifica el mínimo del estimador a dos momentos fijos y prueba que su supremo es infinito. El teorema~\ref{thm:fase-atomos} extiende la integral real a soportes con átomos y acota el error de puntos medios. En la frontera, el teorema~\ref{thm:cola-reescalada} caracteriza los límites de la dispersión reescalada mediante la distribución de las colas. Incluye las colas controladas y los conteos extremos.
 
 La continuación aporta, además, una separación útil entre dos naturalezas matemáticas: las raíces del score son trascendentes y simples; sus puntos críticos se obtienen de un polinomio racional. Esa separación permite construir lentes sin ceros complejos e identificar todos los candidatos positivos mediante un número finito de cuadraturas. Comparar sus log-verosimilitudes con el límite de Poisson completa la selección general del máximo sin suponer unicidad.
 \begin{center}\small
@@ -1459,7 +1584,7 @@ Las fuentes respaldan las definiciones, las herramientas clásicas y los context
 \bibitem{burniston} Burniston, E. E. y Siewert, C. E. (1973). \emph{The Use of Riemann Problems in Solving a Class of Transcendental Equations}. Mathematical Proceedings of the Cambridge Philosophical Society, 73(1), 111--118. Antecedente bibliográfico del método de frontera; la exposición consultada del método es \cite{kalugin}.
 \clearpage
 \noindent{\sffamily\small\color{Teal} BIBLIOGRAFÍA COMENTADA · CONTINUACIÓN}\par\medskip
-\bibitem{simonsenactual} Yang et al., \emph{From Poisson Observations to Fitted Negative Binomial Distribution}, teorema 2.1 (Simonsen). \url{https://arxiv.org/html/2404.07457v3}.
+\bibitem{simonsenactual} Yang et al., \emph{From Poisson Observations to Fitted Negative Binomial Distribution}, teorema 2.1 (Simonsen). \url{https://arxiv.org/html/2404.07457v3}. Véase también la corrección original de W. Simonsen, \emph{Scandinavian Actuarial Journal} 1980(4), 227--228, \href{https://doi.org/10.1080/03461238.1980.10408657}{doi:10.1080/03461238.1980.10408657}.
 \bibitem{kalugin} Kalugin, G. A., Jeffrey, D. J. y Corless, R. M. (2011). \emph{Stieltjes, Poisson and Other Integral Representations for Functions of Lambert W}. \href{https://arxiv.org/abs/1103.5640}{arXiv:1103.5640}. Texto consultado: \href{https://arxiv.org/html/1103.5640v1}{versión HTML}. Marco de transformadas positivas y reconstrucción de frontera; no contiene la fórmula del EMV aquí derivada como premisa.
 \bibitem{mezo} Mező, I. y Baricz, Á. (2014, prepublicación). \emph{On the Generalization of the Lambert W Function with Applications in Theoretical Physics}. \href{https://arxiv.org/abs/1408.3999}{arXiv:1408.3999}. Familia de inversas para exponenciales combinadas con factores racionales.
 \bibitem{castle} Castle, P. (2018). \emph{Taylor Series for Generalized Lambert W Functions}. \href{https://arxiv.org/abs/1801.09904}{arXiv:1801.09904}; \href{https://arxiv.org/html/1801.09904}{texto HTML}. Generalizaciones estructuradas y series. No se utiliza como teorema ninguna afirmación de convergencia que el autor presente como conjetura.

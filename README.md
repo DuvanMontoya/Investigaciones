@@ -17,7 +17,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | Manuscrito | Cambio comprobado |
 |---|---|
 | [Beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Grado genérico m(5m − 9)/2 de cada parámetro para m ≥ 2 e imposibilidad de una fórmula genérica por radicales para m ≥ 3. Grupos S₂₂, S₄₀ y S₆₃ en cuatro, cinco y seis ensayos. Clasificación de los ajustes racionales para tres ensayos y de los máximos simétricos para cuatro y cinco. |
-| [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Mínimo exacto y supremo infinito a media y varianza fijas, integral real para media hasta uno y tres regímenes de cola cerca de la frontera de Poisson. |
+| [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Mínimo exacto y supremo infinito a dos momentos fijos y criterio completo de límites reescalados cerca de la frontera de Poisson. |
 | [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Límite de triángulos replicados, cota óptima al añadir observaciones y certificado de conservación de vecinos aplicado a Gaia. |
 | [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Descenso exacto en ocho campos, refutación de la ley puntual histórica, umbral exacto de los momentos del factor local, identidad de discrepancia y cota gaussiana V₋₄ ≥ 12A₋₄²/7. |
 | [Signos locales y globales de twists cuadráticos](proyectos/parity-resonance/README.md) | Densidades de acierto 2/3 y 1/2, sesgo del predictor y comprobación directa en 3042 curvas elípticas. |
