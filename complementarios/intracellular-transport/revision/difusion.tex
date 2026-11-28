@@ -6,29 +6,146 @@
 \usepackage[hmargin=23mm,vmargin=18mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
-\title{Tiempo medio de captura en una malla de volúmenes finitos}
+\title{Tiempo de captura en difusión unidimensional}
 \author{Revisión del archivo de investigaciones de Robert Duan Montoya Cardona}
 \date{27 de noviembre de 2026}
 \begin{document}\maketitle
 
 \begin{abstract}
-Para la difusión unidimensional con una frontera absorbente y otra reflectante, el algoritmo archivado integra la supervivencia mediante trapecios y corta la cola. Derivamos por separado el error espacial, el de cuadratura y el del corte. La corrección de la cola puede evaluarse a partir del último estado de la malla.
+Para la difusión unidimensional con una frontera absorbente y otra reflectante, el algoritmo archivado integra la supervivencia mediante trapecios y corta la cola. Derivamos por separado el error espacial, el de cuadratura y el del corte. La corrección de la cola puede evaluarse a partir del último estado de la malla. Para la simulación browniana se separa el sesgo de redondear el tiempo de llegada del que resulta de omitir cruces en el paso.
 \end{abstract}
 \section{Referencia continua}
 Con $D>0$, absorción en $x=0$ y reflexión en $L>0$, el tiempo medio $m$ satisface $Dm''=-1$, $m(0)=0$, $m'(L)=0$. La integración da $m(x)=x(2L-x)/(2D)$. Así, $m(L)=L^2/(2D)$ mientras que una distribución inicial uniforme en la última celda de ancho $h$ da $m(L)-h^2/(6D)$. Esta última describe la condición inicial del programa de volúmenes finitos.
 \section{Problema discreto y positividad}
-Sea $h=L/n$, $x_i=(i+1/2)h$ para $0\le i<n$. El generador $Q$ tiene factor $D/h^2$, elementos vecinos $1$ y diagonal $(-3,-2,\ldots,-2,-1)$. El $-3$ procede del flujo absorbente a distancia $h/2$. En Euler explícito $P=I+\Delta t Q$, la condición necesaria y suficiente de positividad para todos los estados es $0\le D\Delta t/h^2\le1/3$: los términos de la diagonal dan la necesidad y los demás son no negativos. El límite $1/4$ del programa es conservador. Con paso positivo admisible todos los estados comunican con la salida, por lo que la masa superviviente tiende geométricamente a cero (hay una probabilidad positiva de absorción en a lo sumo $n$ pasos desde cada celda).
+Sea $n\ge2$, $h=L/n$, $x_i=(i+1/2)h$ para $0\le i<n$. El generador $Q$ tiene factor $D/h^2$, elementos vecinos $1$ y diagonal $(-3,-2,\ldots,-2,-1)$. El $-3$ procede del flujo absorbente a distancia $h/2$. En Euler explícito $P=I+\Delta t Q$, la condición necesaria y suficiente de positividad para todos los estados es $0\le D\Delta t/h^2\le1/3$: los términos de la diagonal dan la necesidad y los demás son no negativos. El límite $1/4$ del programa es conservador. Con paso positivo admisible todos los estados comunican con la salida, por lo que la masa superviviente tiende geométricamente a cero (hay una probabilidad positiva de absorción en a lo sumo $n$ pasos desde cada celda).
 \section{Identidad exacta para cualquier parada}
 El vector $b$ que resuelve $-Qb=\mathbf 1$ tiene componentes
 \[
  b_i=m(x_i)+\frac{h^2}{8D}.
 \]
-En el interior la segunda diferencia del polinomio cuadrático da $-1/D$. En los extremos se comprueba $3b_0-b_1=h^2/D$ y $b_{n-1}-b_{n-2}=h^2/D$. En particular $b_{n-1}=L^2/(2D)$. Para masas por celda $w_j$, $S_j=\mathbf 1^\mathsf T w_j$ y $w_{j+1}=P w_j$, la simetría da $b^\mathsf T(w_j-w_{j+1})=\Delta t S_j$. Sumando desde $N$ a infinito y pasando de rectángulos a trapecios se obtiene la cola omitida
+En el interior la segunda diferencia del polinomio cuadrático, dividida por $h^2$, da $-1/D$. En los extremos se comprueba $3b_0-b_1=h^2/D$ y $b_{n-1}-b_{n-2}=h^2/D$. En particular $b_{n-1}=L^2/(2D)$. Para masas por celda $w_j$, $S_j=\mathbf 1^\mathsf T w_j$ y $w_{j+1}=P w_j$, la simetría da $b^\mathsf T(w_j-w_{j+1})=\Delta t S_j$. Sumando desde $N$ a infinito y pasando de rectángulos a trapecios se obtiene la cola omitida
 \[
  R_N=b^\mathsf T w_N-\tfrac12\Delta t\,S_N .
 \]
 Se usa masa por celda $w_i=h c_i$, no densidad. Para masa inicial unitaria en la última celda, la integral trapezoidal completa vale $L^2/(2D)-\Delta t/2$. Su exceso sobre el continuo uniforme es exactamente $h^2/(6D)-\Delta t/2$. Con la elección histórica $D\Delta t/h^2=0{,}20$ el exceso es $h^2/(15D)$; un buen acuerdo mezcla error espacial y de cuadratura.
+\clearpage
+\section{El sesgo de la simulación browniana}
+\subsection*{Qué cruces puede omitir un paso}
+Para un inicio $x\in(0,L]$, tomemos un browniano libre $U$ con
+generador $D\partial_{xx}$, iniciado en $x$. Hasta su propia
+salida de $(0,2L)$, el proceso $L-|U-L|$ describe la difusión
+reflejada en $L$ y absorbida en cero. El pliegue corresponde a
+identificar los dos lados de $L$ por simetría. Para una función de prueba con derivada cero en $L$, la función plegada tiene dos derivadas en ese punto y el generador actúa como $D\partial_{xx}$. La absorción
+ocurre al tocar cualquiera de los extremos $0,2L$. En cada paso
+podemos volver a elegir la rama inicial $x\le L$, pues los
+incrementos del browniano son simétricos. Véase, para el cálculo
+y la simulación de salidas de intervalos,
+\href{https://doi.org/10.1051/m2an/2019077}{Herrmann y Zucca}.
+
+Escribamos $\delta=\Delta t$ y $\sigma=\sqrt{2D\delta}$. En la
+implementación archivada, un extremo libre fuera de $(0,2L)$
+produce absorción. Para un extremo $y\in(0,L]$, la corrección
+de puente detecta el cruce de cero con la probabilidad exacta
+$\exp[-xy/(D\delta)]$. Se obtiene reflejando las trayectorias
+que tocan cero y dividiendo sus densidades gaussianas de llegada
+por las densidades libres. Para $y\in(L,2L)$ el código pliega
+el extremo y omite la prueba de cruce de cero. Tampoco comprueba
+un cruce de $2L$ con retorno antes del final del paso.
+
+Acoplando la decisión del programa con los eventos de la
+misma trayectoria, una captura marcada por el programa
+también es captura en el proceso continuo durante el paso.
+La probabilidad de una captura omitida en un paso está acotada
+uniformemente por
+\[
+ q=3\Phi(-L/\sigma),
+\]
+donde $\Phi$ es la distribución normal estándar. En efecto,
+la probabilidad de tocar $2L$ en el paso es
+$2\Phi(-(2L-x)/\sigma)\le2\Phi(-L/\sigma)$. Por el principio
+de reflexión, la probabilidad de tocar cero y terminar con
+$U_\delta>L$ es $\Phi(-(L+x)/\sigma)\le\Phi(-L/\sigma)$.
+La unión de estos dos eventos cubre las omisiones.
+
+\subsection*{Cota del sesgo por cruces omitidos}
+Sea $T$ el tiempo continuo, $T_\delta=\delta\lceil T/\delta\rceil$
+el tiempo registrado por una detección exacta al final del paso y
+$T_{\rm arch}$ el tiempo del algoritmo archivado sin censura.
+Escribamos $w(x)=\mathbb{E}_x[T_\delta]$ y
+$B=L^2/(2D)+\delta$. Se cumple $w(x)\le B$, pues la media continua
+es a lo sumo $L^2/(2D)$ y el redondeo añade menos de un paso.
+
+Denotemos por $K$ y $P$ las transiciones supervivientes de un paso
+del proceso exacto y del archivado. Son núcleos de masa a lo sumo uno.
+El acoplamiento por el puente anterior da $P=K+R$ con $R\ge0$ y
+$R\mathbf 1\le q$. Condicionar al primer paso da $(I-K)w=\delta$
+para $x>0$. Por ello $(I-P)w\ge\delta-qB$.
+Al sumar esta desigualdad después de aplicar las potencias
+$I,P,\ldots,P^j$, el miembro izquierdo se reduce a $w-P^{j+1}w$.
+Si $\delta>qB$, hacer $j\to\infty$ da
+\[
+ 0\le \mathbb{E}_x[T_{\rm arch}]-w(x)
+ \le\frac{qB^2}{\delta-qB}.
+\]
+La desigualdad inferior resulta de $P\ge K$, que hace mayor cada
+probabilidad de supervivencia a tiempo de malla. En un horizonte
+fijo de $N$ pasos, la diferencia de probabilidades de supervivencia
+es a lo sumo $Nq$, al sumar el riesgo del primer desacuerdo.
+
+\subsection*{Media exacta del error de fechar al final del paso}
+Para inicio en $L$, la transformada de Laplace de $T$ es
+\[
+ \mathbb{E}_L e^{-sT}=\frac{1}{\cosh(L\sqrt{s/D})}.
+\]
+Se obtiene resolviendo $Df''=sf$ con $f(0)=1$, $f'(L)=0$.
+Al expandir en cero se recuperan la media $L^2/(2D)$ y la varianza
+$L^4/(6D^2)$ del programa original.
+La función característica resulta al sustituir $s=-i\omega$,
+por continuidad desde el semiplano derecho.
+
+El error de fechar al final del paso es $\delta(1-\{T/\delta\})$
+casi seguramente, pues $T$ tiene distribución continua.
+La serie de Fourier de $1-\{t\}$ fuera de los enteros es
+$1/2+\sum_{k\ge1}\sin(2\pi kt)/(\pi k)$. Se puede tomar la
+esperanza usando sus sumas de Fejér, que permanecen acotadas, y
+pasar a la serie por la convergencia absoluta de los coeficientes
+multiplicados por la función característica. En concreto, con
+$A=L\sqrt{\pi/(D\delta)}$,
+\[
+ \left|\mathbb{E}_L(T_\delta-T)-\frac{\delta}{2}\right|
+ \le\frac{\delta}{\pi}\sum_{k\ge1}\frac{1}{k\sinh(A\sqrt k)}
+ \le\frac{2\delta e^{-A}}{\pi(1-e^{-2A})}\left(1+\frac2A\right).
+\]
+La primera cota usa
+$|\cosh(a+ib)|^2=\sinh^2 a+\cos^2 b$.
+En la segunda se acota la suma decreciente de
+$e^{-A\sqrt k}/k$ por su primer término más la integral desde uno.
+La sustitución $u=\sqrt x$ en la integral da el factor $2/A$.
+
+Para los parámetros archivados $L=10$, $D=1$ y $\delta=0{,}02$,
+la fecha de malla añade $0{,}01$ s a la media con una desviación de
+esa cifra menor que $4{,}8\times10^{-57}$ s. La contribución adicional
+de los cruces omitidos es menor que $4{,}1\times10^{-540}$ s en el
+algoritmo matemático sin censura. Estas escalas se obtienen del modelo,
+sin depender de resolver probabilidades tan pequeñas en binary64.
+Las 10\,000 trayectorias archivadas reproducidas tienen media
+$50{,}252132$ s, error estándar muestral $0{,}41131$ s y ninguna
+censura. El error estándar teórico para la media continua con ese
+tamaño es $0{,}40825$ s, mucho mayor que el sesgo temporal.
+
 \section{Reproducción y alcance}
-El verificador ejecuta el solucionador original en tres mallas, dos pasos relativos y dos horizontes, compara el estado final con la identidad y comprueba un caso que pierde positividad por encima del umbral. Los resultados se refieren al modelo homogéneo de difusión. Una interpretación biológica requiere parámetros medidos y una evaluación independiente de fronteras y geometría.
+El verificador ejecuta el solucionador original en tres mallas, dos pasos relativos y dos horizontes. Como comprobación independiente del cálculo temporal, se usa
+la supervivencia en $t>0$ dada por los modos de la ecuación de calor,
+\[
+ S_x(t)=\frac4\pi\sum_{j\ge0}
+ \frac{\sin((2j+1)\pi x/(2L))}{2j+1}
+ \exp\!\left[-Dt\left(\frac{(2j+1)\pi}{2L}\right)^2\right].
+\]
+Al expandir la función inicial constante en esos senos se obtiene
+el factor $4/[\pi(2j+1)]$. En $x=L$ se alternan los signos.
+La suma $\delta[1+\sum_{i\ge1}S_L(i\delta)]$ da
+$\mathbb E_L T_\delta$. Para evaluarla, la suma en $i$ se hace
+geométricamente en cada modo. El verificador coteja este cálculo con la
+serie de Fourier del redondeo y repite el experimento browniano archivado. Los resultados se refieren al modelo homogéneo de difusión. Una interpretación biológica requiere parámetros medidos y una evaluación independiente de fronteras y geometría.
 
 \end{document}

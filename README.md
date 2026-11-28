@@ -42,7 +42,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Teoría de Galois](complementarios/galois-theory/README.md) | Clasificación de cuárticas por resolvente y dos clases cuadráticas, paridad en característica dos y ramificación de la quíntica de grupo S₅. |
 | [Evolución estelar](complementarios/stellar-evolution/README.md) | Virial con presión superficial, solución interior relativista de densidad uniforme y diez problemas cuantitativos verificados. |
 | [Medicina pública en Colombia](complementarios/public-medicine-colombia/README.md) | Cuatro tasas contrastadas con las universidades y cálculo corregido para cohortes con cero admitidos. |
-| [Transporte intracelular](complementarios/intracellular-transport/README.md) | Error exacto de la cuadratura y corrección de la cola de supervivencia en la malla. |
+| [Transporte intracelular](complementarios/intracellular-transport/README.md) | Cola de supervivencia en volúmenes finitos y cotas del sesgo temporal en la simulación browniana. |
 | [Trazo Board](complementarios/trazo-board-protocol/README.md) | Cotas axiales y transversales de la punta, amplificación estereoscópica del desfase y tolerancia por poses. |
 | [Auditoría del Baloto](complementarios/baloto-audit/README.md) | Distribución exacta de las coincidencias para cinco retardos y contraste de orden por permutación. |
 

@@ -4,11 +4,18 @@ Física matemática · Difusión en un intervalo · Revisión del 27 de noviembr
 
 [Leer el PDF](revision/difusion.pdf) · [Fuente LaTeX](revision/difusion.tex) · [Verificador](revision/verificar_difusion.py)
 
-**Demostrado.** Para el esquema explícito, el límite exacto de positividad es 1/3. La cola de supervivencia omitida al detener la integración se recupera del último estado de la malla. Con el paso histórico, el exceso de la integral completa sobre la media continua de la última celda vale h²/(15D).
+## Qué está demostrado
 
-**Comprobado.** Doce ejecuciones del programa original reproducen la identidad con tolerancia absoluta de 10⁻¹².
+- En volúmenes finitos, el límite exacto de positividad es 1/3. La cola de supervivencia se recupera del último estado. Con el paso histórico, el exceso de la integral completa sobre la media continua de la última celda vale h²/(15D).
+- En la simulación browniana, se distinguen el redondeo de la fecha de llegada y los cruces omitidos por el puente. Para los parámetros archivados, fechar al final del paso añade aproximadamente 0,01 s. La corrección por cruces omitidos está acotada por 4,1 × 10⁻⁵⁴⁰ s en el modelo matemático sin censura.
 
-**Abierto.** Falta contrastar el modelo homogéneo con trayectorias experimentales y cuantificar por separado el sesgo de la simulación browniana.
+## Qué se comprobó
+
+Doce ejecuciones del solucionador reproducen la corrección de cola con tolerancia absoluta de 10⁻¹². Para el browniano se cotejaron por separado las probabilidades de un paso y la media redondeada. En 10 000 trayectorias reproducidas, el error estándar muestral fue 0,41131 s, frente al sesgo temporal de aproximadamente 0,01 s.
+
+## Qué sigue abierto
+
+Falta contrastar el modelo homogéneo con trayectorias observadas y validar la geometría y las fronteras del modelo. La cota de cruces omitidos se refiere a la simulación sin censura.
 
 ## Material de trabajo
 
