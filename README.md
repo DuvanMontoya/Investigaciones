@@ -43,7 +43,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Evolución estelar](complementarios/stellar-evolution/README.md) | Virial con presión superficial, solución interior relativista de densidad uniforme y diez problemas cuantitativos verificados. |
 | [Medicina pública en Colombia](complementarios/public-medicine-colombia/README.md) | Cuatro tasas contrastadas con las universidades y cálculo corregido para cohortes con cero admitidos. |
 | [Transporte intracelular](complementarios/intracellular-transport/README.md) | Error exacto de la cuadratura y corrección de la cola de supervivencia en la malla. |
-| [Trazo Board](complementarios/trazo-board-protocol/README.md) | Incertidumbre axial y transversal para dos estimadores de la punta. |
+| [Trazo Board](complementarios/trazo-board-protocol/README.md) | Cotas axiales y transversales de la punta, amplificación estereoscópica del desfase y tolerancia por poses. |
 | [Auditoría del Baloto](complementarios/baloto-audit/README.md) | Distribución exacta de las repeticiones entre sorteos consecutivos. |
 
 ## Un resultado que se puede repetir

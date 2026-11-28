@@ -13,7 +13,7 @@
 \begin{document}\maketitle
 
 \begin{abstract}
-El protocolo H0-B estima la punta a partir de dos posiciones trianguladas. Derivamos la diferencia entre usar una separación calibrada y normalizar el eje observado. Esta distinción altera la incertidumbre axial aun cuando los estimadores coincidan en una pose ideal.
+El protocolo H0-B estima la punta a partir de dos posiciones trianguladas. Derivamos la diferencia entre usar una separación calibrada y normalizar el eje observado. Esta distinción altera la incertidumbre axial aun cuando los estimadores coincidan en una pose ideal. Se dan cotas sin linealizar, una fórmula exacta del error de profundidad por desfase en un estéreo rectificado y tamaños muestrales para la prueba de tolerancia.
 \end{abstract}
 \section{Qué estima el protocolo}
 Sean $p_1,p_2$ las balizas, $v=p_2-p_1$, $d=\|v\|>0$, $u=v/d$ y $h$ la distancia de la punta a la primera baliza. Para el estimador afín con separación calibrada $d_0$, la punta es $t_A=p_1-(h/d_0)v$. Para el estimador de eje normalizado, $t_N=p_1-h v/\|v\|$. Ambos coinciden para $d=d_0$. En datos ruidosos dan resultados distintos. La rotación alrededor del eje queda indeterminada en ambos modelos.
@@ -23,10 +23,104 @@ La derivada de $v/\|v\|$ es $P/d$, donde $P=I-uu^\mathsf T$. Esto se obtiene dif
  J_A=[I+aI,\;-aI],\qquad J_N=[I+aP,\;-aP].
 \]
 Para covarianza conjunta $\Sigma$ de las dos reconstrucciones se usa $J\Sigma J^\mathsf T$, exacta para el estimador afín con $a$ fijo y de primer orden para el normalizado. Un sesgo común de traslación atraviesa ambos estimadores con ganancia uno. Para errores independientes isotrópicos de varianza $\sigma^2$, la ganancia transversal de desviación estándar es $\sqrt{(1+a)^2+a^2}$. En dirección axial vale lo mismo para $t_A$ y exactamente uno en la linealización de $t_N$. Para $h=12$ y $d_0=100$ mm la ganancia transversal es $1{,}12641$.
+\section{Cota geométrica sin linealizar}
+Sean $e_1,e_2$ los errores de las posiciones y sea
+$\delta=e_2-e_1$. Supongamos $h\ge0$, $d=d_0$ y
+$\|\delta\|\le\epsilon<d$. Escribamos
+$\hat u=(du+\delta)/\|du+\delta\|$, y sea $\phi$ el ángulo
+entre $u$ y $\hat u$. Entonces
+\[
+ \sin\phi\le\epsilon/d,\qquad
+ \phi\le\arcsin(\epsilon/d).
+\]
+En efecto, $u\cdot(du+\delta)>0$. La distancia de $du$ a la
+semirrecta de dirección $\hat u$ es $d\sin\phi$ y no supera
+la distancia al punto $du+\delta$ de esa semirrecta. La cota angular
+se alcanza cuando la semirrecta es tangente a la esfera de radio
+$\epsilon$ centrada en $du$.
+
+Para el estimador normalizado, la diferencia entre la punta medida y la
+ideal es $e_1+h(u-\hat u)$. Su componente axial cumple la identidad
+\[
+ u\cdot(\hat t_N-t)=u\cdot e_1+h(1-\cos\phi)
+                 =u\cdot e_1+\tfrac h2\|\hat u-u\|^2.
+\]
+El término angular axial tiene signo no negativo y orden cuadrático.
+El término angular transversal tiene norma $h\sin\phi$.
+En concreto,
+\begin{align*}
+ 0&\le u\cdot(\hat t_N-t-e_1)
+       \le h\left(1-\sqrt{1-(\epsilon/d)^2}\right),\\
+ \|P(\hat t_N-t-e_1)\|&\le h\epsilon/d.
+\end{align*}
+Para $d=100$ mm, $h=12$ mm y un error diferencial de hasta $1$ mm,
+el eje puede desviarse como máximo $0{,}573^\circ$. La contribución
+angular a la punta es como máximo $0{,}000601$ mm en el eje y
+$0{,}12$ mm en la dirección transversal. A ambas cotas se añade la
+componente correspondiente del error de la primera baliza.
+
+\section{Desfase entre cámaras y error de profundidad}
+Consideremos dos cámaras rectificadas de ejes paralelos, con base
+horizontal $B$. La primera imagen registra una baliza en $(X,Z)$
+y, a causa del desfase, la segunda registra $(X+\Delta X,Z+\Delta Z)$.
+En coordenadas de imagen normalizadas, sin ruido, las abscisas son
+$x_L=X/Z$ y $x_R=(X+\Delta X-B)/(Z+\Delta Z)$.
+Si se reconstruye como si las imágenes fueran simultáneas, la
+profundidad calculada es
+\[
+ \hat Z=\frac{B}{x_L-x_R}
+        =\frac{B(Z+\Delta Z)}{B-\Delta X+(X/Z)\Delta Z},
+\]
+si las profundidades y la disparidad están bien definidas.
+En particular, para movimiento lateral a profundidad constante,
+\[
+ |\hat Z-Z|=\frac{Z|\Delta X|}{|B-\Delta X|}.
+\]
+Si $|\Delta X|\le V|\Delta t|$ y $V>0$, una condición que
+garantiza error de profundidad a lo sumo $\tau>0$ para ambos
+signos del movimiento lateral es
+\[
+ |\Delta t|\le\frac{B\tau}{V(Z+\tau)}.
+\]
+Se obtiene considerando el peor signo, $\Delta X>0$, y despejando
+la cota sobre $|\Delta X|$ que mantiene el denominador positivo.
+Para $B=300$ mm, $Z=1000$ mm y $V=1{,}5$ m/s, un desfase de
+$0{,}2$ ms permite un desplazamiento de $0{,}3$ mm. El error de
+profundidad alcanza $1{,}001$ mm en el peor signo. Para limitarlo
+a $0{,}3$ mm en este caso, el desfase máximo es aproximadamente $0{,}060$ ms.
+Estas cifras corresponden a una geometría ideal de ejemplo.
+El presupuesto de sincronía del dispositivo depende de la base,
+la profundidad y la dirección del movimiento. La geometría
+proyectiva de dos vistas se describe en
+\href{https://doi.org/10.1017/CBO9780511811685.013}{Hartley y Zisserman}.
+
 \section{La calibración y el ensayo}
 La derivada respecto de $h$ es $-u$ en la pose ideal, y la de $t_A$ respecto de $d_0$ es $a u$. Si se estiman estos parámetros a partir de los mismos datos, se añaden dichas columnas y sus covarianzas cruzadas al jacobiano. La normalización suprime la fluctuación de longitud a primer orden en el eje; cuando las balizas apenas se separan, la derivada transversal aumenta como $1/d$.
-Para una prueba de precisión, registrar el estimador utilizado, la longitud observada, las componentes de error axial y transversal y la referencia mecánica. Para $n$ poses independientes de una misma distribución continua, el máximo cubre el percentil 95 con probabilidad $1-0{,}95^n$. Se necesitan al menos 59 poses para confianza del 95\,\%; con 63 la confianza es del $96{,}05\,\%$. Una malla espacial fija caracteriza sus propios puntos.
+Para una prueba de precisión, registrar el estimador utilizado, la
+longitud observada, las componentes de error axial y transversal y la
+referencia mecánica. Sean $E_{(1)}\le\cdots\le E_{(n)}$ los errores
+ordenados de $n$ poses independientes de una misma distribución
+continua. Para que $E_{(n-k)}$ cubra por arriba el percentil $p$, tiene
+que haber al menos $k+1$ errores muestrales mayores que ese percentil.
+Por independencia, la probabilidad exacta de cobertura es
+\[
+ 1-\sum_{j=0}^k\binom nj(1-p)^j p^{n-j}.
+\]
+Es el límite unilateral de tolerancia por orden estadístico de
+\href{https://doi.org/10.1214/aoms/1177731788}{Wilks}. Para $p=0{,}95$
+y confianza del $95\,\%$, el tamaño mínimo es 59 poses si $k=0$,
+93 si $k=1$ y 124 si $k=2$. Se debe fijar $k$ antes del ensayo.
+Con 63 poses, el máximo da una confianza del $96{,}05\,\%$.
+
+Si se exige la misma garantía simultáneamente en $m$ estratos,
+se puede asignar a cada uno una probabilidad de fallo $0{,}05/m$.
+La desigualdad de la unión garantiza el $95\,\%$ simultáneo
+aunque los estratos no sean independientes entre sí. Para nueve
+estratos y $k=0$ se requieren 102 poses al azar dentro de cada estrato.
+Varias imágenes de una misma pose pueden precisar la medición en ella.
+La unidad de muestreo para esta garantía sigue siendo la pose.
+Una malla espacial fija caracteriza sus propios puntos.
 \section{Estado}
-La derivación y las diferencias finitas prueban la distinción matemática. La precisión, el contacto y la sincronización del dispositivo siguen pendientes de medición en hardware.
+Los cálculos fijan el alcance geométrico y estadístico del protocolo. Faltan ensayos de hardware para la precisión de la punta, el contacto, la sincronización y la variación entre remontajes.
 
 \end{document}
