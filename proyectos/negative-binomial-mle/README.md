@@ -1,12 +1,14 @@
 # Expresibilidad exacta del EMV de la binomial negativa
 
-Inferencia estadística · Manuscrito y verificador
+Inferencia estadística · Edición para revisión externa del 28 de noviembre de 2026
 
-¿Puede expresarse el estimador de máxima verosimilitud del parámetro de dispersión mediante funciones conocidas? La serie parte de la ecuación de verosimilitud y estudia qué clases de expresiones admite su inversa.
+[PDF revisado, 8 páginas](revision/continuacion_emv_binomial_negativa.pdf) · [Fuente LaTeX](revision/continuacion_emv_binomial_negativa.tex) · [Guía de revisión y antecedentes](REVISION_EXTERNA.md)
 
-## Resultados demostrados y comprobados
+## Resultados demostrados
 
-La continuación revisada prueba la simplicidad de la raíz física para cada composición fija θ en [1/2, 1) con media estrictamente sobredispersa. Da una EDO racional para toda esa familia. La obstrucción liouvilliana se refiere a gérmenes analíticos en la media. La prueba de no holonomicidad utiliza la ramificación de la continuación compleja. Para la muestra (0, 0, 2), el verificador encierra la raíz entre dos racionales separados por 10⁻³².
+Con una composición fija de conteos positivos, soporte finito y algún conteo de al menos dos, los dos estimadores —el tamaño r y la probabilidad p— son funciones no liouvillianas de la media en los gérmenes regulares del máximo interior. Para los histogramas en {0,1,2} con proporción positiva de doses, la continuación compleja de ambos estimadores tiene infinitos valores de ramificación. Esto excluye una ecuación diferencial lineal con coeficientes polinómicos para cualquiera de los dos.
+
+La rama física queda determinada por una ecuación diferencial racional de primer orden. Al aproximarse a la frontera de Poisson con composición fija, el artículo calcula el coeficiente de divergencia de r y la tasa a la que p tiende a uno. Para la muestra (0,0,2), dos racionales a distancia 10⁻³² encierran la raíz. La existencia y unicidad en sobredispersión tienen antecedentes en Simonsen y su corrección de 1980. [Bandara, Gill y Mitra](https://doi.org/10.1016/j.spl.2019.01.009)
 
 ## Qué determinan la media y la varianza
 
@@ -16,13 +18,17 @@ La edición extiende la integral real a cualquier soporte finito con media posit
 
 ## Cuestiones abiertas
 
-Queda abierta la representación por otras funciones especiales, incluida una reducción a Lambert W. El argumento de continuidad requiere una fórmula regular sobre las frecuencias normalizadas. La revisión cubre la continuación del 28 de octubre y la nota de cuadratura del 20. En esta última, una sucesión racional reduce el extremo superior sin perder el estimador. Para (0, 0, 2) pasa de 6 a 2 y después a 5/4. Setenta refinamientos se contrastaron con siete intervalos certificados. El criterio de colas caracteriza el límite reescalado. Queda abierta la tasa exacta de divergencia para medidas generales que alcanzan el umbral de masa uno. Se cotejaron también las 2937 coordenadas de las 18 series gráficas del tratado con el LaTeX.
+Quedan abiertas una fórmula finita con Lambert W u otras funciones especiales especificadas y la no holonomicidad para composiciones con conteos mayores que dos. La obstrucción funcional trata la dependencia respecto de la media. La naturaleza aritmética de una estimación aislada y la prioridad de esta aplicación siguen sin establecerse. En el estudio complementario de colas permanece abierta la tasa de divergencia para medidas generales con masa uno en infinito.
+
+## Reproducción
+
+Seis verificadores cotejan las identidades y el certificado archivado. El control de ramificación verifica el cambio de escala por álgebra exacta y reproduce nueve puntos críticos complejos como ilustración numérica. La demostración de infinitud está en el manuscrito. [Ejecutar los controles](reproducir.py) · [Control de ramificación](revision/verificar_ramificacion.py) · [Huellas de los 29 archivos históricos](ORIGINALES.sha256)
 
 [Fundamentos revisados, PDF](revision/fundamentos.pdf) · [LaTeX](revision/fundamentos.tex) · [Verificador de la frontera y de las dos escalas](revision/verificar_frontera.py)
 
 [Cuadratura revisada, PDF](revision/cuadratura_global.pdf) · [LaTeX](revision/cuadratura_global.tex) · [Verificador racional](revision/verificar_extremos.py)
 
-[Leer la edición revisada](revision/continuacion_emv_binomial_negativa.pdf) · [Fuente LaTeX](revision/continuacion_emv_binomial_negativa.tex) · [Verificación de la revisión](revision/verificar_continuacion.py)
+[Verificación del encierro racional](revision/verificar_continuacion.py)
 
 ## Lectura científica
 
