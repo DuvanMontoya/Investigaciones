@@ -6,13 +6,13 @@
 \usepackage[hmargin=23mm,vmargin=18mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
-\title{Repeticiones entre sorteos consecutivos del Baloto}
+\title{Coincidencias en 100 sorteos del Baloto}
 \author{Revisión del archivo de investigaciones de Robert Duan Montoya Cardona}
 \date{27 de noviembre de 2026}
 \begin{document}\maketitle
 
 \begin{abstract}
-En la retranscripción archivada de 100 sorteos, los 99 pares consecutivos comparten en total 51 números principales. Derivamos la ley finita exacta de este total bajo sorteos independientes y uniformes. Un contraste bilateral da $p=0{,}33983$. El análisis describe esta serie histórica.
+En la retranscripción archivada de 100 sorteos, los 99 pares consecutivos comparten en total 51 números principales. Derivamos la ley exacta de las coincidencias para cualquier retardo fijo bajo sorteos independientes y uniformes. Para los cinco retardos estudiados, el menor valor bilateral ajustado es $0{,}49708$. Al permutar el orden de los sorteos y mantener la composición observada, el contraste a un paso da $p$ aproximadamente $0{,}41219$.
 \end{abstract}
 \section{Datos y estadístico}
 Cada fila contiene una fecha, cinco números principales distintos de 1 a 43 y una superbalota. Usamos los cinco principales del archivo \texttt{oficial\_retranscrito.txt}, del 21 de enero al 9 de septiembre de 2026. La superbalota pertenece a otro conjunto y se excluye. Sean $A_j$ los conjuntos en orden cronológico y $K_j=|A_j\cap A_{j+1}|$. La suma $S$ cuenta las repeticiones entre vecinos, incluidas las que pertenecen a rachas. Invertir el orden de las fechas preserva el estadístico.
@@ -30,7 +30,78 @@ Números compartidos & 0&1&2&3&4&5\\
 Pares observados &56&35&8&0&0&0\\\bottomrule
 \end{tabular}\end{center}
 La suma observada es $35+2(8)=51$, frente a $57{,}5581$ esperadas. Se suman los coeficientes cuya distancia a $E S$ iguala o supera la distancia observada. La cola bilateral contiene $S\le51$ o $S\ge65$. El verificador usa convolución entera, conserva exactamente la masa total y contrasta la tabla con las filas archivadas.
+\section{Qué cambia al comparar varios retardos}
+Sea un grafo simple con los sorteos como vértices y una arista por
+cada comparación. Bajo sorteos independientes y uniformes,
+los solapamientos de todas las aristas son mutuamente independientes
+si y sólo si el grafo es un bosque. Para demostrar la suficiencia,
+se toma una hoja y se condiciona en todos los sorteos salvo el de
+esa hoja. La ley hipergeométrica de la arista incidente es constante,
+por el mismo conteo de la sección anterior. Al retirar la hoja
+y repetir el argumento se obtiene la independencia conjunta.
+
+Para la necesidad, si hay un ciclo de $r\ge3$ vértices, que todas
+sus aristas tengan solapamiento cinco equivale a que los $r$ sorteos
+sean iguales. Escribiendo $M=\binom{43}{5}$, esto tiene probabilidad
+$M^{-(r-1)}$. La independencia daría $M^{-r}$.
+Un retardo fijo $\ell$ compara los sorteos $i$ y $i+\ell$.
+Su grafo reúne caminos disjuntos, por lo que la convolución
+hipergeométrica sigue siendo exacta con $100-\ell$ aristas.
+En cambio, combinar retardos puede crear ciclos. Por ejemplo,
+los retardos uno y dos crean un triángulo en tres sorteos seguidos.
+
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+Retardo & Pares & Total & Esperanza & $p$ exacto & $p$ ajustado\\\midrule
+1&99&51&57,5581&0,33983&1,00000\\
+2&98&51&56,9767&0,41514&1,00000\\
+3&97&50&56,3953&0,37176&1,00000\\
+4&96&67&55,8140&0,09942&0,49708\\
+5&95&50&55,2326&0,45284&1,00000\\\bottomrule
+\end{tabular}
+\end{center}
+Para cada retardo se usa la cola bilateral por distancia a su propia
+esperanza. La última columna multiplica por cinco y acota en uno
+(corrección de Bonferroni). La desigualdad de la unión justifica
+esa corrección aunque los contrastes de diferentes retardos sean
+dependientes. La selección de estos cinco retardos es exploratoria.
+
+\section{Contraste del orden con las frecuencias observadas fijas}
+Sea $w_{ij}=|A_i\cap A_j|$ y mantengamos fijos los $n=100$
+sorteos completos. Bajo una hipótesis de orden intercambiable,
+permutamos los $n$ sorteos, incluidas las etiquetas de filas
+repetidas si las hubiera. Así se conservan las frecuencias
+marginales y los conjuntos de números extraídos juntos.
+Si $I_{ij}$ indica que las filas $i,j$ quedan juntas,
+$S=\sum_{i<j} w_{ij} I_{ij}$. Como dos etiquetas forman un
+bloque en $2(n-1)!$ de las $n!$ permutaciones,
+\[
+ \mathbb E(S\mid A_1,\ldots,A_n\text{ sin orden})
+ =\frac2n\sum_{i<j}w_{ij}
+ =\frac1n\sum_{b=1}^{43} N_b(N_b-1).
+\]
+Aquí $N_b$ es el número de sorteos que contienen la bola $b$.
+Para dos aristas con un vértice común, los tres vértices deben
+formar un bloque con el común en el medio. La probabilidad es
+$2/[n(n-1)]$. Si son disjuntas, se forman dos bloques con dos
+órdenes internos cada uno y la probabilidad es $4/[n(n-1)]$.
+Estas tres probabilidades dan el segundo momento exacto.
+Si $Q$ es la suma de $w_{ij}^2$, $C$ la suma de productos de pesos
+sobre parejas no ordenadas de aristas que comparten vértice y
+$D$ la correspondiente a aristas disjuntas, ese momento es
+$2Q/n+(4C+8D)/[n(n-1)]$. Restar el cuadrado de la esperanza da
+la varianza condicional.
+
+Para el archivo, la esperanza condicional es $56{,}7$ y la varianza
+$13447/300$. Se contaron $41\,218$ permutaciones con desviación
+al menos tan grande como la observada en $100\,000$ permutaciones
+uniformes de semilla fija. Al incluir el orden observado en el
+numerador y el denominador, el contraste de permutación da
+$41219/100001\approx0{,}41219$, con error estándar de Monte Carlo
+aproximado de $0{,}00156$. Para la corrección en permutaciones
+aleatorias, véase \href{https://doi.org/10.2202/1544-6115.1585}{Phipson y Smyth}.
+
 \section{Alcance}
-Este contraste exploratorio solo detecta desviaciones que alteren el total de coincidencias a un paso. Las frecuencias marginales, otros retardos y la independencia física del mecanismo son preguntas distintas. La serie archivada es la unidad analizada y el resultado carece de interpretación predictiva para un boleto futuro.
+Los contrastes se refieren a los cinco retardos, y la permutación conserva la composición de las filas y sólo examina sus coincidencias a un paso. Quedan abiertas otras formas de dependencia, los demás retardos y la validación física del mecanismo. La serie archivada es la unidad analizada.
 
 \end{document}
