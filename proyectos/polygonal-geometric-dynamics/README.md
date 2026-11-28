@@ -6,7 +6,9 @@ Geometría discreta · Revisión del 27 de noviembre de 2026
 
 ## Qué está demostrado
 
-Para la regla clásica B3/S23 con vecindad por lado, cualquier estado termina vacío. El mayor tiempo de extinción es 1 + ⌈(n−2)/2⌉ pasos y se alcanza al iniciar con todas las celdas vivas. Se demostró para todo n ≥ 3 y se enumeraron los 5456 estados del triángulo al heptágono. También se obtuvo una fórmula de área de cada celda exterior.
+Para la regla B3/S23 con contacto por lado, toda triangulación central lleva al estado vacío. Si el árbol dual de los triángulos centrales tiene diámetro d, el máximo tiempo de extinción es 2 + ⌊d/2⌋ pasos y se alcanza al comenzar con todas las celdas vivas. La fórmula vale también con puntos laterales móviles si se mantiene la triangulación.
+
+Entre las triangulaciones de un polígono de n lados, el menor tiempo máximo es ⌈log₂ n⌉. El abanico del simulador alcanza el mayor, 1 + ⌈(n−2)/2⌉. El verificador contrastó la fórmula en 2055 triangulaciones de tres a diez lados y probó 187 792 pares de triangulación y estado inicial hasta siete lados. La nota demuestra además la fórmula de área de las celdas exteriores.
 
 ## Simulador revisado
 

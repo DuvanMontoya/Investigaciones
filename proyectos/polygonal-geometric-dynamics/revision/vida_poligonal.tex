@@ -5,15 +5,15 @@
 \usepackage{lmodern,amsmath,amsthm}
 \usepackage[margin=27mm]{geometry}
 \newtheorem{teorema}{Teorema}
-\title{Vida geométrica poligonal\\[3pt]\large Tiempo exacto de extinción y diagnóstico de ciclos}
+\title{Vida geométrica poligonal\\[3pt]\large Extinción exacta para cualquier triangulación central}
 \author{Colección de investigaciones de Robert Duan Montoya Cardona}
 \date{27 de noviembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-La regla clásica B3/S23 sobre las celdas que comparten lado en el prototipo siempre se extingue, cualquiera que sea la posición interior de los puntos laterales. Determinamos el mayor tiempo posible de extinción y lo verificamos exhaustivamente para los polígonos de tres a siete lados. La edición del programa corrige la medición del período y distingue las repeticiones celulares de las repeticiones del sistema ponderado con geometría variable.
+La regla clásica B3/S23 con contacto por lado siempre se extingue, cualquiera que sea la triangulación del polígono central. Su tiempo máximo depende exactamente del diámetro del árbol dual. Al variar la triangulación, el menor tiempo máximo es el techo del logaritmo binario del número de lados. El mayor se alcanza con el abanico del prototipo. Se comprueba la fórmula en todas las triangulaciones de tres a diez lados y se enumeran todos los estados iniciales hasta siete lados.
 \end{abstract}
 \section{Construcción}
-Sean $V_i$ los vértices cíclicos de un $n$-gono regular de radio uno, $n\ge3$, y $P_i=(1-t_i)V_i+t_iV_{i+1}$ con $0<t_i<1$. La partición tiene $n$ orejas $(V_i,P_i,P_{i-1})$ y $n-2$ triángulos centrales de un abanico que parte de $P_0$. Son $2n-2$ celdas. El área de la oreja $i$, dividida por el área exterior, es
+Sean $V_i$ los vértices cíclicos de un $n$-gono regular de radio uno, $n\ge3$, y $P_i=(1-t_i)V_i+t_iV_{i+1}$ con $0<t_i<1$. La partición tiene $n$ orejas $(V_i,P_i,P_{i-1})$ y $n-2$ triángulos de una triangulación del polígono central con vértices $P_i$, sin introducir vértices interiores. Son $2n-2$ celdas. El prototipo usa el abanico que parte de $P_0$. El área de la oreja $i$, dividida por el área exterior, es
 \[
  \frac4n\sin^2(\pi/n)\,t_i(1-t_{i-1}).
 \]
@@ -22,20 +22,49 @@ En efecto, el área de la oreja es $t_i(1-t_{i-1})$ veces el área del triángul
 \section{Extinción de B3/S23 por lado}
 En cada generación una celda muerta nace con tres vecinas vivas y una viva sobrevive con dos o tres. La actualización es simultánea. El contacto se define por un lado completo compartido.
 \begin{teorema}
-El tiempo máximo, sobre todos los estados iniciales, hasta alcanzar el estado vacío es
+Sea $T$ el grafo dual de la triangulación central, cuyas aristas corresponden a lados compartidos entre triángulos centrales. Si su diámetro es $d$ aristas, el mayor tiempo hasta alcanzar el estado vacío, sobre todos los estados iniciales, es
 \[
- 1+\left\lceil\frac{n-2}{2}\right\rceil .
+ 2+\left\lfloor\frac{d}{2}\right\rfloor .
 \]
+Lo alcanza la configuración inicialmente llena. Para el abanico, $T$ es un camino con $n-2$ vértices y el tiempo es $1+\lceil(n-2)/2\rceil$.
 \end{teorema}
 \begin{proof}
-Cada oreja tiene una sola vecina, el triángulo central que comparte su lado interior. Cada triángulo central tiene tres vecinas. Entre los triángulos centrales, el grafo de adyacencia es un camino de $n-2$ vértices. Para $n=3$ se trata de un vértice aislado dentro del subgrafo central.
+El árbol $T$ es conexo y tiene $n-2$ vértices y $n-3$ aristas, una por diagonal interior. En el grafo de todas las celdas, cada triángulo central tiene tres vecinas y cada oreja tiene una, de modo que tras un paso todas las orejas están muertas y nunca renacen.
 
-Después del primer paso todas las orejas están muertas y ya no pueden nacer. En el camino central cada celda tiene entonces a lo sumo dos vecinas disponibles. No se producen nacimientos, y para sobrevivir se requieren ambas vecinas vivas. Por tanto cada bloque de $L$ celdas vivas consecutivas pierde sus dos extremos por paso, o su única celda si $L=1$. Demora $\lceil L/2\rceil$ pasos en desaparecer. La longitud del mayor bloque es a lo sumo $n-2$. Si inicialmente todas las celdas están vivas, las centrales sobreviven al primer paso porque inicialmente tienen tres vecinas vivas. Forman así el bloque de longitud $n-2$ que alcanza la cota.
+La actualización es monótona por inclusión de conjuntos de celdas vivas. En efecto, en un grafo de grado máximo tres, una celda resulta viva si tiene tres vecinas vivas o si ella misma y al menos dos vecinas están vivas. Así, la órbita del estado lleno contiene a todas las demás órbitas paso a paso. Tras un paso, el estado lleno deja exactamente los vértices de $T$ vivos. En esa órbita se eliminan simultáneamente los vértices que tienen a lo sumo una vecina viva, y no vuelve a nacer ningún eliminado. En efecto, en el momento de la eliminación tiene a lo sumo una vecina viva y la órbita desde el estado lleno es decreciente por monotonía.
+
+En un árbol, quitar todas las hojas da otro árbol si queda algún vértice. Si el diámetro anterior es $d\ge2$, el nuevo es $d-2$. Un camino de longitud máxima pierde exactamente sus dos hojas extremas. A la inversa, cualquier camino del árbol restante de longitud positiva se prolonga al menos una arista en ambos extremos en el árbol antes de la poda, pues éstos no eran hojas. Si queda un solo vértice, el árbol anterior era una estrella de diámetro dos. Para $d=0,1$ una ronda vacía el árbol. Por tanto se necesitan $1+\lfloor d/2\rfloor$ rondas de poda, más el paso inicial que elimina las orejas.
 \end{proof}
-La prueba también vale si $t_i$ varía entre pasos dentro del lado abierto porque las etiquetas compartidas, y por tanto el grafo, se conservan. El verificador enumera los 5456 estados iniciales para $3\le n\le7$ y comprueba el máximo exacto en cada tamaño.
+
+La prueba vale también para puntos $P_i$ que cambian dentro de sus lados abiertos en cada paso, siempre que se mantenga la triangulación por índices. El grafo de contacto se conserva. En una triangulación ramificada pueden ocurrir nacimientos en órbitas parciales, aunque no en la órbita decreciente que determina el máximo de extinción.
+
+\section{Qué triangulaciones minimizan el peor tiempo}
+\begin{teorema}
+Entre todas las triangulaciones centrales del $n$-gono, el menor y el mayor tiempo máximo son, respectivamente,
+\[
+ \left\lceil\log_2 n\right\rceil
+ \qquad\text{y}\qquad
+ 1+\left\lceil\frac{n-2}{2}\right\rceil .
+\]
+El segundo se alcanza con un abanico.
+\end{teorema}
+\begin{proof}
+Todo árbol dual es subcúbico, es decir, de grado máximo tres. Recíprocamente, cualquier árbol subcúbico de $N$ vértices se realiza como dual de la triangulación de un polígono convexo de $N+2$ lados. Para verlo inductivamente, quitamos una hoja del árbol. En la triangulación menor, el triángulo correspondiente a su vecina tiene a lo sumo dos lados interiores. Se subdivide en dos aristas un lado exterior de ese triángulo, insertando un vértice en el orden cíclico, y se conserva el lado anterior como diagonal. Esto pega un nuevo triángulo al lado elegido. El nuevo orden se traslada a cualquier polígono convexo, pues las diagonales antiguas conservan su orden y extremos y la nueva sólo separa la oreja añadida. La base es el único triángulo.
+
+Si un árbol subcúbico tiene diámetro a lo sumo $2r+1$, tiene a lo sumo $2^{r+2}-2$ vértices. En efecto, el punto medio de un camino más largo está a distancia, en el árbol, a lo sumo la mitad del diámetro de cualquier vértice. Si una rama se separa del camino en $x$, su longitud desde $x$ es a lo sumo la menor de las distancias de $x$ a los dos extremos. De otro modo produciría un camino más largo. Esto prueba la afirmación sobre el punto medio. Cuando ese punto es el centro de una arista, cortar la arista da dos árboles enraizados que tienen altura a lo sumo $r$. Cuando es un vértice y el árbol tiene al menos dos vértices, se puede cortar una arista incidente a él, con la misma cota en cada parte. En ambos casos cada vértice tiene hasta dos hijos. El número total queda acotado por $2(1+2+\cdots+2^r)$. El caso de un solo vértice cumple la misma cota.
+
+Dos árboles binarios completos de altura $r$, unidos por una arista entre sus raíces, alcanzan esa capacidad. Eliminar hojas permite obtener cualquier número menor de vértices sin aumentar el diámetro. Así, existe un dual para una triangulación con tiempo máximo a lo sumo $r+2$ si y solo si $n-2\le2^{r+2}-2$. La menor cota entera es $\lceil\log_2 n\rceil$. En cambio un árbol con $n-2$ vértices tiene diámetro a lo sumo $n-3$. Un abanico alcanza ese valor con su dual en forma de camino.
+\end{proof}
+
+\paragraph{Comprobación.}
+Se enumeraron las 2055 triangulaciones de tres a diez lados. Para cada
+una se calculó el diámetro del dual y se simuló la órbita inicialmente
+llena. Para los tamaños de tres a siete se comprobaron además los
+187\,792 pares de triangulación y estado inicial. Estos conteos incluyen
+las triangulaciones con vértices etiquetados en orden cíclico.
 
 \section{Período y alcance del experimento}
 Con regla y geometría fijas la actualización es una función sobre un conjunto finito. Una segunda aparición de la misma máscara viva garantiza periodicidad futura. La diferencia de generaciones entre apariciones consecutivas de esa máscara en el ciclo da su período mínimo. El programa histórico guardaba la primera aparición y acababa mostrando múltiplos del período; el programa revisado actualiza la última aparición. Para un punto fijo muestra uno en cada paso. Se conserva una memoria de hasta 500 máscaras recientes, por lo que los ciclos largos pueden quedar sin detectar.
 
-Con deriva y regla ponderada, las futuras transiciones dependen también de $t_i$ y de la generación. Dos máscaras vivas iguales pueden conducir a estados distintos. Por ello el simulador identifica esta situación al presentar el indicador. La demostración de extinción anterior usa la regla clásica y la adyacencia por lado. La dinámica ponderada y la adyacencia por vértice requieren otro análisis, al igual que la dependencia de sus atractores respecto a los umbrales. Esta edición parte del prototipo histórico en HTML y JavaScript y añade la presente nota matemática.
+Con deriva y regla ponderada, las futuras transiciones dependen también de $t_i$ y de la generación. Dos máscaras vivas iguales pueden conducir a estados distintos. Por ello el simulador identifica esta situación al presentar el indicador. Los resultados de extinción usan la regla clásica y la adyacencia por lado. El simulador conserva la triangulación en abanico. La dinámica ponderada y la adyacencia por vértice requieren otro análisis, al igual que la dependencia de sus atractores respecto a los umbrales. Esta edición parte del prototipo histórico en HTML y JavaScript y añade la presente nota matemática.
 \end{document}

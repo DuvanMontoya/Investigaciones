@@ -38,7 +38,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Áreas máximas de polígonos primos](proyectos/prime-polygon-geometry/README.md) | Detección cuadrática de mezclas de armónicos mediante el triángulo óptimo, con fórmula para el acoplamiento entre modos. |
 | [Cálculo residual de escalas](proyectos/residual-scale-calculus/README.md) | Inversión de espectros de orden desconocido con un número óptimo de muestras y cotas explícitas frente a errores acotados. |
 | [Histonúmeros](proyectos/histonumbers/README.md) | Identidad polinómica certificada en todos los árboles y reevaluación de 2 640 000 salidas frente al objetivo racional. |
-| [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo exacto de extinción para B3/S23 por lado y corrección del diagnóstico de ciclos en el simulador. |
+| [Vida geométrica poligonal](proyectos/polygonal-geometric-dynamics/README.md) | Tiempo máximo de extinción en función del diámetro del dual y triangulaciones que lo minimizan para B3/S23 por lado. |
 | [Teoría de Galois](complementarios/galois-theory/README.md) | Criterio de paridad en característica dos, distinción de C₄ y D₄, y cálculo de la ramificación de la quíntica de grupo S₅. |
 | [Evolución estelar](complementarios/stellar-evolution/README.md) | Virial con presión superficial, solución interior relativista de densidad uniforme y diez problemas cuantitativos verificados. |
 | [Medicina pública en Colombia](complementarios/public-medicine-colombia/README.md) | Cuatro tasas contrastadas con las universidades y cálculo corregido para cohortes con cero admitidos. |
