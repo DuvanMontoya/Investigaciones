@@ -83,6 +83,7 @@ def main():
         run(PROJECTS / "galileo-dynamics/revision", "verificar_galileo.py")
         run(PROJECTS / "galileo-dynamics/revision", "verificar_historia.py")
         run(PROJECTS / "inert-rigidity/revision", "verificar_rigidez.py", "--completo")
+        run(PROJECTS / "inert-rigidity/revision", "verificar_normas.py")
         run(PROJECTS / "geometry-of-means/revision", "verificar_medias.py")
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_torre.py")
         run(PROJECTS / "spectral-sieve-constants/revision", "verificar_criba.py")

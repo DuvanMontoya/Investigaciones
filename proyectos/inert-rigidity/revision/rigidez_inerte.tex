@@ -559,6 +559,8 @@ Entonces
 Como la base está en \(y=k\ell\), el incentro se encuentra a distancia \(r_k\) por debajo de ella, y obtenemos \eqref{eq:I}.
 \end{proof}
 
+Para el atlas geométrico, una comprobación alternativa sustituye $y=x^2/\ell$ en la circunferencia. El resultado es $x^2(x^2-k\ell^2)/\ell^2$: el origen cuenta con multiplicidad dos y ambos extremos de la cuerda son intersecciones simples para $k>0$. Al imponer que el incentro esté en el foco se toma $u=\sqrt{k+1}>1$. La ecuación $u^2-u=1/4$ solo admite $u=(1+\sqrt2)/2$. Esto evita introducir la solución extraña de una elevación al cuadrado.
+
 \subsection{Coincidencias exactas con el foco}
 
 El foco está en \(F=(0,\ell/4)\). Igualando las ordenadas obtenemos valores especiales:
@@ -2044,6 +2046,22 @@ Sea \(d>0\) libre de cuadrados. Todo primo no ramificado \(p\nmid2d\) que divide
 \begin{proof}
 La congruencia \(n^2\equiv-d\pmod p\) afirma exactamente que \(-d\) es un cuadrado módulo \(p\). Por el criterio de descomposición de primos en extensiones cuadráticas, esto equivale a la escisión de \(p\).
 \end{proof}
+
+\subsection{Qué ocurre en los primos omitidos y en una norma binaria}
+Para $x,y$ enteros coprimos y $N=x^2+dy^2>0$, un primo impar inerte $p\nmid d$ nunca divide $N$. Si lo dividiera y $p\mid y$, dividiría también a $x$; si $p\nmid y$, $(x/y)^2=-d\bmod p$ contradice la inercia. Para un par no primitivo, la homogeneidad da exactamente
+\[
+ v_p(N)=2\min(v_p(x),v_p(y))
+\]
+en todo primo impar inerte. Si $p$ es impar y divide a $d$, en un par primitivo $p\mid N$ si y solo si $p\mid x$. En ese caso $v_p(N)=1$, porque $d$ es libre de cuadrados y $p\nmid y$.
+
+En el primo dos, si $d$ es par, un par primitivo da valoración uno cuando $x$ es par, y cero cuando es impar. Si $d$ es impar y $x,y$ tienen paridades distintas, $N$ es impar. Para $d,x,y$ impares se obtiene
+\[
+\begin{array}{c|cccc}
+ d\bmod 8 & 1 & 3 & 5 & 7\\ \hline
+ v_2(N) & 1 & 2 & 1 & \ge3 .
+\end{array}
+\]
+En la última columna se realiza todo entero $m\ge3$, ya con $y=1$. En efecto, se empieza con una solución impar $x$ de $x^2+d=0\bmod 8$. Para $m\ge3$, sustituir $x$ por $x+2^{m-1}$ cambia el cuadrado en $2^m\bmod 2^{m+1}$. De las dos opciones, una tiene valoración exactamente $m$ y la otra permite continuar el levantamiento. Las demás columnas se deducen de que todo cuadrado impar vale uno módulo ocho. Esta clasificación local no requiere factorización única de elementos en el campo cuadrático.
 
 Esta observación sugiere una familia de programas:
 \[

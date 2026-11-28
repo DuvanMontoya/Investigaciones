@@ -15,6 +15,6 @@ Se comprobaron directamente los espectros de los primeros 1500 radios. Una criba
 
 ## Qué sigue abierto
 
-El recuento finito no demuestra la conjetura sobre la frecuencia asintótica de salidas primas en el semigrupo. Siguen abiertas una cota de criba del orden conjeturado y la mejora del exponente 2/3. La revisión de noviembre se concentra en los capítulos del espectro, su complejidad media y las tablas. La geometría inicial y las extensiones a otros campos aún requieren auditoría detallada.
+El recuento finito no demuestra la conjetura sobre la frecuencia asintótica de salidas primas en el semigrupo. Siguen abiertas una cota de criba del orden conjeturado y la mejora del exponente 2/3. Se verificaron simbólicamente la circunferencia, su tangencia, el incentro, el ortocentro y el centro de los nueve puntos. Para la norma x² + dy² se demuestra la valoración en primos impares inertes y ramificados, y se clasifican los casos del primo 2, incluidos todos los órdenes posibles para d ≡ 7 módulo 8. El verificador contrasta 10 374 normas y los levantamientos hasta el orden 24. La construcción de espectros y constantes de criba en los demás campos sigue abierta. [Verificador geométrico y aritmético](revision/verificar_normas.py)
 
 [Auditoría de agosto](notas/Auditoria_2026-08-01.md) · [Continuación de agosto](notas/Continuacion_2026-08-03.md) · [Procedencia](VERSION.md)
