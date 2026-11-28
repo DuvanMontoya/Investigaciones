@@ -4,12 +4,13 @@
 \usepackage[spanish]{babel}
 \usepackage{lmodern,amsmath,booktabs}
 \usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
 \title{Histonúmeros y error de evaluación\\[3pt]\large Auditoría algebraica y numérica de 30\,000 registros}
 \author{Colección de investigaciones de Robert Duan Montoya Cardona}
 \date{27 de noviembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-Los árboles archivados calculan exactamente $x^2-1$ para todo $x$ real. Verificamos esta identidad para cada expresión guardada y repetimos 2\,640\,000 evaluaciones en aritmética binaria de doble precisión. En las tres semillas reunidas hay 27\,793 expresiones distintas. En cada conjunto de prueba, los 10\,000 árboles generan entre 231 y 322 vectores de salida distintos bit a bit. Esta diferencia entre diversidad sintáctica y diversidad de resultados delimita el alcance de las correlaciones publicadas.
+Los árboles archivados calculan exactamente $x^2-1$ para todo $x$ real. Verificamos esta identidad para cada expresión guardada y repetimos 2\,640\,000 evaluaciones en aritmética binaria de doble precisión. En las tres semillas reunidas hay 27\,793 expresiones distintas. En cada conjunto de prueba, los 10\,000 árboles generan entre 231 y 322 vectores de salida distintos bit a bit. Una cota verificable de redondeo cubre todas las salidas archivadas. Un contraejemplo con subnormales muestra que la fragilidad de primer orden puede subestimar el error aun para un árbol del mismo polinomio.
 \end{abstract}
 \section{Identidad exacta y predicción numérica}
 El generador combina expresiones por suma, resta, producto y cociente. Una inducción sobre el árbol verifica el polinomio de cada nodo con coeficientes racionales. Para las divisiones, el certificado comprueba que el divisor es una constante no nula o $1+x^2$ y que el resto de la división polinómica es cero. En la raíz todos los coeficientes resultan $(-1,0,1)$ en orden ascendente. Así se obtiene la identidad para toda entrada real, incluidos puntos distintos de los tres racionales de la comprobación histórica.
@@ -32,8 +33,89 @@ Semilla & Vectores distintos & Mayor discrepancia & $\rho$ fragilidad & $\rho$ a
 \end{center}
 Las dos últimas columnas son correlaciones de Spearman recalculadas a partir de los errores de prueba archivados y los predictores de entrenamiento. El tamaño en nodos da $0.136$, $0.148$ y $0.157$. Los conjuntos de entradas de entrenamiento y prueba de cada semilla son disjuntos. En cambio, 572 expresiones aparecen en las tres semillas y hay 27\,793 expresiones textualmente distintas entre los 30\,000 registros.
 
+\section{Cota puntual con redondeo hacia afuera}
+Cada hoja es un entero representable exactamente o la entrada binary64
+interpretada como racional diádico. Su error es cero. Suponemos que
+cada operación se redondea de forma independiente al número representable
+más próximo, con empates al par, y que se conservan los subnormales.
+Para un resultado de máquina finito $q$ cuyo módulo tiene sucesor finito,
+sea
+\[
+ \rho(q)=\tfrac12\bigl(\operatorname{succ}(|q|)-|q|\bigr).
+\]
+La separación hacia el vecino de menor módulo nunca supera la separación
+hacia el de mayor módulo, también en las potencias de dos. Por ello todo
+número real que redondea a $q$ difiere de $q$ a lo sumo en $\rho(q)$.
+En cero la misma fórmula da la mitad del menor subnormal. La cota se
+calcula hacia arriba para poder representarla, incluso con subnormales.
+Se usa la aritmética especificada por \href{https://standards.ieee.org/ieee/754/6210/}{IEEE 754-2019}.
+
+Supongamos que el nodo recibe valores calculados $a,b$ y que
+sus valores ideales $A,B$ satisfacen $|A-a|\le e_a$ y $|B-b|\le e_b$.
+Una cota del nuevo error absoluto es $\rho(q)$ más la perturbación
+máxima de la operación antes de redondear. Las tres cotas que usamos son
+\[
+\begin{array}{c|l}
+  \text{Operación} & \text{Cota antes del redondeo}\\\hline
+  a\pm b & e_a+e_b\\
+  ab & |a|e_b+|b|e_a+e_ae_b\\
+  a/b & [e_a+(|q|+\rho(q))e_b]/(|b|-e_b),\quad |b|>e_b .
+\end{array}
+\]
+Para la suma y el producto se expanden $A=a+(A-a)$ y $B=b+(B-b)$.
+Para el cociente se usa
+\[
+ \frac{A}{B}-\frac{a}{b}
+ =\frac{(A-a)-(a/b)(B-b)}{B}.
+\]
+El denominador tiene módulo al menos $|b|-e_b$ y
+$|a/b|\le |q|+\rho(q)$. Al calcular las cotas, cada suma,
+producto y cociente positivo se acota usando el siguiente flotante
+hacia arriba. La diferencia $|b|-e_b$ se acota hacia abajo.
+Por inducción, la cota en la raíz cubre el error respecto a
+la evaluación exacta del árbol. Si una resta redondeada hacia abajo
+no separa el denominador de cero, la prueba no certifica esa división.
+
+Los denominadores quedaron separados de cero y las cotas cubrieron
+las 2\,640\,000 evaluaciones archivadas. El verificador compara cada
+cota puntual con un redondeo hacia arriba del error absoluto racional.
+Para resumir el margen de la cota, se divide el RMS de los límites
+puntuales por el RMS del error de cada árbol. Como comparación se
+calcula la fragilidad lineal con los valores de nodo binary64 y en
+las mismas entradas de prueba. El indicador lineal tampoco se quedó
+corto en las entradas archivadas. La tabla resume el margen de la cota.
+
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Semilla & Evaluaciones cubiertas & Razón RMS mediana & Razón máxima\\\midrule
+2026 & 880\,000 & 3,712 & 40,294\\
+2027 & 880\,000 & 3,412 & 34,668\\
+2028 & 880\,000 & 3,448 & 29,647\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Contraejemplo para la fragilidad lineal.}
+Sea $A=2^{1023}$, $D=2^{10}$ y consideremos el árbol
+\[
+ H(x)=(x-1)(x+1)+D\bigl((x/A)A-x\bigr).
+\]
+En aritmética real es $x^2-1$. Para $x=2^{-52}$, el cociente exacto
+$x/A=2^{-1075}$ es un empate entre cero y $2^{-1074}$ y redondea a
+cero. La evaluación binary64 de todo el árbol es $-1-2^{-42}$.
+El error absoluto es $2^{-42}+2^{-104}$.
+Con $u=2^{-53}$, la suma lineal de contribuciones
+$u\,|\text{adjunto}\times\text{valor exacto}|$ vale
+$u[4(1-x^2)+2Dx]$. En efecto, los dos factores, su producto y
+la suma final aportan cuatro veces $1-x^2$. El cociente y su
+multiplicación por $A$ aportan $Dx$ cada uno. El resto de los
+nodos tiene resultado ideal cero. El error observado supera
+quinientas veces esa estimación. La cota que usa $\rho(q)$
+sí cubre el error, incluido el empate subnormal.
+La fragilidad relativa presupone un modelo local que pierde validez
+al redondear ese cociente.
+
 \section{Control por familia de expresión}
 Recalculamos los rangos medios de los empates dentro de cada familia, antes de correlacionar predictor y error de prueba. En las 15 combinaciones de familia y semilla, la correlación con la fragilidad varía aproximadamente entre $0.815$ y $0.987$, y con la distancia al ancla entre $0.767$ y $0.999$. En la familia directa de 2027, la correlación con el ancla baja a $0.767$ pese a superar $0.98$ al agrupar toda esa semilla. Los dos predictores mantienen asociación dentro de las cinco familias estudiadas. Su utilidad relativa varía con la familia y las entradas.
 
-Se publican los resultados de cada familia, el verificador exacto y el reevaluador en doble precisión. La cantidad de árboles no equivale a la cantidad de comportamientos numéricos distinguibles en estas entradas. El rendimiento en otras funciones, la estabilidad ante cambios de distribución de las entradas y la comparación con cotas certificadas siguen abiertos.
+Se publican los resultados de cada familia, el verificador exacto y el reevaluador en doble precisión. La cantidad de árboles no equivale a la cantidad de comportamientos numéricos distinguibles en estas entradas. Quedan abiertos el rendimiento en otras funciones y la estabilidad ante cambios de distribución de las entradas. La cota puntual se aplica a cada árbol y entrada que satisface sus hipótesis. Las razones RMS observadas se refieren a estos tres conjuntos de prueba.
 \end{document}

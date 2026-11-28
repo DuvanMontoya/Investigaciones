@@ -111,6 +111,7 @@ def main():
         run(PROJECTS / "prime-polygon-geometry/revision", "verificar_areas.py")
         run(PROJECTS / "residual-scale-calculus/revision", "verificar_escalas.py")
         run(PROJECTS / "histonumbers/revision", "verificar_linajes.py")
+        run(PROJECTS / "histonumbers/revision", "recalcular_errores.py", "--cotas")
         run(PROJECTS / "polygonal-geometric-dynamics/revision", "verificar_poligonos.py")
         run(PROJECTS.parent / "complementarios/galois-theory/revision", "verificar_galois.py")
         run(PROJECTS.parent / "complementarios/stellar-evolution/revision", "verificar_estrellas.py")
