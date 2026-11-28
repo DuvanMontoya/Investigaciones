@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y cuarenta y un controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y cuarenta y dos controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -34,6 +34,7 @@ El programa reúne ocho verificadores originales y cuarenta y un controles de la
 | Trazo Board | Seis jacobianos por diferencias finitas en tres orientaciones y umbral de tamaño muestral. | [Verificador](../complementarios/trazo-board-protocol/revision/verificar_trazo.py) |
 | Auditoría del Baloto | Convolución entera de 99 distribuciones hipergeométricas sobre los sorteos archivados. | [Verificador](../complementarios/baloto-audit/revision/verificar_baloto.py) |
 | Anclaje de valuaciones | Cinco programas regeneran once tablas y se compara cada celda con la edición publicada. | [Verificador](../proyectos/valuation-anchoring/revision/verificar_tablas.py) |
+| Binomial negativa, fase y extremos | 79 histogramas por aritmética racional, 15 aproximaciones por puntos medios y 18 raíces en familias de colas o de momentos fijos. | [Verificador](../proyectos/negative-binomial-mle/revision/verificar_fase_y_colas.py) |
 | Binomial negativa, notas complementarias | Setenta cotas racionales y doce soluciones numéricas cerca de equidispersión. | [Extremos del contorno](../proyectos/negative-binomial-mle/revision/verificar_extremos.py) · [Frontera](../proyectos/negative-binomial-mle/revision/verificar_frontera.py) |
 | Galileo, fases I a III | Se cotejan cuatro transcripciones, 1341 residuos, doce alturas históricas y tres medias fotométricas; se verifica la equivalencia local reloj–arrastre. | [Verificador](../proyectos/galileo-dynamics/revision/verificar_historia.py) |
 | Configuraciones platónicas y normas binarias | Ramificación de los cinco mapas, 10 374 normas y geometría del triángulo parabólico. | [Mapas](../proyectos/polar-tower-of-means/revision/verificar_platonicos.py) · [Normas y geometría](../proyectos/inert-rigidity/revision/verificar_normas.py) |

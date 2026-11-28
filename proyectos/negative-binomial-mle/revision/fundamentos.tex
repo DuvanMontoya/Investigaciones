@@ -112,15 +112,15 @@
 \addcontentsline{toc}{section}{Qué está demostrado y qué falta}
 Este documento desarrolla el problema desde la interpretación de los datos hasta una construcción exacta por integrales para muestras generales. Su resultado no es una expresión finita mediante funciones especiales clásicas. Cambiar el nombre de una integral, de una serie o de una función inversa no resolvería ese objetivo.
 \begin{resultbox}{El avance principal}
-Se demuestra una representación integral explícita del EMV para observaciones en $\{0,1,2\}$, una extensión de la estructura positiva a conteos arbitrarios con $0<\mu\leq1$, y una construcción por un número finito de cuadraturas que identifica todos los candidatos al EMV para cualquier muestra no nula. Esta última construcción no presupone unicidad.
+Se demuestra una integral real explícita del EMV para todo soporte finito sobredisperso de media $0<\mu\leq1$, y una construcción por un número finito de cuadraturas que identifica todos los candidatos al EMV para cualquier muestra no nula. Esta última construcción no presupone unicidad.
 \end{resultbox}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}p{.39\linewidth}X@{}}
 \toprule
 Resultado & Alcance de la demostración\\\midrule
 Trascendencia y simplicidad & Toda raíz positiva y finita de la ecuación de verosimilitud; muestra entera no nula.\\[4pt]
-Frontera para soporte fijo & En la nueva extensión del capítulo 16, $\Delta\hat r$ tiene límite positivo con cota inferior óptima $\mu_0^2/6$.\\[4pt]
+Frontera de Poisson & Cota inferior óptima para cada media límite, incluso con soportes crecientes. El control de las colas de tercer orden da el límite.\\[4pt]
 Máximo único por positividad & $0<\mu\leq1$ y sobredispersión; sin límite sobre el mayor conteo observado.\\[4pt]
-Integral de fase explícita & Muestras sobredispersas con valores observados $0,1,2$.\\[4pt]
+Integral real de fase & Todo soporte finito con $v>\mu$ y $0<\mu\le1$.\\[4pt]
 Construcción integral general & Todas las muestras no nulas; incluye comparación con el límite de Poisson.\\[4pt]
 Fórmula cerrada finita & No obtenida ni descartada por una prueba de imposibilidad.\\\bottomrule
 \end{tabularx}
@@ -430,7 +430,7 @@ S(r)\geq\frac{a_0}{r}-\sqrt{\frac\mu r}>0
 pues $a_0/\sqrt r\geq2\sqrt\mu$. Esta primera cota no necesita $\Delta>0$.
 Por \eqref{eq:exacttail},
 \[
-r^2S(r)\leq-\Delta+\frac{C_2}{r}\leq-\frac\\Delta2<0
+r^2S(r)\leq-\Delta+\frac{C_2}{r}\leq-\frac{\Delta}{2}<0
 \quad\text{si}\quad r\geq U.
 \]
 Si $\Delta>0$, necesariamente $C_2>0$: si $C_2=0$, todos los términos con $j\geq1$ desaparecerían y $\Delta=-\mu^2/2<0$. Las cotas quedan bien definidas.
@@ -537,7 +537,7 @@ Sus tablas de colas son diferentes:
 (a_0,a_1,a_2)_A=(3/7,3/7,0),\qquad
 (a_0,a_1,a_2)_B=(4/7,1/7,1/7).
 \]
-El logaritmo del score es el mismo porque la media coincide. Al restar las sumas racionales,
+El término logarítmico del score es el mismo porque la media coincide. Al restar las sumas racionales,
 \begin{equation}\label{eq:counter}
 S_B(r)-S_A(r)=\frac17\left(\frac1r-\frac2{r+1}+\frac1{r+2}\right)
 =\frac{2}{7r(r+1)(r+2)}>0.
@@ -579,6 +579,42 @@ El numerador no nulo de $R$ es un polinomio racional, así que $r_*$ sería alge
 \begin{caution}{No convertir un resultado exacto en una promesa estadística}
 Esta separación utiliza números exactos y distribuciones empíricas completas. No afirma que pocos decimales del estimador permitan reconstruir de manera estable un histograma, ni que un EMV tenga poca incertidumbre muestral.
 \end{caution}
+
+\subsection{Qué determinan exactamente los dos primeros momentos}
+\begin{theorem}[Extremos del EMV a media y varianza fijas]\label{thm:extremos-momentos}
+Fijemos una media empírica racional $\mu>0$ y una varianza empírica racional $v>\mu$, ambas realizables. Entre todos los histogramas con esos dos momentos, el mínimo de $\widehat r$ se alcanza en un único histograma. Sean
+\[
+ m=\mu+v/\mu,\qquad d=\lfloor m\rfloor,\qquad \xi=m-d .
+\]
+Las masas minimizantes en $d$ y $d+1$ son $\mu(1-\xi)/d$ y $\mu\xi/(d+1)$; la masa restante está en cero. En cambio, el supremo de $\widehat r$ es infinito.
+\end{theorem}
+\begin{proof}
+Sea $Y$ la distribución ponderada por el tamaño, es decir, $\Pr(Y=x)=x\Pr(X=x)/\mu$ para $x\ge1$. Entonces $E Y=m$ y la parte racional del score es $\mu E h_r(Y)$ con
+\[
+ h_r(x)=\frac1x\sum_{j=0}^{x-1}\frac1{r+j}
+ =\int_0^1 t^{r-1}\int_0^1(t+(1-t)s)^{x-1}\,\mathrm ds\,\mathrm dt .
+\]
+La última igualdad para enteros positivos se obtiene integrando primero en $s$ y sumando la progresión geométrica. Su miembro derecho es estrictamente convexo en $x\ge1$: para $0<t,s<1$ el integrando es la exponencial de una función afín de pendiente no nula. Sobre los enteros positivos, la recta que une los valores en $d$ y $d+1$ minora todos los demás valores de $h_r$. Tomar esperanza demuestra que el mínimo se obtiene con $Y$ concentrado en esos dos enteros y con las probabilidades $1-\xi,\xi$. Si $\xi=0$ la única ley minimizante es puntual. El mismo argumento para $1/x$ prueba $\mu[(1-\xi)/d+\xi/(d+1)]\le\mu E(1/Y)=\Pr(X>0)\le1$. La construcción da así masas admisibles, racionales y con los momentos prescritos.
+
+El logaritmo del score depende únicamente de $\mu$. En todo $r>0$ el score minimizante es estrictamente menor que el de cualquier otro histograma admisible. En su raíz los demás scores son positivos; por la existencia, unicidad y cambio de signo en sobredispersión \cite{aragon,simonsenactual}, las demás raíces son mayores.
+
+Para el otro extremo, sean $b=\lceil\mu\rceil-1$, $\eta=\mu-b\in(0,1]$ y $v_*=\eta(1-\eta)<\mu$. Partimos de las masas $1-\eta,\eta$ en $b,b+1$. En un entero $K>b+1$ añadimos una masa
+\[
+ p_K=\frac{v-v_*}{(K-b)(K-b-1)},
+\]
+restamos $(K-b)p_K$ en $b+1$ y añadimos $(K-b-1)p_K$ en $b$. Son frecuencias racionales no negativas para $K$ grande. La masa total y la media se conservan; el segundo momento aumenta en $(K-b)(K-b-1)p_K=v-v_*$. Respecto al score inicial $S_*$ el cambio vale
+\[
+ S_K(r)-S_*(r)=p_K\left[\sum_{j=b}^{K-1}\frac1{r+j}-\frac{K-b}{r+b}\right].
+\]
+Para cada $r>0$ fijo esto tiende a cero. Como la distribución inicial es subdispersa, $S_*(r)>0$ para todo $r>0$ por el criterio citado y el signo cerca de cero. Para $K$ suficientemente grande $S_K(r)>0$, luego $\widehat r_K>r$. Esto prueba el supremo afirmado.
+\end{proof}
+
+La construcción anterior también da una tasa. Para $r=cK$, $c>0$, la suma en el cambio de score converge a $\log(1+1/c)$. Por \eqref{eq:exacttail}, resulta
+\[
+ (cK)^2 S_K(cK)\longrightarrow
+ \frac{\mu-v_*}{2}-(v-v_*)\int_0^1\frac{cx}{c+x}\,\mathrm dx .
+\]
+La integral crece estrictamente de cero a $1/2$. Como $v>\mu>v_*$, existe un único $c>0$ que anula el límite. Comparar signos a ambos lados muestra que $\widehat r_K/K\to c$. El tamaño muestral puede variar para realizar exactamente las masas indicadas.
 
 \chapterpage{10 · La estructura positiva}{Una sola prueba para conteos arbitrarios con media pequeña}\label{sec:positive}
 Multiplicar una ecuación por un factor positivo conserva sus raíces positivas y su signo. Consideremos
@@ -652,7 +688,7 @@ Reordenando las desigualdades positivas,
 \max\{0,T/\Delta-B\}\leq\rh\leq T/\Delta.
 \end{equation}
 \begin{caution}{La hipótesis $\mu\leq1$ no es decorativa}
-Para $\mu>1$, el peso $t(1-t)$ se vuelve negativo en parte del intervalo. La demostración por positividad deja de funcionar. Esto no demuestra que falle la unicidad ni que sea imposible otra fórmula; solo identifica el límite exacto de este argumento. Las masas puntuales también pueden introducir ceros negativos adicionales, por lo que no se debe copiar sin más la fórmula de fase del caso siguiente.
+Para $\mu>1$, el peso $t(1-t)$ se vuelve negativo en parte del intervalo. La demostración por positividad deja de funcionar. Esto no demuestra que falle la unicidad ni que sea imposible otra fórmula; solo identifica el límite exacto de este argumento. Para $0<\mu\leq1$, el teorema~\ref{thm:fase-atomos} incorpora a la integral de fase los ceros reales negativos que producen las masas puntuales.
 \end{caution}
 
 \chapterpage{11 · El caso mínimo no trivial}{La fórmula integral explícita para 0, 1, 2}\label{sec:012}
@@ -801,6 +837,31 @@ Los coeficientes de $z^{-1}$ deben ser iguales. Por tanto,
 =\frac1\pi\int_0^\mu\Theta(t)\dd t,
 \]
 y despejar $\rh$ demuestra \eqref{eq:mainintegral}.\hfill\qedsymbol
+\subsection{Una sola integral real para cualquier soporte de media a lo sumo uno}
+\begin{theorem}[Fase con masas puntuales]\label{thm:fase-atomos}
+Supongamos $0<\mu\le1$ y $\Delta>0$. Sea $\nu$ la medida positiva del capítulo~\ref{sec:positive}, de masa total $M_\nu$, y $T$ el extremo superior de su soporte. Si hay masas puntuales, $T=K-1$; en otro caso $T=\mu$. Para $0<t<\mu$ pongamos
+\[
+ Q_\nu(t)=\log\frac{\mu-t}{t}-\sum_{j=0}^{K-1}\frac{a_j}{j-t},
+ \qquad \vartheta(t)=\frac12-\frac1\pi\arctan\!\frac{Q_\nu(t)}{\pi}.
+\]
+En las lagunas del soporte, esto es, entre $\mu$ y el primer átomo o entre dos átomos consecutivos, pongamos $\vartheta(t)=1$ si $F(-t)<0$ y $0$ en otro caso, donde $F$ es la función explícita de \eqref{eq:stieltjesgeneral}. Los valores en los extremos no afectan la integral. Entonces
+\[
+ \widehat r=\frac{M_\nu}{\Delta}-T+\int_0^T\vartheta(t)\,\mathrm dt.
+\]
+Al usar $N$ puntos medios equiespaciados \emph{en cada tramo}, el error absoluto del estimador es a lo sumo $T/(2N)$.
+\end{theorem}
+\begin{proof}
+Fuera de $[-T,0]$, la identidad $\operatorname{Im}F(z)=-\operatorname{Im}z\int |z+u|^{-2}\,\mathrm d\nu(u)$ excluye ceros no reales. Para $z<-T$ se tiene $F(z)<0$. En el semieje positivo solo está el cero simple $\widehat r$. Por tanto
+\[
+ G_T(z)=-\frac{F(z)}{\Delta}\frac{z+T}{z-\widehat r}
+\]
+tiene un logaritmo holomorfo normalizado a cero en el infinito, igual que en \eqref{eq:logjump}. En el semiplano superior su argumento continuo es $\arg(-F)+\arg(z+T)-\arg(z-\widehat r)$, usando para cada término argumentos entre cero y $\pi$. Sobre el borde superior del corte, la parte imaginaria de $\log G_T$ es pues $\arg F(-t+\ii0)$, escogido en $[-\pi,0]$.
+
+Para $0<t<\mu$, la sustitución en $z(z+1)S(z)$ da $F(-t+\ii0)=t(1-t)[Q_\nu(t)-\ii\pi]$, de argumento $-\pi\vartheta(t)$. En cada laguna $F$ es real y su valor desde arriba procede del semiplano inferior; de aquí la regla de signo en el enunciado. Los ceros en una laguna son simples, ya que $F'(x)=-\int(x+u)^{-2}\,\mathrm d\nu(u)<0$. Cada átomo es un polo simple. En esos puntos, $\log G_T$ tiene a lo sumo una singularidad logarítmica integrable. En $-\mu$ el término del logaritmo del score da el mismo control de arcos que en \eqref{eq:CauchyG}. Cuando $\mu=1$ su coeficiente se anula y $F(-1)=-a_1\ne0$ por sobredispersión. En $0$ el límite es $a_0>0$ para $F$. Así el salto de $\log G_T$ es $-2\pi\ii\vartheta(t)$ y la fórmula de Cauchy da $\log G_T(z)=\int_0^T\vartheta(t)/(z+t)\,\mathrm dt$. El coeficiente de $z^{-1}$ en el infinito es $T+\widehat r-M_\nu/\Delta$. Esto prueba la identidad.
+
+En el tramo continuo $Q_\nu'(t)=-1/(\mu-t)-1/t-\sum_j a_j/(j-t)^2<0$, luego $\vartheta$ crece. En cada laguna $F(-t)$ crece, luego su indicador de signo negativo decrece. En una celda de ancho $h$, la regla del punto medio para una función monótona tiene error a lo sumo $h/2$ por la oscilación en la celda, como se ve separando sus dos mitades. Sumando en cada tramo, la variación es a lo sumo uno. Los anchos de los tramos suman $T$, lo que da $T/(2N)$.
+\end{proof}
+
 \begin{idea}{Por qué la prueba no es circular}
 La raíz aparece en una función auxiliar para cancelarla. En la fórmula final ya no aparece en el integrando, en los límites ni en una condición adicional que haya que resolver. La existencia y unicidad se demostraron antes, sin usar la representación integral.
 \end{idea}
@@ -990,7 +1051,58 @@ En la frontera, la suma de cuadrados de los enteros menores que $X$ da $6C_{2,0}
 
 Como $\partial_tG(0)=B_0>0$, el teorema de la función implícita da una raíz real $t$ cerca de cero. La ecuación $0=-\Delta+t(B_0+o(1))$ prueba que es positiva en el lado sobredisperso y da el límite afirmado. La unicidad para histogramas empíricos sobredispersos identifica su inversa con el estimador \cite{simonsenactual}.
 \end{proof}
-La hipótesis de soporte acotado controla el resto uniforme. Una ampliación a soportes crecientes requiere condiciones de cola adicionales.
+\begin{corollary}[Cota óptima sin hipótesis de cola]
+Para cualquier sucesión de histogramas empíricos con $\mu_n\to\mu_0>0$ y $\Delta_n\to0$ por valores positivos,
+\[
+ \liminf_n\Delta_n\widehat r_n\ \ge\
+ \frac{\mu_0^2}{6}+\frac{\mu_0}{3}\{\mu_0\}(1-\{\mu_0\}),
+\]
+donde $\{x\}=x-\lfloor x\rfloor$. La cota es alcanzable para cada $\mu_0$.
+\end{corollary}
+\begin{proof}
+Sustituyamos cada histograma por el minimizante del teorema~\ref{thm:extremos-momentos}. Sus soportes están uniformemente acotados, puesto que $m_n=1+\mu_n+2\Delta_n/\mu_n\to1+\mu_0$. Sus leyes ponderadas por el tamaño convergen a la ley sobre los enteros adyacentes a $1+\mu_0$ de esa media, incluso cuando el límite es entero. También convergen las leyes ordinarias, recuperadas dividiendo por el tamaño y completando la masa en cero. En la frontera, el segundo momento de la ley ponderada es $(1+\mu_0)^2+\{\mu_0\}(1-\{\mu_0\})$. Multiplicando por $\mu_0$ se obtiene $E[X^3]$; al introducirlo en la fórmula de $B_0$ se obtiene el miembro derecho. La estimación de soporte fijo y la minimalidad prueban la cota. Para alcanzarla elíjanse medias racionales que tiendan a $\mu_0$ y excesos $\Delta_n>0$ racionales que tiendan a cero. La fórmula minimizante da histogramas racionales admisibles: aquí $\lfloor 1+\mu_n+2\Delta_n/\mu_n\rfloor\ge\mu_n$, por lo que la masa positiva total es a lo sumo uno.
+\end{proof}
+
+\subsection{Soportes crecientes y observaciones extremas}
+\begin{theorem}[Frontera con colas controladas]\label{thm:colas-frontera}
+Sean $X_n$ histogramas empíricos que convergen en distribución a $X_0$ con $E X_0=\operatorname{Var}(X_0)=\mu_0>0$. Supongamos $\Delta_n>0$ y
+\[
+ \lim_{J\to\infty}\sup_n E[X_n^3\,\mathbf1_{\{X_n>J\}}]=0 .
+\]
+Entonces $\Delta_n\widehat r_n\to B_0=C_{2,0}-\mu_0^3/3\ge\mu_0^2/6$ incluso si crece el mayor conteo observado.
+\end{theorem}
+\begin{proof}
+Truncar en $J$ y usar la hipótesis demuestra convergencia de los tres primeros momentos, en particular $\Delta_n\to0$. Para cualquier sucesión $r_n\to\infty$, la identidad \eqref{eq:exacttail} da
+\[
+ r_n^3 S_n(r_n)+r_n\Delta_n
+ =\sum_{j\ge0}\frac{j^2 a_{n,j}}{1+j/r_n}
+   -\int_0^{\mu_n}\frac{t^2}{1+t/r_n}\,\mathrm dt\longrightarrow B_0 .
+\]
+En la suma, los términos con $j<J$ convergen uno a uno y la cola se acota por $E[X_n^3\mathbf1_{\{X_n>J\}}]$. En la integral basta la convergencia de las medias. La misma desigualdad de Cauchy--Schwarz del caso finito da $B_0>0$. Al tomar $r_n=(B_0\pm\varepsilon)/\Delta_n$ para $0<\varepsilon<B_0$, los scores tienen respectivamente signo negativo en el extremo superior y positivo en el inferior. La unicidad en sobredispersión identifica la raíz encerrada y se deja $\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{proposition}[Tres regímenes para un conteo extremo]\label{prop:atipico}
+Tomemos $k>2$ y masas racionales $1/2-p_k$, $1/2$, $p_k$ en $0,2,k$, con $0<p_k<1/2$ y $k^2p_k\to0$. Entonces $\mu_k\to1$, $\Delta_k\sim k^2p_k/2>0$. Escribamos $B=1/6$ para la constante del histograma límite.
+\begin{enumerate}
+\item Si $k^3p_k\to0$, entonces $\Delta_k\widehat r_k\to B$.
+\item Si $k^3p_k\to\lambda\in(0,\infty)$, entonces $\widehat r_k/k\to c_\lambda$, donde $c_\lambda$ es la única solución positiva de
+\[
+ \lambda c^2\int_0^1\frac{x}{c+x}\,\mathrm dx=B .
+\]
+Se tiene $\Delta_k\widehat r_k\to\lambda c_\lambda/2>B$, aunque los terceros momentos están acotados.
+\item Si $k^3p_k\to\infty$, entonces $\widehat r_k\sqrt{kp_k}\to\sqrt B$ y $\Delta_k\widehat r_k\sim\sqrt{B k^3p_k}/2\to\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+La media es $1+kp_k$ y $2\Delta_k=k^2p_k-3kp_k-(kp_k)^2$. El primer caso cumple la condición de colas del teorema. En los demás, sea $S_0$ el score límite, con $r^3 S_0(r)\to B$ por \eqref{eq:exacttail}. Restar los dos scores da exactamente
+\[
+ S_k(r)=S_0(r)+p_k\sum_{j=0}^{k-1}\frac1{r+j}
+              -\log\!\left(1+\frac{kp_k}{r+1}\right).
+\]
+En el segundo caso ponemos $r=ck$. La suma converge a $\int_0^1(c+x)^{-1}\,\mathrm dx$. Tras multiplicar por $r^3$, la expresión tiende a $B-\lambda c^2\int_0^1x/(c+x)\,\mathrm dx$. El término que se resta crece estrictamente de cero a infinito al aumentar $c$. El cruce de signo a ambos lados de su raíz encierra al estimador. Además $c^2 x/(c+x)<c x$ para $x>0$, de donde $B<\lambda c_\lambda/2$.
+
+En el tercer caso tomamos $r=c/\sqrt{kp_k}$. Entonces $r\to\infty$ y $r/k\to0$. La suma está acotada por $1/r+\log(1+k/r)$ y $r^3p_k=c^2r/k$, así que su contribución tiende a cero. El logaritmo multiplicado por $r^3$ tiende a $c^2$. Ahora el cambio de signo ocurre en $c=\sqrt B$, lo que prueba los dos equivalentes.
+\end{proof}
 
 \chapterpage{17 · Generalización sin restringir la media}{Primero separar raíces con un polinomio}\label{sec:general}
 Ahora permitimos \textbf{cualquier muestra no nula de enteros no negativos}, con cualquier $K$ y cualquier $\mu>0$. La idea es separar el problema trascendente en intervalos usando solamente raíces algebraicas de $D=S'$.
@@ -1273,6 +1385,8 @@ Para muestras sobredispersas observadas en $\{0,1,2\}$,
 \]
 con $Q$ definido en \eqref{eq:Q}. El máximo es único, la fórmula es exacta y sus límites e integrando dependen solo de los datos.
 \end{resultbox}
+El teorema~\ref{thm:extremos-momentos} identifica el mínimo del estimador a dos momentos fijos y prueba que su supremo es infinito. El teorema~\ref{thm:fase-atomos} extiende la integral real a soportes con átomos y acota el error de puntos medios. En la frontera, el teorema~\ref{thm:colas-frontera} identifica un límite bajo control de colas y la proposición~\ref{prop:atipico} describe tres tasas para un conteo extremo.
+
 La continuación aporta, además, una separación útil entre dos naturalezas matemáticas: las raíces del score son trascendentes y simples; sus puntos críticos se obtienen de un polinomio racional. Esa separación permite construir lentes sin ceros complejos e identificar todos los candidatos positivos mediante un número finito de cuadraturas. Comparar sus log-verosimilitudes con el límite de Poisson completa la selección general del máximo sin suponer unicidad.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{.51\linewidth}X@{}}\toprule
