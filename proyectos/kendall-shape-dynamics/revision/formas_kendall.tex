@@ -1,9 +1,9 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish]{babel}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
-\usepackage[margin=25mm]{geometry}
+\usepackage[hmargin=25mm,vmargin=21mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{teorema}{Teorema}
 \title{Rotaciones digitales en la esfera de formas de Kendall\\[3pt]\large Orientación, medida de área y reproducción de las órbitas}
@@ -11,7 +11,7 @@
 \date{27 de noviembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-Las rotaciones locales de un vértice de un triángulo actúan por transformaciones de Möbius sobre su forma. Determinamos el signo exacto del área en las coordenadas del manuscrito original y probamos que la medida uniforme en la esfera de formas no es estacionaria para su generador aleatorio. Repetimos además tres órbitas de un millón de cifras con redondeo dirigido, corregimos dos medias y distinguimos esa reproducción de una prueba estadística de normalidad.
+Las rotaciones locales de un vértice de un triángulo actúan por transformaciones de Möbius sobre su forma. Determinamos el signo exacto del área en las coordenadas del manuscrito original y probamos que la medida uniforme en la esfera de formas no es estacionaria para su generador aleatorio. Para cifras independientes demostramos que la ley estacionaria existe, es única y no tiene átomos. Obtenemos una cota explícita de sincronización para dos formas sometidas a las mismas rotaciones. Repetimos además tres órbitas de un millón de cifras con redondeo dirigido, corregimos dos medias y distinguimos esa reproducción de una prueba estadística de normalidad.
 \end{abstract}
 \section{Forma, orientación y rotación}
 Para tres vértices complejos centrados y etiquetados, definimos $x=(z_2-z_1)/\sqrt2$, $y=(2z_3-z_1-z_2)/\sqrt6$ y $\rho^2=|x|^2+|y|^2>0$. Las coordenadas de Hopf son $(2\Re(x\bar y),2\Im(x\bar y),|x|^2-|y|^2)/\rho^2=(X,Y,Z)$. Al pasar al cociente por rotación y escala, la forma pertenece a $\mathbb{CP}^1$. Si el orden antihorario es positivo, el área orientada vale
@@ -41,7 +41,41 @@ En una base real ortonormal adaptada a $u_k$, la acción está dada por $\operat
 \]
 Ambos representantes $(1,\pm i)/\sqrt2$ tienen coordenadas de igual módulo en toda base real ortonormal, de modo que $|z|=1$. Allí la razón es $4|\lambda|^2/(1+|\lambda|^2)^2<1$, ya que $(1-|\lambda|^2)^2>0$. El promedio finito conserva la desigualdad y por continuidad también vale en un entorno de cada polo, de área positiva.
 \end{proof}
-La prueba establece la pérdida de uniformidad. La forma precisa de la densidad estacionaria y el tamaño de los lóbulos de una trayectoria son preguntas distintas.
+\section{Ley estacionaria y sincronización para cifras independientes}
+Contamos el tiempo en bloques aceptados. Bajo el modelo aleatorio especificado, los pasos sucesivos son independientes y en cada paso el eje y el ángulo son uniformes e independientes. Para representantes unitarios $v,w\in\mathbb C^2$ sea
+\[
+ d([v],[w])=|\det(v,w)|.
+\]
+Es la mitad de la distancia euclídea entre sus imágenes en la esfera de Hopf: al elevar al cuadrado, ambos miembros dan $1-|\langle v,w\rangle|^2$. En particular, $d$ es una métrica de diámetro uno.
+
+\begin{teorema}
+El generador aleatorio tiene una única probabilidad estacionaria $\nu$. Es no atómica, tiene vector medio de Hopf cero y difiere de la medida de área. Para dos formas iniciales distintas fijadas y sometidas a la misma secuencia aleatoria, casi seguramente
+\[
+ \limsup_{n\to\infty}\frac1n\log d([v_n],[w_n])\le-1/54 .
+\]
+En la distancia de Wasserstein de coste $d^{1/100}$, cada paso contrae las leyes por un factor a lo sumo $9999/10000$.
+\end{teorema}
+\begin{proof}
+Sea $r=|\lambda|$ y $t_k=|\langle u_k,v\rangle|^2$. Con la normalización anterior, $\|Jv\|^2=1-(1-r^2)t_k$. Para $0\le t\le1$, la segunda derivada de $\log(1-(1-r^2)t)$ es a lo sumo $-(1-r^2)^2$. Restar a la función su cuerda y la parábola $(1-r^2)^2t(1-t)/2$ deja una función cóncava que vale cero en ambos extremos. Por tanto
+\[
+ \log\|Jv\|\ge t_k\log r+\tfrac14(1-r^2)^2t_k(1-t_k).
+\]
+Sobre los tres ejes, la media de $t_k$ es $1/2$. En efecto, $2t_k-1$ vale respectivamente $Z/2+\sqrt3X/2$, $Z/2-\sqrt3X/2$ y $-Z$. Promediar sus cuadrados da $(1-Y^2)/2$, luego la media de $t_k(1-t_k)$ vale $(1+Y^2)/8\ge1/8$. Finalmente $r^2=(5+4\cos\theta)/9$. Entre los treinta ángulos, la media de $\cos\theta$ es cero y la de $\cos^2\theta$ es $1/2$ por suma geométrica. Así, $\mathbb E(1-r^2)^2=8/27$ y
+\[
+ \mathbb E\bigl(\log\|Jv\|-\tfrac12\log r\bigr)\ge1/108.
+\]
+Al normalizar ambos vectores, el cociente de distancias es $r/(\|Jv\|\|Jw\|)$ por la identidad del determinante. Su logaritmo $U$ tiene esperanza condicional a lo sumo $-1/54$ para cualquier par distinto. Además $|U|\le\log3$ porque las dos normas están entre $r$ y uno y $r\ge1/3$. Al sumar los incrementos centrados condicionalmente se obtiene una martingala con varianza $O(n)$. Dividida por $n$, tiende a cero casi seguramente: Chebyshev y Borel--Cantelli lo prueban en los cuadrados perfectos y la acotación de los incrementos cubre los intervalos restantes. La suma telescópica da la tasa enunciada.
+
+Para $\eta=1/100$, Taylor con resto acotado da
+\[
+ \mathbb E e^{\eta U}\le1-\eta/54+
+   \tfrac12\eta^2(\log3)^2\,3^\eta <9999/10000 .
+\]
+Aquí bastan $\log3<1.1$ y $3^{1/100}<1.02$. La métrica $d^\eta$ induce la misma topología compacta. Aplicar el mismo paso a ambos miembros de cualquier acoplamiento e infimar prueba la contracción de Wasserstein; para puntos idénticos el coste sigue siendo cero. El espacio de probabilidades sobre este compacto es completo en esa distancia. El teorema del punto fijo da existencia, unicidad y convergencia desde toda ley inicial.
+
+Si $\nu$ tuviera átomos, los de masa máxima formarían un conjunto finito no vacío. La estacionariedad obliga a que la preimagen de cada uno por cada paso esté en ese conjunto, pues su masa es un promedio de masas a lo sumo iguales. Por invertibilidad cada paso lo permutaría. Para un eje fijo, sus únicos puntos periódicos son las dos rectas propias, ya que $0<r<1$. Las parejas de rectas propias de los ejes 1 y 2 son disjuntas. Esto descarta átomos. Para el vector medio, las matrices reales de rotación por $\pi/3$ y de reflexión $\operatorname{diag}(1,-1)$ permutan las tres rectas de ejes. La ley de los pasos es invariante por esas conjugaciones, luego la estacionaria comparte sus simetrías por unicidad. La primera gira el plano $(X,Z)$ por un ángulo de módulo $2\pi/3$ y fija $Y$; la segunda invierte $Y$. El único vector medio invariante es cero. El teorema anterior ya excluye que $\nu$ sea el área uniforme.
+\end{proof}
+Sigue abierta en esta investigación la continuidad absoluta de $\nu$ respecto al área. La sincronización anterior concierne a dos órbitas impulsadas por los mismos bloques independientes. Su demostración no establece una ley estadística para las cifras concretas de $\pi,e$ o $\sqrt2$.
 \section{Reproducción decimal}
 Se tomaron las primeras $10^6$ cifras después del separador decimal. Para cada constante se encerró $10^{10^6}\alpha$ entre valores MPFR redondeados hacia abajo y arriba y se comprobó que ambos tienen la misma parte entera. Se normalizó el vector complejo después de cada bloque aceptado y se guardó cada décimo estado, empezando en el paso diez. Como control reproducible se empleó una secuencia pseudoaleatoria de cifras con semilla 20261127.
 

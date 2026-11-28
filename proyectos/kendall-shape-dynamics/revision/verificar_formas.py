@@ -88,11 +88,56 @@ def check_geometry():
     print("90 matrices y 360 rotaciones directas comprobadas.")
 
 
+def check_contraction():
+    from fractions import Fraction
+    import sympy as sp
+
+    X, Z = sp.symbols("X Z")
+    biases = [(Z + sp.sqrt(3)*X)/2, (Z - sp.sqrt(3)*X)/2, -Z]
+    assert sum(biases) == 0
+    assert sp.expand(sum(b*b for b in biases)/3 - (X*X + Z*Z)/2) == 0
+
+    # En la extensión ciclotómica 60, 2*cos(theta) = t^j + t^(-j).
+    t = sp.Symbol("t")
+    modulus = sp.cyclotomic_poly(60,t)
+    twice_cos = [t**j + t**(60-j) for j in range(1,60,2)]
+    assert sp.rem(sum(twice_cos),modulus,t) == 0
+    assert sp.rem(sum(v*v for v in twice_cos)-60,modulus,t) == 0
+    drift = Fraction(16,81)*Fraction(3,2)/32
+    assert drift == Fraction(1,108)
+    eta = Fraction(1,100)
+    bound = 1 - 2*eta*drift + eta**2*Fraction(11,10)**2*Fraction(102,100)/2
+    assert bound < Fraction(9999,10000)
+
+    def unit(vector):
+        return tuple(z/math.hypot(*map(abs,vector)) for z in vector)
+
+    def chord(v, w):
+        return abs(v[0]*w[1] - v[1]*w[0])
+
+    examples = [unit(v) for v in ((1,0), (0,1), (1,1j), (1,-1j), (1+2j,2-3j))]
+    steps = matrices()
+    for i, v in enumerate(examples):
+        for w in examples[i+1:]:
+            ratios = []
+            for a,b,c in steps:
+                jv = (a*v[0]+b*v[1], b*v[0]+c*v[1])
+                jw = (a*w[0]+b*w[1], b*w[0]+c*w[1])
+                observed = chord(unit(jv),unit(jw))/chord(v,w)
+                expected = abs(a*c-b*b)/(math.hypot(*map(abs,jv))*math.hypot(*map(abs,jw)))
+                assert math.isclose(observed,expected,rel_tol=1e-12)
+                ratios.append(observed)
+            assert sum(math.log(z) for z in ratios)/90 <= -1/54
+            assert sum(z**.01 for z in ratios)/90 < .9999
+    print("Momentos del generador, cota de contracción y 900 cocientes de distancias comprobados.")
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--millon",action="store_true",help="requiere gmpy2")
     args=parser.parse_args()
     check_geometry()
+    check_contraction()
     if args.millon:
         with (HERE/"orbitas.csv").open(encoding="utf-8",newline="") as handle:
             assert list(experiment()) == list(csv.reader(handle))[1:]
