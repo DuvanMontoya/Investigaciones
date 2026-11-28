@@ -21,7 +21,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a nonlinear operator that replaces each pairwise distance by the mean absolute difference between the two corresponding distance profiles, excluding both endpoints. We prove that it sends symmetric hollow dissimilarities to pseudometrics; on pseudometrics its iterates decrease monotonically, and their limiting fixed points have at most two zero-distance equivalence classes. The operator is invariant under uniform off-diagonal translation and is Lipschitz with sharp constant two in the supremum norm. In four points, one invariant family reduces to Euclid's subtractive algorithm and exhibits discontinuous asymptotic behavior near balanced binary fixed points. For an unbalanced $3+1$ fixed point, we derive an explicit optimal local decay inequality, $Y_{t+3}\le Y_t/2$, supported by a complete set of independently checkable rational linear-programming dual certificates. We also describe a contraction-based anchored regularization and report preliminary clustering experiments, including failures. The originality of the exact operator and its results remains to be established by a comprehensive literature review.
+We study a nonlinear operator that replaces each pairwise distance by the mean absolute difference between the two corresponding distance profiles, excluding both endpoints. We prove that it sends symmetric hollow dissimilarities to pseudometrics; on pseudometrics its iterates decrease monotonically, and their limiting fixed points have at most two zero-distance equivalence classes. The operator is invariant under uniform off-diagonal translation and is Lipschitz with sharp constant two in the supremum norm. In four points, one invariant family reduces to Euclid's subtractive algorithm and exhibits discontinuous asymptotic behavior near balanced binary fixed points. For an unbalanced $3+1$ fixed point, we derive an explicit optimal local decay inequality, $Y_{t+3}\le Y_t/2$, supported by a complete set of independently checkable rational linear-programming dual certificates. We derive the exact update for arbitrary replication counts and solve all uniformly replicated three-point trajectories. We also describe a contraction-based anchored regularization and report preliminary clustering experiments, including failures. The originality of the exact operator and its results remains to be established by a comprehensive literature review.
 \end{abstract}
 \noindent\textbf{Keywords:} finite metric spaces; pseudometrics; nonlinear iterations; distance profiles; computer-assisted proof; clustering.\\
 \noindent\textbf{Status:} mathematical research draft, not peer reviewed. The rational certificate and verification code are distributed with the accompanying experimental project.
@@ -151,6 +151,37 @@ The displayed neighborhood is sufficient; its threshold is not claimed optimal.
 \begin{remark}
 The exact dual certificates furnish a machine-checkable proof contingent on the correctness of the transparent combinatorial encoding and arithmetic verifier. An independent human and code audit is still necessary prior to publication.
 \end{remark}
+
+\section{Replicated observations}
+Suppose the $i$th point is observed $m_i\ge1$ times. Copies of a point are at distance zero and inherit its distances to the other points. Write $M=\sum_i m_i$.
+\begin{proposition}[Exact update with multiplicities]
+Copies continue to have identical profiles. For $i\ne j$ the updated distance between the two groups is
+\[
+ \frac{(m_i+m_j-2)d_{ij}
+       +\sum_{\ell\ne i,j}m_\ell|d_{i\ell}-d_{j\ell}|}{M-2}.
+\]
+When all multiplicities equal $r$, every iterate on the groups is an iterate of
+\[
+ T_r(D)=(1-\lambda)D+\lambda\OO_n(D),\qquad
+ \lambda=\frac{r(n-2)}{rn-2}.
+\]
+\end{proposition}
+\begin{proof}
+Two copies of the same point see equal distances to each remaining index. For copies in different groups, removing the endpoints leaves $m_i-1$ and $m_j-1$ copies in the respective endpoint groups. Each contributes $d_{ij}$. Every other group contributes its usual profile difference $m_\ell$ times. Substitution gives the formula and preserves the group structure, so it can be iterated.
+\end{proof}
+
+\begin{theorem}[Limit of a replicated triangle]
+Order the three initial edge lengths $A\le B\le C$, retaining their labels. If each point is observed $r\ge2$ times, the limiting values on those edges are $(0,B-A,B-A)$. For $t\ge0$, put $h=C-B$, $q=1-\lambda$, $v=1-2\lambda$, with $\lambda=r/(3r-2)$. The exact iterates are
+\[
+ A_t=q^t(A+h)-v^t h,\quad B_t=A_t+B-A,\quad C_t=B_t+v^t h
+\]
+with the convention $v^0=1$.
+\end{theorem}
+\begin{proof}
+For three points the unreplicated update maps the ordered edge values to $(C-B,C-A,B-A)$ on the same labels. Taking its convex combination with the identity gives $B'-A'=B-A$ and $C'-B'=(1-2\lambda)(C-B)$. Since $r\ge2$, $0<\lambda\le1/2$ and the order is preserved. Iteration gives the two gap formulas. The remaining recursion is $A_{t+1}=q A_t+\lambda v^t h$. Its geometric sum gives the stated expression since $q-v=\lambda$. Both $q$ and $v$ are strictly below one.
+\end{proof}
+
+For example, $(1,2,1+\sqrt2)$ is a strict triangle. With one copy per point its two gaps have irrational ratio. The three-point recurrence is exactly \eqref{eq:euclid}, so all distances tend to zero. With two or more copies per point, the labeled limit becomes $(0,1,1)$. Thus an unchanged set of locations can produce a different asymptotic partition solely through uniform replication.
 
 \section{A contraction-based anchored transformation}
 The original iteration can lose all positive distances. A separate metric-preserving family fixes the input metric $D_0$ and defines

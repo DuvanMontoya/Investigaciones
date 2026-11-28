@@ -1,11 +1,12 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y cuarenta controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y cuarenta y un controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
 | Beta-binomial, tres ensayos | Cuatro programas comprueban eliminación, existencia y unicidad, especializaciones y monodromía. Se regeneran tres certificados JSON. | [Guía original y condiciones](../proyectos/beta-binomial-mle/principal/README.txt) |
 | Binomial negativa | Identidades simbólicas y cinco soluciones calculadas por dos métodos, con 80 dígitos solicitados. | [Resultados y precisiones](../proyectos/negative-binomial-mle/reproduccion_local/README.md) |
+| Perfiles de distancia, multiplicidades | Actualización en matrices expandidas y ocho iteraciones por fórmula cerrada en triángulos replicados. | [Verificador](../proyectos/distance-profile-dynamics/revision/verificar_replicacion.py) |
 | Perfiles de distancia | Cobertura de las 2 556 hojas del certificado racional de contracción en el régimen local de cuatro puntos. | [Verificador exacto](../proyectos/distance-profile-dynamics/principal/experiments/verificar_certificado_exacto.py) |
 | Órbitas de polígonos | Conservación numérica del baricentro en 24 polígonos y razón de áreas de 1/4 en el triángulo de prueba. Otros 56 polígonos contrastan ocho iteraciones con las fórmulas de Fourier. [Verificador espectral](../proyectos/nested-polygon-orbits/revision/verificar_espectro.py) | [Programa y semilla](../proyectos/nested-polygon-orbits/principal/src/content/articles/geometria-dinamica/code/verification.py) |
 | Twists cuadráticos | Signos locales y criterio global en todos los enteros libres de cuadrados hasta 5000. | [Enumeración exacta](../proyectos/parity-resonance/revision/verificar_signos.py) |

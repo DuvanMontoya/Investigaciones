@@ -18,7 +18,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 |---|---|
 | [Beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Grado genérico m(5m − 9)/2 de cada parámetro para m ≥ 2 e imposibilidad de una fórmula genérica por radicales para m ≥ 3. Grupos completos S₂₂, S₄₀ y S₆₃ en cuatro, cinco y seis ensayos. |
 | [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Límite óptimo en la frontera de Poisson, refinamiento racional del contorno y EDO de la familia sobre 0, 1 y 2. |
-| [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Constante de Lipschitz óptima y vecindad suficiente de estabilidad ampliada para cuatro puntos. |
+| [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Efecto exacto de replicar observaciones, solución de los triángulos replicados y estabilidad local certificada para cuatro puntos. |
 | [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Descenso exacto en ocho campos, refutación de la ley puntual histórica, identidad de discrepancia y cota gaussiana V₋₄ ≥ 12A₋₄²/7. |
 | [Signos locales y globales de twists cuadráticos](proyectos/parity-resonance/README.md) | Corrección del signo en primos impares y enumeración de los 3042 parámetros libres de cuadrados hasta 5000. |
 | [Desigualdad de independencia](proyectos/daoi-independence/README.md) | Supremo exacto por radicales para p = 1 en el régimen admisible y verificación simbólica del error de cuarto orden. |
