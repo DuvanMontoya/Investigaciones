@@ -61,6 +61,12 @@ python herramientas/reproducir.py
 
 Las dependencias fijadas incluyen SymPy, mpmath y NumPy. La generación del certificado de geometría y la verificación de un certificado ya generado son operaciones distintas. Esta ejecución realiza la segunda.
 
+## Compilación y cotejo de los manuscritos
+
+En la [edición 94f55f5](https://github.com/DuvanMontoya/Investigaciones/tree/94f55f59f9a3822aecc56ad7043978de98ccd88e) se recompilaron las **36 fuentes de las carpetas de revisión** desde una exportación limpia del repositorio. Se excluyeron los PDF de salida y los auxiliares de cada manuscrito. Se conservaron las figuras y bibliografías de entrada con sus rutas relativas. Con TeX Live 2026 se usó pdfLaTeX o LuaLaTeX según el preámbulo, Biber donde había bibliografía externa y MakeIndex donde había índice analítico.
+
+Las 648 páginas recompiladas coincidieron con las publicadas al extraer el texto omitiendo espacios y al renderizar cada página en color con Poppler 26.11.0 a 96 puntos por pulgada. Para repetir el cotejo visual, el comando es `pdftoppm -r 96 -png manuscrito.pdf pagina` en ambas versiones, seguido de la comparación de cada par de PNG. Las comprobaciones matemáticas específicas de cada investigación figuran en la tabla anterior.
+
 ## Integridad documental
 
 ```sh
