@@ -1,18 +1,20 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish,es-nodecimaldot]{babel}
-\usepackage{lmodern,amsmath,booktabs,graphicx}
-\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern,amsmath,booktabs}
+\usepackage[hmargin=25mm,top=20mm,bottom=22mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \title{Perfiles cinemáticos en Híades y Pléyades\\[3pt]\large Contraste espectroscópico y reproducción de dos muestras de Gaia DR3}
 \author{Colección de investigaciones de Robert Duan Montoya Cardona}
 \date{27 de noviembre de 2026}
+\setlength{\emergencystretch}{1em}
 \begin{document}\maketitle
 \begin{abstract}
-Se cotejaron las 150 fuentes de Híades con Gaia DR3 y se cruzaron con las órbitas espectroscópicas de Torres, Stefanik y Latham. De las 27 fuentes del grupo cinemático minoritario, 11 tienen solución publicada en las tablas seleccionadas. Entre los demás objetos se obtienen 20 soluciones en 116 objetivos observados. Un ordenamiento radial clásico selecciona exactamente las mismas 27 fuentes. En Pléyades se reproducen los grupos de 112 y 207 estrellas. La reducción relativa de la puntuación de Brier con el operador es de un 7,18\,\% en la nueva ejecución.
+Se cotejaron las 150 fuentes de Híades con Gaia DR3 y se cruzaron con las órbitas espectroscópicas de Torres, Stefanik y Latham. De las 27 fuentes del grupo cinemático minoritario, 11 tienen solución publicada en las tablas seleccionadas. Entre los demás objetos se obtienen 20 soluciones en 116 objetivos observados. Un ordenamiento radial clásico selecciona exactamente las mismas 27 fuentes. En Pléyades se reproducen los grupos de 112 y 207 estrellas. Al predecir el indicador astrométrico $\mathrm{RUWE}>1.4$ para una estrella nueva, el operador reduce el Brier medio un 6,12\,\% frente a la distancia euclídea en particiones estratificadas. Usar únicamente el radio cinemático alcanza un Brier casi idéntico y mayor AUC media. Al reservar sectores completos del cielo, los perfiles alcanzan el menor Brier de los cuatro métodos.
 \end{abstract}
 \section{Híades}
+RUWE es el error unitario renormalizado del ajuste astrométrico. Modelamos la superación del umbral indicado. El indicador NSS registra soluciones Gaia de estrella no simple. Una órbita espectroscópica publicada constituye un desenlace diferente.
 El expediente de octubre contiene una muestra seleccionada por terceros, codificada mediante cuantización lineal de 16 bits. Conservamos la pertenencia al grupo y consultamos por identificador entero los 150 objetos en las tablas \texttt{gaiadr3.gaia\_source} y \texttt{gaiadr3.nss\_two\_body\_orbit} del servicio TAP de Gaia en Heidelberg. Para cada campo con extremos $a,b$, el residuo admisible al redondear al punto más próximo de la malla es $(b-a)/(2\cdot65534)$. En las nueve variables publicadas se respeta esta cota para todos los valores presentes y coincide toda la máscara de datos faltantes. Hay 111 velocidades radiales disponibles. Ninguna fuente cambia de lado del umbral $\mathrm{RUWE}>1.4$. Se obtuvieron 16 soluciones orbitales Gaia para 15 identificadores únicos. Cuatro de esos identificadores pertenecen al grupo minoritario.
 
 \subsection*{Espectroscopía desde tierra}
@@ -36,7 +38,7 @@ Enriquecido &112 &44 &14\\
 Otro &207 &19 &1\\\bottomrule
 \end{tabular}
 \end{center}
-El filtro básico del programa devuelve 23 objetos. Los cinco candidatos destacados en el informe histórico son un subconjunto de esos 23. Su selección individual añade una etapa de priorización.
+El programa histórico denomina enriquecido al grupo cuya frecuencia de RUWE alto es mayor una vez observadas las etiquetas. Esa elección usa el sentido observado de la diferencia. Su contraste unilateral de enriquecimiento tiene carácter exploratorio. El filtro básico del programa devuelve 23 objetos. Los cinco candidatos destacados en el informe histórico son un subconjunto de esos 23. Su selección individual añade una etapa de priorización.
 
 Para predecir RUWE alto con quince vecinos, la media de los resultados de las tres repeticiones de cinco particiones es:
 \begin{center}
@@ -46,10 +48,36 @@ Euclídea original &0.753545&0.133054\\
 Una iteración del operador &0.761450&0.123503\\\bottomrule
 \end{tabular}
 \end{center}
-La diferencia de AUC es $0.00791$ y la reducción relativa del Brier es $1-0.123503/0.133054=0.0718$ al redondear. La ejecución histórica registraba 8,5\,\% con otras particiones. Las repeticiones reutilizan las mismas estrellas y la construcción de distancias usa sus atributos sin etiqueta. La comparación estima rendimiento interno en este conjunto transductivo. Una estimación prospectiva requiere congelar el procedimiento, definir cómo se incorpora cada estrella nueva y probarlo en una muestra externa.
+La diferencia de AUC es $0.00791$ y la reducción relativa del Brier es $1-0.123503/0.133054=0.0718$ al redondear. La ejecución histórica registraba 8,5\,\% con otras particiones. Las repeticiones reutilizan las mismas estrellas y la construcción de distancias usa sus atributos sin etiqueta. La comparación estima rendimiento interno en este conjunto transductivo. El experimento siguiente fija una regla para incorporar individualmente una estrella y evalúa su rendimiento dentro del cúmulo.
+
+\section{Predicción para una estrella nueva}
+Sea $S$ un entrenamiento de $m$ estrellas. Ajustamos en $S$, por mínimos cuadrados, ambos movimientos propios a un intercepto, la ascensión recta centrada y proyectada con $\cos(24.11^\circ)$, la declinación centrada y la paralaje centrada. Los centros del estudio son $56.6^\circ$, $24.11^\circ$ y $7.41$ mas. Para cada estrella calculamos la paralaje y los dos residuos respecto al ajuste. Centramos las tres coordenadas en la mediana de $S$ y dividimos por el rango intercuartílico de $S$ (escala uno si es inferior a $10^{-12}$). Esto fija las coordenadas $z$ y su distancia euclídea $d$ también para cualquier consulta $x$.
+
+Para escoger vecinos de $x$ con perfiles comparamos, para cada $j\in S$,
+\[
+ \delta_S(x,j)=\frac{1}{m-1}\sum_{k\in S\setminus\{j\}}
+             \big|d(x,k)-d(j,k)\big|.
+\]
+Es exactamente la entrada $(x,j)$ del operador sobre $S$ aumentado solo con $x$: al excluir los dos extremos quedan los $m-1$ testigos de la suma. La desigualdad triangular inversa da $0\le\delta_S(x,j)\le d(x,j)$. Fijado el entrenamiento, añadir otra consulta al lote deja esta predicción invariante.
+
+Comparamos cuatro reglas. La primera asigna la prevalencia del entrenamiento. Las otras tres usan los quince vecinos más próximos según $|\|z_x\|-\|z_j\||$, $d(x,j)$ o $\delta_S(x,j)$, respectivamente. Si $h$ vecinos tienen RUWE alto, la probabilidad pronosticada es $(h+0.5)/16$. El radio cinemático es la norma en el espacio estandarizado de paralaje y residuos, distinta de la distancia angular al centro del cúmulo.
+
+Usamos las tres particiones estratificadas históricas de cinco pliegues con las mismas estrellas en cada pliegue para todos los métodos. Como contraste espacial retrospectivo, dividimos el plano tangente aproximado del cielo en cinco sectores angulares de $72^\circ$ a partir del semieje de ascensión recta creciente hacia declinación creciente y reservamos un sector entero cada vez. Los sectores contienen 55, 80, 51, 53 y 80 estrellas, con 13, 12, 13, 9 y 16 positivos. En cada repetición agrupamos las 319 predicciones fuera del entrenamiento para calcular las métricas. La AUC cuenta un empate como media victoria. El Brier es el promedio de los errores cuadráticos de las probabilidades.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Tres repeticiones, media}&\multicolumn{2}{c}{Cinco sectores}\\
+Regla & AUC & Brier & AUC & Brier\\\midrule
+Prevalencia & .488932 & .158516 & .431796 & .159328\\
+Radio cinemático & .771133 & .125119 & .745257 & .129699\\
+Euclídea & .753565 & .133316 & .742963 & .134524\\
+Perfiles & .755539 & .125160 & .766772 & .125070\\\bottomrule
+\end{tabular}
+\end{center}
+Los perfiles mejoran el Brier euclídeo en las tres repeticiones. Su AUC cae en dos y sube en una. Frente al radio, la diferencia de Brier medio es $+0.000041$ y la de AUC media es $-0.015594$. En el protocolo espacial, los perfiles mejoran el Brier un 7,03\,\% frente a la euclídea y un 3,57\,\% frente al radio. La prevalencia puede obtener AUC inferior a $0.5$ porque la constante de entrenamiento varía entre pliegues y la puntuación agrupa pliegues. Los sectores comparten cúmulo, catálogo e instrumento. Sigue pendiente evaluar el procedimiento prefijado en otro cúmulo y comprobar si anticipa multiplicidad medida independientemente.
 
 \section{Reproducción y procedencia}
-La carpeta de esta edición incluye las dos respuestas Gaia, la correspondencia de identificadores de Torres, la clasificación de las 319 fuentes y los resultados de cada semilla. El verificador contrasta estas tablas y ofrece una opción para volver a consultar las tres tablas espectroscópicas originales, verificar su SHA-256 y repetir la unión por identificador. El archivo de clasificación conserva sólo las columnas necesarias para comprobar los resultados.
+La carpeta de esta edición incluye las dos respuestas Gaia, la correspondencia de identificadores de Torres, la clasificación de las 319 fuentes y los resultados de cada semilla. El verificador contrasta estas tablas y ofrece una opción para volver a consultar las tres tablas espectroscópicas originales, verificar su SHA-256 y repetir la unión por identificador. La tabla de astrometría contiene cinco coordenadas y los pliegues por identificador. El verificador de predicción inductiva reproduce las seis parejas AUC/Brier del contraste transductivo de vecinos frente a la tabla previa y las dieciséis parejas del análisis inductivo. La opción \texttt{-{}-fuentes} coteja las dos huellas Git, repite la selección con el lector original y compara las coordenadas y particiones de cada fila.
 
 \begin{itemize}
 \item Gaia Collaboration, \emph{Gaia Data Release 3}. Archivo consultado el 27/11/2026 a través del \href{https://gaia.ari.uni-heidelberg.de/tap}{servicio TAP de Heidelberg}. Consulta sobre la muestra preseleccionada del informe de octubre.

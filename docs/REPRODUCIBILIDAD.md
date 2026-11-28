@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y cuarenta y seis controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y cuarenta y siete controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -22,6 +22,7 @@ El programa reúne ocho verificadores originales y cuarenta y seis controles de 
 | Rotadores | Diez cuerpos, cinco politropos por integración inversa, período y masa de equilibrio de Haumea y 128 721 puntos del atlas. | [Verificador](../proyectos/self-gravitating-rotators/revision/verificar_rotadores.py) |
 | Incertidumbre orbital | Cruce circular, plano hiperbólico, clones autocorrelacionados, 256 contrastes de mezclas y cobertura de elipses en 24 000 réplicas gaussianas. | [Verificador](../proyectos/neo-orbital-uncertainty/revision/verificar_protocolo.py) |
 | Gaia | 150 fuentes, correspondencia con las órbitas espectroscópicas, 319 miembros analizados y tres repeticiones de validación. | [Verificador y cotejo externo opcional](../proyectos/gaia-distance-profile-validation/revision/verificar_gaia.py) |
+| Gaia | Dieciséis comparaciones inductivas en Pléyades con las mismas 319 estrellas y cotejo de los seis resultados transductivos de vecinos. | [Verificador de predicciones](../proyectos/gaia-distance-profile-validation/revision/verificar_prediccion.py) |
 | Redes ecológicas | Quince comparaciones en 54 sitios, con exclusión por composición y por sorteo. | [Verificador](../proyectos/ecological-network-dynamics/revision/verificar_transferencia.py) |
 | Redes ecológicas | Ajuste en 54 sitios y prueba en doce redes de AquaNet. Reproduce 28 resultados y coteja descriptores con ambos archivos históricos. La opción adicional `--fuentes` regenera las simulaciones de las 66 redes. | [Verificador](../proyectos/ecological-network-dynamics/revision/verificar_aquanet.py) |
 | Kendall | 360 operaciones directas. Con la opción adicional `--millon`, cuatro secuencias decimales y sus estadísticas. | [Verificador](../proyectos/kendall-shape-dynamics/revision/verificar_formas.py) |
