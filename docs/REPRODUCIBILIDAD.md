@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y treinta y tres controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y treinta y cuatro controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -35,6 +35,7 @@ El programa reúne ocho verificadores originales y treinta y tres controles de l
 | Anclaje de valuaciones | Cinco programas regeneran once tablas y se compara cada celda con la edición publicada. | [Verificador](../proyectos/valuation-anchoring/revision/verificar_tablas.py) |
 | Binomial negativa, notas complementarias | Setenta cotas racionales y doce soluciones numéricas cerca de equidispersión. | [Extremos del contorno](../proyectos/negative-binomial-mle/revision/verificar_extremos.py) · [Frontera](../proyectos/negative-binomial-mle/revision/verificar_frontera.py) |
 | Galileo, fases I a III | Se cotejan cuatro transcripciones, 1341 residuos, doce alturas históricas y tres medias fotométricas; se verifica la equivalencia local reloj–arrastre. | [Verificador](../proyectos/galileo-dynamics/revision/verificar_historia.py) |
+| Configuraciones platónicas y normas binarias | Ramificación de los cinco mapas, 10 374 normas y geometría del triángulo parabólico. | [Mapas](../proyectos/polar-tower-of-means/revision/verificar_platonicos.py) · [Normas y geometría](../proyectos/inert-rigidity/revision/verificar_normas.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 

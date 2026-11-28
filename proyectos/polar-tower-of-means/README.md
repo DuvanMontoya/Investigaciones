@@ -8,7 +8,7 @@ Una lista de raíces positivas determina una cadena de medias, desde la aritmét
 
 - **Problema B.** Se construye un transporte entre las medidas uniformes sobre las raíces de un polinomio real y las de su derivada. La convexidad de la función recíproca demuestra que la media armónica aumenta al derivar. La igualdad caracteriza las listas constantes, incluso cuando se admiten raíces múltiples.
 - **Problema A.** Una condición explícita de compatibilidad al eliminar una entrada caracteriza la cadena. Para cuatro o más entradas también se construyen cadenas distintas con los mismos extremos, orden, producto y dualidad.
-- **Problema C.** Para las raíces de la unidad, los únicos puntos críticos son cero e infinito y forman un ciclo de longitud dos. Por conjugación proyectiva, esto resuelve todas las cúbicas complejas con tres raíces distintas.
+- **Problema C.** Para las raíces de la unidad, los únicos puntos críticos son cero e infinito y forman un ciclo de longitud dos. Por conjugación proyectiva, esto resuelve todas las cúbicas complejas con tres raíces distintas. Para las configuraciones de vértices de los cinco sólidos platónicos, la revisión identifica todos los puntos críticos con los centros de las caras. En el tetraedro llegan a vértices fijos. En los otros cuatro sólidos recorren ciclos de dos centros opuestos. Se da una prueba uniforme y un control algebraico independiente de cada caso. [Verificador de los cinco mapas](revision/verificar_platonicos.py)
 
 ## Cálculos y alcance
 

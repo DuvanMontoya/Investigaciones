@@ -2850,7 +2850,23 @@ La covariancia de \cref{thm:covariance} transporta este ciclo por conjugación.
 Toda terna de puntos distintos de la recta proyectiva compleja es la imagen
 de las tres raíces cúbicas de la unidad mediante una transformación de Möbius.
 \end{proof}
-Para $n\ge4$ subsiste la clasificación fuera de esta familia proyectiva.
+\begin{theorem}[Configuraciones de los cinco sólidos platónicos]
+Sea $F$ cuadrado-libre y supongamos que sus $V$ raíces son, en la esfera de Riemann, los vértices de un sólido platónico regular centrado en el origen. Las direcciones radiales de los centros de las caras son exactamente los puntos críticos de $\cD_F$. Si las caras tienen $q$ lados, el grado local en cada uno es $q-1$. Todo punto crítico va a su antípoda. Allí queda fijo en el tetraedro y forma un ciclo de dos puntos en los otros cuatro sólidos. La conclusión se transporta a toda configuración proyectivamente equivalente por conjugación, transportando también los pares de puntos.
+\end{theorem}
+\begin{proof}
+Sea $p$ el centro esférico de una cara. El giro de ángulo $2\pi/q$ alrededor de su eje fija exactamente $p$ y su antípoda $p'$. Por covariancia, este giro conmuta con el mapa polar. Entonces $\cD_F(p)$ es uno de esos dos puntos. Los puntos fijos del mapa polar son precisamente los vértices, y $p$ no es uno de ellos. Por tanto $\cD_F(p)=p'$.
+
+En coordenadas conformes centradas en $p$ y $p'$ el giro actúa por multiplicadores $\zeta$ y $\zeta^{-1}$, con $\zeta$ primitiva de orden $q$. Si el primer término local no nulo del mapa tiene grado $e$, la conmutación impone $\zeta^e=\zeta^{-1}$, por lo que $e\ge q-1$. Sean $C$ el número de caras y $E$ el número de aristas. Se tiene $qC=2E$ y $V-E+C=2$, luego $C(q-2)=2V-4$. El grado del mapa es $V-1$, así que esta suma agota el total de ramificación $2(V-1)-2$ de Riemann--Hurwitz. En particular $e=q-1$ en cada centro y no hay más críticos. La antípoda del centro de una cara es un vértice para el tetraedro; para los otros sólidos es el centro de la cara opuesta.
+\end{proof}
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Raíces & Grado del mapa & Centros críticos & Grado local & Período eventual\\\midrule
+Tetraedro & 3 & 4 & 2 & 1\\
+Cubo & 7 & 6 & 3 & 2\\
+Octaedro & 5 & 8 & 2 & 2\\
+Dodecaedro & 19 & 12 & 4 & 2\\
+Icosaedro & 11 & 20 & 2 & 2\\\bottomrule
+\end{tabular}\end{center}
+Por ejemplo, la cuaterna formada por el infinito y las tres raíces cúbicas de la unidad da el mapa $(4-z^3)/(3z^2)$. El polo doble $0$ va al infinito, fijo. Para $\omega^3=1$, cada $-2\omega$ va a $\omega$, fijo. Esta clase cuártica tiene cuatro críticos simples, mientras que la del cuadrado tiene dos críticos dobles, y por ello son distintas. Las simetrías y los mapas icosaédricos de grados 11 y 19 aparecen en la literatura de dinámica racional; véase Doyle y McMullen, \emph{Solving the quintic by iteration}, Acta Math. 163 (1989), \href{https://math.dartmouth.edu/~doyle/docs/icos/icos.pdf}{151--180}. Aquí la prueba identifica el mapa directamente a partir del divisor de raíces de la obra. La clasificación general fuera de las configuraciones tratadas sigue abierta.
 
 \subsection{Problema D: compactificación modular}
 
