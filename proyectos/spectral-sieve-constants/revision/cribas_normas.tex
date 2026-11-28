@@ -13,7 +13,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Para un radio entero fijo y la retícula completa de enteros de un cuerpo cuadrático imaginario se calcula la densidad de exclusión simultánea de divisores primos hasta una cota. El producto normalizado converge y puede variar con el radio incluso en el cuerpo de Gauss. Se recalcula por dos vías el valor de la expresión histórica asociada al discriminante y se corrigen las tres cifras visibles del borrador.
+Para un radio entero fijo y la retícula completa de enteros de un cuerpo cuadrático imaginario se calcula la densidad de exclusión simultánea de divisores primos hasta una cota. El producto normalizado converge también cuando la caja y la cota de criba crecen juntas con $\log z\,\log\log z=o(\log H)$. La dependencia del radio da una varianza límite estrictamente positiva. Se recalcula por dos vías el valor de la expresión histórica asociada al discriminante y se corrigen las tres cifras visibles del borrador.
 \end{abstract}
 \section{Qué se cuenta}
 Sea $-D$ un discriminante fundamental negativo, $K=\mathbb Q(\sqrt{-D})$ y $1,\omega$ una base entera. Para $R\in\mathbb Z_{>0}$ escribimos $f_R(c)=4R^2-N_{K/\mathbb Q}(c)$.
@@ -45,6 +45,51 @@ Con $m=\prod_{p\le z}p$, cada clase de coordenadas módulo $m$ tiene proporción
 Las desviaciones respecto de uno son absolutamente sumables. Todos los factores excepcionales son positivos por la tabla (el caso $2p$ sólo ocurre para $p>2$). El teorema del producto de Mertens, $\prod_{p\le z}(1-1/p)\sim e^{-\gamma}/\log z$, da el límite indicado.
 \end{proof}
 \paragraph{Un contraste exacto.} En $\mathbb Q(i)$ el primo $5$ se descompone. Al pasar de $R=1$ a $R=5$ sólo cambia su factor y el cociente entre los límites es $(1-9/25)/(1-4/25)=16/21$. Una expresión que dependa únicamente de $D$ no puede dar ambos límites.
+\section{La caja y la cota de criba pueden crecer juntas}
+Escribamos $L=2H+1$, $a_p=\nu_p/p^2$, $\lambda=\sum_{p\le z}a_p$ y $P_R(z)=\prod_{p\le z}(1-a_p)$.
+\begin{teorema}
+Para todo entero par $k\ge2$ con $z^k\le L$,
+\[
+ |A_R(H,z)-P_R(z)|\le \frac{\lambda^k}{k!}
+       +3\frac{z^k}{L}e^\lambda .
+\]
+Si $z\to\infty$ y $\log z\,\log\log z=o(\log H)$, entonces $A_R(H,z)/P_R(z)\to1$ uniformemente en el radio y en el discriminante. Para cada campo y radio fijos, $\log z\,A_R(H,z)$ tiende a la misma constante positiva que en el teorema anterior. Por ejemplo, se admite $z=\exp((\log H)^\alpha)$ para todo $0<\alpha<1$ fijo.
+\end{teorema}
+\begin{proof}
+Para un conjunto $S$ de primos hasta $z$, sean $d=\prod_{p\in S}p$ y $a(S)=\prod_{p\in S}a_p$. Por el teorema chino del resto existen $d^2a(S)$ clases de pares de coordenadas en las que todos los primos de $S$ dividen el valor. Cada coordenada en una clase determinada aparece $L/d+\delta$ veces con $|\delta|\le1$. Si $d\le L$, el error de la proporción de la intersección frente a $a(S)$ está acotado por
+\[
+ a(S)\big(2d/L+(d/L)^2\big)\le 3a(S)d/L .
+\]
+Las desigualdades de Bonferroni en los órdenes $k-1$ y $k$ encierran la proporción buscada entre las dos sumas alternadas truncadas. En un modelo de sucesos independientes de probabilidades $a_p$, las mismas sumas encierran a $P_R(z)$ y su diferencia es $\sum_{|S|=k}a(S)\le\lambda^k/k!$. En cualquiera de las sumas, el paso de la caja al modelo independiente cuesta a lo sumo
+$3(z^k/L)\prod_{p\le z}(1+a_p)\le3(z^k/L)e^\lambda$. Esto da la cota finita.
+
+La tabla local da $a_p\le2/p$ y $a_2\le3/4$. Por Mertens $\lambda\le 2\log\log z+O(1)$. Además $P_R(z)\gg(\log z)^{-2}$ uniformemente: para $p\ge5$, $\log(1-a_p)=-a_p+O(p^{-2})$, y los dos factores pequeños están separados de cero. Tomemos el menor entero par $k\ge24\log\log z$ para $z$ grande. Por la hipótesis, $z^k=H^{o(1)}$. Como $k!\ge(k/e)^k$, el primer error es a lo sumo $(e\lambda/k)^k\le(1/3)^k$ para $z$ suficientemente grande. Ambos errores son $o((\log z)^{-2})$. La cota inferior del producto permite dividir y concluir.
+\end{proof}
+
+\section{Qué cambia al promediar los radios}
+Denotemos por $K_D(R)$ el límite positivo de la criba normalizada y por $b_p$ el cociente $K_D(p)/K_D(1)$ para $p$ impar. Dividiendo las dos filas de la tabla local se obtiene
+\[
+ b_p=\begin{cases}
+ (p-1)^2/(p^2-p+1),&\chi(p)=1,\\
+ (p^2-1)/(p^2-p-1),&\chi(p)=-1,\\
+ (p-1)/(p-2),&\chi(p)=0.
+ \end{cases}
+ \qquad K_D(R)=K_D(1)\prod_{\substack{p\mid R\\p>2}} b_p .
+\]
+El exponente de cada divisor primo desaparece del cociente. El objetivo $4R^2$ ya se anula módulo dos para todo radio.
+\begin{teorema}
+Para $j=1,2$ y un campo fijo, existe el siguiente promedio:
+\[
+ M_j=\lim_{T\to\infty}\frac1T\sum_{R\le T}
+       \left(\frac{K_D(R)}{K_D(1)}\right)^j
+ =\prod_{p>2}\left(1+\frac{b_p^j-1}{p}\right).
+\]
+La varianza límite $M_2-M_1^2$ es estrictamente positiva.
+\end{teorema}
+\begin{proof}
+Al desarrollar el producto sobre $p\mid R$ se obtiene una suma sobre divisores impares libres de cuadrados $d\mid R$ con coeficiente $g_j(d)=\prod_{p\mid d}(b_p^j-1)$. La tabla da $b_p=1+O(1/p)$ y, por tanto, $\sum_d|g_j(d)|/d=\prod_{p>2}(1+|b_p^j-1|/p)<\infty$. Para cada $d$, el peso de su contribución es $\lfloor T/d\rfloor/T\le1/d$ y tiende a $1/d$. La convergencia dominada prueba el producto. Con $u=1/p$, la diferencia entre el factor local de $M_2$ y el cuadrado del de $M_1$ es $u(1-u)(b_p-1)^2$. Todos estos factores son positivos y $b_p\ne1$ para cualquier primo impar. Dividir los dos productos convergentes prueba $M_2/M_1^2>1$.
+\end{proof}
+
 \section{Evaluación de la expresión histórica}
 Para el número de clases $h$ y el número de unidades $w$, el programa del borrador calcula
 \[
@@ -75,6 +120,6 @@ $D$ & $h$ & $w$ & $E_D$ (redondeado)\\\midrule
 \end{center}
 Los ocho primeros casos son los enumerados por el programa original. Los últimos tres son controles de esta edición, dos con $h=2$. El borrador daba $0.4626\ldots$, $0.72248736\ldots$ y $0.848857\ldots$ para $D=3,4,7$. Los dos métodos de evaluación de $L(1,\chi)$ concuerdan con error absoluto inferior a $10^{-74}$ a la precisión de trabajo. El archivo \texttt{constantes.csv} conserva 26 cifras significativas.
 \section{Alcance y cuestiones abiertas}
-El teorema establece una criba de divisores en dos límites sucesivos. Una deducción sobre valores primos necesitaría información uniforme al crecer $z$ con $H$. Falta definir cualquier estadística alternativa para la que $E_D$ sea una constante de densidad y demostrar esa identificación. También sigue sin identificarse la selección completa de los once casos anunciados en la versión histórica. El factor $w^{-1}$ por sí solo no explica las variaciones de $E_D$, como muestran los valores con $w=2$.
+La estimación simultánea llega a cotas de criba subpotenciales en el rango demostrado. Deducir una densidad de valores primos requeriría controlar también los divisores mayores, el signo del valor y el paso de valores cribados a primos. Falta definir cualquier estadística alternativa para la que $E_D$ sea una constante de densidad y demostrar esa identificación. También sigue sin identificarse la selección completa de los once casos anunciados en la versión histórica. El factor $w^{-1}$ por sí solo no explica las variaciones de $E_D$, como muestran los valores con $w=2$.
 \paragraph{Referencias.} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$}, 2.ª ed., Wiley, 2013, para formas reducidas y discriminantes. H. Davenport, \emph{Multiplicative Number Theory}, 3.ª ed., Springer, 2000, para fórmulas de clase y productos sobre primos.
 \end{document}

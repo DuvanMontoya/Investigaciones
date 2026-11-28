@@ -15,7 +15,7 @@ El programa reúne ocho verificadores originales y treinta y nueve controles de 
 | Rigidez inerte | 1500 espectros por coordenadas y siete cortes de dos tablas hasta veinte millones mediante cribas independientes. | [Verificador](../proyectos/inert-rigidity/revision/verificar_rigidez.py) |
 | Geometría de las medias | Derivadas de Gini en ambas parametrizaciones, curvatura y límites de medias integrales. | [Verificador simbólico](../proyectos/geometry-of-means/revision/verificar_medias.py) |
 | Torre polar | Compresión característica, desigualdad armónica y eliminación en 80 listas. | [Verificador exacto](../proyectos/polar-tower-of-means/revision/verificar_torre.py) |
-| Cribas de normas | Once valores por dos métodos y 462 enumeraciones locales. | [Verificador](../proyectos/spectral-sieve-constants/revision/verificar_criba.py) |
+| Cribas de normas | Once valores por dos métodos, 462 enumeraciones locales, 36 cajas y dos momentos sobre un período de 105 radios en cuatro campos. | [Verificador](../proyectos/spectral-sieve-constants/revision/verificar_criba.py) |
 | Rotadores | Diez cuerpos, dos politropos analíticos, valores nominales de Haumea y los 128 721 puntos del atlas. | [Verificador](../proyectos/self-gravitating-rotators/revision/verificar_rotadores.py) |
 | Incertidumbre orbital | Derivada exacta en un cruce circular y enumeración de 508 muestras de clones pareados. | [Verificador](../proyectos/neo-orbital-uncertainty/revision/verificar_protocolo.py) |
 | Gaia | 150 fuentes, correspondencia con las órbitas espectroscópicas, 319 miembros analizados y tres repeticiones de validación. | [Verificador y cotejo externo opcional](../proyectos/gaia-distance-profile-validation/revision/verificar_gaia.py) |

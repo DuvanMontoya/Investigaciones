@@ -1,6 +1,8 @@
 """Recalcula la expresión histórica y contrasta los factores de criba por enumeración."""
 import csv
 import math
+from fractions import Fraction
+from itertools import combinations
 from pathlib import Path
 
 import mpmath as mp
@@ -47,6 +49,54 @@ def local_count(d, r, p):
     return p-split
 
 
+def check_boxes_and_moments():
+    boxes = 0
+    for d in (3, 4, 7, 20):
+        b = d % 2
+        c = (b * b + d) // 4
+        for r in (1, 5, 6):
+            for h, z in ((12, 5), (25, 7), (61, 11)):
+                primes = list(sp.primerange(2, z + 1))
+                length = 2 * h + 1
+                modulus = math.prod(primes)
+                survivors = 0
+                pairs = 0
+                singles = 0
+                for x in range(-h, h + 1):
+                    for y in range(-h, h + 1):
+                        value = 4 * r * r - (x * x + b * x * y + c * y * y)
+                        survivors += math.gcd(value, modulus) == 1
+                        hits = sum(value % p == 0 for p in primes)
+                        singles += hits
+                        pairs += hits * (hits - 1) // 2
+                box = Fraction(survivors, length ** 2)
+                lower = 1 - Fraction(singles, length ** 2)
+                upper = lower + Fraction(pairs, length ** 2)
+                assert lower <= box <= upper
+                rates = [Fraction(local_count(d, r, p), p * p) for p in primes]
+                product = math.prod(1 - rate for rate in rates)
+                gap = sum(left * right for left, right in combinations(rates, 2))
+                local_lower = 1 - sum(rates)
+                assert local_lower <= product <= local_lower + gap
+                error = Fraction(3 * z ** 2, length) * math.prod(1 + rate for rate in rates)
+                assert abs(box - product) <= gap + error
+                boxes += 1
+
+        primes = [3, 5, 7]
+        modulus = math.prod(primes)
+        ratios = {p: Fraction(p ** 2 - local_count(d, p, p),
+                              p ** 2 - local_count(d, 1, p)) for p in primes}
+        moments = []
+        for order in (1, 2):
+            direct = sum(math.prod(ratios[p] ** order for p in primes if r % p == 0)
+                         for r in range(1, modulus + 1)) / Fraction(modulus)
+            product = math.prod(1 + (ratios[p] ** order - 1) / p for p in primes)
+            assert direct == product
+            moments.append(direct)
+        assert moments[1] > moments[0] ** 2
+    return boxes
+
+
 def check():
     rows = list(evaluated_rows())
     with Path(__file__).with_name("constantes.csv").open(encoding="utf8",newline="") as handle:
@@ -61,7 +111,8 @@ def check():
                 count = sum((x*x+b*x*y+c*y*y-4*r*r) % p == 0
                             for x in range(p) for y in range(p))
                 assert count == local_count(d,r,p)
-    print("Once constantes y 462 conteos locales comprobados.")
+    boxes = check_boxes_and_moments()
+    print(f"Once constantes, 462 conteos locales, {boxes} cajas y momentos periódicos comprobados.")
 
 
 if __name__ == "__main__":
