@@ -100,6 +100,10 @@ la contracción exacta del área para triángulos y obtenemos una ley espectral
 para el área orientada de cualquier polígono. La norma cuadrática de las
 coordenadas centradas se contrae por un factor óptimo $\cos(\pi/n)$.
 Los modos presentes determinan las figuras límite tras reescalar.
+Para pesos variables calculamos el primer bloque que contrae todo
+diámetro y su factor óptimo si los pesos se mantienen lejos de los extremos. Cuando el
+peso es común a todos los lados, caracterizamos la convergencia para
+cualquier sucesión de pesos.
 \end{abstract}
 
 \begin{center}
@@ -115,12 +119,11 @@ Sea \(P=(p_0,\ldots,p_{n-1})\) un polígono ordenado en el plano afín
 \(\RR^2\). Tomar los puntos medios de sus lados genera un nuevo polígono;
 al iterar esta operación aparece una órbita discreta de figuras que convergen a su baricentro. Este ejemplo clásico de geometría recreativa también sirve como
 laboratorio para acciones lineales circulantes, modos de Fourier y cantidades
-invariantes \cite{coxeter1969,davis1979}.
+invariantes \cite{coxeter1967,davis1979}.
 
-El propósito de esta nota es doble. Primero, demostrar las identidades afines y espectrales
-de la iteración. Segundo, presentar una unidad
-científica reproducible cuyo texto, ecuaciones, bibliografía, figuras TikZ y
-programa de comprobación proceden de fuentes auditables.
+Primero se obtienen las identidades afines y espectrales del caso de puntos medios.
+Después se estudian el diámetro, el punto límite y el área cuando los pesos varían.
+Las últimas secciones describen las comprobaciones y el alcance de ambos modelos.
 
 \begin{definition}[Operador de puntos medios]\label{def:operator}
 Sea \(P=(p_i)_{i\in\mathbb Z/n\mathbb Z}\) un polígono ordenado. Definimos
@@ -318,6 +321,158 @@ una aplicación real-lineal $w\mapsto a w+b\overline w$. La imagen del
 círculo es una elipse que degenera en un segmento si $|a|=|b|$.
 Cuando $\gcd(m,n)>1$ se repiten vértices en la parametrización.
 
+\section{Pesos que varían con el vértice y el tiempo}\label{sec:pesos}
+Sean $w_i^{(k)}\in[0,1]$ y
+\[
+ p_i^{(k+1)}=(1-w_i^{(k)})p_i^{(k)}+w_i^{(k)}p_{i+1}^{(k)} .
+\]
+Denotemos su matriz por $P_k$, el diámetro de los vértices por $D_k$ y su
+envolvente convexa por $K_k$. La fórmula conmuta con las aplicaciones afines
+y da $K_{k+1}\subseteq K_k$, luego $D_{k+1}\le D_k$.
+Las envolventes tienen el mismo diámetro que los vértices.
+
+\begin{theorem}[Primer bloque contractivo]\label{thm:bloque}
+Supongamos $0<\eta\le1/2$ y $\eta\le w_i^{(k)}\le1-\eta$ para todo
+$i,k$. Sea $b=\lfloor n/2\rfloor$ y $c=(2b+2-n)\eta^b$. Entonces
+\[
+ D_k\le (1-c)^{\lfloor k/b\rfloor}D_0 .
+\]
+Todos los vértices convergen a un mismo punto de $K_0$. El tamaño $b$ es
+mínimo para una contracción estricta del diámetro válida para toda
+configuración ordenada. El factor $1-c$ es óptimo en ese primer bloque.
+\end{theorem}
+
+\begin{proof}
+Si dos filas estocásticas tienen coeficientes $u_i,v_i$, separamos
+su masa común $h=\sum_i\min(u_i,v_i)$. Sus combinaciones de los vértices
+difieren por $(1-h)$ veces la diferencia de dos puntos de la envolvente
+convexa. La cota es válida también cuando $h=1$, caso en que ambas
+coinciden. Es la estimación de solapamiento para productos estocásticos,
+en la línea de \cite{hajnal1958}.
+
+Después de $\ell<n$ pasos, el soporte de la fila $i$ es el intervalo
+cíclico $\{i,\ldots,i+\ell\}$. Cada término de la fila es una suma de
+pesos de caminos formados por avances y esperas. Cada posición
+alcanzable tiene un camino que pesa al menos $\eta^\ell$. Dos intervalos
+de $b+1$ posiciones comparten al menos $2b+2-n$ de ellas. Por ello dos
+filas de cualquier producto de $b$ pasos tienen masa común al menos
+$c$. Iterar la estimación y usar la monotonía del diámetro prueba
+la cota. Las envolventes son compactas y anidadas, con diámetros que
+tienden a cero. Su intersección contiene un solo punto y todos los
+vértices convergen a él.
+
+Si $\ell<b$, existen dos intervalos de $\ell+1$ posiciones disjuntos.
+Tomemos sus vértices iniciales en dos puntos distintos, uno por intervalo,
+y coloquemos los demás en el segmento que los une. Las dos filas darán
+esos mismos dos puntos al cabo de $\ell$ pasos. Por consiguiente el
+diámetro se conserva. Se obtienen además razones de diámetros
+arbitrariamente próximas a uno con vértices distintos y no todos
+colineales por continuidad.
+
+Para probar la optimalidad del factor, tomemos todos los pesos iguales a
+$\eta$ durante el bloque. Las filas que empiezan en $0$ y $b$ comparten
+la posición $b$ si $n=2b+1$, y las posiciones $b,0$ si $n=2b$.
+En cada posición común, una de las filas llega avanzando en los $b$
+pasos y tiene masa exactamente $\eta^b$. Como la otra tiene masa al
+menos $\eta^b$, el solapamiento total es $c$. Dadas esas filas $u,v$,
+asignamos el vértice escalar $1$ donde $u_i>v_i$ y el vértice $0$ en
+los demás índices. La diferencia entre las dos salidas es
+$\sum_{i:u_i>v_i}(u_i-v_i)=1-c$, con diámetro inicial uno.
+Los puntos se pueden situar en una recta del plano.
+\end{proof}
+
+La misma prueba da una condición sin cota uniforme. Sea
+$\eta_k=\min_i\{w_i^{(k)},1-w_i^{(k)}\}$. Para el bloque que empieza
+en $jb$ se puede tomar $c_j=(2b+2-n)\prod_{t=jb}^{jb+b-1}\eta_t$.
+Si $\sum_{j\ge0}c_j=\infty$, el producto de los factores $1-c_j$ tiende
+a cero y se conserva la conclusión de convergencia.
+
+\begin{corollary}[Punto límite para pesos fijos]\label{cor:pesos-fijos}
+Si los pesos $w_i\in(0,1)$ son constantes en el tiempo, el punto común es
+\[
+ p_\infty=\frac{\displaystyle\sum_{i=0}^{n-1}p_i^{(0)}/w_i}
+                 {\displaystyle\sum_{i=0}^{n-1}1/w_i}.
+\]
+\end{corollary}
+\begin{proof}
+Los coeficientes $\pi_i$ proporcionales a $1/w_i$ cumplen
+$(\pi^\top P)_i=\pi_i(1-w_i)+\pi_{i-1}w_{i-1}=\pi_i$.
+Así se conserva la combinación ponderada. Al pasar al límite en ella
+se obtiene la fórmula. El baricentro ordinario es invariante para toda
+configuración exactamente cuando todos los pesos coinciden, pues la
+suma de la columna $i$ de $P$ es $1-w_i+w_{i-1}$.
+\end{proof}
+
+\begin{proposition}[Área triangular con pesos arbitrarios]
+Para $n=3$, el factor de área orientada de cada paso es
+\[
+ \prod_{i=0}^2(1-w_i^{(k)})+\prod_{i=0}^2w_i^{(k)} .
+\]
+\end{proposition}
+\begin{proof}
+El doble del área orientada es el determinante de la matriz cuyas filas
+son $(1,p_{i,x},p_{i,y})$. Multiplicar a la izquierda por $P_k$
+conserva la primera columna y actualiza las otras dos. En el determinante
+de $P_k$ sólo intervienen la identidad y el ciclo de longitud tres,
+ambos de signo positivo. Se recupera $1/4$ para tres pesos iguales a
+$1/2$.
+\end{proof}
+
+\section{Peso común con variación temporal}\label{sec:peso-comun}
+Cuando $w_i^{(k)}=w_k$ para todo $i$, se conserva el baricentro y las
+matrices comparten los vectores de Fourier de \eqref{eq:spectrum}. Para
+cada frecuencia $j$ el multiplicador al cabo de $k$ pasos es
+\[
+ L_j(k)=\prod_{t=0}^{k-1}(1-w_t+w_t\omega^j), \qquad
+ |1-w+w\omega^j|^2=1-4w(1-w)\sin^2(\pi j/n).
+\]
+Las fórmulas para la norma centrada y el área orientada del
+Teorema~\ref{thm:tasa} se mantienen al sustituir $\lambda_j^k$ por
+$L_j(k)$.
+
+\begin{theorem}[Criterio exacto para toda configuración]\label{thm:criterio}
+Si $n\ge3$ y $w_k\in[0,1]$, todos los polígonos iniciales convergen
+al baricentro exactamente cuando $\sum_{k\ge0} w_k(1-w_k)=\infty$.
+Además, si $S_k=\sum_{t=0}^{k-1}w_t(1-w_t)$, se cumple
+\[
+ \|p^{(k)}-g\|_2
+ \le e^{-2\sin^2(\pi/n)S_k}\,\|p^{(0)}-g\|_2 .
+\]
+\end{theorem}
+\begin{proof}
+Para cada modo no constante, $\sin^2(\pi j/n)\ge\sin^2(\pi/n)$.
+La cota $1-x\le e^{-x}$ y la identidad para el módulo dan la estimación
+por Parseval. Si $S_k$ está acotada, el modo regular $j=1$
+conserva módulo positivo en el límite. En efecto, los números
+$x_t=4w_t(1-w_t)\sin^2(\pi/n)$ satisfacen
+$0\le x_t\le\sin^2(\pi/n)<1$ y $\sum_t x_t<\infty$.
+La función $-\log(1-x)/x$ se acota en ese intervalo, así que
+$\prod_t (1-x_t)>0$. Para el polígono regular, el diámetro es
+$|L_1(k)|$ veces el inicial y no tiende a cero.
+\end{proof}
+
+Si $S_k\to\infty$ y algún modo no alternante está presente, sea $m$
+el menor índice positivo inferior a $n/2$ presente en el par $m,n-m$.
+El factor $L_m(k)$ nunca es cero. Escribamos
+$L_m(k)=\rho_k e^{i\theta_k}$ con $\rho_k>0$. Si
+$\sin^2(\pi j/n)>\sin^2(\pi m/n)$, para cada paso el cuadrado
+del cociente de módulos de los dos factores es
+\[
+ 1-\frac{4w_t(1-w_t)\bigl(\sin^2(\pi j/n)-\sin^2(\pi m/n)\bigr)}
+         {1-4w_t(1-w_t)\sin^2(\pi m/n)}.
+\]
+Por $1-x\le e^{-x}$, el producto de estos cocientes tiende a cero.
+Por tanto, para cada vértice $\ell$, la diferencia entre
+$\rho_k^{-1}(p_\ell^{(k)}-g)$ y
+\[
+ \widehat z_m e^{i\theta_k}\omega^{m\ell}
+ +\widehat z_{n-m}e^{-i\theta_k}\omega^{-m\ell}
+\]
+tiende a cero. Las subsucesiones de fase convergente tienen los
+correspondientes perfiles elípticos o degenerados.
+Si sólo está presente el modo alternante, su evolución exacta es por
+$\prod_{t<k}(1-2w_t)$. Un paso de puntos medios lo elimina.
+
 \thispagestyle{fancy}
 \section{Verificación reproducible}
 
@@ -329,19 +484,28 @@ en 24 polígonos y para la diferencia entre la razón triangular y $1/4$.
 El último bit del promedio depende de la implementación de la suma en Python.
 El programa adicional \texttt{verificar\_espectro.py} contrasta la fórmula de
 área con la suma del cordón y compara la iteración directa con la expansión de Fourier.
+Con aritmética racional se verifica la primera longitud contractiva,
+la invariancia de los pesos inversos y el factor triangular. Con pesos
+comunes variables se contrasta el producto espectral con la iteración
+directa, incluida una secuencia cuya suma de mezcla es finita.
 
 \section{Alcance}
 La contracción y el área orientada se deducen de identidades para todos los
 polígonos ordenados de $n\ge3$ vértices. Los perfiles límite del corolario
 usan la escala de los modos efectivamente presentes y una fase especificada.
-La nota estudia pesos iguales y conectividad cíclica fija. La clasificación
-de las órbitas para pesos que cambian con el vértice y con el tiempo queda
-fuera de estos resultados.
+Para pesos espaciales variables se obtiene la primera longitud de bloque
+contractivo y su factor óptimo en ese bloque. Iterar el factor da una
+cota de la tasa asintótica. Quedan abiertas la tasa asintótica óptima
+y la descripción general de las formas
+reescaladas cuando los pesos cambian a la vez con el vértice y el paso.
 
-\begin{thebibliography}{2}
-\bibitem{coxeter1969} H. S. M. Coxeter y S. L. Greitzer.
+\begin{thebibliography}{3}
+\bibitem{coxeter1967} H. S. M. Coxeter y S. L. Greitzer.
 \emph{Geometry Revisited}. Mathematical Association of America, 1967.
 \bibitem{davis1979} P. J. Davis. \emph{Circulant Matrices}. Wiley, 1979.
+\bibitem{hajnal1958} J. Hajnal. \emph{Weak ergodicity in non-homogeneous Markov chains}.
+Proc. Cambridge Philos. Soc. 54 (1958), 233--246.
+\href{https://doi.org/10.1017/S0305004100033399}{doi:10.1017/S0305004100033399}.
 \end{thebibliography}
 
 \clearpage
