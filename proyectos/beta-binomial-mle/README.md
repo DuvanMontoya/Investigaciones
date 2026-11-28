@@ -1,12 +1,12 @@
 # Máxima verosimilitud beta-binomial con tres ensayos
 
-Inferencia estadística · Manuscrito
+Inferencia estadística · Edición para revisión externa del 28 de noviembre de 2026
 
-Con tres ensayos por observación, el informe reduce el problema de máxima verosimilitud a un polinomio de grado nueve. Examina la existencia de soluciones y las obstrucciones de Galois a una fórmula por radicales.
+[Leer el PDF revisado, 28 páginas](revision/beta_binomial_m3_investigacion.pdf) · [Fuente LaTeX](revision/beta_binomial_m3_investigacion.tex) · [Guía para el dictamen](REVISION_EXTERNA.md)
 
 ## Resultados demostrados y comprobados
 
-Para tres ensayos, la clasificación interior requiere h > 0 y Δ > 0. La prueba cubre también las fronteras. Para los conteos (3, 1, 2, 5), la concentración y ambos parámetros generan un cuerpo de grado nueve con clausura normal de grupo S₉. Para (3, 0, 2, 0), la revisión prueba grado cinco y grupo S₅ para los tres estimadores. El grado cae aunque persiste la obstrucción por radicales.
+Con tres ensayos por grupo, si al menos un grupo tiene uno o dos éxitos, el máximo interior existe y es único exactamente cuando la varianza empírica, con divisor N, supera la binomial ajustada. En ese caso la única raíz positiva de una ecuación en la concentración recupera racionalmente ambos parámetros. Para los conteos (3,1,2,5) cada parámetro tiene grado nueve y grupo de Galois S₉. Para (3,0,2,0) el eliminante completo conserva el grado nueve y el factor mínimo del máximo tiene grado cinco y grupo S₅.
 
 ## Máximo interior y evidencia de sobredispersión
 
@@ -32,15 +32,17 @@ Para datos genéricos, α, β, la concentración α + β, la media α/(α + β) 
 
 Los grupos geométricos genéricos son **S₂₂, S₄₀ y S₆₃**, respectivamente. Para cada tamaño, dos fibras sobre un mismo cuerpo finito certifican una transposición y distinguen los signos de Frobenius. El cálculo recupera ambos parámetros, comprueba los dos scores y verifica que todos los puntos son simples. [Verificador de las seis fibras](revision/verificar_grupos_simétricos.py)
 
+## Relación con trabajos publicados
+
+El código público de Berend, Chernyavsky y Sapir ya selecciona factores de grado nueve en ambos parámetros para tres ensayos. En esta edición se cotejan las dos eliminaciones en (3,1,2,5). El artículo aporta una prueba de selección de la raíz positiva, certificados de grupo y una fórmula del grado para un número arbitrario de ensayos. [Código de los autores](https://github.com/berend256/beta-binomial-MLE-nov25/blob/e15b66709b6d273c7d66953f306ea18bdff0f130/resultant_computation_n_is_3.py)
+
 ## Cuestiones abiertas
 
-La prioridad bibliográfica y la clasificación de las especializaciones resolubles siguen abiertas. Para siete o más ensayos sigue abierta la identificación exacta del grupo genérico. Las especializaciones pueden disminuir el grado. El grado complejo por sí solo tampoco cuenta los máximos físicos.
+Falta cotejar las hipótesis de existencia y unicidad con los textos íntegros de Bertoli-Barsotti y colaboradores de 1991 y 1994. El manuscrito deja abiertos el grupo geométrico exacto desde siete ensayos, la clasificación de las especializaciones resolubles y el número de máximos positivos para datos generales desde cuatro ensayos. [Trabajo de 1991](https://aisberg.unibg.it/handle/10446/29124) · [Comunicación de 1994](https://aisberg.unibg.it/handle/10446/29156)
 
-[Leer la edición revisada](revision/beta_binomial_m3_investigacion.pdf) · [Fuente LaTeX](revision/beta_binomial_m3_investigacion.tex) · [Verificación de la revisión](revision/verificar_quintica.py)
+## Reproducción
 
-## Lectura científica
-
-El informe clasifica el máximo interior y la frontera. Para los conteos (3, 1, 2, 5), estudia una ecuación de grado nueve con grupo de Galois S₉. Distingue la obstrucción por radicales en esa muestra de la obstrucción funcional en abiertos de frecuencias. El paquete deja abierta la revisión de prioridad bibliográfica.
+Diez verificadores comprueban los certificados. Dos eliminaciones independientes coinciden en la muestra principal. El recuento exacto de raíces cubre las 450 tablas con hasta ocho grupos y alguna observación intermedia, incluidas las nueve de igualdad en la frontera binomial. [Ejecutar los controles](reproducir.py) · [Verificación independiente](revision/verificar_comparacion.py)
 
 ## Material de la edición de origen
 
