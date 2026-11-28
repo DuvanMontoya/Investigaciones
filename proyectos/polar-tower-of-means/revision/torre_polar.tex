@@ -191,7 +191,7 @@
 \title{De la conjugación armónica a una torre polar de medias}
 \subtitle{Apolaridad, derivadas normalizadas, formas binarias y dinámica racional de divisores de raíces}
 \author{Robert Duan Montoya Cardona}
-\date{27 de noviembre de 2026}
+\date{Edición para revisión externa del 28 de noviembre de 2026}
 
 \begin{document}
 \hypersetup{pageanchor=false}
@@ -246,7 +246,7 @@ El texto distingue cuidadosamente los ingredientes clásicos de las contribucion
 estructurales desarrolladas aquí.
 \end{minipage}\par
 \vspace{0.75cm}
-{\sffamily\color{Slate} 27 de noviembre de 2026\par}
+{\sffamily\color{Slate} Edición para revisión externa del 28 de noviembre de 2026\par}
 \end{center}
 \end{titlepage}
 \hypersetup{pageanchor=true}
@@ -304,6 +304,12 @@ El resultado es una síntesis rigurosa entre geometría proyectiva, apolaridad,
 desigualdades de Newton, teoría clásica de invariantes y dinámica racional. Se
 incluyen ejemplos, diagramas, extensiones a raíces múltiples y una agenda de
 investigación. La revisión resuelve la comparación armónica mediante transporte de raíces, presenta una condición suficiente de eliminación y determina la dinámica poscrítica de todas las cúbicas cuadrado-libres sobre los complejos.
+Para las cuárticas de raíces distintas clasifica la finitud poscrítica en
+una circunferencia generalizada. En la familia compleja, la única clase
+que entra por primera vez en un ciclo de período dos al segundo paso
+tiene $j=-108/5$. Se prueban además la existencia de infinitas clases
+con tales ciclos y su acumulación en la cuaterna tetraédrica con tiempos
+de entrada no acotados.
 \end{abstract}
 
 \begin{keybox}[Lectura de alcance y prioridad]
@@ -2705,15 +2711,17 @@ Identidad \(\cN_k=\Phi_{Q_k}(0)\) para la torre derivada & Deducción estructura
 \addlinespace
 Interpretación de \(\cN_k\) como \(\HM\) de raíces de \(P^{(n-k)}\) & Consecuencia exacta de la torre normalizada & Proporciona una lectura nueva y calculable de cada peldaño.\\
 \addlinespace
+Órbitas críticas de cuaternas complejas & Familia cúbica parametrizada en \cite{GHJSX} & Identificación de $j=-108/5$ y prueba de acumulación en $j=0$ con tiempos no acotados.\\
+\addlinespace
 Producto de las medias armónicas derivadas igual a \(\GM^n\) & Identidad telescópica dentro del nuevo marco & Integra la media geométrica sin forzarla a ser un peldaño.\\
 \bottomrule
 \end{longtable}
 
-\subsection{Qué sería necesario para una publicación de investigación}
-
-El manuscrito ya contiene teoremas completos y una arquitectura coherente. Para
-convertirlo en un artículo de investigación sometible a una revista especializada,
-serían necesarios al menos cuatro pasos adicionales:
+\subsection{Alcance del dictamen y extensiones}
+La clasificación para una circunferencia generalizada y los
+\cref{thm:dos-pasos,thm:acum-tetra} tratan configuraciones de cuatro
+raíces distintas. Estas son las preguntas que permanecen en el programa
+más amplio de la torre:
 
 \begin{enumerate}[leftmargin=9mm]
 \item \textbf{Búsqueda bibliográfica de prioridad.} Rastrear de forma sistemática
@@ -2816,8 +2824,8 @@ también: $Dv$ es proporcional a $v$, luego todos los $r_i$ coinciden.
 El recíproco es inmediato.
 \end{proof}
 Esto suministra el transporte pedido entre las dos medidas uniformes de
-raíces, aplicable a cada peldaño de la torre. El principio de compresión
-es clásico en la teoría de diferenciadores de polinomios \cite{Pereira}.
+raíces, aplicable a cada peldaño de la torre. La comparación por funciones convexas es un caso real de la mayorización
+de De Bruijn--Springer. La demostración usa el método de diferenciadores de Pereira \cite{Pereira}.
 
 \subsection{Problema C: dinámica del hessiano}
 
@@ -2904,6 +2912,159 @@ En ambos casos converge a dos por continuidad y la fórmula de los puntos fijos,
 Finalmente, como funciones racionales de $a$ sobre $\mathbb Q$, dos iterados distintos de $s_0(a)$ jamás coinciden idénticamente: la especialización $a=3$ los distingue por el argumento anterior. Si una cuaterna compleja es poscríticamente finita, una igualdad entre iterados da por tanto una ecuación polinómica no nula sobre $\mathbb Q$ después de homogeneizar y eliminar denominadores. Para un parámetro trascendente ningún denominador polinómico no nulo se anula, así que tal igualdad es imposible. Las raíces de $F_a$ para $a$ algebraico, y por ello sus razones dobles, son algebraicas. La afirmación se refiere al módulo de la configuración y se conserva por cualquier conjugación de Möbius.
 \end{proof}
 En particular, la subfamilia de cuatro entradas reales positivas de la torre queda clasificada por su razón doble. La condición de algebraicidad es necesaria en el módulo complejo; por ejemplo $a=3$ es algebraico y su órbita crítica es infinita.
+
+\subsection{Cuaternas complejas con órbitas críticas de período eventual dos}
+\label{sec:capturas}
+
+Trabajamos en la forma normal $F_a(z)=z^4+az^2+1$, con $a\in\mathbb C$ y
+$a^2\ne4$. Escribimos $s_n(a)=Q_a^n(s_0(a))$, con $s_0(0)=\infty$, y
+$B=\{2,-2,\infty\}$. Llamamos \emph{tiempo de entrada} al primer instante
+$n\ge0$ en que una órbita pertenece a un ciclo. La familia cúbica ya está
+parametrizada por Gontmacher, Hutz, Jorgenson, Srimani y Xu
+\cite[teoremas 1.7(3b) y 6.15]{GHJSX}. Su mapa
+$(bz^2-1)/(z^3-bz)$ coincide con $\Phi_a$ al poner $b=-a/2$.
+Esos autores estudian los grafos de puntos racionales para parámetros
+racionales. Aquí el punto marcado es la fibra crítica y el parámetro es
+complejo.
+
+\begin{lemma}[Los tres ciclos de período dos]\label{lem:tres-ciclos}
+Los ciclos de período exacto dos de $\Phi_a$ son
+\[
+ \{1,-1\},\qquad \{i,-i\},\qquad \{0,\infty\}.
+\]
+Todos los críticos entran en uno de estos ciclos a tiempo $n$ exactamente
+cuando $s_n(a)\in B$ y $s_j(a)\notin B$ para $0\le j<n$.
+\end{lemma}
+\begin{proof}
+La fórmula de $\Phi_a$ intercambia los dos puntos de cada par, también
+para $a=0$. Los cuatro puntos fijos son las cuatro raíces de $F_a$ y
+son distintos de esos seis puntos. El mapa $\Phi_a^2$ tiene grado
+nueve, así que su ecuación de puntos fijos tiene diez soluciones en
+$\mathbb P^1$ contadas con multiplicidad. Las diez exhibidas son distintas.
+Por otro lado, las fibras de $h(z)=z^2+z^{-2}$ sobre $2,-2,\infty$ son
+exactamente los tres pares escritos. El divisor crítico es la fibra sobre
+$s_0$, y la semiconjugación $h\circ\Phi_a=Q_a\circ h$ da la equivalencia,
+con el mismo tiempo para todos los críticos.
+\end{proof}
+
+Para comparar configuraciones sin ordenar, usamos el invariante
+\[
+ j(a)=256\frac{(1-\lambda+\lambda^2)^3}{\lambda^2(1-\lambda)^2}
+     =16\frac{(a^2+12)^3}{(a^2-4)^2}.
+\]
+En efecto, al ordenar las raíces como $-r,-1/r,1/r,r$, con
+$a=-(r^2+r^{-2})$, se obtiene $\lambda=(2-a)/4$. Las seis posibles
+razones dobles se generan con $\lambda\mapsto1-\lambda$ y
+$\lambda\mapsto1/\lambda$ y conservan $j$. El cociente racional tiene
+grado seis. Fuera de las órbitas con estabilizador, cada fibra contiene
+por tanto una sola clase de cuaternas no ordenadas. Las razones dobles con
+estabilizador no trivial se obtienen al igualar dos de las seis
+transformadas: son $-1,1/2,2$ o las raíces de $\lambda^2-\lambda+1$,
+con $j=1728$ y $j=0$, respectivamente.
+
+\begin{theorem}[Clasificación hasta dos pasos]\label{thm:dos-pasos}
+Para cuatro raíces complejas distintas, los críticos son periódicos de
+período dos exactamente en la clase armónica $j=1728$. Ninguna cuaterna
+tiene tiempo de entrada uno a un ciclo de período dos. Hay una única
+clase con tiempo de entrada exactamente dos a tal ciclo:
+\[
+                         j=-108/5.
+\]
+Las seis razones dobles de esta última clase son algebraicas y no reales.
+\end{theorem}
+\begin{proof}
+Para $a=0$ los dos críticos $0,\infty$ se intercambian. En los demás
+casos,
+\[
+ s_0=\frac{a^2-12}{2a},\qquad
+ s_1=\frac{a^4+72a^2-432}{8a^3},\qquad
+ s_1-2=\frac{(a-6)^3(a+2)}{8a^3}.
+\]
+Por simetría $s_n(-a)=-s_n(a)$. Con $a^2\ne4$, los únicos valores
+adicionales para los que $s_0$ o $s_1$ llega a $B$ son $a=\pm6$,
+y en ellos $s_0$ ya está en $B$. Esos tres parámetros representan la
+cuaterna armónica.
+
+Para el siguiente paso la sustitución en $Q_a$ da
+\[
+ s_2-2=\frac{(a-6)^5(a+2)(2a^2+3a+18)^2}{2a^5(5a^2+108)^2}.
+\]
+El cálculo con $-a$ da los parámetros con $s_2=-2$. Los ceros de
+$5a^2+108$ son polos genuinos pues el numerador no se anula allí.
+Descartados $0,\pm2,\pm6$, los seis parámetros buscados son las raíces de
+\[
+ (5a^2+108)(2a^2+3a+18)(2a^2-3a+18).
+\]
+Los factores tienen raíces simples, disjuntas y no reales. El producto
+multiplicado por cuatro es $80(a^2+12)^3+108(a^2-4)^2$. La ecuación es
+por tanto equivalente a $j=-108/5$. Como este valor difiere de
+$0,1728$, los seis parámetros corresponden a una única clase. La fórmula
+de $\lambda$ y el \cref{lem:tres-ciclos} concluyen.
+\end{proof}
+
+\begin{theorem}[Acumulación en la clase tetraédrica]\label{thm:acum-tetra}
+Hay infinitas clases proyectivas de cuaternas con razones dobles
+algebraicas no reales cuyos puntos críticos entran en ciclos de período
+exacto dos. Se pueden elegir convergentes a la clase tetraédrica $j=0$
+con tiempos de entrada tendentes a infinito.
+\end{theorem}
+\begin{proof}
+Tomemos $a_*$ con $a_*^2=-12$. Entonces
+$\lambda(a_*)=(1\pm i\sqrt3)/2$. Es la clase de la cuaterna tetraédrica:
+para $\{\infty,1,\omega,\omega^2\}$, con $\omega$ raíz cúbica primitiva
+de la unidad, una razón doble es $1+\omega$.
+El representante tetraédrico $(4-z^3)/(3z^2)$ es también el hessiano del
+haz de Hesse en otra coordenada. En la notación de Catanese y Sernesi
+\cite[sección 2]{CataneseSernesi}, $H(t)=-(1+2t^3)/(6t^2)$ y la
+sustitución $t=-z/2$ da $-2H(-z/2)=(4-z^3)/(3z^2)$.
+En un disco pequeño alrededor de $a_*$ la familia $Q_a$ es holomorfa como
+familia de mapas de la esfera. En efecto, la fórmula de grado tres y la
+identidad con $h\circ\Phi_a$ impiden una caída de grado, ya que
+$\deg h=4$ y $\deg\Phi_a=3$. Los iterados $s_n$ son por ello funciones
+meromorfas del parámetro.
+
+El punto $-a$ es fijo para $Q_a$ y su multiplicador es $-3$. Además,
+\[
+ s_1(a)+a=\frac{9(a^2-4)(a^2+12)}{8a^3}.
+\]
+En $a_*$ se tiene $s_n(a_*)=-a_*$ para $n\ge1$ y
+$(s_1+a)'(a_*)=3$. Para $u$ pequeño,
+$Q_a(-a+u)+a=-3u+O(u^2)$ con resto holomorfo en $(a,u)$.
+La regla de la cadena da entonces
+\[
+                       s_n'(a_*)=3(-3)^{n-1}-1,\qquad n\ge1.
+\]
+La familia $\{s_n:n\ge1\}$ no es normal en ningún entorno de $a_*$. En
+efecto, una subsucesión convergente en la métrica esférica tendría límite
+finito en $a_*$, donde todos los valores son $-a_*$. En un disco menor
+convergería por tanto como sucesión de funciones holomorfas, con derivadas
+acotadas en el centro por la fórmula de Cauchy. Esto contradice el
+crecimiento mostrado.
+
+Si los iterados omitieran los tres valores fijos de $B$ en todo un
+disco alrededor de $a_*$, el teorema de Montel daría normalidad.
+En cada entorno hay por tanto un parámetro para el que algún $s_n$ llega
+a $B$. El centro no es uno de ellos: $s_0(a_*)$ y $-a_*$ son distintos
+de $2,-2,\infty$. Para un $n$ dado, $s_n(a)\in B$ corta un conjunto
+finito de parámetros algebraicos. En efecto, $s_n\in\mathbb Q(a)$ y su
+valor en $a=3$ es finito y estrictamente interior a $(-2,2)$ por la
+prueba real precedente. Ninguna de las tres ecuaciones es idéntica. Para
+cada cota $N$ se pueden excluir los parámetros de los primeros $N$ pasos
+reduciendo el disco. Así se obtiene una sucesión que tiende a $a_*$ con
+tiempos de entrada estrictamente crecientes. Los críticos entran en ciclos
+de período dos por el \cref{lem:tres-ciclos}. Tiempos distintos distinguen
+clases por conjugación. La función $\lambda=(2-a)/4$ es no real cerca
+de $a_*$, y $j(a)\to0$ por continuidad.
+\end{proof}
+
+El argumento de normalidad pertenece a la teoría clásica de bifurcación
+de mapas racionales; Dujardin y Favre estudian, en general, relaciones
+de preperiodicidad en familias con punto crítico marcado \cite{DujardinFavre}.
+Aquí las tres fibras concretas de $h$ fijan el período de llegada de
+\emph{todos} los críticos y la derivada calculada localiza la acumulación.
+Quedan por determinar los módulos con otros períodos eventuales y por
+describir los tiempos de entrada superiores a dos, incluso dentro de la
+subfamilia que llega a estos tres ciclos.
 
 \subsection{Problema D: compactificación modular}
 
@@ -3012,6 +3173,11 @@ puntos críticos forman el divisor hessiano. Esta estructura produce una
 correspondencia natural entre configuraciones de puntos en \(\PP^1\) y un locus de
 mapas racionales con multiplicadores fijos.
 
+En grado cuatro, la \cref{sec:capturas} distingue la clase armónica
+y la única clase de tiempo de entrada dos y período eventual dos. El
+\cref{thm:acum-tetra} produce tiempos no acotados cerca de la clase
+tetraédrica. La clasificación de los demás retratos críticos queda abierta.
+
 Finalmente, el análisis mostró un principio metodológico: una identidad elegante no
 debe confundirse con una novedad profunda, pero tampoco debe descartarse por ser
 algebraicamente sencilla. Su valor puede estar en revelar que objetos clásicos,
@@ -3101,6 +3267,12 @@ Entrada: raíces positivas r[1],...,r[n]
 \end{verbatim}
 
 % =============================================================================
+El archivo \path{revision/verificar_cuaternas.py} comprueba las
+factorizaciones del segundo paso y contrasta los seis parámetros
+iterando directamente el mapa cúbico en coordenadas homogéneas,
+módulo el polinomio de sus cuatro críticos simples. El argumento con
+el teorema de Montel demuestra la acumulación para tiempos no acotados.
+
 \section{Referencias comentadas}
 % =============================================================================
 
@@ -3135,6 +3307,21 @@ P.~Doyle y C.~McMullen,
 \emph{Solving the Quintic by Iteration},
 Acta Mathematica \textbf{163} (1989), 151--180. DOI: 10.1007/BF02392735.
 \newblock En su discusión de mapas racionales con simetría aparece el mapa asociado al diferencial de una forma binaria y la caracterización de \(t-nP/P'\) por sus puntos fijos y multiplicadores.
+
+\bibitem{GHJSX}
+B.~Gontmacher, B.~Hutz, G.~Jorgenson, S.~Srimani y S.~Xu,
+\emph{Automorphism loci for degree 3 and degree 4 endomorphisms of the projective line},
+New York J. Math. \textbf{27} (2021), 1613--1702.
+\href{https://nyjm.albany.edu/j/2021/27-63p.pdf}{Texto publicado}.
+
+\bibitem{CataneseSernesi}
+F.~Catanese y E.~Sernesi, \emph{Geometric Endomorphisms of the Hesse
+moduli space of elliptic curves}, \href{https://arxiv.org/abs/2309.00113}{arXiv:2309.00113},
+sección~2.
+
+\bibitem{DujardinFavre}
+R.~Dujardin y C.~Favre, \emph{Distribution of rational maps with a
+preperiodic critical point}, \href{https://arxiv.org/abs/math/0601612}{arXiv:math/0601612}.
 
 \bibitem{Pereira}
 R.~Pereira, \emph{Differentiators and the geometry of polynomials},

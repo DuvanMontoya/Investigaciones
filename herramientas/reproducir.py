@@ -103,6 +103,7 @@ def main():
         run(PROJECTS / "geometry-of-means/revision", "verificar_momentos.py")
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_torre.py")
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_platonicos.py")
+        run(PROJECTS / "polar-tower-of-means/revision", "verificar_cuaternas.py")
         run(PROJECTS / "spectral-sieve-constants/revision", "verificar_criba.py")
         run(PROJECTS / "self-gravitating-rotators/revision", "verificar_rotadores.py")
         run(PROJECTS / "neo-orbital-uncertainty/revision", "verificar_protocolo.py")
