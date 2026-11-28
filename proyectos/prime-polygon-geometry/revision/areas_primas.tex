@@ -6,12 +6,12 @@
 \usepackage[margin=26mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{teorema}{Teorema}
-\title{Áreas máximas de polígonos inscritos\\[3pt]\large Detección cuadrática de armónicos diádicos con triángulos}
+\title{Áreas máximas de polígonos inscritos\\[3pt]\large Detección cuadrática de perturbaciones mediante triángulos}
 \author{Colección de investigaciones de Robert Duan Montoya Cardona}
 \date{27 de noviembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-La variación de primer orden de las áreas máximas de polígonos con número primo impar de vértices no detecta los armónicos $4,8,16,\ldots$ de una perturbación circular. Para cada uno de estos modos por separado calculamos el término siguiente de la mayor área triangular normalizada. Su coeficiente es estrictamente positivo. El resultado resuelve la cuestión de detección a segundo orden para un solo armónico en la familia lineal de funciones de soporte.
+La variación de primer orden de las áreas máximas de polígonos con número primo impar de vértices no detecta los armónicos diádicos de una perturbación circular. Para el triángulo, calculamos la variación de segundo orden de cualquier combinación finita de armónicos no múltiplos de tres y demostramos que es estrictamente positiva si aparece alguna frecuencia mayor que dos. El coeficiente se obtiene maximizando una función explícita de la fase. Su promedio en fase es diagonal en Fourier, aunque los modos pueden acoplarse antes de tomar el máximo.
 \end{abstract}
 \section{Primer orden y convención}
 Si $K$ es un cuerpo convexo de área positiva, $a_n$ es el máximo de las áreas de polígonos inscritos con $n$ vértices, dividido por el área del cuerpo. En el disco $b_n=n\sin(2\pi/n)/(2\pi)$. Para $h_\epsilon=1+\epsilon f$ la función de soporte parametriza la frontera por $(h_\epsilon+ih'_\epsilon)e^{it}$. La variación de un polígono regular de fase $\phi$, dividida por su área y descontando la variación relativa del área del cuerpo, es
@@ -21,32 +21,65 @@ Si $K$ es un cuerpo convexo de área positiva, $a_n$ es el máximo de las áreas
 \]
 En efecto, la componente tangencial del desplazamiento de cada vértice no contribuye a primer orden en un máximo regular. La fórmula de área orientada da el sumando radial, y el área del cuerpo se obtiene integrando el cuadrado del radio y dividiendo por dos. Para la derivada por la derecha se maximiza en $\phi$, por compacidad y porque en el disco los únicos maximizadores son polígonos regulares. Para $f(t)=\cos mt$ y $n\nmid m$ la suma de raíces de la unidad se anula para toda fase. Esto explica la pérdida de todos los modos $m=2^r$ al restringir los tamaños a primos impares.
 \section{Variación de la forma triangular óptima}
+Sea $f$ un polinomio trigonométrico real sin término constante ni frecuencias múltiplos de tres. Escribimos
+\[
+ f(t)=\sum_{m\ge1,\ 3\nmid m}(a_m\cos mt+b_m\sin mt).
+\]
+Todas las sumas sobre $m$ son finitas. Denotamos la media circular por $\overline{\vphantom f F}$ y la media de los tres valores en $t_j=\phi+j\alpha$, $\alpha=2\pi/3$, por $\langle F_j\rangle$. Los índices de vértices son cíclicos. Sean
+\[
+ \begin{aligned}
+ g(t)&=-\tfrac12 f'(t)^2,\\
+ G_j&=2 f'(t_j)+\cot\alpha\,[f(t_{j-1})-f(t_{j+1})],\\
+ Q_f(\phi)&=\langle f_j f_{j+1}\rangle-\overline{f^2}
+       +2(\langle g_j\rangle-\bar g)+\tfrac16\langle G_j^2\rangle.
+ \end{aligned}
+\]
+
 \begin{teorema}
-Para $m\ge1$ no múltiplo de tres, $h_\epsilon(t)=1+\epsilon\cos(mt)$ y $|\epsilon|$ suficientemente pequeño, se tiene
+Para el cuerpo de soporte $h_\epsilon=1+\epsilon f$ y $|\epsilon|$ suficientemente pequeño,
 \[
- \frac{a_3(K_\epsilon)}{b_3}=1+C_m\epsilon^2+O_m(|\epsilon|^3),\quad
- C_m=-\frac34+\frac13\left(m+\frac{\sigma_m}{2}\right)^2 ,
+ \frac{a_3(K_\epsilon)}{b_3}=1+\epsilon^2\max_{\phi}Q_f(\phi)+O_f(|\epsilon|^3).
 \]
-donde $\sigma_m=1$ para $m\equiv1\bmod3$ y $\sigma_m=-1$ para $m\equiv2\bmod3$.
+Además
+\[
+ \overline{Q_f}=\sum_{m\ge1,\ 3\nmid m}
+    \left[-\tfrac34+\tfrac13\left(m+\tfrac{\sigma_m}{2}\right)^2\right]
+    (a_m^2+b_m^2),\quad
+ \sigma_m=\begin{cases}1,&m\equiv1\pmod3,\\ -1,&m\equiv2\pmod3.\end{cases}
+\]
+El coeficiente del máximo se anula exactamente para perturbaciones que sólo contienen frecuencias uno y dos. En particular, toda combinación diádica finita con alguna frecuencia $m\ge4$ se detecta a segundo orden, con independencia de cómo se combinen las fases.
 \end{teorema}
+
 \begin{proof}
-Para la perturbación radial $R(t)=1+\epsilon f(t)$, escribimos los ángulos polares de los vértices como $t_j+\epsilon u_j$, con $t_j=\phi+j\alpha$, $\alpha=2\pi/3$, $\sum_j u_j=0$ e índices cíclicos. El área es la mitad de la suma de $R_jR_{j+1}\sin(\alpha+\epsilon(u_{j+1}-u_j))$ con los radios evaluados en los ángulos desplazados. Denotemos el promedio sobre los tres vértices por $\langle\cdot\rangle$. Tras dividir por el área del triángulo regular, el término cuadrático de esa suma es
+Para $\epsilon$ pequeño, $h_\epsilon>0$ y $h_\epsilon+h_\epsilon''>0$. La frontera es estrictamente convexa y rodea al origen. Si $t$ denota ahora el ángulo polar, el radio de la frontera cumple
 \[
- \langle f_j f_{j+1}\rangle+
- \langle [2 f'_j+\cot\alpha(f_{j-1}-f_{j+1})]u_j\rangle
- -\tfrac12\langle(u_{j+1}-u_j)^2\rangle .
+ R(t)=1+\epsilon f(t)+\epsilon^2 g(t)+O_f(|\epsilon|^3).
 \]
-El término de fuerza entre corchetes es $2B\sin(mt_j)$ con $B=-m+\cot\alpha\sin(m\alpha)$. En el plano de suma cero, la forma $\langle(u_{j+1}-u_j)^2\rangle$ es $3\langle u_j^2\rangle$. Completar el cuadrado da el máximo en $u_j=(2B/3)\sin(mt_j)$. Como $3\nmid2m$, los promedios de $\sin^2(mt_j)$ y de $f_j f_{j+1}$ son $1/2$ y $\cos(m\alpha)/2=-1/4$. El valor máximo del término cuadrático es $-1/4+B^2/3$. Dividir además por el área del cuerpo radial, $\pi(1+\epsilon^2/2)$, resta $1/2$.
+En efecto, en la parametrización por normal, el módulo de $(h+ih')e^{iu}$ es $1+\epsilon f(u)+\tfrac12\epsilon^2 f'(u)^2+O_f(|\epsilon|^3)$ y su argumento es $u+\epsilon f'(u)+O_f(\epsilon^2)$. Sustituir el inverso $u=t-\epsilon f'(t)+O_f(\epsilon^2)$ da el signo de $g$ indicado.
 
-En la familia de soporte del enunciado, el radio polar real es
+Parametrizamos los ángulos polares de un triángulo cercano al regular por $t_j+\epsilon u_j$, con $\sum_j u_j=0$. Por el área orientada, dividida por el área del triángulo regular, el término lineal es $2\langle f_j\rangle=0$. Al expandir los tres productos de radios y los senos de los incrementos, el término cuadrático es
 \[
- R(t)=1+\epsilon f(t)-\tfrac12\epsilon^2 f'(t)^2+O_m(|\epsilon|^3).
+ \langle f_j f_{j+1}\rangle+2\langle g_j\rangle
+   +\langle G_j u_j\rangle-\tfrac12\langle(u_{j+1}-u_j)^2\rangle .
 \]
-Se obtiene al tomar módulo y argumento de $(h+ih')e^{it}$ y reexpresar el módulo en función del argumento polar. El término adicional $g=-f'^2/2$ modifica el coeficiente normalizado en $2(\langle g_j\rangle-\int g/(2\pi))$. Se anula porque $g$ contiene sólo las frecuencias cero y $2m$. Por último $\cot\alpha\sin(m\alpha)=-\sigma_m/2$.
+En el plano de suma cero la forma de diferencias es $3\langle u_j^2\rangle$. Como $\sum_j G_j=0$, el máximo transversal corresponde a $u_j=G_j/3$ y el término ganado es $\langle G_j^2\rangle/6$. El área del cuerpo es $\pi[1+\epsilon^2(\overline{f^2}+2\bar g)+O_f(|\epsilon|^3)]$. Dividir por ella da $Q_f$.
 
-La maximización local da la global para $\epsilon$ pequeño: por compacidad todo máximo se acerca a la familia de triángulos regulares, salvo reordenamiento. En las dos direcciones de suma cero el hessiano del área en el disco es definido negativo, como muestra el término de diferencias cuadráticas. El teorema de la función implícita da un único máximo transversal por fase en esa vecindad, con desplazamiento $\epsilon u+O_m(\epsilon^2)$ y resto uniforme en la fase compacta. El coeficiente cuadrático es independiente de la fase y por eso también vale tras maximizar en ella.
+Por compacidad, los máximos globales se acercan a la familia de triángulos regulares cuando $\epsilon\to0$. Para cada fase, el hessiano transversal del área en el disco es definido negativo y su forma cuadrática se acaba de calcular. El teorema de la función implícita da el máximo transversal local, único cerca del regular y con desplazamiento $\epsilon G_j/3+O_f(\epsilon^2)$. La compacidad del círculo de fases hace uniforme el resto. Así, maximizar en la fase produce el desarrollo del máximo global.
+
+Al promediar $Q_f$ en $\phi$, desaparece el término con $g$. La ortogonalidad trigonométrica hace diagonal el promedio de cada uno de los términos restantes. Para $\cos(mt)$ el promedio de $f_j f_{j+1}$ es $\cos(m\alpha)/2=-1/4$ y $\overline{f^2}=1/2$. La fuerza es $2B_m\sin(mt_j)$ con $B_m=-m+\cot\alpha\sin(m\alpha)=-m-\sigma_m/2$. La media de su cuadrado, dividida por seis, es $B_m^2/3$. Para el seno se obtienen los mismos promedios y la contribución cruzada del seno con el coseno es cero. Esto prueba la identidad diagonal.
+
+Los factores son cero para $m=1,2$ y positivos para cada $m\ge4$ con $3\nmid m$. Como el máximo es al menos el promedio, cualquier frecuencia mayor que dos da detección. Si sólo aparecen frecuencias uno y dos, la de orden uno se elimina por traslación exacta del cuerpo. Para una frecuencia dos, la función $Q_f$ es constante porque los productos contienen sólo las frecuencias cero y cuatro, y el promedio de los tres vértices elimina la cuatro. Su valor es cero. Se concluye la equivalencia.
 \end{proof}
-Para $m=1,2$ el coeficiente vale cero. Para $m=4,8,16,32$ vale $6,18,90,330$. El orden cuadrático detecta cualquiera de estos modos puros con amplitud no nula y deja indeterminado su signo. Los restos dependen de $m$ y se requiere convexidad, por ejemplo $|\epsilon|(m^2-1)<1$. Sigue abierta la identificación simultánea y estable de superposiciones de armónicos con mediciones ruidosas.
 
-\paragraph{Contraste.} El programa evalúa directamente los vértices en coordenadas de soporte en tres fases y seis frecuencias. Comprueba el coeficiente por una diferencia simétrica con 70 cifras de trabajo. La demostración de optimalidad es analítica. Para la desigualdad isoperimétrica de partida véase E. Sas (1939), \href{https://www.numdam.org/item/CM_1939__6__468_0/}{\emph{Über eine Extremumeigenschaft der Ellipsen}}. Los resultados históricos sobre productos primos y geometría afín se conservan en la nota de noviembre.
+\section{Acoplamiento y pérdida de información}
+Para un armónico puro la media sobre los tres vértices elimina la frecuencia $2m$. En consecuencia $Q_f$ es constante y, para amplitud uno, sus valores en $m=4,8,16,32$ son $6,18,90,330$, respectivamente.
+
+Si $f(t)=A\cos(4t)+B\cos(8t)$, el producto genera la frecuencia doce, que sí conserva la media sobre los tres vértices. En $Q_f$, las contribuciones cruzadas de $\langle f_j f_{j+1}\rangle$, $2\langle g_j\rangle$ y $\langle G_j^2\rangle/6$ son respectivamente $-AB/2$, $32AB$ y $-45AB/2$, todas multiplicadas por $\cos(12\phi)$. Por tanto
+\[
+ Q_f(\phi)=6A^2+18B^2+9AB\cos(12\phi),\qquad
+ \max_\phi Q_f(\phi)=6A^2+18B^2+9|AB|.
+\]
+Este acoplamiento cambia incluso el valor máximo. Por ejemplo, $f(t)=\cos(4t)+\cos(8t)$ y $f(t)=\sqrt{11/2}\cos(4t)$ producen ambos coeficiente máximo $33$, aunque sus soportes espectrales son distintos. Sigue abierta la reconstrucción estable de una mezcla al disponer de varios tamaños de polígonos o de términos de orden superior.
+
+\paragraph{Contraste.} El verificador evalúa áreas directamente con las coordenadas de soporte y 70 cifras, para modos puros y para mezclas. La coincidencia con el coeficiente se comprueba mediante una diferencia simétrica. Para la desigualdad isoperimétrica de partida véase E. Sas (1939), \href{https://www.numdam.org/item/CM_1939__6__468_0/}{\emph{Über eine Extremumeigenschaft der Ellipsen}}. Los resultados históricos sobre productos sobre primos y geometría afín se conservan en la nota de noviembre.
 \end{document}
