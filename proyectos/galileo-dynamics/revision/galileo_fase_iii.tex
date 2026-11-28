@@ -8,13 +8,14 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[spanish,es-nodecimaldot]{babel}
 \usepackage{fontspec}
+\usepackage{mathtools}
 \usepackage{unicode-math}
 \setmainfont{Latin Modern Roman}
 \setsansfont{Latin Modern Sans}
 \setmonofont{Latin Modern Mono}[Scale=0.88]
 \setmathfont{Latin Modern Math}
 \usepackage[margin=20.6mm,top=23.2mm,bottom=22mm,headheight=15pt,headsep=10pt]{geometry}
-\usepackage{mathtools,graphicx,booktabs,tabularx,array,multirow,siunitx}
+\usepackage{graphicx,booktabs,tabularx,array,multirow,siunitx}
 \usepackage[most]{tcolorbox}
 \usepackage{xcolor,microtype,enumitem,titlesec,fancyhdr,caption}
 \usepackage{tikz}
@@ -187,7 +188,7 @@ Con $b=c=0$, $v(t)=a_0t$ y
 \end{equation}
 La unicidad procede de integrar $\ddot s=a_0$ con las dos condiciones iniciales. Por ello, \emph{una curva genuinamente diferente no puede satisfacer exactamente estas mismas condiciones en todos los tiempos}. Las observaciones finitas no bastan por sí solas para establecer la constancia de la aceleración.
 
-\subsection{Resistencia lineal: exponencial y Lambert \(W\)}
+\subsection{Resistencia lineal: exponencial y Lambert \texorpdfstring{\(W\)}{W}}
 Para $c=0$, $b>0$,
 \begin{equation}
 \boxed{s_\ell(t)=\frac{a_0}{b^2}\bigl(bt-1+e^{-bt}\bigr).}
@@ -202,7 +203,7 @@ La rama principal produce $t\ge0$ y, para $s=0$, $W_0(-e^{-1})=-1$. La familia \
 \[s_\ell(t)=\tfrac12a_0t^2-\tfrac16a_0bt^3+O(t^4),\]
 que muestra cómo surge una corrección cúbica desde fuerzas clásicas ordinarias.
 
-\subsection{Resistencia cuadrática: la función \(\log\cosh\)}
+\subsection{Resistencia cuadrática: la función \texorpdfstring{\(\log\cosh\)}{log cosh}}
 Para $b=0$, $c>0$,
 \begin{equation}
 \boxed{s_q(t)=\frac1c\log\cosh\!\bigl(\sqrt{a_0c}\,t\bigr),\quad
@@ -245,7 +246,7 @@ Este argumento de \emph{forma normal} explica el exponente crítico $-1/2$, pero
 \section{Método de inferencia: competir en datos no utilizados para ajustar}
 En el conjunto abierto de 2026 la variable experimental más directamente observada es el tiempo correspondiente a distancias espaciales nominales. Para no invertir arbitrariamente los errores se ajustó
 \begin{equation}
-\min_{\boldsymbol\phi}\sum_{i}\big[t_i-t(s_i;\boldsymbol\phi)\big]^2.
+\min_{\symbfit{\phi}}\sum_{i}\big[t_i-t(s_i;\symbfit{\phi})\big]^2.
 \label{eq:ls}
 \end{equation}
 Cinco familias se compararon en igualdad de procedimiento: Galileo ($t=C\sqrt{s}$); desfase temporal ($t=t_0+C\sqrt{s}$); potencia libre ($t=Cs^q$); solución inversa de arrastre lineal; solución inversa de arrastre cuadrático. En las familias de resistencia se impusieron coeficientes no negativos y se respetó el límite en resistencia cero. Para cada objeto se practicó \emph{leave-one-trial-out}: entrenar con cuatro recorridos y predecir el quinto. Como diagnóstico separado se entrenó con $s\le60$ pulgadas y se extrapoló a $s>60$ pulgadas, con un propósito diferente al de la validación por ensayo.
@@ -400,10 +401,10 @@ Para $v>0$, usando $\dot v=v\,\dd v/\dd s=\tfrac12\dd(v^2)/\dd s$, resulta
 \[\frac{\dd}{\dd s}\left[\frac12M(s)v^2\right]=-U'(s)-D(s,v).\]
 Se obtiene así \eqref{eq:maestra}. Si $M(s)$ es constante, $U'(s)=-mg\sin\theta$ y $D=F_0+k_1v+k_2v^2$, recuperamos la ecuación diferencial \eqref{eq:riccati}.
 
-\subsection{Inversión por Lambert $W$ y dominio físico}
+\subsection{Inversión por Lambert \texorpdfstring{$W$}{W} y dominio físico}
 De $s=a_0b^{-2}(bt-1+e^{-bt})$ escribimos $X=1+b^2s/a_0$, $y=bt$, $e^{-y}=X-y$. Con $z=y-X$ resulta $z e^z=-e^{-X}$. Por definición $z=W_0(-e^{-X})$. Elegimos $W_0$ porque para $s>0$ da la rama temporal creciente $y>0$; la segunda rama real no satisface la evolución temporal requerida desde el origen con velocidad creciente. El límite $b\to0$ reproduce $t=\sqrt{2s/a_0}$.
 
-\subsection{Inversión de $\log\cosh$ y expansión}
+\subsection{Inversión de \texorpdfstring{$\log\cosh$}{log cosh} y expansión}
 Partiendo de $s=c^{-1}\log\cosh(\sqrt{a_0c}\,t)$, se obtiene $\cosh(\sqrt{a_0c}\,t)=e^{cs}$ y por inversión monotónica sobre $t\ge0$ resulta \eqref{eq:logcosh}. La serie $\log\cosh z=z^2/2-z^4/12+O(z^6)$ da $s=\tfrac12a_0t^2-\tfrac1{12}a_0^2ct^4+O(t^6)$.
 
 \subsection{Equivalencia de ángulo y pérdida: demostración corta}

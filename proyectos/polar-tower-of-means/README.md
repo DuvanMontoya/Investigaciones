@@ -20,4 +20,6 @@ Para cuatro raíces complejas arbitrarias, la simetría reduce la prueba a segui
 
 Se corrigió la pendiente de la recta que une el vértice con el punto (0,4) en la figura parabólica. Su intersección con el eje es 8/5. Un verificador exacto contrasta el polinomio característico de la compresión con la derivada, la desigualdad armónica y la identidad de eliminación en 80 listas de raíces positivas, incluidas listas con repeticiones. [Verificador](revision/verificar_torre.py)
 
-## Qué sigue abierto\n\nQuedan abiertas la clasificación de las cuárticas con razón doble algebraica no real, la clasificación general en grados superiores, la compactificación en colisiones y la extensión a varias variables. La revisión de noviembre se concentra en los problemas A–C y en la cancelación de factores del mapa con multiplicidades. [Auditoría de julio](auditoria/Auditoria_2026-07-30.md) · [Versión y procedencia](VERSION.md)
+## Qué sigue abierto
+
+Quedan abiertas la clasificación de las cuárticas con razón doble algebraica no real, la clasificación general en grados superiores, la compactificación en colisiones y la extensión a varias variables. La revisión de noviembre se concentra en los problemas A–C y en la cancelación de factores del mapa con multiplicidades. [Auditoría de julio](auditoria/Auditoria_2026-07-30.md) · [Versión y procedencia](VERSION.md)

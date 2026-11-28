@@ -70,6 +70,10 @@ En la [edición 94f55f5](https://github.com/DuvanMontoya/Investigaciones/tree/94
 
 Las 648 páginas recompiladas coincidieron con las publicadas al extraer el texto omitiendo espacios y al renderizar cada página en color con Poppler 26.11.0 a 96 puntos por pulgada. Para repetir el cotejo visual, el comando es `pdftoppm -r 96 -png manuscrito.pdf pagina` en ambas versiones, seguido de la comparación de cada par de PNG. Las comprobaciones matemáticas específicas de cada investigación figuran en la tabla anterior.
 
+En la [edición 6e19081](https://github.com/DuvanMontoya/Investigaciones/tree/6e1908106cda9637e5f458320ec5e19892bb636f) se repitió el procedimiento después de las revisiones de la beta-binomial, las cribas cuadráticas, la esfera de Kendall y las tautócronas. Los 36 manuscritos sumaron 661 páginas. En todas coincidieron el texto extraído sin espacios y la imagen a 96 puntos por pulgada. Los registros finales de LaTeX quedaron sin citas ni referencias cruzadas pendientes.
+
+Las correcciones tipográficas posteriores afectaron a 70 páginas repartidas entre Galileo III y IV, la cuadratura del EMV binomial negativo y Medicina pública. Se compiló cada una de estas cuatro fuentes en dos directorios independientes y se compararon sus páginas renderizadas a la misma resolución. Todos los pares coincidieron. Se leyó además el árbol de marcadores de los PDF para comprobar los nombres de las funciones y variables en las cabeceras corregidas.
+
 ## Integridad documental
 
 ```sh

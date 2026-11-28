@@ -20,8 +20,8 @@ Este registro permite identificar líneas mencionadas en el archivo científico 
 | Triángulo como operador evaluativo | Sin fuente independiente. |
 | Flujo Gamma-Pascal Simétrico | Sin fuente independiente. |
 | Unificación de la densidad cuadrática hiperbólica | Referencia histórica, no archivo recuperado. |
-| Esfera de Kendall | [PDF y nota de Kendall](../proyectos/kendall-shape-dynamics/README.md). El PDF carece de adjuntos embebidos. Sigue pendiente main.tex. |
-| Cálculo Residual de Escalas | [Nota de trabajo disponible](../proyectos/residual-scale-calculus/README.md). Sigue pendiente la fuente LaTeX. |
+| Esfera de Kendall | [PDF y nota de Kendall](../proyectos/kendall-shape-dynamics/README.md). El PDF histórico carece de adjuntos y sigue pendiente su fuente original. [La edición revisada sí cuenta con fuente LaTeX](../proyectos/kendall-shape-dynamics/revision/formas_kendall.tex). |
+| Cálculo Residual de Escalas | [Nota de trabajo disponible](../proyectos/residual-scale-calculus/README.md). Sigue pendiente la fuente LaTeX histórica. La [edición revisada](../proyectos/residual-scale-calculus/revision/escalas.tex) desarrolla la inversión exacta con muestras geométricas. |
 
 ## Otros estudios documentados
 
