@@ -2868,6 +2868,43 @@ Icosaedro & 11 & 20 & 2 & 2\\\bottomrule
 \end{tabular}\end{center}
 Por ejemplo, la cuaterna formada por el infinito y las tres raíces cúbicas de la unidad da el mapa $(4-z^3)/(3z^2)$. El polo doble $0$ va al infinito, fijo. Para $\omega^3=1$, cada $-2\omega$ va a $\omega$, fijo. Esta clase cuártica tiene cuatro críticos simples, mientras que la del cuadrado tiene dos críticos dobles, y por ello son distintas. Las simetrías y los mapas icosaédricos de grados 11 y 19 aparecen en la literatura de dinámica racional; véase Doyle y McMullen, \emph{Solving the quintic by iteration}, Acta Math. 163 (1989), \href{https://math.dartmouth.edu/~doyle/docs/icos/icos.pdf}{151--180}. Aquí la prueba identifica el mapa directamente a partir del divisor de raíces de la obra. La clasificación general fuera de las configuraciones tratadas sigue abierta.
 
+\begin{theorem}[Cuatro raíces en una circunferencia generalizada]
+Para cuatro raíces distintas contenidas en una circunferencia o recta de la esfera de Riemann, el mapa polar es poscríticamente finito si y solo si la cuaterna es armónica, es decir, alguna ordenación tiene razón doble $2$. En este caso los dos críticos dobles forman un ciclo de período dos. En la familia de todas las cuaternas complejas, la finitud poscrítica exige que la razón doble sea algebraica.
+\end{theorem}
+\begin{proof}
+Una cuaterna compleja admite la forma $F_a(z)=z^4+az^2+1$, $a^2\ne4$, después de un cambio de coordenada. En efecto, las tres transposiciones dobles conservan la razón doble y son realizadas por involuciones de Möbius. Conjuguemos la primera a $z\mapsto-z$. Una segunda, que conmuta con ella y es distinta, intercambia cero e infinito y tiene forma $k/z$; una homotecia la lleva a $1/z$. Ningún vértice es fijo por una transposición doble. La órbita de cualquier vértice es por tanto $\{r,-r,1/r,-1/r\}$. La covariancia del mapa permite trabajar en esta coordenada.
+
+El mapa y la coordenada del cociente por el grupo de cuatro elementos son
+\[
+ \Phi_a(z)=-\frac{az^2+2}{z(2z^2+a)},\qquad h(z)=z^2+z^{-2}.
+\]
+Para $a\ne0$ el numerador de la derivada, salvo factor constante, es
+$2az^4+(12-a^2)z^2+2a$. En particular, el divisor crítico es la fibra
+de $h$ sobre $s_0=(a^2-12)/(2a)$, con multiplicidades. Esta afirmación
+incluye los polos por el wronskiano homogéneo. Cuando $a=0$, el mapa
+$-z^{-3}$ permuta sus críticos $0,\infty$.
+Al sustituir se obtiene $h\circ\Phi_a=Q_a\circ h$, donde
+\[
+ Q_a(s)=s-\frac{4(a^2-4)(a+s)(s^2-4)}{(2as+a^2+4)^2}.
+\]
+Así todos los críticos tienen órbita finita si y solo si $s_0$ tiene órbita finita bajo $Q_a$: cada fibra de $h$ tiene a lo sumo cuatro puntos. La identidad se interpreta en la recta proyectiva, también cuando un denominador se anula.
+
+Para una cuaterna sobre una circunferencia generalizada, un cambio de Möbius la lleva a la recta real. Ordenarla permite elegir una razón doble $\lambda>1$. Los cuatro puntos $-r,-1/r,1/r,r$ con $r>1$ realizan, en ese orden y con la convención $(z_3-z_1)(z_4-z_2)/[(z_3-z_2)(z_4-z_1)]$, el valor $(r+1/r)^2/4$, que recorre $(1,\infty)$. Sus raíces corresponden al parámetro $-(r^2+r^{-2})$. La rotación $z\mapsto iz$ cambia el signo del parámetro, de modo que basta estudiar $a=r^2+r^{-2}>2$. Entonces $\lambda=(a+2)/4$ para esta ordenación. Además
+\[
+ Q_a(s)-2=\frac{(s-2)(4s+4+4a-a^2)^2}{(2as+a^2+4)^2},\qquad
+ s_0-\frac{a^2-4a-4}{4}=\frac{(6-a)(a^2-4)}{4a}.
+\]
+Para $2<a<6$ se tiene $-2<s_0<2$. En $[s_0,2)$ el denominador es positivo,
+$Q_a(s)-s>0$ y $Q_a(s)<2$, pues el único contacto adicional con $2$ está
+por debajo de $s_0$. La órbita es estrictamente creciente. Para $a>6$
+se tiene $s_0>2$ y en $(2,s_0]$ se cumple $2<Q_a(s)<s$, pues el contacto
+adicional está por encima de $s_0$. La órbita es estrictamente decreciente.
+En ambos casos converge a dos por continuidad y la fórmula de los puntos fijos, sin alcanzarlo. Si $a=6$, el crítico cociente es $2$, y $\Phi_6$ intercambia $1$ y $-1$, críticos dobles. El valor real correspondiente es $\lambda=2$, precisamente la clase armónica (sus otras razones dobles son $-1$ y $1/2$).
+
+Finalmente, como funciones racionales de $a$ sobre $\mathbb Q$, dos iterados distintos de $s_0(a)$ jamás coinciden idénticamente: la especialización $a=3$ los distingue por el argumento anterior. Si una cuaterna compleja es poscríticamente finita, una igualdad entre iterados da por tanto una ecuación polinómica no nula sobre $\mathbb Q$ después de homogeneizar y eliminar denominadores. Para un parámetro trascendente ningún denominador polinómico no nulo se anula, así que tal igualdad es imposible. Las raíces de $F_a$ para $a$ algebraico, y por ello sus razones dobles, son algebraicas. La afirmación se refiere al módulo de la configuración y se conserva por cualquier conjugación de Möbius.
+\end{proof}
+En particular, la subfamilia de cuatro entradas reales positivas de la torre queda clasificada por su razón doble. La condición de algebraicidad es necesaria en el módulo complejo; por ejemplo $a=3$ es algebraico y su órbita crítica es infinita.
+
 \subsection{Problema D: compactificación modular}
 
 Cuando las raíces colisionan, el grado del mapa polar disminuye después de cancelar

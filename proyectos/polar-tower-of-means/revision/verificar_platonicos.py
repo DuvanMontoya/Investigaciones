@@ -46,3 +46,33 @@ for name,expr,n,centers,local,fixed_image in cases:
             return sum(P.nth(i)*x**i*y**(degree-i) for i in range(degree+1))
         assert (apply(N)*y-apply(D)*x if fixed_image else apply(D))==0
     print(f"{name}: {centers} centros, grado local {local}")
+
+
+def verify_quartic_quotient():
+    a, v = sp.symbols("a v")
+    polynomial = z**4+a*z**2+1
+    phi = sp.cancel(z-4*polynomial/polynomial.diff(z))
+    h = z**2+z**-2
+    denominator = (2*a*v+a**2+4)**2
+    quotient = v-4*(a**2-4)*(a+v)*(v**2-4)/denominator
+    assert sp.cancel(h.subs(z, phi)-quotient.subs(v, h)) == 0
+    n, d = sp.fraction(phi)
+    wronskian = sp.expand(n.diff(z)*d-n*d.diff(z))
+    assert sp.expand(wronskian-(2*a*z**4+(12-a**2)*z**2+2*a)) == 0
+    first = (a**2-12)/(2*a)
+    assert sp.cancel((quotient-2)*denominator-(v-2)*(4*v+4+4*a-a**2)**2) == 0
+    assert sp.cancel(first-(a**2-4*a-4)/4-(6-a)*(a**2-4)/(4*a)) == 0
+    assert sp.factor(wronskian.subs(a,6)) == 12*(z-1)**2*(z+1)**2
+    assert phi.subs({z:1, a:6}) == -1 and phi.subs({z:-1, a:6}) == 1
+    parameters = [sp.Rational(j,4) for j in range(9,49) if j != 24]
+    for parameter in parameters:
+        step = quotient.subs(a, parameter)
+        value = first.subs(a, parameter)
+        for _ in range(4):
+            following = step.subs(v, value)
+            assert (value < following < 2) if parameter < 6 else (2 < following < value)
+            value = following
+    print(f"Cuártica: semiconjugación exacta y {4*len(parameters)} pasos con signo certificado.")
+
+
+verify_quartic_quotient()
