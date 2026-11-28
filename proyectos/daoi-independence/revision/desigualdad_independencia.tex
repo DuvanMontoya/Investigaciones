@@ -111,7 +111,7 @@
 \end{titlepage}
 
 \begin{abstract}
-Se establece una desigualdad algebraica explícita para la probabilidad de excedencia de la suma de dos variables aleatorias independientes $U,V$ cuando únicamente se conocen el segundo momento de $U$ y un momento de orden $p\in(0,1]$ de $V$. Bajo condiciones verificables sobre los momentos normalizados $A,B$, la \emph{DAOI} evita tanto la optimización en leyes de probabilidad como la resolución de la ecuación extremal implícita. Se presenta una prueba autocontenida a partir de la reducción a marginales de dos puntos, la monotonía de una variable de soporte y una mayorante parabólica con resto de Taylor controlado. Para $A\in(0,1)$ fijo, en el régimen interior, la brecha de la cota frente al supremo minimax exacto es de orden $O(B^4)$, una precisión superior al $O(B^3)$ inicialmente propuesto. Para $p=1$ se obtiene además el supremo exacto por una raíz cuadrada en el régimen admisible. Se incluye una versión enteramente racional salvo por la raíz cuadrada $\sqrt A$, un refuerzo global válido y una aplicación a convergencia en probabilidad. La originalidad bibliográfica del resultado particular queda pendiente de una revisión exhaustiva de antecedentes.
+Se establece una desigualdad algebraica explícita para la probabilidad de excedencia de la suma de dos variables aleatorias independientes $U,V$ cuando únicamente se conocen el segundo momento de $U$ y un momento de orden $p\in(0,1]$ de $V$. Bajo condiciones verificables sobre los momentos normalizados $A,B$, la \emph{DAOI} evita tanto la optimización en leyes de probabilidad como la resolución de la ecuación extremal implícita. Se presenta una prueba autocontenida a partir de la reducción a marginales de dos puntos, la monotonía de una variable de soporte y una mayorante parabólica con resto de Taylor controlado. Para $A\in(0,1)$ fijo, en el régimen interior, la brecha de la cota frente al supremo minimax exacto es de orden $O(B^4)$, una precisión superior al $O(B^3)$ inicialmente propuesto. En todo el dominio se obtiene el supremo mediante dos valores de borde y a lo sumo un valor interior. Para $p=a/b$ racional reducido, la rama interior tiene grupo $S_{a+b}$, lo que clasifica su expresibilidad por radicales. Se incluye una versión enteramente racional salvo por la raíz cuadrada $\sqrt A$, un refuerzo global válido y una aplicación a convergencia en probabilidad. La originalidad bibliográfica del resultado particular queda pendiente de una revisión exhaustiva de antecedentes.
 \end{abstract}
 
 \begin{notebox}
@@ -200,7 +200,7 @@ Esto se ve tomando $u_2\in[\sqrt A,1-B^{1/p}]$: la función $u_2^{-2}(1-u_2)^{-p
 Los casos unilaterales de \eqref{eq:unilateral} se obtienen en los bordes $(x,y)=(0,B^{1/p})$ y $(\sqrt A,0)$ del mismo rectángulo. Esto demuestra \eqref{eq:bidim}.\end{proof}
 
 \begin{notebox}
-La reducción anterior es una \emph{caracterización exacta} del problema minimax, pero aún exige una maximización en dos variables. La DAOI reemplazará dicha maximización por una expresión cerrada, bajo hipótesis comprobables directamente con $A,B,p$.
+La reducción anterior es una \emph{caracterización exacta} del problema minimax, cuya maximización se resuelve en el teorema~\ref{thm:lista-global}. La DAOI reemplazará dicha maximización por una expresión cerrada, bajo hipótesis comprobables directamente con $A,B,p$.
 \end{notebox}
 
 \section{Teorema principal: desigualdad DAOI}
@@ -326,6 +326,47 @@ los dos candidatos de la fórmula cubren también el caso en que el primer
 cruce está fuera del intervalo.
 \end{proof}
 
+\subsection{El óptimo global sin las condiciones de la mayorante}
+\begin{theorem}[Lista exacta en todo el régimen no trivial]\label{thm:lista-global}
+Supongamos \eqref{eq:nontrivial} y $0<p\le1$. Formemos una lista con los dos números
+\[
+ \frac{A}{(1-B^{1/p})^2},\qquad \frac{B}{(1-\sqrt A)^p}.
+\]
+Pongamos $x_*=1/(p+2)$, $B_*=G_p(x_*)$. Si $0<B<B_*$, sea $x_-$ la única solución de $G_p(x)=B$ en $(0,x_*)$. Cuando además $x_-\le\sqrt A$, añadamos $F(x_-,0)$ a la lista. Su máximo es exactamente $M(A,B,p)$. Para $p=1$ se aplica la raíz cuadrada del corolario anterior con $B_*=2/9$. Si $\sqrt A+B^{1/p}\ge1$, el óptimo vale uno. Si un momento es cero se usa Markov con igualdad, por ejemplo $M(0,B,p)=\min(1,B)$.
+\end{theorem}
+\begin{proof}
+Fijemos $x$ en el rectángulo de \eqref{eq:bidim}. Pongamos $s=1-y$, $t=1-x$, de modo que $s>x$ y $0<y<t$ en el interior. Dividiendo el miembro derecho de \eqref{eq:H} por el factor positivo $p y^{p-1}(t-y)s$, el signo de $F_y$ coincide con el de
+\[
+ 2(A-x^2)\,J(t/y)-(s^2-A)(1+x/s),\qquad
+ J(z)=\frac{z^p-1}{p(z-1)}=\int_0^1(1+v(z-1))^{p-1}\,dv .
+\]
+Como $p\le1$, $J(t/y)$ no decrece cuando $y$ aumenta. El segundo término que se resta decrece estrictamente, porque la derivada de $(s^2-A)(1+x/s)$ respecto de $s$ vale $2s+x+Ax/s^2>0$. Así, el signo de $F_y$ solo puede pasar de negativo a positivo. El máximo en $y$ ocurre en un extremo. En $y=B^{1/p}$ la segunda masa superior es cero y $F=(A-x^2)/((1-B^{1/p})^2-x^2)$ se maximiza en $x=0$. En $y=0$ se tiene \eqref{eq:phi}. Las identidades \eqref{eq:dphi} y \eqref{eq:Gderiv} valen sin las condiciones de la mayorante. La derivada es inicialmente positiva y su único posible cambio de positivo a negativo ocurre en el primer cruce $x_-$. Al tocar el nivel $B=B_*$ no cambia de signo. Solo queda comparar ese candidato, cuando pertenece al intervalo, con $F(\sqrt A,0)$ y con el extremo de la otra arista. Las marginales de \eqref{eq:alphabeta} realizan cada candidato.
+\end{proof}
+
+\subsection{Clasificación por radicales para exponentes racionales}
+\begin{theorem}\label{thm:radicales-global}
+Sea $p=a/b$ en términos coprimos, $1\le a\le b$. Como función algebraica del nivel genérico $B$, el candidato interior $x_-$ tiene grado $a+b$ y grupo geométrico $S_{a+b}$. Lo mismo vale para el valor óptimo en un intervalo donde domina esa rama, sobre el cuerpo de parámetros $\mathbb C(A,B)$. Por tanto la lista global puede evaluarse por radicales y comparaciones para $p=1,1/2,1/3$. Para los demás $p$ racionales no existe una fórmula genérica por radicales válida también en la región donde domina el candidato interior.
+\end{theorem}
+\begin{proof}
+Con $u=(1-x)^{1/b}$, la ecuación $B=G_p(x)$ se convierte en la aplicación racional de grado $n=a+b$
+\[
+ B=R(u)=\frac{2b(1-u^b)u^a}{2(a+b)-(a+2b)u^b}.
+\]
+Numerador y denominador son coprimos. Además $u^b=1-x$ y $u^a=B[p+(p+2)x]/(2x)$ permiten recuperar $u$ racionalmente de $B,x$ por Bézout. El recubrimiento de la esfera de $B$ por la esfera de $u$ es conexo, así que su monodromía genérica es transitiva.
+
+Sobre cero y sobre infinito solo $u=0$ y $u=\infty$, respectivamente, pueden ramificarse, con índice $a$. Las otras $b$ preimágenes en cada fibra son simples. Fuera de ellas, la regla de la cadena y \eqref{eq:Gderiv} dan puntos críticos simples en $u^b=2$ y $u^b=(p+1)/(p+2)$. Los valores en cada órbita se obtienen multiplicando uno de ellos por las $b$ raíces de la unidad, pues $R(\zeta u)=\zeta^a R(u)$ para $\zeta^b=1$. Sus módulos son $2^p$ y $B_*<1$, respectivamente. Los $2b$ valores son todos distintos. Cada lazo pequeño alrededor de uno de esos valores permuta solo las dos ramas que se unen en el punto crítico: actúa por una transposición.
+
+Supongamos que existiera una partición invariante en bloques de tamaño estrictamente entre uno y $n$. Cada transposición actúa trivialmente en los bloques, pues mover un bloque entero movería más de dos letras. Los lazos de ramificación generan el grupo y su producto, en orden alrededor de la esfera, es la identidad. En el cociente sobre los bloques solo quedarían el lazo de cero y el de infinito, inversos uno de otro. La acción inducida sería cíclica y transitiva. Pero el lazo de cero fija las preimágenes simples de cero y por ello fija al menos un bloque. Esto contradice la transitividad de una permutación cíclica sobre más de un bloque. El grupo es primitivo. Las aristas correspondientes a los conjugados de una transposición forman un grafo cuyas componentes son bloques; por primitividad el grafo es conexo y sus transposiciones generan $S_n$. Usamos la correspondencia clásica entre monodromía y grupo de Galois de la clausura normal de una función algebraica compleja \cite{miranda}.
+
+En un punto estacionario, sustituir $B=G_p(x)$ en \eqref{eq:phi} da $F(x,0)=A+(1-A)J_p(x)$, donde
+\[
+ J_p(x)=\frac{x[2-(p+2)x]}{(1-x)[p+(p+2)x]} .
+\]
+La función $J_p(1-u^b)$ no pertenece a $\mathbb C(B)$: $u=1$ y $u=0$ están sobre $B=0$, pero en el primero vale cero y en el segundo tiene un polo. El estabilizador de una letra es maximal en $S_n$. Por la correspondencia de Galois la extensión $\mathbb C(B)\subset\mathbb C(u)$ no tiene cuerpos intermedios propios. Así $J_p$ genera el cuerpo de la rama. Añadir el parámetro independiente $A$ conserva los grados y el grupo.
+
+El candidato interior domina en una región abierta: para $A=B\downarrow0$ los dos valores de borde son equivalentes a $B$, mientras que $F(0,0)=2B-B^2$ ya los supera. La comparación es estricta y persiste en un entorno. El grupo $S_n$ es resoluble exactamente si $n\le4$. En esos grados se escoge la raíz en el intervalo indicado (permitiendo radicales complejos intermedios). En grados superiores la obstrucción se aplica al valor genérico en la región interior, aunque algunos parámetros concretos y las ramas de borde admiten fórmulas sencillas.
+\end{proof}
+
 \subsection{Mayorante parabólica y cálculo del vértice}
 Para todo $x\in[0,x_0]$, el teorema de Taylor con resto de Lagrange da
 \begin{equation}\label{eq:taylor}
@@ -365,18 +406,18 @@ La construcción original anticipaba un error $O(B^3)$. El desarrollo correcto m
 Sea $A\in(0,1)$ fijo. La conclusión siguiente es válida en cualquiera de estos casos:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $0<p<1$ fijo y $B\to0^+$;
-\item $p=1$, $B\to0^+$ y $0<A<2-\sqrt3$.
+\item $p=1$, $B\to0^+$ y $0<A<1/3$.
 \end{enumerate}
-Para $B$ suficientemente pequeño se cumplen las condiciones DAOI, la rama interior domina a la de frontera y
+Para $B$ suficientemente pequeño, la rama interior da el óptimo y la expresión $U_{\Int}$ de \eqref{eq:uint} satisface
 \begin{equation}\label{eq:fourth}
 \boxed{\displaystyle
 U_{\Int}(A,B,p)-M(A,B,p)
 =(1-A)\frac{p^4(7p^2+21p+26)}{96}\,B^4+O(B^5).}
 \end{equation}
-En particular, la brecha es $O(B^4)$ y, con mayor razón, $O(B^3)$.
+Para $p=1$ y $1/3\le A<1$ fijo, se tiene en cambio $M(A,B,1)=A/(1-B)^2$ para $B$ suficientemente pequeño.
 \end{theorem}
 \begin{proof}
-Para $0<p<1$, el miembro izquierdo de la segunda condición de \eqref{eq:regime} tiende a cero, mientras el derecho converge a $p(1-A)^2>0$. Para $p=1$, la condición converge a $2A\leq(1-A)^2$; la desigualdad estricta se asegura cuando $A<2-\sqrt3$. Las restantes condiciones se cumplen para $B$ pequeño, ya que $x_0\to0$ y $\gamma\to1$.
+Por el teorema~\ref{thm:lista-global}, basta comparar las tres ramas. La de valor $B/(1-\sqrt A)^p$ tiende a cero. La otra rama de borde es $A+2A B^{1/p}+O(B^{2/p})$. La interior existe para $B$ pequeño, con $x_-\sim pB/2<\sqrt A$, y su valor es $A+(1-A)B+(1-A)p^2 B^2/4+O(B^3)$, como se calcula abajo. Cuando $p<1$, el incremento de la rama de borde es $o(B)$ y el de la rama interior es de orden $B$, de modo que el máximo es interior. Cuando $p=1$, la interior domina si $1-A>2A$ y la de borde si $1-A<2A$. En $A=1/3$ los términos lineales coinciden, pero el borde tiene coeficiente cuadrático $3A=1$, mayor que $(1-A)/4=1/6$. Las expresiones de $x_0,C_0,\gamma$ están definidas para $B$ pequeño en todos estos casos. La comparación exacta evita imponer las condiciones suficientes de \eqref{eq:regime} fuera de su alcance.
 
 El máximo local interior está determinado por $G_p(x_\ast)=B$. El teorema de la función implícita da una raíz analítica cerca de cero con desarrollo
 \begin{equation}\label{eq:xstar-series}
@@ -440,7 +481,7 @@ La fórmula y las condiciones emplean únicamente operaciones aritméticas y la 
 \begin{proof}
 Como $0<B<1$ y $0<p\leq1$, se cumple $B^{1/p}\leq B$ y $B^{(1-p)/p}\leq1$. Las condiciones \eqref{eq:ratregime} implican las de \eqref{eq:regime}. Además, $U_{\Int}\leq U_{\Int}^{\rat}$ porque $\gamma\geq\gamma_{\rat}$, mientras $U_{\fr}\leq B/(1-\sqrt A)$ porque $0<1-\sqrt A<1$. Aplicamos \cref{thm:daoi}.\end{proof}
 
-Para $A\in(0,1)$ fijo y $0<p<1$ (o $p=1$ con $A<2-\sqrt3$), la rama racional interior también tiene brecha de orden $O(B^4)$. Es ligeramente menos ajustada que \eqref{eq:uint}, pero evita cualquier potencia con exponente variable.
+Para $A\in(0,1)$ fijo y $0<p<1$ (o $p=1$ con $A<1/3$), la rama racional interior también tiene brecha de orden $O(B^4)$ cuando $B\to0^+$. En efecto, $x_0=O(B)$ da $C_0^{\rat}-C_0=O(B)$ y $\gamma-\gamma_{\rat}=O(B^2)$, de modo que las dos mayorantes interiores difieren en $O(B^4)$. Es ligeramente menos ajustada que \eqref{eq:uint}, pero evita cualquier potencia con exponente variable.
 
 \subsection{Uso incondicional: tratar correctamente los dominios}
 Fuera del régimen DAOI no se debe evaluar la rama $U_{\Int}$ como si fuera una desigualdad demostrada. Establecemos la siguiente definición universal:
@@ -556,7 +597,7 @@ Las restricciones deben conservarse: no es legítimo aplicar la fórmula interio
 La teoría general de cotas óptimas dadas restricciones de momentos cuenta con antecedentes importantes, en particular los de Bertsimas--Popescu sobre optimización de desigualdades probabilísticas y los de Hoeffding--Shrikhande sobre sumas independientes, estudiados posteriormente por otros autores. Las referencias seleccionadas contextualizan el método, pero no sustituyen una revisión bibliográfica especializada de esta fórmula concreta \cite{bertsimas2005,luczak2017,popescu2005}.
 
 \begin{keybox}
-\textbf{Resultado final.} Bajo independencia y las hipótesis \eqref{eq:regime}, la probabilidad $\PP(|U+V|\geq\varepsilon)$ está acotada por la DAOI de \eqref{eq:daoi}. Para momentos pequeños, la fórmula elimina la optimización y aproxima el supremo exacto con error $O(B^4)$ en el régimen establecido por \cref{thm:fourth}. La expresión racional \eqref{eq:ratbound} permite su uso sin potencias fraccionarias dependientes de $p$.
+\textbf{Resultado final.} El teorema~\ref{thm:lista-global} da el óptimo en todo el dominio y el teorema~\ref{thm:radicales-global} delimita las fórmulas por radicales para $p$ racional. Bajo independencia y las hipótesis \eqref{eq:regime}, la probabilidad $\PP(|U+V|\geq\varepsilon)$ está acotada por la DAOI de \eqref{eq:daoi}. Para momentos pequeños, la fórmula elimina la optimización y aproxima el supremo exacto con error $O(B^4)$ en el régimen establecido por \cref{thm:fourth}. La expresión racional \eqref{eq:ratbound} permite su uso sin potencias fraccionarias dependientes de $p$.
 \end{keybox}
 
 \appendix
@@ -604,6 +645,7 @@ Para la validación computacional se recomienda: (i) verificar las condiciones \
 Esta prueba numérica es complementaria a la demostración analítica, no su sustituto.
 
 \begin{thebibliography}{9}
+\bibitem{miranda} R. Miranda, \emph{Algebraic Curves and Riemann Surfaces}, Graduate Studies in Mathematics 5, American Mathematical Society, 1995.
 \bibitem{bertsimas2005}
 D. Bertsimas e I. Popescu.
 \newblock Optimal inequalities in probability theory: A convex optimization approach.

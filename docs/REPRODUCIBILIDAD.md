@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y cuarenta y tres controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y cuarenta y cuatro controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -11,6 +11,7 @@ El programa reúne ocho verificadores originales y cuarenta y tres controles de 
 | Órbitas de polígonos | Conservación numérica del baricentro en 24 polígonos y razón de áreas de 1/4 en el triángulo de prueba. Otros 56 polígonos contrastan ocho iteraciones con las fórmulas de Fourier. [Verificador espectral](../proyectos/nested-polygon-orbits/revision/verificar_espectro.py) | [Programa y semilla](../proyectos/nested-polygon-orbits/principal/src/content/articles/geometria-dinamica/code/verification.py) |
 | Twists cuadráticos | Criba hasta un millón. El control adicional ejecutado en PARI/GP contrasta directamente 3042 curvas y 5611 lugares impares. [Programa GP](../proyectos/parity-resonance/revision/verificar_curvas.gp). | [Enumeración exacta](../proyectos/parity-resonance/revision/verificar_signos.py) |
 | Desigualdad de independencia | Cifras del ejemplo, raíz por radicales para p = 1 y coeficiente simbólico de la brecha. | [Verificador DAOI](../proyectos/daoi-independence/revision/verificar_daoi.py) |
+| Desigualdad de independencia, óptimo global | Contraste con la malla bidimensional, casos ganadores en cada rama y derivadas de cinco cubiertas racionales. | [Verificador](../proyectos/daoi-independence/revision/verificar_optimo.py) |
 | Cierre certificado | 1041 comprobaciones originales, 14 formas normales racionales y la ecuación del ejemplo con coseno. | [Verificador de la revisión](../proyectos/certified-integration-closure/revision/verificar_cierre.py) |
 | Galileo, fase IV | Diez ajustes con liberación retenida, 3125 remuestreos por objeto y fricción por contacto. | [Verificador y opción de cotejo con la fuente primaria](../proyectos/galileo-dynamics/revision/verificar_galileo.py) |
 | Rigidez, cribas | Pesos racionales de Selberg en tres niveles, clases reducidas módulo 4d y factorización de salidas de entradas primas hasta diez mil. | [Verificador](../proyectos/inert-rigidity/revision/verificar_criba_parabolica.py) |
