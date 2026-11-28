@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y treinta y ocho controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y treinta y nueve controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -36,6 +36,7 @@ El programa reúne ocho verificadores originales y treinta y ocho controles de l
 | Binomial negativa, notas complementarias | Setenta cotas racionales y doce soluciones numéricas cerca de equidispersión. | [Extremos del contorno](../proyectos/negative-binomial-mle/revision/verificar_extremos.py) · [Frontera](../proyectos/negative-binomial-mle/revision/verificar_frontera.py) |
 | Galileo, fases I a III | Se cotejan cuatro transcripciones, 1341 residuos, doce alturas históricas y tres medias fotométricas; se verifica la equivalencia local reloj–arrastre. | [Verificador](../proyectos/galileo-dynamics/revision/verificar_historia.py) |
 | Configuraciones platónicas y normas binarias | Ramificación de los cinco mapas, 10 374 normas y geometría del triángulo parabólico. | [Mapas](../proyectos/polar-tower-of-means/revision/verificar_platonicos.py) · [Normas y geometría](../proyectos/inert-rigidity/revision/verificar_normas.py) |
+| Anclaje, descenso ramificado | Enumera las ocho formas cuadráticas hasta R = 1024, compara los conjuntos de cortes y comprueba la partición de ambos momentos. | [Verificador](../proyectos/valuation-anchoring/revision/verificar_descenso_ramificado.py) |
 | Anclaje, lema histórico | 2495 conteos directos frente a la identidad digital, las diez filas del contraejemplo y 300 casos en potencias altas. | [Verificador](../proyectos/valuation-anchoring/revision/verificar_discrepancia.py) |
 | Extensión de medias a operadores | Cotas de cuarto orden, casos de igualdad y 128 diferencias finitas de dos medidas de momentos. | [Verificador](../proyectos/geometry-of-means/revision/verificar_momentos.py) |
 | Beta-binomial, número de ensayos arbitrario | Seis resultantes sobre los racionales de grados 1, 9, 22, 40, 63 y 91 tras retirar los factores de frontera. | [Verificador](../proyectos/beta-binomial-mle/revision/verificar_grado_general.py) |

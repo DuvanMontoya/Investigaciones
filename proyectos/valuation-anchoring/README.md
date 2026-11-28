@@ -12,6 +12,12 @@ Se revisaron el paso de los truncamientos al segundo momento y las hipótesis de
 
 [Artículo revisado](revision/anclaje_valuaciones.pdf) · [Fuente LaTeX](revision/anclaje_valuaciones.tex) · [Tablas de la nueva ejecución](revision/resultados/README.md)
 
+## Descenso en los primos ramificados
+
+En ocho de los nueve discriminantes de Heegner, multiplicar el radio por el primo ramificado multiplica por ese mismo primo cada corte admisible. La prueba da una identidad exacta de conjuntos. En el caso gaussiano, el número de cortes vale cero en cada radio 2ᵏ y dos en cada radio 5·2ᵏ. Incluso con el corrector local completo, el cociente normalizado vale cero en la primera familia y (2/5) log R en la segunda. Esto refuta la ley puntual histórica.
+
+El descenso determina la fracción de cada momento que proviene de los radios con una valuación dada. Para Δ = −4 se obtiene **V₋₄ ≥ 12A₋₄²/7**. Para los otros siete campos, el artículo da la cota en función del primo ramificado. La cuestión abierta es la concentración para casi todo radio. Un programa independiente enumera normas mediante las ocho formas cuadráticas y contrasta cortes y momentos hasta R = 1024. [Prueba y fórmulas](revision/anclaje_valuaciones.pdf) · [Verificación](revision/verificar_descenso_ramificado.py)
+
 ## Corrección del lema discreto de agosto
 
 Para cualquier primo impar, el número de fallos locales en el intervalo se obtiene exactamente de la suma alternada de los dígitos de 2(R/pᵐ) − 1 en base p. El error de la aproximación de Haar a la densidad tiene orden a lo sumo logarítmico dividido por R. Se exhibe una familia que alcanza ese orden y refuta la cota histórica incluso para el primo 3 fijo. El control independiente enumera 2495 intervalos, coteja las diez filas de agosto y verifica 300 ejemplos de la familia.

@@ -152,7 +152,7 @@ permiten concluir
  \sim V_\Delta\frac{X^3}{\log^2X},
  \qquad 0<\tfrac43 A_\Delta^2\le V_\Delta<\infty.
 \]
-La constante $V_\Delta$ es el límite monótono de sumas dobles de constantes de
+En ocho discriminantes el descenso en un primo ramificado mejora la cota inferior. En particular, $V_{-4}\ge 12 A_{-4}^2/7$. La constante $V_\Delta$ es el límite monótono de sumas dobles de constantes de
 correlación determinadas por el teorema externo; no se afirma que sea un único
 producto de Euler ni que se disponga de un algoritmo numérico uniforme para
 ella. La varianza centrada respecto de
@@ -203,6 +203,7 @@ uniform numerical algorithm. The centered variance around
 $C_\Delta H_\Delta^{\mathrm{loc}}(R)R/\log R$ remains open because the required
 weighted mixed moment is not presently available. Priority claims are limited
 to what can be supported by a documented literature search.
+Ramified-prime descent improves the lower bound in eight discriminants and gives $V_{-4}\ge 12 A_{-4}^2/7$ in the Gaussian case.
 \end{abstract}
 \end{otherlanguage}
 
@@ -1092,6 +1093,21 @@ $1$ módulo $4$ con probabilidad $1/2$. La región impar aporta $1/4$. La
 probabilidad base es $3/4$, que al multiplicarse por $2^{-m}$ produce el
 resultado.
 \end{proof}
+
+\begin{proposition}[Descenso del conjunto de cortes]\label{prop:descenso-ramificado}
+Sea $S_\Delta(R)=\{1\le c<R:R^2-c^2\in\Norm(\OK)\}$. Tomemos $(\Delta,p)=(-4,2)$, o bien un primo impar ramificado $p\equiv3\pmod4$. Entonces
+\[
+ S_\Delta(pR)=pS_\Delta(R),\qquad N_\Delta(pR)=N_\Delta(R)
+\]
+para todo entero $R\ge1$, donde $N_\Delta$ cuenta aquí normas de elementos.
+\end{proposition}
+\begin{proof}
+Para $(-4,2)$ los cuadrados módulo cuatro son cero y uno. En una solución $x^2+y^2+c^2=(2R)^2$, el número de coordenadas impares es múltiplo de cuatro y a lo sumo tres. Todas son pares y la división por dos es reversible.
+
+Para $p$ impar, escribamos $(p)=\mathfrak p^2$. El cuerpo residual en $\mathfrak p$ es $\mathbb F_p$ y la conjugación actúa trivialmente en él. Así, la norma de un entero algebraico se reduce a un cuadrado módulo $p$. Si $p\nmid c$, el valor $(pR)^2-c^2$ se reduce a $-c^2$, que es un no residuo porque $p\equiv3\pmod4$. De aquí $c=pc'$. Si $\Norm(\alpha)=p^2(R^2-c'^2)$, el exponente de $p$ en la norma coincide con el de $\mathfrak p$ en $(\alpha)$, pues el grado residual es uno. Por tanto $\alpha\in\mathfrak p^2=p\OK$, y $\alpha/p$ representa $R^2-c'^2$. La multiplicación por $p$ da la inclusión inversa.
+\end{proof}
+
+En el caso gaussiano, $S_{-4}(1)=\varnothing$ y $S_{-4}(5)=\{3,4\}$. Así $N_{-4}(2^k)=0$ y $N_{-4}(5\cdot2^k)=2$. En la segunda familia, $5$ es escindido y el \cref{thm:gaussian} da $H_{-4}^{\loc}(5\cdot2^k)=2^{-k}$. El cociente $N_{-4}(R)\log R/(R H_{-4}^{\loc}(R))$ vale cero en la primera familia y $(2/5)\log R$ en la segunda. Queda descartado un límite puntual positivo sobre todos los radios. Cada familia contiene $O(\log X)$ radios hasta $X$.
 
 \subsection[El caso Delta=-8]{El caso $\Delta=-8$}
 
@@ -2657,6 +2673,32 @@ varianza centrada requiere información adicional. Para número de clase
 uno se aplica \cref{eq:Nindicator}.
 \end{proof}
 
+\begin{corollary}[Momentos por valuación y mejora de la cota inferior]\label{cor:momentos-por-valuacion}
+En los ocho discriminantes $\Delta=-4,-3,-7,-11,-19,-43,-67,-163$, tome $p=2$ para $\Delta=-4$ y $p=|\Delta|$ en los demás casos. Para $j=1,2$ y $k\ge0$ fijo, la fracción asintótica del momento de orden $j$ que corresponde a $v_p(R)=k$ es
+\[
+ (1-p^{-(j+1)})p^{-k(j+1)}.
+\]
+Además,
+\[
+ V_\Delta\ \ge\ \frac43\,\frac{(p+1)^2}{p^2+p+1}\,A_\Delta^2 .
+\]
+En particular $V_{-4}\ge12 A_{-4}^2/7$.
+\end{corollary}
+\begin{proof}
+Los ocho campos tienen número de clase uno, de modo que el conteo de ideales sin multiplicidad coincide con el de elementos sin multiplicidad de representación. Escribamos $F_j(X)=\sum_{R\le X}N_\Delta(R)^j$. Por la \cref{prop:descenso-ramificado}, la suma en $v_p(R)=k$ es exactamente $F_j(X/p^k)-F_j(X/p^{k+1})$. Los teoremas de primer y segundo momento dan $F_j(X)\sim B_j X^{j+1}/(\log X)^j$, con $B_1=A_\Delta$, $B_2=V_\Delta$. La sustitución da la fracción anunciada.
+
+En $p\nmid R$, la sumación parcial utilizada arriba da
+\[
+ \sum_{\substack{R\le X\\p\nmid R}}R N_\Delta(R)
+ \sim \frac23(1-p^{-2})A_\Delta X^3/\log X.
+\]
+En este mismo conjunto, la suma de $R^2$ es asintótica a $(1-p^{-1})X^3/3$ y la de $N_\Delta(R)^2$ a $(1-p^{-3})V_\Delta X^3/\log^2X$. Por Cauchy--Schwarz,
+\[
+ (1-p^{-3})V_\Delta\ge\frac43\frac{(1-p^{-2})^2}{1-p^{-1}}A_\Delta^2.
+\]
+La simplificación da la cota enunciada.
+\end{proof}
+
 \begin{remark}[Nivel real de explicitud]
 Cada coeficiente de \cref{eq:VD} queda determinado por la expresión del
 Theorem~1.9 para un sistema concreto de cuatro formas lineales, y
@@ -2928,6 +2970,8 @@ demostración.
 \section{La frontera que permanece abierta}
 
 \subsection{El momento mixto y la ley para casi todo radio}
+
+La \cref{prop:descenso-ramificado} refuta la ley puntual para todos los radios en el caso gaussiano. Sus dos sucesiones excepcionales son compatibles con la formulación en densidad que se examina aquí.
 
 El \cref{thm:full-second-moment} cierra la escala no centrada, pero no autoriza
 la inferencia

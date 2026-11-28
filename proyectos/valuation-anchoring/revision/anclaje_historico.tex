@@ -181,7 +181,7 @@
 
 \pagenumbering{roman}
 \maketitle
-\noindent\textbf{Edición crítica del manuscrito histórico, 27 de noviembre de 2026.} Se sustituye el lema de transferencia discreta por una identidad digital exacta. Las 24 figuras PDF ausentes en el archivo histórico se indican en su posición. Las afirmaciones empíricas y heurísticas del resto del documento conservan su fecha y su alcance originales. Para los teoremas globales y los datos regenerados, véase la versión 5 revisada.
+\noindent\textbf{Edición crítica del manuscrito histórico, 27 de noviembre de 2026.} Se corrige la transferencia de la densidad de Haar al intervalo y se refuta la ley puntual del manuscrito original. Las 24 figuras ausentes se identifican en su posición. Las tablas y ajustes históricos describen las muestras allí indicadas. La versión 5 revisada trata los momentos promediados sobre los radios.
 
 \thispagestyle{empty}
 
@@ -195,18 +195,8 @@ Esta rigidez produce fórmulas cerradas para densidades locales de norma:
 \(\sigma_p^{(m)}=1-\frac{2}{p^m(p+1)}\) para \(p\ge 3\), y
 \(\sigma_{2,\Delta}^{(m)}=1-\frac{1}{3\cdot 2^m}\) cuando \(2\) es inerte.
 
-Con estas densidades definimos un normalizador finitista \(H_\Delta(R)\) que extrae de forma explícita la dependencia local en
-la factorización de \(R\), y estabilizamos el observable
-\(C_{\sigma,\Delta}(R)=\frac{N_\Delta(R)\log R}{H_\Delta(R)R}\).
-Identificamos el baseline canónico
-\(\Csbase(\Delta)=2e^{-\euler}L(1,\chi_\Delta)\), con forma cerrada en el caso Heegner, y proponemos la descomposición
-\(\Csinf(\Delta)=\Csbase(\Delta)\Ssing\), donde \(\Ssing\) captura correlaciones locales finas.
-La evidencia numérica hasta \(R\le 10^7\) para los nueve discriminantes de Heegner muestra el comportamiento de los valores registrados en ese intervalo; su extrapolación sigue abierta.
-Bajo una hipótesis estándar de nivel de distribución para \(M_R(c)\), obtenemos asintóticamente
-\[
-N_\Delta(R)=\Csinf(\Delta)\,H_\Delta(R)\,\frac{R}{\log R}
-+O\!\left(\frac{R}{(\log R)^{1+\delta}}\right),\qquad \delta>0.
-\]
+Las densidades inertes determinan un factor finito $H_\Delta(R)$. La fórmula de clase permite evaluar $2e^{-\euler}L(1,\chi_\Delta)$, que figuraba en el modelo histórico. Para $\Delta=-4$ probamos el descenso exacto $N_{-4}(2^k r)=N_{-4}(r)$ para todo $r$ impar. El conteo es cero en las potencias de dos y vale dos en $5\cdot2^k$. Estas familias refutan el límite puntual positivo tanto con el factor inerte histórico como con el factor local completo. El control en progresiones de módulo libre de cuadrados vale en ambas familias. El comportamiento para casi todo radio sigue abierto.
+
 \end{abstract}
 \noindent\textbf{Palabras clave.} Normas cuadráticas imaginarias, densidades \(p\)-ádicas, cribas con serie singular, renormalización aritmética, anclaje inerte.
 \par\noindent\textbf{MSC 2020.} 11N32, 11R11, 11N36, 11D09.
@@ -276,13 +266,13 @@ La \Cref{fig:sphere-origin} resume este puente geométrico con una visualizació
 \item \textbf{Lectura no técnica.} El problema conecta geometría elemental (cortes de una esfera) con estructura fina de primos:
 no es un promedio difuso, sino un patrón determinista gobernado por valuaciones.
 \item \textbf{Lectura técnica.} La familia $M_R(c)=R^2-c^2$ permite escribir fórmulas locales exactas y aislar la dependencia en $v_p(R)$
-mediante un normalizador explícito $H_\Delta(R)$; esto separa el bloque local del bloque global en la constante final.
+mediante un normalizador explícito $H_\Delta(R)$; esto separa el bloque local del bloque global en el modelo histórico.
 \item \textbf{Impacto conceptual.} El caso gaussiano ($\Delta=-4$) es la puerta de entrada geométrica, y el formalismo de normas en
 $K=\Q(\sqrt{\Delta})$ extiende esa puerta a toda una familia cuadrática con control local cerrado.
 \end{itemize}
 
 \subsection{Mapa lógico del artículo}
-La \Cref{fig:roadmap-main} compacta la arquitectura completa: origen geométrico, filtros locales, renormalización y constante final.
+La \Cref{fig:roadmap-main} compacta la arquitectura completa: origen geométrico, filtros locales, renormalización y modelo histórico.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
@@ -302,8 +292,8 @@ La \Cref{fig:roadmap-main} compacta la arquitectura completa: origen geométrico
 \node[box,fill=orange!12](c) at (1.7,0)  {Filtro de norma\\$n_c\in N_{K/\Q}(\mathcal O_K)$};
 \node[box,fill=orange!12](d) at (5.1,0)  {Densidades locales\\$\sigma_{p,\Delta}^{(m)}$};
 \node[box,fill=green!10] (e) at (5.1,-2.0) {$H_\Delta(R)$\\(normalizador)};
-\node[box,fill=green!10] (f) at (1.7,-2.0) {$C_{\sigma,\Delta}(R)$\\observable estable};
-\node[box,fill=violet!10](g) at (-1.7,-2.0) {$\Csinf(\Delta)$\\$=\Csbase(\Delta)\Ssing$};
+\node[box,fill=green!10] (f) at (1.7,-2.0) {$C_{\sigma,\Delta}(R)$\\observable};
+\node[box,fill=violet!10](g) at (-1.7,-2.0) {Modelo histórico\\$\Csbase(\Delta)\Ssing$};
 
 \draw[->,line width=0.85pt] (a)--(b);
 \draw[->,line width=0.85pt] (b)--(c);
@@ -312,7 +302,7 @@ La \Cref{fig:roadmap-main} compacta la arquitectura completa: origen geométrico
 \draw[->,line width=0.85pt] (e)--(f);
 \draw[->,line width=0.85pt] (f)--(g);
 \end{tikzpicture}
-\caption{Flujo conceptual completo: del origen geométrico de $R^2-c^2$ a la descomposición final de la constante global.}
+\caption{Flujo conceptual completo: del origen geométrico de $R^2-c^2$ a la expresión del modelo histórico.}
 \label{fig:roadmap-main}
 \end{figure}
 
@@ -371,8 +361,7 @@ En este régimen aparece un factor racional explícito:
 
 \subsection{El normalizador inercial \(H_\Delta(R)\) y el observable estable}
 Las fórmulas anteriores muestran que las densidades dependen explícitamente de $m=v_p(R)$.
-Por tanto, el cociente crudo $N_\Delta(R)\log R/R$ oscila multiplicativamente cuando $R$ acumula potencias de primos inertes.
-Esto obliga a renormalizar por un corrector determinista construido desde las densidades locales.
+Para medir esa dependencia en cada primo inerte introducimos el siguiente producto.
 
 Definimos el factor inercial finitista
 \[
@@ -397,36 +386,18 @@ y en el caso Heegner ($h(\Delta)=1$) obtenemos la forma cerrada
 \]
 (Teorema~\ref{thm:arch}).
 
-La constante final esperada para el conteo renormalizado adopta la descomposición canónica
+El modelo histórico asignaba al conteo renormalizado la constante formal
 \[
 \Csinf(\Delta)=\Csbase(\Delta)\,\mathfrak{S}_\Delta,
 \]
 donde $\mathfrak{S}_\Delta$ es una serie singular local que captura correlaciones finas (de orden $\ge p^{-2}$) propias de la familia
 $M_R(c)$ y del conjunto de normas.
 
-\subsection{Qué es teorema y qué es conjetura}
-\begin{itemize}[leftmargin=2em]
-\item \textbf{Teorema (incondicional).}
-Todo el aparato local: principio de capa crítica, densidades cerradas para $p\ge 3$ y para $p=2$ inerte,
-y la identificación del baseline $\Csbase(\Delta)$ vía $\zeta_K$.
-\item \textbf{Teorema (global condicional).}
-Bajo una hipótesis explícita de distribución en progresiones para $M_R(c)$, se deduce la asintótica global
-con término de error con ahorro logarítmico (Teorema~\ref{thm:global-conditional}).
-\item \textbf{Conjetura (global incondicional).}
-El asintótico
-\[
-N_\Delta(R)\sim \frac{\Csinf(\Delta)\,H_\Delta(R)\,R}{\log R}
-\qquad (R\to\infty)
-\]
-requiere un input global de distribución en progresiones para la secuencia $M_R(c)$, suficiente para alimentar una criba asintótica
-(Conjetura~\ref{conj:global}).
-\end{itemize}
+\subsection{Resultados y alcance}
+Las fórmulas de densidad local se prueban en las secciones siguientes. La \Cref{prop:descenso-gaussiano} refuta la ley puntual histórica. La \Cref{prop:progresiones} demuestra la cota de distribución en progresiones que se había propuesto para deducirla. La versión 5 estudia por separado los momentos respecto del radio. La concentración alrededor del corrector local requiere controlar un momento mixto.
 
-\subsection{Evidencia computacional y el rol de inertes pequeños}
-Para los nueve discriminantes de Heegner se computa $N_\Delta(R)$ hasta $R\le 10^7$ y se observa que $C_{\sigma,\Delta}(R)$ se estabiliza
-hacia un límite $\Csinf(\Delta)$.
-El caso $\Delta=-7$ actúa como diagnóstico: su valor atípico se explica casi por completo por el producto de primer orden de inertes pequeños
-($p=3,5$), mostrando que la variación entre discriminantes es estructural y dominada por primos chicos (Sección~\ref{sec:ejemplo7}).
+\subsection{Evidencia computacional y primos inertes pequeños}
+El manuscrito histórico registró muestras con $R\le10^7$ para los nueve discriminantes de Heegner. Los ajustes de cola y la comparación para $\Delta=-7$ describen esas muestras (\Cref{sec:ejemplo7}).
 
 \subsection{Convención de parametrización}
 \begin{remark}[Convención de escala y compatibilidad con la notación ``$2R$'']
@@ -503,7 +474,8 @@ x\in N_{K_v/\Q_v}(K_v^\times)\ \ \text{para todo lugar $v$ de $\Q$}.
 \label{rem:hasse-vs-integral}
 El Teorema de Normas de Hasse garantiza que $x\in\mathbb{Q}^\times$ es norma global en $K^\times$ si y solo si es norma local en todo completamiento $K_p^\times$.
 Sin embargo, nuestro conteo $N_\Delta(R)$ requiere que $M_R(c)$ sea norma de un \emph{entero} algebraico ($\beta\in\mathcal{O}_K$).
-Para $h(\Delta)=1$ (dominios de ideales principales), esto equivale a pedir que $M_R(c)$ sea generado por la norma de un elemento, lo cual impone condiciones más fuertes que la mera norma racional: se requiere que la valuación local sea par en inertes y que las unidades locales satisfagan congruencias cuadráticas en los ramificados (ver \Cref{subsec:ramificado}) y en $p=2$.
+Para un entero positivo y $h(\Delta)=1$, la paridad en todos los inertes basta: se construye un ideal de la norma deseada y luego se toma un generador. Para número de clase superior, un ideal de esa norma puede representar una clase no principal.
+
 \end{remark}
 
 % ================================================================
@@ -1005,29 +977,23 @@ Cuando se adopta la convención alternativa $R=2r$ (ver \Cref{rem:convencion-esc
 \label{sec:global}
 % ================================================================
 
-\subsection{La conjetura global en forma canónica}
-\begin{conjecture}[Ley global (criba de dimensión 1 con factor inercial)]
-\label{conj:global}
-Para cada $\Delta<0$ fundamental existe una constante $\Csinf(\Delta)>0$ tal que
+\subsection{Descenso exacto en el caso gaussiano}
+\begin{proposition}[Descenso gaussiano]\label{prop:descenso-gaussiano}
+Sea $S(r)=\{1\le c<r:r^2-c^2=x^2+y^2,\ x,y\in\Z\}$. Para todo $r$ impar positivo y todo $k\ge0$ se cumple
 \[
-\boxed{
-N_\Delta(R)\ \sim\ \frac{\Csinf(\Delta)\,H_\Delta(R)\,R}{\log R}
-\qquad (R\to\infty).
-}
+ S(2^k r)=2^k S(r),\qquad N_{-4}(2^k r)=N_{-4}(r).
 \]
-Equivalente:
+\end{proposition}
+\begin{proof}
+Para un radio par $R$, un corte impar dejaría $R^2-c^2\equiv3\pmod4$; los cuadrados módulo cuatro solo valen cero o uno. Luego $c=2c'$. Si $x^2+y^2=4((R/2)^2-c'^2)$, la misma lista de residuos obliga a que $x$ e $y$ sean pares. Dividir las tres coordenadas por dos da la solución a radio $R/2$. Multiplicarlas por dos realiza la operación inversa. Iteramos $k$ veces.
+\end{proof}
+Como $S(1)=\varnothing$ y $H_{-4}(2^k)=1$, ninguna constante positiva da una ley puntual $N_{-4}(R)\sim C H_{-4}(R)R/\log R$. Incluso con $v_2(R)\le1$, el corrector inerte satisface $H_{-4}(2r)=H_{-4}(r)$. Para $r=5(2j+1)$ el corte $4(2j+1)$ deja un cuadrado positivo, y por tanto
 \[
-\boxed{
-C_{\sigma,\Delta}(R)=\frac{N_\Delta(R)\log R}{H_\Delta(R)\,R}\ \longrightarrow\ \Csinf(\Delta).
-}
+ \frac{C_{\sigma,-4}(2r)}{C_{\sigma,-4}(r)}=\frac{\log(2r)}{2\log r}\longrightarrow\frac12 .
 \]
-\end{conjecture}
+Un mismo límite positivo en ambas sucesiones exigiría que el cociente tendiera a uno.
 
-\begin{remark}[Input necesario: nivel de distribución]
-Para convertir esta conjetura en teorema (vía criba asintótica), no basta con las densidades locales.
-Se requiere probar un resultado de ``nivel de distribución'' para la secuencia $M_R(c)=R^2-c^2$: demostrar que el término de error en el conteo de soluciones módulo $d$ es controlable en promedio para $d$ hasta $R^\theta$ con algún $\theta>0$ (idealmente $\theta$ grande).
-Sin este input global analítico, las densidades $p$-ádicas sólo describen la estructura local, no la distribución asintótica del conteo.
-\end{remark}
+Al incluir el factor ramificado, el corrector completo para $R=2^k r$ es $2^{-k}H_{-4}(r)$ por la \Cref{thm:sigma2-minus4}. En $R=2^k$ el cociente es cero. En $R=5\cdot2^k$, como $S(5)=\{3,4\}$ y $5$ es escindido, el cociente completo vale $(2/5)\log R$ y crece sin cota. Ambas sucesiones tienen densidad natural cero.
 
 \subsection{La identidad madre: $\zeta_K=\zeta\,L$}
 El campo cuadrático $K$ tiene zeta de Dedekind $\zeta_K(s)$. Para extensiones cuadráticas:
@@ -1071,7 +1037,7 @@ Toda criba de dimensión $1$ produce un factor $e^{-\euler}$ al convertir ``prod
 En nuestro caso, la parte del campo se canaliza por $L(1,\chi_\Delta)$; el resto pertenece a la geometría aritmética de la familia $M_R(c)$.
 
 \subsection{Descomposición canónica}
-La forma natural de la constante final es
+El producto del modelo histórico se escribe
 \[
 \boxed{
 \Csinf(\Delta)
@@ -1096,7 +1062,7 @@ de modo que la contribución residual empieza en orden $p^{-2}$:
 \[
 \kappa_p(\Delta) = \lim_{k\to\infty} \frac{\Prob_{c\in \Z/p^k\Z}(M_R(c)\in N(\mathcal{O}_{K,p}))}{(1-1/p)(1-\chi_\Delta(p)/p)^{-1}}.
 \]
-Este límite estabiliza en cuanto $p^k$ supera la ramificación y la capa crítica (que es $m=0$ para $\Ssing$).
+El límite se interpreta en medida de Haar y la capa base corresponde a $m=0$.
 En \Cref{sec:renorm} mostramos que, con esta normalización, el producto infinito queda absolutamente convergente.
 Si definimos la parte impar
 \[
@@ -1281,7 +1247,7 @@ se expresan naturalmente en términos de productos convergentes en $s\ge 2$:
 \]
 
 \begin{remark}[Lectura conceptual]
-\eqref{eq:lim-mertens-chi} explica el baseline $e^{-\gamma}L(1,\chi_\Delta)$ (y por ende $2e^{-\gamma}L(1,\chi_\Delta)$ en la constante final).
+\eqref{eq:lim-mertens-chi} explica el baseline $e^{-\gamma}L(1,\chi_\Delta)$ (y por ende $2e^{-\gamma}L(1,\chi_\Delta)$ en el modelo histórico).
 La identidad con $\zeta(2)/L(2,\chi_\Delta)$ explica por qué las correcciones finas de la serie singular “huelen” a valores de $\zeta$ y $L$
 en enteros: las correcciones verdaderamente locales empiezan en orden $p^{-2}$.
 \end{remark}
@@ -1318,18 +1284,11 @@ el refinamiento $H_\Delta^\star$ (ver \Cref{subsec:ramified-star-tail}).
 
 Usamos factorización directa con precomputación de primos (criba de Eratóstenes modificada) para verificar esta paridad eficientemente.
 
-\subsection{Por qué el promedio no es el límite}
-En problemas de criba es típico que el acercamiento al límite tenga correcciones del tipo $1/\log R$.
-Así, un promedio sobre todo el rango mezcla regímenes finitos con el régimen asintótico y sesga hacia arriba/abajo.
-Por eso se usa un ajuste sobre la cola.
-
-\subsection{Ajuste de cola (ansatz de relajación)}
-Usamos el modelo empírico estable:
+\subsection{Interpretación del ajuste de cola}
+La regresión histórica usa únicamente los radios muestreados con $R\ge10^6$. En las tablas de este bloque, $\Csinf(\Delta)$ designa la ordenada al origen del ajuste en la variable $1/\log R$. Su interpretación como límite común a todos los radios queda refutada para $\Delta=-4$ por la \Cref{prop:descenso-gaussiano}.
 \[
-C_{\sigma,\Delta}(R)\approx \Csinf(\Delta)+\frac{a}{\log R}\qquad (R\ \text{grande}),
+ C_{\sigma,\Delta}(R)\approx \Csinf(\Delta)+a/\log R .
 \]
-y estimamos $\Csinf(\Delta)$ por regresión lineal de $C_{\sigma,\Delta}(R)$ contra $1/\log R$
-restringiendo a $R\ge 10^6$ (y opcionalmente bindeando en cuantiles de $\log R$ para estabilizar varianza).
 Como diagnóstico de sesgo de truncación/modelo, también ajustamos
 \[
 C_{\sigma,\Delta}(R)\approx \Csinf(\Delta)+\frac{a}{\log R}+\frac{b}{\log^2 R}
@@ -1523,18 +1482,12 @@ El cociente $\Ssing=\Csinf/\Csbase$ captura el factor singular de la familia.
 \FloatBarrier
 
 \subsection{Colapso lineal: $C_{\rm raw}(R)$ vs $H_\Delta(R)$}
-Si $C_{\sigma,\Delta}(R)$ se estabiliza hacia $\Csinf(\Delta)$, entonces por la ley global
-(Conjetura~\ref{conj:global}, o Teorema~\ref{thm:global-conditional} bajo hipótesis analítica):
-\[
-C_{\rm raw}(R)=\frac{N_\Delta(R)\log R}{R}\approx \Csinf(\Delta)\,H_\Delta(R).
-\]
-La \Cref{fig:D43-collapse} confirma este colapso lineal: al graficar $C_{\rm raw}$ contra $H_\Delta$, la nube se alinea,
-demostrando que $H_\Delta$ no es un ``fit hack'' sino estructura.
+La identidad $C_{\rm raw}(R)=H_\Delta(R)C_{\sigma,\Delta}(R)$ permite comparar ambos factores en los radios de la muestra. La \Cref{fig:D43-collapse} corresponde a la comparación histórica para $\Delta=-43$.
 
 \begin{figure}[htbp]
 \centering
 \incfig[width=0.85\linewidth]{../../Figuras/Articulo/D-43_Craw_vs_H.pdf}
-\caption{Colapso lineal: $C_{\rm raw}(R)$ vs $H_\Delta(R)$ para $\Delta=-43$. El alineamiento demuestra que $H_\Delta$ captura la oscilación determinista.}
+\caption{Colapso lineal: $C_{\rm raw}(R)$ vs $H_\Delta(R)$ para $\Delta=-43$. Comparación sobre los radios muestreados.}
 \label{fig:D43-collapse}
 \end{figure}
 \FloatBarrier
@@ -1683,12 +1636,13 @@ $2e^{-\euler}L(1,\chi_\Delta)$; la serie singular $\Ssing$ recoge únicamente la
 \end{remark}
 
 % ================================================================
-\section{Discusión final: manuscrito blindado y siguiente paso hacia un teorema global}
+\section{Resultados locales y alcance de la distribución en progresiones}
 \label{sec:discusion}
 % ================================================================
 
-\subsection{Lo que ya está ``cerrado''}
-El corazón del paper es local y está completamente sellado:
+\subsection{Resultados locales}
+Las expresiones que intervienen en el modelo son las siguientes.
+
 \begin{itemize}[leftmargin=2em]
 \item Para $p\ge 3$ (inerte), la densidad local es exactamente $\sigma_p^{(m)}=1-\frac{2}{p^m(p+1)}$ (Teorema~\ref{thm:local-odd}).
 \item Para $p=2$ inerte, la densidad es $\sigma_2^{(m)}=1-\frac{1}{3\cdot 2^m}$ (Teorema~\ref{thm:sigma2-inerte}),
@@ -1698,176 +1652,27 @@ y en particular para $R$ impar aparece el racional fijo $2/3$.
 \item Los outliers se explican por productos de pequeños inertes (Ejemplo~\ref{ex:minus7}).
 \end{itemize}
 
-\subsection{De la Proposición~12.3 al Teorema~12.1: del tamiz al contorno de Henriot}
-\label{subsec:12-bridge}
-
-Recordemos que queremos estimar
+\subsection{Distribución en progresiones y alcance de la criba}
+\begin{proposition}\label{prop:progresiones}
+Para $q$ libre de cuadrados y $b\bmod q$, sea $\rho_R(q,b)$ el número de soluciones de $R^2-c^2\equiv b\bmod q$. Si $E_R(q,b)$ es el número de cortes $1\le c<R$ en estas clases menos $(R-1)\rho_R(q,b)/q$, entonces para $Q\ge1$
 \[
-N_\Delta(R)\;=\;\#\{1\le c\le R:\; M_R(c)=R^2-c^2 \text{ es una norma en }K=\mathbb{Q}(\sqrt{\Delta})\}.
+ \sum_{\substack{q\le Q\\q\ {\rm libre\ de\ cuadrados}}}
+ \max_{b\bmod q}|E_R(q,b)|\le Q(1+\log Q).
 \]
-Sea $f_\Delta:\mathbb{N}\to\{0,1\}$ la función multiplicativa indicadora de la condición local de norma:
-para cada primo $p\nmid \Delta$,
-\[
-f_\Delta(p^k)=
-\begin{cases}
-1,& \chi_\Delta(p)\in\{0,+1\}\ \text{(ramificado o split) y }k\ge 0,\\
-1,& \chi_\Delta(p)=-1\ \text{(inerte) y }k\ \text{par},\\
-0,& \chi_\Delta(p)=-1\ \text{y }k\ \text{impar},
-\end{cases}
-\]
-y extendemos multiplicativamente (con las modificaciones locales finitas necesarias cuando $p\mid \Delta$).
-Entonces
-\[
-N_\Delta(R)=\sum_{1\le c\le R} f_\Delta\!\bigl(M_R(c)\bigr).
-\]
-
-\medskip
-\noindent\textbf{(i) El rol exacto de la Proposición~12.3.}
-Para aplicar tanto un tamiz de Selberg como el marco de Henriot--Nair--Tenenbaum, la entrada
-indispensable es un control uniforme de la distribución de la sucesión $M_R(c)$ en clases módulo $q$,
-al menos para $q$ libre de cuadrados y en el caso de divisibilidad ($a=0$).
-Definimos, para $q$ squarefree,
-\[
-\rho_R(q)\;=\;\#\{x\bmod q:\; M_R(x)\equiv 0\!\!\pmod q\}.
-\]
-La Proposición~12.3 da precisamente:
-\begin{equation}\label{eq:12-bridge-maincount}
-\#\{1\le c\le R:\ q\mid M_R(c)\}
-=\frac{R}{q}\rho_R(q)+O\!\bigl(\rho_R(q)\bigr),
-\qquad \rho_R(q)\ll 2^{\omega(q)}.
-\end{equation}
-En particular, para todo $\theta<1$ y todo $A>0$,
-\begin{equation}\label{eq:12-bridge-level}
-\sum_{\substack{q\le R^\theta\\ q\ \mathrm{squarefree}}}
-\max_{(a,q)=1}\bigl|E(R;q,a)\bigr|
-\ \ll_A\ \frac{R}{(\log R)^A},
-\end{equation}
-ya que el error puntual está dominado por $\rho_R(q)$ y
-$\sum_{q\le R^\theta}2^{\omega(q)}\ll R^\theta(\log R)^{O(1)}$.
-Esto verifica (en la forma estrictamente necesaria para nuestra criba) la hipótesis de ``nivel de distribución''
-que aparece como $D_\theta$ en el Teorema~12.1 y, al mismo tiempo, es el control requerido para acotar
-los términos de resto en el teorema de Henriot aplicado a productos de formas lineales.
-
-\medskip
-\noindent\textbf{(ii) Reducción al caso ``genérico'' y aparición de $H_\Delta(R)$.}
-Escribimos
-\[
-M_R(c)=(R-c)(R+c),
-\qquad d(c):=\gcd(R-c,R+c)=\gcd(R-c,2R).
-\]
-Por tanto, toda correlación local entre los dos factores lineales está forzada por primos $p\mid 2R$.
-Los cálculos $p$-ádicos de las Secciones~5--6 muestran que la contribución no genérica de dichos primos
-se encapsula en el factor local acumulado $H_\Delta(R)$, definido como el producto de las densidades locales
-$\sigma_p^{(v_p(R))}$ (incluyendo el caso $p=2$), es decir,
-\begin{equation}\label{eq:12-bridge-H}
-H_\Delta(R)=\prod_{p\mid 2R}\sigma_p^{(v_p(R))}(\Delta).
-\end{equation}
-De este modo, una vez fijado $R$, podemos separar el problema en:
-\begin{itemize}
-\item primos $p\mid 2R$, tratados exactamente vía \eqref{eq:12-bridge-H};
-\item primos $p\nmid 2R$, donde los dos factores $R-c$ y $R+c$ se comportan ``genéricamente''
-y el promedio viene gobernado por una teoría de funciones multiplicativas en valores polinomiales.
-\end{itemize}
-
-\medskip
-\noindent\textbf{(iii) Aplicación del teorema de Henriot (Nair--Tenenbaum generalizado).}
-Sea $F_R(n)=(R-n)(R+n)$, producto de dos formas lineales primitivas y no proporcionales.
-Bajo las hipótesis estándar de Henriot para funciones multiplicativas no negativas de crecimiento suave
-(y usando \eqref{eq:12-bridge-level} para controlar los restos en progresiones módulo $q$ squarefree),
-el resultado de \cite{Henriot2012} implica que existe una constante $C_\infty(\Delta)>0$ tal que
-\begin{equation}\label{eq:12-bridge-henriot-asymp}
-\sum_{1\le c\le R} f_\Delta\!\bigl(F_R(c)\bigr)
-=
-C_\infty(\Delta)\,\frac{H_\Delta(R)\,R}{\log R}
-+O_\Delta\!\left(\frac{H_\Delta(R)\,R}{(\log R)^{1+\eta}}\right)
-\end{equation}
-para algún $\eta>0$.
-La estructura $R/\log R$ corresponde a una \emph{dimensión de criba global} $\kappa=1$:
-cada factor lineal aporta $\kappa=\tfrac12$ (densidad de primos inertes) y, en conjunto, $\kappa=1$.
-
-\medskip
-\noindent\textbf{(iv) Dónde entra el contorno: forma Selberg--Delange/Perron.}
-Una forma conveniente de ver \eqref{eq:12-bridge-henriot-asymp} (y de identificar la constante)
-es escribir, para $\Re(s)>1$, la serie de Dirichlet local-global asociada a la sucesión:
-\[
-\mathcal{F}_R(s)
-:=\sum_{n\ge 1}\frac{a_R(n)}{n^s},
-\qquad
-a_R(n):=\sum_{\substack{1\le c\le R\\ F_R(c)=n}} f_\Delta(n).
-\]
-Por inversión de Perron,
-\begin{equation}\label{eq:12-bridge-perron}
-\sum_{1\le c\le R} f_\Delta(F_R(c))
-=
-\frac{1}{2\pi i}\int_{\sigma-iT}^{\sigma+iT}\mathcal{F}_R(s)\,\frac{R^s}{s}\,ds
-+O\!\left(\frac{R^\sigma}{T}\right),
-\qquad (\sigma>1).
-\end{equation}
-El teorema de Henriot (en su demostración) equivale a exhibir una factorización
-\[
-\mathcal{F}_R(s)
-=
-\frac{G_\Delta(s;R)}{(s-1)^{\kappa}}
-\qquad (\kappa=1),
-\]
-donde $G_\Delta(s;R)$ es holomorfa y no nula en una vecindad de $s=1$ (uniformemente en $R$),
-y donde el aporte no genérico de $p\mid 2R$ queda absorbido en $G_\Delta(1;R)=H_\Delta(R)\cdot G_\Delta(1;\infty)$.
-Desplazando el contorno en \eqref{eq:12-bridge-perron} hacia $\Re(s)=1-\varepsilon$ y recogiendo el residuo en $s=1$,
-obtenemos
-\[
-\sum_{1\le c\le R} f_\Delta(F_R(c))
-=
-\operatorname{Res}_{s=1}\left(\mathcal{F}_R(s)\frac{R^s}{s}\right)
-+O_\Delta\!\left(\frac{H_\Delta(R)\,R}{(\log R)^{1+\eta}}\right)
-=
-G_\Delta(1;R)\,\frac{R}{\log R}
-+O_\Delta\!\left(\frac{H_\Delta(R)\,R}{(\log R)^{1+\eta}}\right),
-\]
-que es \eqref{eq:12-bridge-henriot-asymp} con
-\[
-C_\infty(\Delta)=G_\Delta(1;\infty).
-\]
-
-\medskip
-\noindent\textbf{(v) Identificación explícita de $C_\infty(\Delta)$.}
-Finalmente, la evaluación local--global desarrollada en las Secciones~7--11 muestra que
-\[
-C_\infty(\Delta)
-=
-2e^{-\gamma}\,L(1,\chi_\Delta)\cdot \kappa_2(\Delta)\prod_{p\ge 3}\kappa_p(\Delta),
-\]
-donde los factores $\kappa_p(\Delta)=1+O(p^{-2})$ son las correcciones finas (producto absolutamente convergente)
-y $\kappa_2(\Delta)$ recoge el término $2$-ádico (Sección~6).
-Esto completa la transición: la Proposición~12.3 suministra el nivel de distribución requerido,
-Henriot da la asintótica con constante Euleriana, y el contorno (Perron + desplazamiento) extrae el residuo en $s=1$,
-produciendo el término principal $H_\Delta(R)\,R/\log R$ y dejando un error de potencia logarítmica.
-
-\begin{theorem}[Asintótica global de normas (condicional)]
-\label{thm:global-conditional}
-Sea $\Delta<0$ un discriminante fundamental. Si la hipótesis $\mathcal D_\theta$ anterior vale para algún $\theta>0$, entonces existe
-$\delta>0$ tal que
-\[
-N_\Delta(R)=\Csinf(\Delta)\,H_\Delta(R)\,\frac{R}{\log R}
-+O\!\left(\frac{R}{(\log R)^{1+\delta}}\right),
-\]
-con
-\[
-\Csinf(\Delta)=2e^{-\euler}L(1,\chi_\Delta)\,
-\kappa_2(\Delta)\prod_{p\ge 3}\kappa_p(\Delta).
-\]
-\end{theorem}
-\begin{proof}[Esquema de demostración]
-La hipótesis $\mathcal D_\theta$ entrega la uniformidad en progresiones necesaria para ejecutar una criba de dimensión $1$ con ahorro en el error,
-y la reducción al término principal queda descrita en \Cref{subsec:12-bridge}. Los Teoremas~\ref{thm:local-odd} y \ref{thm:sigma2-inerte}
-fijan los factores locales, mientras el Teorema~\ref{thm:arch} fija el baseline arquimediano $2e^{-\euler}L(1,\chi_\Delta)$.
-La convergencia absoluta del producto residual se obtiene por \Cref{cor:ssing-absconv}; con ello, el término principal queda determinado
-y el resto hereda ahorro logarítmico $O(R/(\log R)^{1+\delta})$.
+\end{proposition}
+\begin{proof}
+Cada clase tiene un error de conteo de valor absoluto a lo sumo uno. Para cada primo divisor de $q$, la ecuación cuadrática tiene a lo sumo dos raíces, incluso si su término independiente se anula. El teorema chino del resto da $\rho_R(q,b)\le 2^{\omega(q)}$. Para $q$ libre de cuadrados este número es el número de divisores de $q$. La suma se acota por $\sum_{d\le Q}\lfloor Q/d\rfloor\le Q(1+\log Q)$.
 \end{proof}
+Con $Q=R^\theta$, $0<\theta<1$, la cota es $o(R/(\log R)^A)$ para todo $A$ fijo. Vale también en $R=2^k$, donde el conteo gaussiano es cero. El resultado de Henriot \cite{Henriot2012} da cotas superiores para sumas de funciones aritméticas sobre valores polinómicos bajo sus hipótesis. La igualdad asintótica atribuida a esa referencia en el original queda retirada.
 
-En síntesis: la estructura de la constante global está completamente determinada por el análisis local del manuscrito;
-el único faltante para el resultado incondicional es probar $\mathcal D_\theta$.
+Para un radio fijo y pesos $w_c$ independientes de $s$, la función
+\[
+ F_R(s)=\sum_{1\le c<R} w_c \exp\{-s\log(R^2-c^2)\}
+\]
+es entera porque es una suma finita de exponenciales. Su residuo en $s=1$ vale cero. El extremo $c=R$ queda fuera del conteo y de la serie.
 
-% ================================================================
+El indicador multiplicativo de paridad en los inertes cuenta normas de ideales enteros: en un primo escindido o ramificado se dispone de un ideal de norma $p$, y en un inerte las normas tienen exponente par. Cuando el número de clase es uno, todo ideal es principal y las dos condiciones coinciden para valores positivos. En $\Q(\sqrt{-5})$, el valor $3^2-1^2=8$ es norma de un ideal (el primo sobre $2$ es ramificado), pero la ecuación $x^2+5y^2=8$ carece de soluciones enteras.
+
 \appendix
 
 \section{Constantes y valores de referencia}
@@ -2056,7 +1861,12 @@ b_k=\sum_{\substack{m\ge 1\\ m\mid k}}\frac{\mu(m)}{m}\,a_{k/m},
 a_\ell:=\sum_{\substack{n\ge 1,\ j\ge 0\\ 2n+j=\ell}}
 \frac{(-1)^j}{n}\binom{n+j-1}{j}.
 \]
-En particular, dado que $\log\zeta(k)\sim 2^{-k}$ y $b_k$ no crece exponencialmente rápido, la serie converge a gran velocidad, lo cual explica la utilidad numérica de \eqref{eq:Aodd-zeta-factor}.
+Para justificar la reordenación también en el primo $2$, tomemos $t=3/5$. La serie de los valores absolutos de los sumandos de $a_\ell$, ponderados por $t^\ell$, suma
+\[
+ \sum_{n\ge1}\frac1n\left(\frac{t^2}{1-t}\right)^n
+ =-\log(1-9/10)=\log 10.
+\]
+De aquí $|a_\ell|\le(\log 10)(5/3)^\ell$ y, por la fórmula de divisores, $|b_k|\le k(\log 10)(5/3)^k$. Como $\log\zeta(k)=O(2^{-k})$, los logaritmos del producto en \eqref{eq:Aodd-zeta-factor} admiten el mayorante sumable $O(k(5/6)^k)$.
 
 % ================================================================
 \subsection{El lugar $2$ en el caso gaussiano: $\Delta=-4$ ($K=\mathbb{Q}(i)$)}
@@ -2178,11 +1988,7 @@ r^2-x^2=(r-x)(r+x)=4ab,\qquad a=\frac{r-x}{2},\ \ b=\frac{r+x}{2}.
 Como $a+b=r$ es impar, exactamente uno de $a,b$ es par y el otro impar.
 Sea $E$ el factor par y $O$ el factor impar, de modo que $ab=EO$ y $O$ es unidad impar.
 La condición de ser norma depende únicamente de la unidad impar asociada a $EO$ tras extraer su potencia de $2$.
-Condicionado a $x$ impar, la variable $E$ es Haar-uniforme en $2\mathbb{Z}_2$.
-La aplicación $x \mapsto \text{unidad}(r-x)$ es una biyección que preserva la medida de Haar localmente (salvo factores de escala que se cancelan al normalizar).
-Por tanto $E/2$ es Haar-uniforme en $\mathbb{Z}_2$ y su parte impar (unidad módulo $4$) es equiprobable en $\{1,3\}$.
-Multiplicar por la unidad $O$ permuta $\{1,3\}$, así que la probabilidad de que la unidad resultante sea $\equiv 1\pmod 4$
-es exactamente $1/2$. Contribución: $\mathbb{P}(x\ \text{impar})\cdot \frac12=\frac12\cdot\frac12=\frac14$.
+Dado $x$ impar, $a$ es Haar-uniforme en $\Z_2$. Según su paridad, la elección de $E=a$ o $E=r-a$ da en ambos casos la ley uniforme en $2\Z_2$. Condicionemos además en $v_2(E)=j\ge1$ y escribamos $E=2^j u$. La unidad $u$ es equiprobable en $1,3\bmod4$. Como $O=r-2^ju$, su clase módulo cuatro es fija para este $j$: vale $r-2$ si $j=1$ y $r$ si $j\ge2$. Así $uO$ también es equiprobable entre ambas clases y la rama impar aporta $1/4$.
 
 \smallskip
 Sumando (i)+(ii), obtenemos
@@ -2470,16 +2276,7 @@ Las siguientes figuras muestran el colapso $C_{\rm raw}$ vs $H_\Delta$ para disc
 El presente trabajo establece de manera incondicional la estructura local fina del conteo de normas,
 identifica el mecanismo de ``anclaje inerte'' y proporciona fórmulas cerradas para las densidades $p$-ádicas
 (Teoremas~\ref{thm:local-odd} y \ref{thm:sigma2-inerte}).
-La constante global queda completamente determinada por la interacción entre el residuo de la zeta de Dedekind
-y la serie singular local:
-\[
-\Csinf(\Delta)=2e^{-\euler}L(1,\chi_\Delta)\,\kappa_2(\Delta)\prod_{p\ge 3}\kappa_p(\Delta).
-\]
-
-La elevación de la Conjetura~\ref{conj:global} a teorema incondicional depende exclusivamente de probar la hipótesis
-de distribución $\mathcal D_\theta$ para la familia cuadrática $R^2-c^2$ en progresiones aritméticas.
-Ese punto queda aislado en el Teorema~\ref{thm:global-conditional}: una vez disponible dicho input analítico,
-la asintótica global se activa inmediatamente con la constante canónica ya fijada por la teoría local.
+La \Cref{prop:descenso-gaussiano} descarta una ley con constante positiva para todos los radios. La \Cref{prop:progresiones} fija el alcance de la distribución en módulos libres de cuadrados. Determinar una ley para casi todo radio y evaluar el momento mixto del problema centrado siguen siendo cuestiones abiertas.
 
 Aunque el análisis se centra en $R^2-c^2$, el principio de capa crítica sugiere una extensión natural a familias
 descomponibles $Q(x,y)=L_1(x,y)L_2(x,y)$ donde una relación aditiva rígida controle la paridad de valuaciones
@@ -2488,7 +2285,8 @@ en primos inertes.
 Como agenda inmediata, el marco desarrollado aquí sugiere cuatro direcciones de trabajo concretas:
 \begin{enumerate}
 \item Extender el anclaje inerte a familias cuadráticas más generales $f(c)$, identificando el rol del discriminante local en la capa crítica.
-\item Obtener una versión incondicional global del Teorema~\ref{thm:global-conditional} bajo hipótesis analíticas estándar (por ejemplo, GRH o un nivel de distribución óptimo).
+\item Determinar el momento mixto con el corrector local y precisar el comportamiento fuera de conjuntos excepcionales de radios.
+
 \item Tratar sistemáticamente el régimen $h(\Delta)>1$, incorporando clases de ideales y su contribución a la constante singular.
 \item Explorar análogos en órdenes no maximales y contextos aritmético-geométricos afines donde aparezcan normas con estructura local anclada.
 \end{enumerate}
