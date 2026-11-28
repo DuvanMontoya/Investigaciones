@@ -519,7 +519,7 @@ En característica cero toda extensión algebraica es separable, de modo que tod
 Sea $f\in K[x]$. Un \emph{cuerpo de descomposición} de $f$ sobre $K$ es una extensión $L/K$ tal que $f$ se factoriza completamente en $L[x]$ y $L$ está generado sobre $K$ por las raíces de $f$.
 \end{definition}
 
-Los cuerpos de descomposición existen y son únicos salvo $K$-isomorfismo. La unicidad no significa que sean literalmente el mismo subconjunto de un universo fijo, sino que su estructura como extensión de $K$ está determinada.
+Los cuerpos de descomposición existen y son únicos salvo $K$-isomorfismo. Dentro de una clausura algebraica fijada, el subcuerpo generado por todas las raíces es único como subcuerpo. Entre realizaciones abstractas puede haber varios $K$-isomorfismos.
 
 \begin{definition}
 Un polinomio $f\in K[x]$ es \emph{separable} si no tiene raíces múltiples en un cuerpo de descomposición. Una extensión algebraica $L/K$ es separable si todo elemento de $L$ es separable sobre $K$.
@@ -541,7 +541,7 @@ Una extensión algebraica $L/K$ es \emph{normal} si todo polinomio irreducible d
 
 \begin{theorem}[Criterio de Galois]
 Para una extensión finita $L/K$ son equivalentes:
-\begin{enumerate}[label=(\roman*)]
+\begin{enumerate}[label=(\roman*),font=\normalfont]
 \item $L/K$ es normal y separable;
 \item $L$ es el cuerpo de descomposición de algún polinomio separable de $K[x]$;
 \item $\abs{\Aut_K(L)}=[L:K]$.
@@ -731,7 +731,7 @@ Sea $d\in\Q^\times$ no cuadrado y $L=\Q(\sqrt d)$. Todo automorfismo fija $\Q$ y
 \]
 No hay cuerpos intermedios propios porque $C_2$ no tiene subgrupos propios no triviales.
 
-\subsection{El campo $\Q(\sqrt2,\sqrt3)$ y el grupo de Klein}
+\subsection{El campo \texorpdfstring{$\Q(\sqrt2,\sqrt3)$}{Q(√2,√3)} y el grupo de Klein}
 
 Sea
 \[
@@ -1058,7 +1058,7 @@ un grupo pro-cíclico generado topológicamente por Frobenius.
 \index{resolvente}
 \index{factorización módulo primos}
 
-Para un polinomio irreducible de grado $n$, el grupo de Galois es un subgrupo transitivo de $S_n$. El problema computacional consiste en restringir ese subgrupo hasta identificarlo. Tres fuentes de información dominan el cálculo clásico.
+Para un polinomio irreducible y separable de grado $n$, el grupo de Galois es un subgrupo transitivo de $S_n$. El problema computacional consiste en restringir ese subgrupo hasta identificarlo. Tres fuentes de información dominan el cálculo clásico.
 
 \subsection{Discriminante y paridad}
 
@@ -1074,13 +1074,30 @@ Definamos el alternante de Vandermonde
 Una permutación $\pi$ de las raíces transforma $\Delta$ en $\operatorname{sgn}(\pi)\Delta$. Por tanto:
 
 \begin{proposition}
-Sea $f\in K[x]$ separable y sea $G\leq S_n$ su grupo de Galois. Entonces
+Sea $f\in K[x]$ separable sobre un cuerpo de característica distinta de dos y sea $G\leq S_n$ su grupo de Galois. Entonces
 \[
  G\leq A_n
  \quad\Longleftrightarrow\quad
  \Disc(f)\in K^{\times2}.
 \]
 \end{proposition}
+
+\begin{proof}
+El alternante es no nulo por separabilidad. En característica distinta de dos sus dos signos son distintos. Si $G$ actúa por permutaciones pares, el alternante está en el cuerpo fijo $K$. Recíprocamente, si el discriminante es cuadrado en $K$, ambas raíces cuadradas están en $K$ y cada automorfismo fija el alternante.
+\end{proof}
+
+\paragraph{El criterio en característica dos.}
+En $\F_2$, el polinomio $x^2+x+1$ tiene discriminante $1$, aunque Frobenius intercambia sus dos raíces. Para recuperar la paridad en característica dos, el discriminante de Berlekamp~\cite{Berlekamp1976} usa una ecuación de Artin--Schreier. Para raíces distintas ordenadas defínanse
+\[
+ b=\sum_{i<j}\frac{\alpha_i}{\alpha_i+\alpha_j},\qquad
+ B(f)=b^2+b=\sum_{i<j}\frac{\alpha_i\alpha_j}{(\alpha_i+\alpha_j)^2}\in K.
+\]
+La segunda igualdad resulta de elevar al cuadrado cada sumando. Su expresión simétrica prueba que $B(f)$ pertenece a $K$. Una transposición de raíces adyacentes intercambia los sumandos que involucran una tercera raíz. El término de la pareja transpuesta aumenta en uno. Por composición, cada permutación par fija $b$ y cada impar lo envía a $b+1$. Las raíces de $T^2+T+B(f)$ son precisamente $b$ y $b+1$. Por tanto
+\[
+ G\subseteq A_n\quad\Longleftrightarrow\quad B(f)=u^2+u\ \text{para algún }u\in K,
+ \qquad L^{G\cap A_n}=K(b),
+\]
+donde $L$ es el cuerpo de descomposición. Los denominadores son no nulos por separabilidad.
 
 \subsection{Factorización módulo primos y tipos de ciclo}
 
@@ -1102,7 +1119,7 @@ Sea $G\leq S_n$ y sea $R(\alpha_1,\dots,\alpha_n)$ una expresión con estabiliza
  \mathcal R_{G/H}(T)=\prod_{gH\in G/H}
  \left(T-g\cdot R(\alpha_1,\dots,\alpha_n)\right).
 \]
-Sus coeficientes son invariantes simétricos y, por tanto, se expresan en los coeficientes de $f$. La factorización de la resolvente detecta las órbitas del grupo real de Galois sobre $G/H$.
+Se toma aquí un grupo ambiente $G$ que contiene al grupo de Galois efectivo. Los coeficientes del producto pertenecen a $K$ por invariancia bajo el grupo efectivo. Cuando el ambiente es $S_n$, la expresión formal es simétrica en todas las raíces y se escribe en los coeficientes de $f$ (normalizado a mónico). Si los valores especializados son distintos, los grados de los factores irreducibles son las longitudes de las órbitas del grupo efectivo sobre $G/H$. Si hay coincidencias, se debe calcular el estabilizador del valor especializado.
 
 \begin{figure}[H]
 \centering
@@ -1129,7 +1146,7 @@ Sus coeficientes son invariantes simétricos y, por tanto, se expresan en los co
 \subsection{Clasificación inmediata para cúbicas irreducibles}
 
 \begin{proposition}
-Sea $f\in K[x]$ una cúbica irreducible y separable. Entonces
+Sea $f\in K[x]$ una cúbica irreducible y separable en característica distinta de dos. Entonces
 \[
  \Gal(f/K)\iso
  \begin{cases}
@@ -1142,6 +1159,15 @@ Sea $f\in K[x]$ una cúbica irreducible y separable. Entonces
 \begin{proof}
 La irreducibilidad hace que el grupo sea transitivo en tres letras. Los únicos subgrupos transitivos de $S_3$ son $A_3$ y $S_3$. El discriminante distingue si el grupo está contenido en $A_3$.
 \end{proof}
+
+\begin{example}[Una cúbica con grupo $S_3$ en característica dos]
+Para $f=x^3+P x+Q$ separable en característica dos con $Q\ne0$, la suma de dos raíces es la tercera y el producto de las tres es $Q$. De ahí
+\[
+ B(f)= Q\sum_i\alpha_i^{-3}=1+\frac{P^3}{Q^2}.
+\]
+En efecto, los recíprocos tienen sumas simétricas elementales $P/Q,0,1/Q$ y su suma de cubos es $(P/Q)^3+1/Q$.
+Sobre $\F_2(t)$, la cúbica $x^3+tx+t$ es irreducible por Eisenstein en $t$ y separable porque su discriminante es $t^2$. Aquí $B=t+1$. Una función racional $u$ con polo de orden $d>0$ tiene $u^2+u$ con polo de orden $2d$ en ese lugar. El polo simple de $t+1$ en infinito excluye tal $u$. El grupo transitivo contiene una permutación impar y es $S_3$. En cambio, para $x^3+x+1$ sobre $\F_2$, se obtiene $B=0$ y grupo $C_3$, pues la cúbica carece de raíces en $\F_2$.
+\end{example}
 
 \subsection{La resolvente cúbica de una cuártica}
 
@@ -1162,7 +1188,7 @@ Sus raíces pueden expresarse mediante las particiones de las cuatro raíces en 
 \paragraph{Cómo decidir el caso ambiguo.}
 La acción de $S_4$ en las tres particiones tiene núcleo $V_4$, formado por la identidad y las tres transposiciones dobles. Si el patrón es $(1,2)$, la imagen tiene orden dos. Al fijar la única partición racional, $G$ queda contenido en su estabilizador diédrico de orden ocho. Por transitividad, $4$ divide $|G|$. Un subgrupo transitivo de orden cuatro es regular, y si fuera un grupo de Klein sus tres involuciones serían las tres transposiciones dobles, dando imagen trivial. Quedan así $C_4$ y $D_4$. En ambos casos el discriminante $\Delta$ no es cuadrado.
 
-Sobre $K(\sqrt\Delta)$ el grupo pasa a $G\cap A_4$. Si $G=C_4$ es generado por un ciclo de longitud cuatro y su intersección con $A_4$ es el subgrupo de orden dos generado por su cuadrado. Sus dos órbitas dan dos factores cuadráticos. Si $G=D_4$, su intersección con $A_4$ es el $V_4$ transitivo de las transposiciones dobles y la cuártica sigue irreducible. Éste es un criterio suplementario efectivo.
+Sobre $K(\sqrt\Delta)$ el grupo pasa a $G\cap A_4$. Si $G=C_4$, un ciclo de longitud cuatro lo genera y su intersección con $A_4$ es el subgrupo de orden dos generado por su cuadrado. Sus dos órbitas dan dos factores cuadráticos. Si $G=D_4$, su intersección con $A_4$ es el $V_4$ transitivo de las transposiciones dobles y la cuártica sigue irreducible. Éste es un criterio suplementario efectivo.
 
 Para $x^4-4x^2+2$, Eisenstein en dos, la resolvente es $(y+4)(y^2-8)$ y $\Delta=2048$. Sobre $\Q(\sqrt2)$ se obtienen los factores $x^2-2\pm\sqrt2$, luego $G=C_4$. Para $x^4-2$ la resolvente es $y(y^2+8)$ y $\Delta=-2048$, mientras el cálculo de la extensión de descomposición anterior da $D_4$. Ambos ejemplos tienen el mismo patrón racional de grados.
 
@@ -1221,7 +1247,7 @@ Sea $K$ un cuerpo de característica cero y $f\in K[x]$. Entonces $f$ es resolub
 \end{theorem}
 
 \begin{proof}[Arquitectura de la demostración]
-Supóngase primero que las raíces están contenidas en una torre radical. Se adjuntan, si es necesario, raíces de la unidad para convertir cada paso $\alpha_i^{n_i}\in K_{i-1}$ en una extensión de Kummer. La clausura normal de cada paso tiene grupo de Galois abeliano; al componer las capas, el grupo total se construye mediante extensiones de grupos abelianos y es resoluble. Todo cociente o subgrupo relevante conserva resolubilidad.
+Supóngase que todas las raíces están contenidas en una torre obtenida adjuntando en cada paso una raíz $\alpha_i$ de $\alpha_i^{n_i}=a_i$ con $a_i$ en el cuerpo anterior. Se pueden omitir los radicandos nulos. Adjuntamos primero las raíces de la unidad de orden $\operatorname{mcm}(n_i)$, en una extensión abeliana de $K$. Construyamos inductivamente un sobrecuerpo $M$ de Galois y resoluble sobre $K$ que contenga las capas anteriores. Adjuntamos a $M$ las raíces $n_i$-ésimas de todos los conjugados de $a_i$ bajo $\Gal(M/K)$. El campo obtenido es normal sobre $K$, porque contiene todas las raíces de todos esos binomios. Sobre $M$, cada automorfismo multiplica cada radical seleccionado por una raíz de la unidad de $M$; esta acción inyecta el núcleo en un producto de grupos cíclicos. El nuevo grupo es una extensión de un grupo resoluble por un núcleo abeliano. Por inducción, el cuerpo de descomposición original corresponde a un cociente resoluble.
 
 Recíprocamente, sea $L/K$ el cuerpo de descomposición y supóngase $G=\Gal(L/K)$ resoluble. Tras adjuntar suficientes raíces de la unidad, se refina una serie normal de $G$ hasta obtener cocientes cíclicos. Por la correspondencia de Galois, esto produce una torre de extensiones cíclicas. La teoría de Kummer identifica cada extensión cíclica, bajo las raíces de la unidad apropiadas, con la adjunción de un radical. Por tanto, $L$ queda contenido en una extensión radical.
 \end{proof}
@@ -1320,11 +1346,11 @@ El polinomio mínimo de $\theta$ es
 Así, una resolvente es un elemento primitivo del cuerpo fijo de un estabilizador. La teoría clásica de fórmulas y la teoría moderna de invariantes son dos expresiones del mismo principio.
 
 \begin{example}[El discriminante como resolvente de $A_n$]
-El alternante
+Para $f$ mónico, separable, de grado $n\ge2$ y en característica distinta de dos, el alternante
 \[
  \Delta=\prod_{i<j}(\alpha_i-\alpha_j)
 \]
-tiene estabilizador $A_n$ dentro de $S_n$. Su órbita posee dos elementos, $\Delta$ y $-\Delta$, y su resolvente es
+tiene estabilizador $A_n$ dentro de $S_n$. Los dos valores formales para $S_n$ son $\Delta$ y $-\Delta$. La órbita para el grupo efectivo tiene un solo elemento si ya está contenido en $A_n$. El polinomio de los dos valores es
 \[
  T^2-\Delta^2=T^2-\Disc(f).
 \]
@@ -1392,6 +1418,19 @@ Si $\mathfrak p$ no se ramifica, $I_{\mathfrak P}=1$ y el cociente residual es c
 \end{figure}
 
 El tipo de factorización módulo $p$ usado en la ``sección computacional'' es la manifestación elemental de esta teoría local.
+
+\begin{example}[Los dos primos ramificados de la quíntica]
+Sea $\alpha$ una raíz de $f=x^5-x-1$, $E=\Q(\alpha)$ y $L$ su cuerpo de descomposición. El discriminante $2869=19\cdot151$ es libre de cuadrados. Por la fórmula del índice, $\mathcal O_E=\Z[\alpha]$. La factorización de Dedekind da los índices de ramificación y grados residuales a partir de
+\[
+\begin{aligned}
+ f&\equiv(x+6)^2(x^3+7x^2-6x-9) &&\pmod{19},\\
+ f&\equiv(x+39)^2(x+9)(x^2+64x+61) &&\pmod{151}.
+\end{aligned}
+\]
+Los factores cúbico y cuadrático carecen de raíces en sus cuerpos residuales. En ambos primos hay una raíz doble y las otras tres son simples. Por Hensel, el bloque de grado dos correspondiente a la raíz doble tiene discriminante de valuación uno: los resultantes entre bloques son unidades y los bloques simples tienen discriminante unidad. Por tanto ese bloque da una extensión cuadrática ramificada. Las otras raíces generan la extensión no ramificada de grado tres en $19$ y de grado dos en $151$. Su intersección con la cuadrática ramificada es trivial. Así, en la clausura de Galois los grupos de descomposición son respectivamente $C_2\times C_3$ y $C_2\times C_2$. En ambos la inercia es $C_2$ y actúa intercambiando solo las dos raíces del bloque doble.
+
+En los demás primos el polinomio tiene reducción separable, y todas las raíces levantan en una extensión no ramificada. Como $[L:\Q]=120$ y la ramificación en ambos primos es moderada de índice dos, el exponente de cada primo en el discriminante absoluto de $L$ es $120(1-1/2)=60$. Esto da $|\operatorname{disc}(L)|=2869^{60}$ y distingue el discriminante del cuerpo de descomposición del de $E$.
+\end{example}
 
 % ================================================================
 \section{Teoría infinita de Galois y topología de Krull}
@@ -1612,6 +1651,20 @@ Aquí se cuentan clases de $K$-isomorfismo, $\mathfrak d_{L/K}$ es el ideal disc
 \]
 donde $a(G)$ se obtiene del índice mínimo de un elemento no trivial en la acción de permutación y $b(K,G)$ incorpora órbitas aritméticas de clases de conjugación de índice mínimo. Las formulaciones originales requieren refinamientos en presencia de ciertos fenómenos aritméticos; aun así, el principio organiza una gran parte de la investigación sobre distribución de campos numéricos.
 
+\begin{example}[El recuento cuadrático sobre $\Q$]
+Para $C_2$ en su acción transitiva de grado dos, el único elemento no trivial tiene índice uno y forma una sola clase. En este caso la predicción se demuestra directamente:
+\[
+ N_{\Q,C_2}(X)=\frac{6}{\pi^2}X+O(\sqrt X).
+\]
+Cada campo corresponde a un entero libre de cuadrados $d\ne0,1$, con discriminante $d$ si $d\equiv1\pmod4$ y $4d$ en otro caso. Entre los enteros positivos, cada clase $1,2,3\bmod4$ de números libres de cuadrados tiene densidad $2/\pi^2$, con error $O(\sqrt Y)$ al contar hasta $Y$. Para una clase impar $a$, insertamos $\sum_{m^2\mid n}\mu(m)$: solo intervienen $m$ impares y, como $m^2\equiv1\bmod4$, el término principal es
+\[
+ \frac{Y}{4}\sum_{m\ \mathrm{impar}}\frac{\mu(m)}{m^2}
+ =\frac{Y}{4}\prod_{\ell>2\ \mathrm{primo}}(1-\ell^{-2})
+ =\frac{2Y}{\pi^2}.
+\]
+Truncar en $\sqrt Y$ y contar cada progresión con error a lo sumo uno da el resto indicado. La clase dos se obtiene duplicando los impares libres de cuadrados hasta $Y/2$. Para cada signo de $d$ se cuenta una clase hasta $X$ y las otras dos hasta $X/4$. Resultan $3X/\pi^2+O(\sqrt X)$ campos reales y otros tantos imaginarios, omitiendo $d=1$. El cálculo fija tanto el exponente como la constante principal de este caso.
+\end{example}
+
 \begin{frontier}
 El desafío no es meramente estimar una suma. El discriminante mide ramificación global, el grupo determina restricciones locales y la parametrización de extensiones puede involucrar geometría de números, espacios de módulos, pilas clasificantes, formas prehomogéneas y análisis armónico. La conjetura de Malle es un punto de encuentro entre Galois, estadística aritmética y geometría algebraica.
 \end{frontier}
@@ -1632,7 +1685,7 @@ Una formulación conceptual es
 Aquí $H^1(F,G)$ clasifica torsors de $G$ sobre $F$. La noción conecta polinomios genéricos, invariantes, teoría de compresión, acciones racionales y pilas clasificantes $BG$.
 
 \begin{example}
-Para $C_2$ en característica distinta de $2$, una extensión cuadrática tiene forma $F(\sqrt a)$ y depende de un parámetro $a$ módulo cuadrados; por ello la dimensión esencial es $1$ en el contexto usual.
+Para $C_2$ en característica distinta de $2$, una extensión cuadrática tiene forma $F(\sqrt a)$ y depende de un parámetro $a$ módulo cuadrados; lo que da la cota superior uno. Para la cota inferior tomemos el torsor $Y^2=t$ sobre $K(t)$. Todo subcuerpo intermedio de grado de trascendencia cero sobre $K$ es $K$, pues $K$ es algebraicamente cerrado en $K(t)$. Descender a $K$ exigiría $t=a u^2$ con $a\in K^\times$, $u\in K(t)^\times$, imposible por la valuación impar en $t=0$. Así $\ed_K(C_2)=1$.
 \end{example}
 
 \begin{frontier}
@@ -1784,7 +1837,7 @@ Grupo profinito & Límite inverso de grupos finitos; es la forma natural de los 
 \subsection{Eisenstein}
 Si existe un primo $p$ tal que $p$ divide todos los coeficientes no líderes de $f$, $p$ no divide el coeficiente líder y $p^2$ no divide el término independiente, entonces $f$ es irreducible en $\Q[x]$.
 
-\subsection{Reducción módulo $p$}
+\subsection{Reducción módulo \texorpdfstring{$p$}{p}}
 Si $f\in\Z[x]$ es primitivo y su reducción $\ol f\in\F_p[x]$ conserva el grado y es irreducible, entonces $f$ es irreducible en $\Q[x]$.
 
 \subsection{Irreducibilidad y transitividad}
@@ -1845,13 +1898,13 @@ Un sistema algebraico computacional puede identificar un grupo mediante algoritm
 \textbf{\shortstack{Polinomio/\\extensión}} & \textbf{\shortstack{Cuerpo de\\descomposición}} & \textbf{Grupo} & \textbf{Idea decisiva}\\
 \midrule
 \endhead
-$x^2-d$ & $\Q(\sqrt d)$ & $C_2$ & Dos elecciones para la imagen de $\sqrt d$.\\
+$x^2-d$, $d\notin\Q^{\times2}$, $d\ne0$ & $\Q(\sqrt d)$ & $C_2$ & Dos elecciones para la imagen de $\sqrt d$.\\
 $\Q(\sqrt2,\sqrt3)$ & el mismo & $V_4$ & Cambios independientes de dos signos.\\
 $x^3-2$ & $\Q(\sqrt[3]2,\zeta_3)$ & $S_3$ & Rotación de raíces y conjugación compleja.\\
 $x^4-2$ & $\Q(\sqrt[4]2,i)$ & $D_4$ & Simetrías de un cuadrado de raíces.\\
 $\Phi_n(x)$ & $\Q(\zeta_n)$ & $(\Z/n\Z)^\times$ & Exponentes invertibles módulo $n$.\\
 $\F_{q^n}/\F_q$ & $\F_{q^n}$ & $C_n$ & Frobenius $x\mapsto x^q$.\\
-$x^5-x-1$ & no elemental & $S_5$ & Patrones mod $2$ y mod $3$; primitividad.\\
+$x^5-x-1$ & $L$, $[L:\Q]=120$ & $S_5$ & Patrones mod $2$ y mod $3$; primitividad.\\
 \bottomrule
 \end{longtable}
 
@@ -1866,6 +1919,9 @@ La teoría comienza con una pregunta accesible: ``¿qué ocurre si intercambio d
 % ================================================================
 \begin{thebibliography}{99}
 \addcontentsline{toc}{section}{Referencias}
+
+\bibitem{Berlekamp1976}
+E. R. Berlekamp, \emph{An analog to the discriminant over fields of characteristic two}, Journal of Algebra 38 (1976), 315--317.
 
 \bibitem{Artin1942}
 E. Artin,
