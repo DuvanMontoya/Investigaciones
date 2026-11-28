@@ -1569,6 +1569,38 @@ y
 Toda media operatorial simétrica produce una función escalar \(\eta\), pero no toda función escalar \(\eta\) produce una media operatorial. La operator-monotonía es un filtro fuerte.
 \end{resultado}
 
+\section{Un criterio de momentos directamente sobre el perfil}
+Para un perfil par $\eta$ con $\eta(0)=0$, definamos en $0\le q<1$
+\[
+ u=\operatorname{artanh}\sqrt q,\qquad H(q)=\cosh(u)\exp(\eta(u)).
+\]
+\begin{teorema}
+El perfil se extiende a una media simétrica de Kubo--Ando si y solo si, en todo $[0,1)$, $H(q)=\sum_{j\ge0}m_jq^j$, con $m_0=1$ y
+\[
+ \sum_{i=0}^k(-1)^i\binom{k}{i}m_{j+i}\ge0
+ \qquad(j,k\ge0).
+\]
+En particular, si inicialmente se conocen solo las derivadas en cero, también se debe justificar que la serie representa al perfil dado en todo el intervalo.
+\end{teorema}
+\begin{proof}
+Por la representación de medias operatoriales como mezclas de medias armónicas ponderadas, la medida de probabilidad sobre $s\in[0,1]$ es única y la simetría equivale a invariancia bajo $s\mapsto1-s$. Véase P. Chansangiam y W. Lewkeeratiyutkul, \emph{Operator Connections and Borel Measures on the Unit Interval}, \url{https://arxiv.org/abs/1211.1465}. En el par escalar $(e^u,e^{-u})$ el núcleo es $1/(\cosh u+(2s-1)\sinh u)$. Al promediar $s$ y $1-s$ y multiplicar por $\cosh u$ se obtiene $1/(1-yq)$, con $y=(2s-1)^2$. De aquí
+\[
+ H(q)=\int_0^1\frac{d\nu(y)}{1-yq},\qquad m_j=\int_0^1 y^j\,d\nu(y).
+\]
+Las desigualdades son las integrales de $y^j(1-y)^k$. Recíprocamente, el teorema clásico de momentos de Hausdorff da una probabilidad $\nu$ en $[0,1]$ con esos momentos. La serie geométrica reproduce el $H$ dado para todo $q<1$. Repartir igualmente la masa de cada $y$ entre $s=(1\pm\sqrt y)/2$ construye la medida simétrica; su mezcla de medias armónicas es la extensión buscada.
+\end{proof}
+\begin{corolario}[Restricción aguda de cuarto orden]
+Escribamos $a=(1+\eta''(0))/2$. Se tiene $0\le a\le1$ y
+\[
+ 2-16a+12a^2\ \le\ \eta^{(4)}(0)\ \le\ 2+8a-12a^2.
+\]
+\end{corolario}
+\begin{proof}
+De $\eta=-\log\cosh u+\log H(\tanh^2u)$ resulta $a=m_1$ y
+$\eta^{(4)}(0)=2-16m_1+24m_2-12m_1^2$. La varianza es no negativa y $0\le y^2\le y$, luego $m_1^2\le m_2\le m_1$. Ambas cotas se alcanzan para todo $a$: la inferior con $\nu=\delta_a$ y la superior con $\nu=(1-a)\delta_0+a\delta_1$.
+\end{proof}
+Así, $\eta(u)=\tfrac15\tanh^4u$ define una media escalar monótona: es par, vale cero en el origen y $|\eta'|\le4/5$. Su curvatura es cero, pero $\eta^{(4)}(0)=24/5>3$, superior al máximo permitido cuando $a=1/2$. Dos derivadas en la igualdad no bastan para decidir la extensión a matrices.
+
 \section{Ejemplos de funciones representadoras}
 
 \begin{center}

@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y treinta y cinco controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y treinta y seis controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -37,6 +37,7 @@ El programa reúne ocho verificadores originales y treinta y cinco controles de 
 | Galileo, fases I a III | Se cotejan cuatro transcripciones, 1341 residuos, doce alturas históricas y tres medias fotométricas; se verifica la equivalencia local reloj–arrastre. | [Verificador](../proyectos/galileo-dynamics/revision/verificar_historia.py) |
 | Configuraciones platónicas y normas binarias | Ramificación de los cinco mapas, 10 374 normas y geometría del triángulo parabólico. | [Mapas](../proyectos/polar-tower-of-means/revision/verificar_platonicos.py) · [Normas y geometría](../proyectos/inert-rigidity/revision/verificar_normas.py) |
 | Anclaje, lema histórico | 2495 conteos directos frente a la identidad digital, las diez filas del contraejemplo y 300 casos en potencias altas. | [Verificador](../proyectos/valuation-anchoring/revision/verificar_discrepancia.py) |
+| Extensión de medias a operadores | Cotas de cuarto orden, casos de igualdad y 128 diferencias finitas de dos medidas de momentos. | [Verificador](../proyectos/geometry-of-means/revision/verificar_momentos.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)
 
@@ -57,6 +58,6 @@ Las dependencias fijadas incluyen SymPy, mpmath y NumPy. La generación del cert
 python herramientas/verificar_edicion.py
 ```
 
-Este segundo comando utiliza la biblioteca estándar. Comprueba las huellas de los materiales inventariados y los enlaces internos de la portada, las fichas y las guías editoriales. Cada control científico tiene el alcance indicado en la tabla. Los demás proyectos conservan sus pruebas, sus datos o sus limitaciones en su propia ficha.
+Este segundo comando utiliza la biblioteca estándar. Comprueba las huellas de los materiales inventariados y los enlaces internos de la portada, las fichas y las guías editoriales. Cada control científico tiene el alcance indicado en la tabla. Las fichas de los 29 proyectos indican sus pruebas, datos y limitaciones.
 
 [Volver al catálogo](../README.md)

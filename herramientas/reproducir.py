@@ -86,6 +86,7 @@ def main():
         run(PROJECTS / "inert-rigidity/revision", "verificar_rigidez.py", "--completo")
         run(PROJECTS / "inert-rigidity/revision", "verificar_normas.py")
         run(PROJECTS / "geometry-of-means/revision", "verificar_medias.py")
+        run(PROJECTS / "geometry-of-means/revision", "verificar_momentos.py")
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_torre.py")
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_platonicos.py")
         run(PROJECTS / "spectral-sieve-constants/revision", "verificar_criba.py")

@@ -13,4 +13,4 @@ La obra comienza con la construcción geométrica de las medias aritmética, geo
 
 ## Verificación y alcance
 
-El programa contrasta simbólicamente las derivadas de Gini, la expansión de cuarto orden y tres distribuciones discretas simétricas. La clasificación probada es escalar. El capítulo de operadores presenta la teoría de Kubo–Ando como antecedente. La obra no da un criterio intrínseco en términos de η para decidir la monotonía operatorial. [Verificador](revision/verificar_medias.py) · [Versión y procedencia](VERSION.md)
+El programa contrasta simbólicamente las derivadas de Gini, la expansión de cuarto orden y tres distribuciones discretas simétricas. El capítulo de operadores caracteriza la extensión de η mediante los momentos de Hausdorff de una transformación explícita de su perfil. Da las dos cotas óptimas de la cuarta derivada para cualquier curvatura admisible. El perfil η(u) = tanh⁴(u)/5 es una media escalar monótona con curvatura cero y queda excluido por su cuarta derivada. [Verificación del criterio y sus extremos](revision/verificar_momentos.py). [Verificador](revision/verificar_medias.py) · [Versión y procedencia](VERSION.md)
