@@ -16,7 +16,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 
 | Manuscrito | Cambio comprobado |
 |---|---|
-| [Beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Grado genérico m(5m − 9)/2 de cada parámetro para m ≥ 2 e imposibilidad de una fórmula genérica por radicales para m ≥ 3. |
+| [Beta-binomial con tres ensayos](proyectos/beta-binomial-mle/README.md) | Grado genérico m(5m − 9)/2 de cada parámetro para m ≥ 2 e imposibilidad de una fórmula genérica por radicales para m ≥ 3. Grupos completos S₂₂, S₄₀ y S₆₃ en cuatro, cinco y seis ensayos. |
 | [Binomial negativa](proyectos/negative-binomial-mle/README.md) | Límite óptimo en la frontera de Poisson, refinamiento racional del contorno y EDO de la familia sobre 0, 1 y 2. |
 | [Perfiles de distancia](proyectos/distance-profile-dynamics/README.md) | Constante de Lipschitz óptima y vecindad suficiente de estabilidad ampliada para cuatro puntos. |
 | [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Descenso exacto en ocho campos, refutación de la ley puntual histórica, identidad de discrepancia y cota gaussiana V₋₄ ≥ 12A₋₄²/7. |

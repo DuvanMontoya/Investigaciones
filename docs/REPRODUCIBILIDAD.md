@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y treinta y nueve controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y cuarenta controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -40,6 +40,7 @@ El programa reúne ocho verificadores originales y treinta y nueve controles de 
 | Anclaje, lema histórico | 2495 conteos directos frente a la identidad digital, las diez filas del contraejemplo y 300 casos en potencias altas. | [Verificador](../proyectos/valuation-anchoring/revision/verificar_discrepancia.py) |
 | Extensión de medias a operadores | Cotas de cuarto orden, casos de igualdad y 128 diferencias finitas de dos medidas de momentos. | [Verificador](../proyectos/geometry-of-means/revision/verificar_momentos.py) |
 | Beta-binomial, número de ensayos arbitrario | Seis resultantes sobre los racionales de grados 1, 9, 22, 40, 63 y 91 tras retirar los factores de frontera. | [Verificador](../proyectos/beta-binomial-mle/revision/verificar_grado_general.py) |
+| Beta-binomial, grupos en cuatro a seis ensayos | Seis factorizaciones finitas, recuperación de todas las ramas, anulación de ambos scores y jacobianos invertibles. | [Verificador](../proyectos/beta-binomial-mle/revision/verificar_grupos_simétricos.py) |
 | Beta-binomial, 18 ensayos | Irreducibilidad sobre el cuerpo de 23 elementos, anulación de los dos scores y jacobiano invertible en la órbita de longitud 17. | [Certificado de la órbita](../proyectos/beta-binomial-mle/revision/verificar_orbita_18.py) |
 
 [Ver el historial de ejecuciones en GitHub](https://github.com/DuvanMontoya/Investigaciones/actions/workflows/verificacion.yml)

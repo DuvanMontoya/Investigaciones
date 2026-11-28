@@ -59,7 +59,7 @@ familia genérica. La incidencia de verosimilitud demuestra irreducibilidad geom
 monodromía no resoluble; un certificado adicional de discriminante determina el grupo
 geométrico $S_9$. Un teorema de Khovanskii excluye además fórmulas funcionales
 por cuadraturas en abiertos de frecuencias normalizadas, con una clase explícita de operaciones.
-Para todo $m\ge2$ se prueba que el número genérico de puntos críticos complejos es $m(5m-9)/2$, resolviendo las resonancias persistentes de los pesos. Se demuestra también que cada parámetro genera el cuerpo de la rama y que su grupo geométrico es no resoluble para todo $m\ge3$. Se obtienen fórmulas racionales para muestras simétricas y para una
+Para todo $m\ge2$ se prueba que el número genérico de puntos críticos complejos es $m(5m-9)/2$, resolviendo las resonancias persistentes de los pesos. Se demuestra también que cada parámetro genera el cuerpo de la rama y que su grupo geométrico es no resoluble para todo $m\ge3$. Para $m=4,5,6$ la monodromía es el grupo simétrico completo. Se obtienen fórmulas racionales para muestras simétricas y para una
 subfamilia asimétrica definida por una condición cúbica de compatibilidad. Se presentan
 representaciones convergentes mediante series e integrales y se delimitan sus diferencias
 respecto de una fórmula finita. Los antecedentes localizados impiden reivindicar novedad
@@ -1129,7 +1129,32 @@ En $\mathbb F_{23}[z]$ se tiene $\gcd(g,z^{23}-z)=1$ y $z^{23^{17}}=z\bmod g$; d
 
 Para pasar al grupo genérico, elíjanse en $\mathbb Z_{23}$ los primeros dieciocho pesos algebraicamente independientes sobre $\Q$ dentro de las clases indicadas; cada bola es no numerable y el cierre algebraico de un cuerpo generado por una lista finita de elementos sobre $\Q$ es numerable. El último peso se fija por normalización. Esto identifica el cuerpo racional de datos genéricos con un subcuerpo de $\mathbb Q_{23}$. Por Hensel multivariable en la extensión no ramificada de grado 17, cada uno de los 17 puntos conjugados simples tiene un único levantamiento con esa reducción. El Frobenius de la extensión permuta estos levantamientos en un ciclo de longitud 17, pues sus sumas $a+b$ reducen a las 17 raíces distintas de $g$. Una prolongación del Frobenius al cierre algebraico fija los pesos y actúa en las soluciones genéricas. Su restricción al cuerpo de descomposición genera una permutación de orden divisible por 17. Contradicción. Se usa aquí la correspondencia entre extensiones no ramificadas y cuerpos residuales descrita, por ejemplo, en J.~S. Milne, \emph{Algebraic Number Theory}, sección sobre extensiones no ramificadas de cuerpos locales.
 
-Concluimos que el grupo geométrico no es resoluble en todos los casos. Cada coordenada indicada genera el mismo cuerpo de rama, luego tiene la misma clausura normal. Esto excluye radicales sin determinar el grupo exacto para $m\ge4$.
+Concluimos que el grupo geométrico no es resoluble en todos los casos. Cada coordenada indicada genera el mismo cuerpo de rama, luego tiene la misma clausura normal. Esto excluye radicales. La sección siguiente determina también el grupo exacto en tres grados.
+\end{proof}
+
+\subsection{Grupos geométricos exactos para cuatro, cinco y seis ensayos}
+\begin{theorem}
+En $m=4,5,6$ el grupo geométrico de las ramas es el grupo simétrico completo de grado $22,40,63$, respectivamente.
+\end{theorem}
+\begin{proof}
+Para cada $m$ tomamos los primeros $m+1$ pesos de $u=(2,3,1,4,5,2,6)$ y $v=(3,1,2,5,4,3,2)$. La tabla indica las longitudes de los ciclos de Frobenius en dos fibras sobre un mismo cuerpo residual. Los exponentes en la tabla son multiplicidades.
+\[
+\begin{array}{c|r|l|l}
+m &p&u&v\\\hline
+4&229&2,5,15&1^2,6,14\\
+5&43&1^2,2,13,23&1,2,6,31\\
+6&457&1^2,2,59&1^4,2,15,42
+\end{array}
+\]
+Detallamos el certificado para que se pueda comprobar en los dos scores originales. Sean $T(X)=\prod_{j=0}^{m-1}(X+j)$, $N=\sum_i n_i$ y $s=a+b$. Tras retirar denominadores, el primer score es
+\[
+ F=T(s)\sum_{j=0}^{m-1}\Big(\sum_{i>j} n_i\Big)T(a)/(a+j)-NT'(s)T(a).
+\]
+Para obtener $G$ se reemplaza $a$ por $s-a$ y el acumulado por $\sum_{i<m-j}n_i$. En $\mathbb F_p[s][a]$ calculamos los subresultantes de $F,G$. Del último, constante en $a$, retiramos todos los factores comunes con potencias de $T(s)T'(s)$ y hacemos mónico el resto $Q$. En los seis casos, los factores de $Q$ tienen los grados de la tabla, son simples y suman $d_m$. El penúltimo subresultante es $U(s)a+W(s)$ con $U$ invertible módulo $Q$. En el álgebra $\mathbb F_p[s]/(Q)$ sustituimos $a=-W/U$, $b=s-a$. El verificador comprueba $F=G=0$ y la invertibilidad de $T(a)T(b)$ y de $\det\partial(F,G)/\partial(a,s)$. Así certifica $d_m$ soluciones admisibles simples distintas.
+
+Para interpretar cada fila en el grupo aritmético genérico, levantamos los pesos a elementos algebraicamente independientes de $\mathbb Z_p$ en las clases prescritas. Es posible elegirlos sucesivamente, como en la prueba para $m=18$. El lema de Hensel levanta cada punto simple a la extensión no ramificada correspondiente. El grado genérico ya demostrado garantiza que estos $d_m$ puntos agotan la fibra. Un mismo levantamiento del Frobenius residual al cierre algebraico de $\mathbb Q_p$ actúa, para cada una de las dos elecciones de pesos, con el tipo de ciclo indicado. En la primera columna hay un único ciclo par, de longitud dos. Elevar a un múltiplo común impar de las demás longitudes da una transposición. La doble transitividad implica que sus conjugadas generan $S_{d_m}$.
+
+El grupo geométrico es normal, transitivo y no trivial dentro de $S_{d_m}$. Como $d_m\ge5$, es $A_{d_m}$ o $S_{d_m}$. En el primer caso, la extensión cuadrática de signo sería constante: después de extender las constantes a $\overline{\Q}$ el signo se anula y la acción que resta factoriza por $\operatorname{Gal}(\overline{\Q}/\Q)$. En particular, el mismo automorfismo del cierre de $\mathbb Q_p$ tendría signo idéntico para ambas elecciones de pesos, pues tiene una única restricción a las constantes algebraicas. La primera columna tiene signo negativo y la segunda positivo en cada fila. Esto excluye $A_{d_m}$ y prueba el teorema.
 \end{proof}
 
 \section{Verificación, intentos descartados y estatus científico}
@@ -1171,7 +1196,7 @@ Fibra de frecuencias estacionarias & Segmento; extremos con una frecuencia cero;
 Galois por reducción modular & Tipos $(9)$, $(1,8)$, $(2,7)$. & Certifica $S_9$ y la obstrucción por radicales.\\
 Incidencia y monodromía & Irreducibilidad geométrica; discriminante modular y grupo $S_9$; aplicación de Khovanskii. & Excluye fórmulas funcionales en la clase definida de cuadraturas.\\
 Series GKZ/Lagrange y residuos & Representaciones exactas, ramas controladas. & No equivalen a una fórmula elemental finita.\\
-Grados en $m=4,5$ & Factores residuales de grados 22 y 40. & El teorema general cuenta pares críticos; la identificación exacta del grupo para $m\ge4$ sigue abierta.\\\bottomrule
+Grupos en $m=4,5,6$ & Seis fibras simples con tipos de Frobenius certificados. & Grupos geométricos $S_{22},S_{40},S_{63}$. El grupo exacto para $m\ge7$ sigue abierto en este trabajo.\\\bottomrule
 \end{longtable}
 
 \subsection{Clasificación de las conclusiones}
@@ -1190,7 +1215,7 @@ presentan como prueba formal comprobada por un asistente lógico.
 \textbf{Demostrado para todo $m\ge2$:} grado de verosimilitud $m(5m-9)/2$, entendido como número genérico de pares críticos complejos y como grado de cada uno de los dos parámetros. Para $m\ge3$ se excluye la resolución genérica por radicales.
 
 \textbf{Pendiente:} originalidad; textos de Bertoli-Barsotti y del manuscrito anunciado
-por Berend et al.; identificación exacta de los grupos de Galois para $m\ge4$; clasificación completa de todas las
+por Berend et al.; identificación exacta de los grupos de Galois para $m\ge7$; clasificación completa de todas las
 especializaciones resolubles; otras clases
 de funciones especiales y representaciones no radicales de valores aislados.
 \end{resultado}
