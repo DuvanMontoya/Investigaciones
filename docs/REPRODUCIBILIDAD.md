@@ -1,6 +1,6 @@
 # Reproducir resultados de veintinueve proyectos
 
-El programa reúne ocho verificadores originales y cuarenta y dos controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
+El programa reúne ocho verificadores originales y cuarenta y tres controles de la revisión matemática en veintinueve proyectos. Coteja seis archivos JSON por su contenido científico, comprueba el código de salida de cada ejecución y escribe los resultados nuevos en una carpeta temporal. Los archivos de referencia permanecen disponibles para inspección.
 
 | Proyecto | Comprobación | Evidencia de referencia |
 |---|---|---|
@@ -13,6 +13,7 @@ El programa reúne ocho verificadores originales y cuarenta y dos controles de l
 | Desigualdad de independencia | Cifras del ejemplo, raíz por radicales para p = 1 y coeficiente simbólico de la brecha. | [Verificador DAOI](../proyectos/daoi-independence/revision/verificar_daoi.py) |
 | Cierre certificado | 1041 comprobaciones originales, 14 formas normales racionales y la ecuación del ejemplo con coseno. | [Verificador de la revisión](../proyectos/certified-integration-closure/revision/verificar_cierre.py) |
 | Galileo, fase IV | Diez ajustes con liberación retenida, 3125 remuestreos por objeto y fricción por contacto. | [Verificador y opción de cotejo con la fuente primaria](../proyectos/galileo-dynamics/revision/verificar_galileo.py) |
+| Rigidez, cribas | Pesos racionales de Selberg en tres niveles, clases reducidas módulo 4d y factorización de salidas de entradas primas hasta diez mil. | [Verificador](../proyectos/inert-rigidity/revision/verificar_criba_parabolica.py) |
 | Rigidez inerte | 1500 espectros por coordenadas y siete cortes de dos tablas hasta veinte millones mediante cribas independientes. | [Verificador](../proyectos/inert-rigidity/revision/verificar_rigidez.py) |
 | Geometría de las medias | Derivadas de Gini en ambas parametrizaciones, curvatura y límites de medias integrales. | [Verificador simbólico](../proyectos/geometry-of-means/revision/verificar_medias.py) |
 | Torre polar | Compresión característica, desigualdad armónica y eliminación en 80 listas. | [Verificador exacto](../proyectos/polar-tower-of-means/revision/verificar_torre.py) |

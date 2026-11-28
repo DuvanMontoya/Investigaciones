@@ -25,7 +25,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Cierre certificado](proyectos/certified-integration-closure/README.md) | Reducción para pesos racionales y prueba de no elementalidad de la primitiva de exp(x²) cos(2x). |
 | [Órbitas de polígonos](proyectos/nested-polygon-orbits/README.md) | Tasa óptima cos(π/n), área orientada y límites normalizados por fase. |
 | [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Cuatro fases cotejadas sobre las mismas diez trayectorias y equivalencia local entre distorsión del reloj y arrastre. |
-| [Rigidez inerte](proyectos/inert-rigidity/README.md) | Clasificación completa del espectro normalizado y resto de orden X^{2/3} log(2X) para la suma de complejidades. |
+| [Rigidez inerte](proyectos/inert-rigidity/README.md) | Error de escala raíz cuadrada por un factor logarítmico, cota superior para salidas primas e infinitud de salidas con a lo sumo ocho factores primos. |
 | [Geometría de las medias](proyectos/geometry-of-means/README.md) | Criterio de monotonía sin regularidad previa, corrección de la curvatura y límites en la familia integral. |
 | [Torre polar de medias](proyectos/polar-tower-of-means/README.md) | Transporte entre raíces sucesivas y clasificación de las órbitas críticas en los cinco sólidos platónicos. |
 | [Cribas de normas cuadráticas](proyectos/spectral-sieve-constants/README.md) | Criba uniforme con caja y límite crecientes, dos momentos de la constante al variar el radio y varianza positiva. |

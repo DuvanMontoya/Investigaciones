@@ -5,7 +5,7 @@
 % ------------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[spanish,es-nodecimaldot,es-ucroman]{babel}
 \usepackage{amsmath,amsthm,mathtools}
 \usepackage{lmodern,amssymb}
 \usepackage[final]{microtype}
@@ -235,7 +235,7 @@
 Este documento distingue estrictamente cuatro niveles: resultados demostrados aquí, consecuencias de teoremas clásicos, cálculos experimentales y conjeturas. Una verificación computacional, por extensa que sea, no reemplaza una demostración. Tampoco se afirma que una formulación sea inédita solo porque no se haya localizado en una búsqueda bibliográfica inicial.
 \end{warningbox}
 
-La construcción geométrica y sus identidades elementales se demuestran completamente. Las fórmulas de conteo basadas en el teorema de las dos sumas de cuadrados también se prueban. La complejidad media se estima por el método de la hipérbola con un resto explícito. Para el semigrupo inerte se utiliza el teorema de Selberg--Delange. Las predicciones de primalidad se presentan únicamente como heurísticas del tipo Bateman--Horn, y se marcan como conjeturas.
+La construcción geométrica y sus identidades elementales se demuestran completamente. Las fórmulas de conteo basadas en el teorema de las dos sumas de cuadrados también se prueban. La complejidad media se estima por el método de la hipérbola con un resto explícito. Para el semigrupo inerte se utiliza el teorema de Selberg--Delange. La cota superior para salidas primas y la existencia de infinitas salidas con a lo sumo ocho factores son los teoremas~\ref{thm:criba-transmutacion} y~\ref{thm:ocho-factores}. El equivalente de tipo Bateman--Horn sigue siendo conjetural.
 
 La idea conductora es sencilla:
 
@@ -1480,12 +1480,35 @@ Además,
  \label{eq:Hlogder}
 \end{equation}
 
+\subsection{Un resto a escala de raíz cuadrada}
+\begin{proposition}\label{prop:resto-momentos}
+En \eqref{eq:SD-double} el resto puede sustituirse por $O(\sqrt X\,(\log(2X))^{9/2})$.
+\end{proposition}
+\begin{proof}
+Para $U\ge2$ y $1/2\le\sigma\le2$ usamos las estimaciones uniformes
+\[
+ \int_U^{2U}|\zeta(\sigma+it)|^4\,dt\ll U(\log(2U))^4,\qquad
+ \int_U^{2U}|L(\sigma+it,\chi_4)|^2\,dt\ll U\log(2U).
+\]
+La primera en la recta crítica es la cota clásica del cuarto momento de Ingham \cite{IvicMom}. Para extenderla a la franja se aplica el teorema de las tres líneas en norma $L^4$ a $\zeta(s)(s-1)/(s+1)$ multiplicada por $\exp((s-3iU/2)^2/U^2)$. El factor racional elimina el polo; en ambas fronteras la integral ponderada es $O(U\log^4(2U))$, por el cuarto momento con decaimiento gaussiano a la izquierda y convergencia absoluta a la derecha. En las alturas $[U,2U]$ los factores introducidos tienen módulo acotado por debajo. La forma en norma del teorema se obtiene por dualidad aplicando las tres líneas a integrales contra funciones de norma $L^{4/3}$ igual a uno, con traslaciones en la variable vertical.
+
+Para la segunda cota se trunca la serie alternada de los enteros impares en $n=2j+1\le 20U+1$. Para $j\ge10U$ la fase $\pi j-t\log(2j+1)$ tiene incrementos monótonos en $[\pi-1,\pi]$. Sus sumas exponenciales parciales son uniformemente acotadas: se escribe cada término como la diferencia de dos consecutivos dividida por $e^{i(\phi_{j+1}-\phi_j)}-1$ y se suma por partes; el inverso de ese denominador tiene variación acotada en el arco indicado. Una segunda sumación por partes con $(2j+1)^{-\sigma}$ da cola $O(U^{-\sigma})$. Para el polinomio restante, el teorema de media cuadrática de Montgomery--Vaughan \cite{MVHilbert} da la cota $(U+O(U))\sum_{n\le20U+1}n^{-2\sigma}\ll U\log(2U)$.
+
+Sea $x=\lfloor X\rfloor+1/2$ grande, $\ell=\log x$, $c=1+1/\ell$, $\sigma_0=1/2+1/\ell$. Para $\sigma_0\le\sigma\le c$ se tiene $|T(s)|\ll\ell$ por $|1/\zeta(2s)|\le\zeta(2\sigma)$ y $|1+2^{-s}|\ge1-2^{-1/2}$. Cauchy--Schwarz con los dos momentos muestra que
+\[
+ \int_U^{2U}|F(\sigma+it)|\,dt\ll \ell U(\log(2U))^{5/2}.
+\]
+Integrando también en $\sigma$ y promediando $U=x$, existe una altura $x\le V\le2x$ con $\int_{\sigma_0}^c|F(\sigma+iV)|\,d\sigma\ll\ell^{7/2}$. Por conjugación sirve la misma altura negativa.
+
+Perron truncado a $\pm V$ en la recta $c$ recupera la suma hasta $x$ con error $O_\varepsilon(x^\varepsilon\log x+\ell^3)$. En efecto, en $x/2<n<2x$ usamos $\Phi(n)\ll_\varepsilon n^\varepsilon$ (por sus factores primarios) y $\min(1,1/(V|\log(x/n)|))\ll1/|x-n|$. La semientereza de $x$ evita el extremo. Fuera de ese intervalo el error es $O(x^c F(c)/V)$ y $F(c)\le\zeta(c)^3$. Al desplazar el contorno solo se cruza el polo doble en uno. Las horizontales cuestan $O(x^c\ell^{7/2}/V)$. En la vertical, cada bloque $U\le |t|\le2U$ cuesta $O(x^{\sigma_0}\ell(\log(2U))^{5/2})$, pues el núcleo contiene $1/s$. Sumando $O(\ell)$ bloques y el intervalo acotado inicial obtenemos $O(\sqrt x\,\ell^{9/2})$. El residuo es el de \eqref{eq:SD-double}, y reemplazar $x$ por $X$ en sus términos principales cuesta $O(\log(2X))$.
+\end{proof}
+
 \begin{theorem}[Complejidad parabólica media]
 Cuando \(X\to\infty\),
 \begin{equation}
  \boxed{
  \frac1X\sum_{R\le X}C(R)
- =\frac{2}{\pi}\log X+\mathfrak C_{\mathrm{par}}+O\big(X^{-1/3}\log(2X)\big),}
+ =\frac{2}{\pi}\log X+\mathfrak C_{\mathrm{par}}+O\big(X^{-1/2}(\log(2X))^{9/2}\big),}
  \label{eq:mean-complexity}
 \end{equation}
 donde
@@ -1507,14 +1530,14 @@ Numéricamente,
 \end{theorem}
 
 \begin{proof}
-Aplicando \eqref{eq:SD-double} a \(\Phi\), con \eqref{eq:H1} y \eqref{eq:Hlogder},
+Aplicando \eqref{eq:SD-double} a \(\Phi\) con el resto de la proposición~\ref{prop:resto-momentos}, con \eqref{eq:H1} y \eqref{eq:Hlogder},
 \[
  \frac1X\sum_{R\le X}\Phi(R)
  =\frac1\pi\log X
  +\frac1\pi\left(
  2\gamma-1+\frac{L'}{L}(1,\chi_4)
  +\frac{\log2}{3}-2\frac{\zeta'}{\zeta}(2)
- \right)+O\big(X^{-1/3}\log(2X)\big).
+ \right)+O\big(X^{-1/2}(\log(2X))^{9/2}\big).
 \]
 Como \(C(R)=2\Phi(R)-1\), multiplicamos por \(2\) y restamos \(\lfloor X\rfloor/X=1+O(1/X)\).
 \end{proof}
@@ -1992,30 +2015,51 @@ Esta dualidad \emph{obstrucción--rigidez} es el relato conceptual más fuerte.
 
 \section{Problemas de investigación ordenados por dificultad}
 
-\begin{question}[Mejora del exponente del error]
-La Proposición~\ref{prop:resto} da un exponente explícito $2/3$ con un
-factor logarítmico. ¿Qué cancelación adicional permitiría sustituir
-$2/3$ por un exponente menor?
-\end{question}
+La proposición~\ref{prop:resto-momentos} mejora el exponente $2/3$ de la prueba elemental a un resto de escala $\sqrt X$ por una potencia de logaritmo. Queda abierta en este manuscrito la determinación del verdadero orden de las fluctuaciones.
 
 \begin{question}[Distribución en progresiones]
 ¿Cómo se distribuyen \(C(R)\), los radios rígidos y los espectros reducidos en clases de congruencia?
 \end{question}
 
-\begin{question}[Cota de criba]
-¿Puede probarse incondicionalmente
+
+\subsection{Cota de criba sobre los enteros}
+\begin{theorem}\label{thm:criba-transmutacion}
+Para el conteo \eqref{eq:AX} se cumple incondicionalmente $A(X)\ll X/(\log X)^{3/2}$.
+\end{theorem}
+\begin{proof}
+Tomemos $z=X^{1/6}$ y $P=\prod_{p\le z,\ p\equiv1(4)}p$. En cada uno de estos primos prohibimos tres clases distintas: cero y las dos raíces de $n^2=-1\bmod p$. La primera está prohibida en $\Iset$ y las otras dos quedan excluidas si $T(n)$ es primo mayor que $z$. Las salidas $T(n)\le z$ aportan a lo sumo $\sqrt{2z}$ entradas.
+
+Si $d\mid P$, el teorema chino del resto cuenta $\nu(d)=3^{\omega(d)}$ clases en las que se cumplen prohibiciones para todos sus primos. Hasta $X$ hay $Xg(d)+O(\nu(d))$ enteros en esas clases, con $g(d)=\nu(d)/d$. Para pesos reales $\lambda_d$ con $d\mid P$, $d\le z$, $\lambda_1=1$, el cuadrado de la suma de pesos sobre los divisores prohibidos de $n$ vale uno si $n$ sobrevive y es no negativo siempre. Sumando, el número de supervivientes queda acotado por
 \[
- A(X)\ll\frac{X}{(\log X)^{3/2}}?
+ X\sum_{d,e}\lambda_d\lambda_e g([d,e])+
+ O\!\left(\sum_{d,e}|\lambda_d\lambda_e|\nu([d,e])\right).
 \]
-\end{question}
+Construimos explícitamente los pesos de Selberg. Sea $h$ multiplicativa en los divisores de $P$, con $h(p)=3/(p-3)$, y $G=\sum_{d\le z,\ d\mid P}h(d)$. Definamos $y_l=\sum_{l\mid d}g(d)\lambda_d$ para esos divisores. Como $1/g(p)=1+1/h(p)$, la forma cuadrática del término principal es $\sum_l y_l^2/h(l)$. Eligiendo $y_l=\mu(l)h(l)/G$ y usando inversión de Möbius resulta $\lambda_1=1$ y esa suma vale $1/G$. Además,
+\[
+ |\lambda_d|=\frac{\prod_{p\mid d}(1+h(p))}{G}
+ \sum_{\substack{v\le z/d,\ v\mid P\\(v,d)=1}}h(v)\le1.
+\]
+En efecto, el numerador desarrollado cuenta términos distintos $h(uv)$ con $u\mid d$, $uv\le z$. Dado que $\nu([d,e])\le de$, el error total es $O(z^4)$.
 
-Una cota superior del orden correcto sería un avance real aunque no demostrara la conjetura asintótica.
+Para acotar $G$ por debajo, usemos los primos escindidos hasta $y=z^{1/4}$. La masa total de sus productos con pesos $h$ es $H_y=\prod_{p\le y,\ p\equiv1(4)}(1-3/p)^{-1}\asymp(\log y)^{3/2}$ por Mertens en progresiones módulo cuatro. Al dividir por $H_y$ se obtiene una elección independiente en que cada primo se incluye con probabilidad $3/p$. El valor esperado de $\log d$ es $\sum_{p\le y,\ p\equiv1(4)}3\log p/p=(3/2)\log y+O(1)$. La desigualdad de Markov deja al menos la mitad de la masa en $d\le z$ para $X$ grande. Así $G\gg(\log z)^{3/2}$ y los errores $z^4+\sqrt{2z}$ son de orden menor que la cota enunciada.
+\end{proof}
 
-\begin{question}[Valores casi primos]
-¿Existen infinitos \(n\in\Iset\) para los cuales \(T(n)\) tiene como máximo \(r\) factores primos, para algún \(r\) absoluto pequeño?
-\end{question}
+\subsection{Una familia infinita de salidas casi primas}
+\begin{theorem}\label{thm:ocho-factores}
+Para $X$ suficientemente grande hay $\gg X/(\log X)^2$ primos $q\le X$, $q\equiv3\bmod4$, para los que $\Omega((q^2+1)/2)\le8$, contando factores con multiplicidad.
+\end{theorem}
+\begin{proof}
+Cribamos las salidas $T(q)$ sobre esas entradas primas. Son impares, y sus únicos posibles divisores primos son $p\equiv1\bmod4$. Para un producto libre de cuadrados $d$ de dichos primos hay $2^{\omega(d)}$ clases reducidas módulo $4d$ que satisfacen $q\equiv3\bmod4$ y $q^2\equiv-1\bmod d$. El término principal es $Yg(d)$ con $Y=\operatorname{Li}(X)/2$ y $g(d)=2^{\omega(d)}/\varphi(d)$. En particular
+\[
+ V(z)=\prod_{\substack{p<z\\p\equiv1(4)}}(1-2/(p-1))\asymp1/\log z .
+\]
+La versión de Mertens en esas progresiones da también $V(w)/V(z)\le(\log z/\log w)(1+O(1/\log w))$ para $2\le w\le z$, que es la condición de dimensión uno de la criba lineal.
 
-Los resultados de casi primalidad suelen ser más accesibles a la criba que la primalidad exacta.
+Verifiquemos el nivel $D=X^{49/100}$. Sea $E(m)=\max_{(a,m)=1}|\pi(X;m,a)-\operatorname{Li}(X)/\varphi(m)|$. El error para $d$ es a lo sumo $2^{\omega(d)}E(4d)$. Por Bombieri--Vinogradov \cite{Bombieri65}, $\sum_{d\le D}E(4d)\ll_A X/(\log X)^A$ para todo $A$ fijo, pues $4D\le X^{1/2}/(\log X)^B$ para todo $B$ fijo si $X$ es grande. La cota trivial $E(4d)\ll X/d$ en ese rango se obtiene contando enteros de una clase y con $d/\varphi(d)\ll\log(2d)$. Por producto de Euler y Mertens, $\sum_{d\le D,\ d\ {\rm libre}}4^{\omega(d)}/d\ll(\log X)^4$. Cauchy--Schwarz aplicado a $2^{\omega(d)}\sqrt{E(4d)}$ y $\sqrt{E(4d)}$ permite absorber el peso, perdiendo solo potencias de logaritmo. La suma de errores sigue siendo $O_A(X/(\log X)^A)$ para todo $A$ fijo.
+
+Tomamos $z=X^{23/100}$. La criba lineal inferior de Rosser--Iwaniec \cite{OperaCribro} da al menos $(f(s)+o(1))YV(z)$ supervivientes, descontada la suma de errores ya acotada. Aquí $s=\log D/\log z=49/23$ y $f(s)=2e^\gamma\log(s-1)/s>0$ para $2<s<4$. Quedan $\gg X/(\log X)^2$ salidas sin divisor primo menor que $z$. Nueve factores, contados con multiplicidad, darían un valor al menos $z^9=X^{207/100}>X^2$, mientras que $T(q)<X^2$. Esto prueba el teorema. Cada $q$ pertenece a $\Iset$ y $T$ es estrictamente creciente en esas entradas.
+\end{proof}
+Los dos teoremas dejan abierta la infinitud de salidas que son ellas mismas primas y el equivalente con la constante propuesta en \eqref{eq:transmutation-conjecture}.
 
 \begin{conjecture}[Erdős--Kac inerte--escindido]
 Al escoger uniformemente \(n\in\Iset\cap[1,X]\), la variable
@@ -2093,7 +2137,7 @@ Frontera abierta&Asintótica completa \eqref{eq:transmutation-conjecture} o infi
 \end{table}
 
 \begin{rigorousbox}
-El mejor trabajo inmediato no es intentar ``resolver'' la infinitud de valores primos. Es construir una teoría sólida del espectro, obtener resultados medios con términos de error y desarrollar una criba sobre el semigrupo inerte. Eso crea una plataforma desde la cual una conjetura prima tiene significado matemático serio.
+La cota superior controla el orden máximo del conteo. La criba inferior produce casi primos sobre entradas que ya son primas. Para deducir la constante conjetural se necesitaría además un término principal para la primalidad exacta.
 \end{rigorousbox}
 
 % ============================================================
@@ -2572,6 +2616,10 @@ S. L. Aletheia-Zomlefer, L. Fukshansky y S. R. Garcia,
 Expositiones Mathematicae 38 (2020), 430--479.
 \href{https://doi.org/10.1016/j.exmath.2019.04.005}{doi:10.1016/j.exmath.2019.04.005}.
 
+\bibitem{Bombieri65} E. Bombieri, \emph{On the large sieve}, Mathematika 12 (1965), 201--225. \url{https://doi.org/10.1112/S0025579300005313}.
+\bibitem{IvicMom} A. Ivi\'c, \emph{The Riemann Zeta-Function}, capítulo 5, estimación clásica del cuarto momento. \href{https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/86/6d/866d1cf0-a942-4f8a-9d30-7cb3b03e1b1c/i_ivic-66.pdf}{Texto del capítulo}.
+\bibitem{MVHilbert} H. L. Montgomery y R. C. Vaughan, \emph{Hilbert's inequality}, J. London Math. Soc. 8 (1974), 73--82.
+\bibitem{OperaCribro} J. Friedlander y H. Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010, capítulo 12 (criba lineal).
 \bibitem{BatemanHorn}
 P. T. Bateman y R. A. Horn,
 \emph{A heuristic asymptotic formula concerning the distribution of prime numbers},
