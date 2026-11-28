@@ -78,6 +78,7 @@ def main():
         run(PROJECTS / "negative-binomial-mle/revision", "verificar_fase_y_colas.py")
         run(PROJECTS / "distance-profile-dynamics/revision", "verificar_tabla.py")
         run(PROJECTS / "distance-profile-dynamics/revision", "verificar_replicacion.py")
+        run(PROJECTS / "distance-profile-dynamics/revision", "verificar_limites.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_tablas.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_edicion_julio.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_descenso_ramificado.py")

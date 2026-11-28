@@ -1,18 +1,18 @@
 # Transformaciones iteradas de perfiles de distancia
 
-Geometría y análisis · Manuscrito v0.2 y código
+Geometría métrica · Edición para revisión externa del 28 de noviembre de 2026
 
-¿Qué información conserva una distancia al sustituirla por la diferencia entre dos perfiles de distancias? El proyecto estudia la iteración del operador, sus puntos fijos y fenómenos de colapso.
+[Leer el PDF revisado, 8 páginas](revision/manuscrito_preliminar_arxiv.pdf) · [Fuente LaTeX](revision/manuscrito_preliminar_arxiv.tex) · [Guía para el dictamen](REVISION_EXTERNA.md)
 
-## Resultados demostrados y comprobados
+## Antecedente de MADD
 
-El operador lleva disimilitudes a pseudométricas. La constante de Lipschitz 2 es óptima incluso para métricas. Para cuatro puntos, la contracción local en tres iteraciones tiene razón óptima 1/2. La revisión prueba que X₀ > 17Y₀/2 basta para mantener la separación y obtener un límite positivo de tipo 3+1. El certificado abarca 2 556 ramas terminales. Las 28 medias descriptivas de la tabla se cotejaron con las 30 semillas de cada escenario.
+Pal, Mondal y Ghosh utilizaron las diferencias absolutas de distancias en clasificación. La ecuación (2) de Sarkar y Ghosh coincide término a término con una iteración para sus disimilitudes de base. Su lema 2 establece la propiedad de pseudométrica. El artículo estudia qué sucede al repetir esa transformación en una muestra finita. [Pal, Mondal y Ghosh](https://doi.org/10.1016/j.patrec.2016.01.018) · [Sarkar y Ghosh, ecuación (2) y lema 2](https://arxiv.org/pdf/1612.09121)
 
-La revisión también identifica dos antecedentes directos del uso de perfiles. El manuscrito demuestra que el coste de alinear testigos acota por arriba el transporte óptimo entre las dos distribuciones de distancias, con desigualdad estricta ya en el ciclo de cuatro vértices. [Dubnov et al. (2002)](https://doi.org/10.1023/A:1013631728342) · [Dubey et al. (2024)](https://doi.org/10.1214/24-AOS2368)
+## Resultados demostrados
 
-## Efecto exacto de las copias
+Toda órbita que parte de una pseudométrica converge a un límite con una o dos clases de distancia cero. Para cuatro puntos, cerca de una configuración de tres puntos agrupados y uno exterior, el factor óptimo de contracción en tres pasos es 1/2. Si X suma las tres distancias al exterior e Y las tres interiores, X > 6Y basta para conservar la separación. Tres valores sucesivos de Y permiten encerrar la distancia límite. También se obtiene continuidad de Hölder de exponente 1/4 en esa región.
 
-La revisión deduce la actualización para multiplicidades arbitrarias. Para tres puntos, con distancias ordenadas A ≤ B ≤ C, repetir cada punto dos o más veces da el límite (0, B − A, B − A) y una fórmula para cada iteración. El triángulo de lados 1, 2 y 1 + √2 converge a cero con una observación por punto y a (0, 1, 1) cuando se duplican. Esta diferencia afecta a la partición final aun si las ubicaciones son idénticas. [Verificador con matrices expandidas](revision/verificar_replicacion.py)
+Cuando una sola ubicación de un triángulo se observa r ≥ 2 veces, el manuscrito clasifica todas las particiones límite y sus distancias. En el triángulo de lados 1, 5 y 5, al repetir el vértice común a los lados 1 y 5, dos copias producen dos grupos a distancia 3, cinco hacen que todo colapse y seis producen una partición distinta a distancia 1/6. El artículo calcula además la tasa de convergencia en el umbral de colapso. Para la replicación uniforme también da la órbita exacta. [Verificación con matrices expandidas](revision/verificar_limites.py) · [Replicación uniforme](revision/verificar_replicacion.py)
 
 ## Qué cambia al añadir observaciones
 
@@ -20,19 +20,17 @@ Si se añaden h puntos a los n originales conservando sus distancias, el cambio 
 
 ## Cuestiones abiertas
 
-Siguen abiertos el umbral óptimo de la vecindad estable, las cuencas de atracción completas, las tasas en dimensión superior y una prueba corta de la contracción sin enumeración. Los experimentos de agrupamiento usan el número de clases conocido.
+Siguen abiertos el umbral óptimo de estabilidad, el mejor exponente de continuidad, las cuencas completas para cuatro puntos y una prueba de la contracción sin enumerar las ramas. También quedan por determinar tasas para otras multiplicidades y cotas informativas al añadir observaciones para todos los tiempos de la iteración libre. La evaluación de agrupamiento usó el número de clases conocido.
 
-[Leer la edición revisada](revision/manuscrito_preliminar_arxiv.pdf) · [Fuente LaTeX](revision/manuscrito_preliminar_arxiv.tex) · [Verificación de la revisión](revision/verificar_tabla.py)
+## Reproducción
 
-## Lectura científica
-
-En el régimen local de cuatro puntos con tres agrupados y uno aislado, el certificado establece que la energía interna al cabo de tres iteraciones es a lo sumo la mitad de la inicial. La conclusión depende de ese régimen. El verificador recorre las celdas con aritmética racional.
+Los cuatro verificadores cotejan las 2 556 ramas del certificado racional, las 28 medias de la tabla y 345 combinaciones de triángulo y multiplicidad. Pasaron además las 62 pruebas del código numérico. [Ejecutar los controles](reproducir.py) · [Huellas de los 44 archivos históricos](ORIGINALES.sha256)
 
 ## Material de la edición de origen
 
 - [Leer PDF](principal/manuscrito_preliminar_arxiv.pdf)
 - [Fuente LaTeX](principal/manuscrito_preliminar_arxiv.tex)
-- [Auditoría de novedad](auditoria_novedad/INFORME.md)
+- [Auditoría histórica de octubre](auditoria_novedad/INFORME.md)
 
 - [Verificador racional](principal/experiments/verificar_certificado_exacto.py)
 - [Hipótesis y enunciados](principal/notas/teoremas_verificados.md)

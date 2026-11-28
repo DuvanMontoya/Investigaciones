@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,geometry}
-\geometry{hmargin=24mm,vmargin=21mm}
+\geometry{hmargin=23mm,vmargin=19.5mm}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
 \usepackage{enumitem}
@@ -15,16 +15,16 @@
 \newcommand{\OO}{\mathcal O}
 \newcommand{\R}{\mathbb R}
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
-\title{Iterated Leave-Two-Out Distance Profiles on Finite Metric Spaces:\\Fixed Points and Certified Local Contraction}
+\title{Iterating the Mean Absolute Difference of Distances:\\Fixed Points, Replication and Local Stability}
 \author{Scientific collection of Robert Duan Montoya Cardona}
-\date{27 November 2026; original research draft dated 9 October 2026}
+\date{External review edition, 28 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a nonlinear operator that replaces each pairwise distance by the mean absolute difference between the two corresponding distance profiles, excluding both endpoints. We prove that it sends symmetric hollow dissimilarities to pseudometrics; on pseudometrics its iterates decrease monotonically, and their limiting fixed points have at most two zero-distance equivalence classes. The operator is invariant under uniform off-diagonal translation and is Lipschitz with sharp constant two in the supremum norm. In four points, one invariant family reduces to Euclid's subtractive algorithm and exhibits discontinuous asymptotic behavior near balanced binary fixed points. For an unbalanced $3+1$ fixed point, we derive an explicit optimal local decay inequality, $Y_{t+3}\le Y_t/2$, supported by a complete set of independently checkable rational linear-programming dual certificates. We derive the exact update for arbitrary replication counts and solve all uniformly replicated three-point trajectories. For an isometric sample extension we prove a sharp pairwise one-step bound, finite-time estimates and a uniform anchored bound. A score-gap condition certifies nearest-neighbor stability for individually arriving observations. The originality of the exact operator and its results remains to be established by a comprehensive literature review.
+We iterate the mean absolute difference of distances (MADD) on a finite labeled sample. A single step is an established dissimilarity transformation. We study the limiting geometry under repeated application. Every orbit starting from a pseudometric decreases to a fixed pseudometric with at most two zero-distance classes. For four points we give a discontinuity example at balanced binary fixed points and a certified stability region at unbalanced ones. The sharp local inequality $Y_{t+3}\le Y_t/2$ gives a computable interval for the limiting distance and a local H\"older estimate. For three locations with one location observed $r\ge2$ times, a conserved quantity classifies every limiting partition and gives its distance. With the locations fixed, changing only $r$ can produce either of two partitions or complete collapse. We also give sharp one-step bounds under sample extension. All finite certificates are reproducible with rational arithmetic.
 \end{abstract}
 \noindent\textbf{Keywords:} finite metric spaces; pseudometrics; nonlinear iterations; distance profiles; computer-assisted proof; clustering.\\
-\noindent\textbf{Status:} mathematical research draft, not peer reviewed. The rational certificate and verification code are distributed with the accompanying experimental project.
+\noindent\textbf{Review materials.} The accompanying package contains the rational certificate, its checker, a direct computation on labeled copies, and the archived benchmark observations.
 
 \section{Definition and elementary structure}
 Let $n\ge3$ and let $D=(d_{ij})_{1\le i,j\le n}$ be a symmetric nonnegative matrix with zero diagonal. Define
@@ -36,7 +36,9 @@ If $L_{ij}=\sum_k |d_{ik}-d_{jk}|$ denotes the taxicab distance between rows $i$
 \OO_n(D)_{ij}=\frac{L_{ij}-2d_{ij}}{n-2}.
 \end{equation}
 
-\paragraph{Relation to earlier distance-profile methods.}
+\paragraph{Relation to published MADD and distance-profile methods.}
+Pal, Mondal and Ghosh~\cite{Pal2016} used mean absolute differences of inter-point distances in nearest-neighbor classification. Sarkar and Ghosh~\cite{Sarkar2020} use the same endpoint exclusion and the same divisor $n-2$ in their equation~(2). Substituting $d_{ik}=\varphi_{h,\psi}(x_i,x_k)$ into \eqref{eq:operator} gives their $\rho_{h,\psi}$ term by term, including any normalization already present in $\varphi_{h,\psi}$. Their Lemma~2 establishes the semimetric property in that setting. Below we give the elementary proof for arbitrary symmetric hollow dissimilarity matrices so that it can also be used when the input is a previous iterate. We do not claim priority for the one-step construction. The results to be evaluated here concern convergence, the dynamics near binary limits, and the effect of reweighting locations by copies.
+
 Dubnov et al.~\cite{Dubnov2002} already iterated comparisons between distance profiles for pairwise clustering. Their probabilistic construction normalizes the profiles and uses Jensen--Shannon divergence. Dubey et al.~\cite{Dubey2024} compare distributions of distances by Wasserstein transport. Diffusion distances~\cite{CoifmanLafon2006} and network role similarity~\cite{Jin2014} provide other ways of comparing relational descriptions.
 
 For fixed $i,j$, choose a witness $K$ uniformly among the other $n-2$ indices and let $\mu_i^{ij},\mu_j^{ij}$ be the laws of $d_{iK},d_{jK}$. The cost in \eqref{eq:operator} uses the \emph{same} witness in both coordinates. This joint law is one feasible coupling for the transport problem, so
@@ -53,7 +55,7 @@ For three distinct indices $i,j,\ell$, and any $k\notin\{i,j,\ell\}$, the scalar
 $|d_{ik}-d_{jk}|\le |d_{ik}-d_{\ell k}|+|d_{\ell k}-d_{jk}|$.
 The left-hand summand corresponding to $k=\ell$ is bounded by
 $|d_{i\ell}-d_{j\ell}|\le |d_{i\ell}-d_{ij}|+|d_{ij}-d_{j\ell}|$.
-The two terms on the right are supplied respectively by $k=i$ in $\OO_n(D)_{\ell j}$ and $k=j$ in $\OO_n(D)_{i\ell}$. Summing proves the triangle inequality. Nonnegativity, symmetry, and zero diagonal are immediate. If $D$ is a pseudometric, $|d_{ik}-d_{jk}|\le d_{ij}$ termwise, implying $\OO_n(D)_{ij}\le d_{ij}$.
+The first term on the right is the $k=i$ summand in $\OO_n(D)_{\ell j}$, and the second is the $k=j$ summand in $\OO_n(D)_{i\ell}$. Summing proves the triangle inequality. Nonnegativity, symmetry, and zero diagonal are immediate. If $D$ is a pseudometric, $|d_{ik}-d_{jk}|\le d_{ij}$ termwise, implying $\OO_n(D)_{ij}\le d_{ij}$.
 \end{proof}
 Consequently, starting from any pseudometric, $D_{t+1}=\OO_n(D_t)$ converges componentwise to a fixed point $D_\infty$; continuity follows from the Lipschitz bound below. Starting from a dissimilarity, the same conclusion applies after the first iterate.
 
@@ -89,10 +91,8 @@ The family with equal opposite edges, $a=f=A$, $b=e=B$, $c=d=C$, is invariant an
 \begin{equation}\label{eq:euclid}
 (A,B,C)\longmapsto (|B-C|,|A-C|,|A-B|).
 \end{equation}
-Ordering $A,B,C$ and writing consecutive gaps as $u,v$ shows that after one step the triple is the unordered collection $\{u,v,u+v\}$; the subsequent gaps follow the subtractive Euclidean algorithm. Subtracting the smaller gap from the larger preserves their additive subgroup.
-For commensurable nonzero gaps, the usual integer algorithm in units of their
-positive generator $g$ terminates at gaps $0,g$; the corresponding triple
-$\{0,g,g\}$ is fixed. This also covers one initially zero gap. Two zero gaps
+The update is the three-coordinate Ducci map followed by a cyclic permutation. This rotation commutes with the Ducci map, so sorted triples have identical orbits in the two formulations. Convergence to zero versus eventual periodicity for real Ducci triples was classified by Brockman and Zerr~\cite{BrockmanZerr}. Ordering $A,B,C$ and writing consecutive gaps as $u,v$ shows that after one step the triple is the unordered collection $\{u,v,u+v\}$; the subsequent gaps follow the subtractive Euclidean algorithm. Subtracting the smaller gap from the larger preserves their additive subgroup.
+For commensurable nonzero gaps, the integer algorithm in units of their positive generator $g$ reaches one zero gap and one gap $g$. Applying the difference map once to such a triple gives a permutation of $(0,g,g)$, which is fixed with its labels. This also covers one initially zero gap. Two zero gaps
 give the zero matrix after one step. For an irrational ratio, batch successive
 subtractions into Euclidean divisions. The successive positive remainders satisfy
 $r_j=q_jr_{j+1}+r_{j+2}$ with $q_j\ge1$ and $r_{j+1}>r_{j+2}$.
@@ -137,24 +137,31 @@ Proposition~\ref{prop:gauge}, whereas $Y_0$ becomes $2+3\varepsilon$.
 Their ratios therefore tend to $1/2$.
 \end{proof}
 
-\begin{corollary}[An explicit stable neighborhood]
-Let $X_0=x_1+x_2+x_3$. For a four-point metric initially satisfying $X_0>17Y_0/2$, the separation regime persists, $Y_t\le 2^{-\lfloor t/3\rfloor}Y_0$, and the iterates converge to a positive binary fixed point of type $3+1$.
+\begin{corollary}[A stable region and a certified limit interval]\label{cor:stable}
+Let $X_t=x_{1,t}+x_{2,t}+x_{3,t}$. If a four-point pseudometric has $X_0>6Y_0$, strict separation persists and the limit has a positive common cross-class distance $\ell$. For $B_t=Y_t+Y_{t+1}+Y_{t+2}$,
+\[
+ Y_t\le2^{-\lfloor t/3\rfloor}Y_0,\qquad
+ \frac{X_t-2B_t}{3}\ \le\ \ell\ \le\ \frac{X_t-B_t}{3}.
+\]
 \end{corollary}
 \begin{proof}
-The triangle inequalities give $\max y_{ij}\le Y/2$ and
-$\operatorname{osc}(x)\le\max y_{ij}$. Thus $\min x_i\ge(X-Y)/3$.
-These inequalities give strict separation at time zero. Suppose $T$ is the
-first time of exit. For every $t\le T$, each complete three-step block
-ending at $t$ used separated input times. By the theorem and entrywise
-monotonicity for the remaining steps,
-$Y_t\le2^{-\lfloor t/3\rfloor}Y_0$. Summing the separated recurrence for
-$t<T$ gives $X_T=X_0-\sum_{t<T}Y_t\ge X_0-6Y_0$. Consequently
+The largest internal edge is at most $Y_t/2$ by the triangle inequality. The oscillation of the three $x_i$ is at most that edge, so $\min_i x_i\ge (X_t-Y_t)/3$. In particular $X_t>5Y_t/2$ suffices for separation. While separated, summing \eqref{eq:localrec} gives $X_{t+1}=X_t-Y_t$. Suppose $T=3k+j$, $0\le j\le2$, were the first exit time. At every time through $T$ each completed block of three used separated inputs. By Theorem~\ref{thm:q} and monotonicity,
 \[
- \min_i x_{i,T}\ge(X_0-7Y_0)/3>Y_0/2\ge\max_{i<j}y_{ij,T},
+ \sum_{s<T}Y_s+\tfrac52Y_T
+ \le Y_0\left[6(1-2^{-k})+(j+\tfrac52)2^{-k}\right]\le6Y_0 .
 \]
-contradicting exit. The bound persists for every $t$. The total $X_t$
-converges to a positive value and $\operatorname{osc}(x_t)\le Y_t/2\to0$.
-The displayed neighborhood is sufficient; its threshold is not claimed optimal.
+It follows that $X_T=X_0-\sum_{s<T}Y_s>5Y_T/2$, contradicting exit. The global sum of internal energies is at most $6Y_0$, so $3\ell=X_0-\sum_{s\ge0}Y_s>0$. To enclose the remaining loss at any time, apply the contraction separately to the three starting times $t,t+1,t+2$. The sum $\sum_{s\ge t}Y_s$ lies between its first three terms $B_t$ and the geometric upper bound $2B_t$. This gives the interval.
+\end{proof}
+
+\begin{corollary}[Continuity of the asymptotic distance on the stable region]\label{cor:continuity}
+For two inputs with the same labeled singleton in the region of Corollary~\ref{cor:stable}, let $\delta$ be their initial supremum distance, $M=\max(Y_0,\widetilde Y_0)$, and $\ell,\widetilde\ell$ their limiting cross-class distances. For every integer $k\ge0$,
+\[
+ |\ell-\widetilde\ell|\le 8^k\delta+2M\,2^{-k}.
+\]
+For $0<\delta\le M$ this implies $|\ell-\widetilde\ell|\le5M^{3/4}\delta^{1/4}$. At an unbalanced binary fixed point of cross-class distance $a>0$, every input within $\delta<a/7$ has the same partition and $|\ell-a|\le7\delta$.
+\end{corollary}
+\begin{proof}
+After $3k$ steps the two mean cross-class distances differ by at most $2^{3k}\delta$ by Proposition~\ref{prop:gauge}. Each mean exceeds its own limit by a number in $[0,2M2^{-k}]$, since $B_{3k}\le3Y_{3k}$. Subtraction gives the first bound. Choose $k=\lfloor\log_{16}(M/\delta)\rfloor$ for the second. For the last statement, the perturbed input has $X_0\ge3(a-\delta)$ and $Y_0\le3\delta$. Thus $X_0>6Y_0$ when $\delta<a/7$. The initial mean cross-class distance is within $\delta$ of $a$, and its total decrease is at most $2Y_0\le6\delta$.
 \end{proof}
 
 \begin{remark}
@@ -192,6 +199,40 @@ For three points the unreplicated update maps the ordered edge values to $(C-B,C
 
 For example, $(1,2,1+\sqrt2)$ is a strict triangle. With one copy per point its two gaps have irrational ratio. The three-point recurrence is exactly \eqref{eq:euclid}, so all distances tend to zero. With two or more copies per point, the labeled limit becomes $(0,1,1)$. Thus an unchanged set of locations can produce a different asymptotic partition solely through uniform replication.
 
+\subsection*{One replicated location: a complete classification}
+\begin{theorem}\label{thm:one-site}
+Let location $V$ occur $r\ge2$ times and let $P,Q$ each occur once. Set
+\[
+ x=d(V,P),\quad a=d(V,Q),\quad c=d(P,Q),
+ \qquad x\ge a,\qquad I=x-ra-|c-x|.
+\]
+The labels $P,Q$ can always be chosen to have this order. If $I>0$, the copies of $V$ merge with $Q$ and the limit distance to $P$ is $I$. If $I<0$, $P$ and $Q$ merge and their limit distance to $V$ is $-I/r$. If $I=0$, every distance tends to zero.
+\end{theorem}
+\begin{proof}
+The update with multiplicities gives
+\[
+ r x'=(r-1)x+|c-a|,\qquad
+ r a'=(r-1)a+|c-x|,\qquad c'=x-a .
+\]
+First, $r(x'-a')\ge(r-2)(x-a)\ge0$ by the scalar triangle inequality. Also $r(x'-c')=ra-x+|c-a|\ge0$ since $x\le a+c\le2a+|c-a|$. Thus $x_t\ge a_t,c_t$ from time one onward. At time one $c'-ra'=I$. Whenever $c\le x$, the next update gives $c'-ra'=x-ra-(x-c)=c-ra$. Consequently $c_t-ra_t=I$ for all $t\ge1$.
+
+The expanded finite pseudometric converges by Propositions~\ref{prop:metric} and~\ref{prop:fixed}. Its limit has at most two classes. Copies of $V$ stay together, and $x_\infty$ remains a largest edge. The only nonzero possibilities in the order $(a_\infty,x_\infty,c_\infty)$ are $(0,L,L)$ or $(L,L,0)$. Their invariant values are $L$ and $-rL$, respectively. This identifies every case, including equal initial distances and zero edges.
+\end{proof}
+For the strict triangle $(a,x,c)=(1,5,5)$, $I=5-r$. With two copies of $V$, the limiting distance is $3$ and $Q$ merges with $V$. Five copies cause total collapse. With six copies the two singletons merge and the limiting distance is $1/6$. The three sets of observations occupy exactly the same locations. With two copies, label $P$ as the singleton in the four-point argument. Then $X_0=15$ and $Y_0=2$. Adding $1/10$ to every off-diagonal entry of the expanded matrix gives a strict four-point metric with $X_0=153/10$ and $Y_0=23/10$. It satisfies $X_0>6Y_0$ while $X_0<17Y_0/2$, the sufficient threshold in the previous draft. Its iterates from time one, and therefore its limiting distance $3$, are unchanged by Proposition~\ref{prop:gauge}.
+
+\begin{corollary}[Rate at the collapse threshold]
+If $I=0$ and the initial triangle is nonzero, the near edge obeys, from time one,
+\[
+ a_{t+2}=\frac{r-2}{r}a_{t+1}+\frac{2(r-1)}{r^2}a_t,\qquad
+ \lim_{t\to\infty} a_t^{1/t}=
+ \frac{r-2+\sqrt{r^2+4r-4}}{2r}.
+\]
+The rate approaches one as the number of copies increases. Thus the threshold orbits in this family alone exclude a uniform exponential decay factor strictly below one over all sample sizes.
+\end{corollary}
+\begin{proof}
+For $t\ge1$, the invariant gives $c_t=r a_t$ and the order gives $x_t\ge c_t\ge a_t$. Hence $r a_{t+1}=x_t-a_t$ and $r x_{t+1}=(r-1)(x_t+a_t)$. Eliminating $x_t$ gives the displayed recurrence. The first two terms $a_1,a_2$ are positive for a nonzero critical triangle: $a_1=0$ would imply $a=0$, $c=x$ and then $I=x=0$. Also $x_1\ge ra_1$ gives $a_2>0$. For $r=2$ each parity subsequence halves every two steps. For $r>2$ the positive characteristic root has strictly greater modulus than the negative one. Its coefficient is positive from the two positive initial terms. The root is less than one since the sum of the two recurrence coefficients is $1-2/r^2<1$. It converges to one with $r$. Each $r$ is realized, for example, by the strict triangle $a=1$, $x=c=r$.
+\end{proof}
+
 \section{A contraction-based anchored transformation}
 The original iteration can lose all positive distances. A separate metric-preserving family fixes the input metric $D_0$ and defines
 \begin{equation}\label{eq:anchored}
@@ -209,7 +250,7 @@ A distinct multiscale metric is $\rho_T=\sum_{t=0}^T w_tD_t$ with $w_t\ge0$, $w_
 \section{Adding observations to a fixed metric sample}
 Let $S$ contain $n\ge3$ points and let $S^+$ be an isometric extension by $h\ge1$ points. All original pairwise distances are retained. Write
 $\alpha=h/(n+h-2)$ and $\beta=1-\alpha$. For any pseudometric $F$ on $S^+$, denote its restriction by $F|_S$.
-\begin{theorem}[One step and a sharp pairwise bound]
+\begin{theorem}[Sharp one-step bound]
 For $i,j\in S$, $i\ne j$, put $W_{ij}=h^{-1}\sum_{k\in S^+\setminus S}|F_{ik}-F_{jk}|$. Then
 \[
  \OO_{n+h}(F)_{ij}=\beta\OO_n(F|_S)_{ij}+\alpha W_{ij},
@@ -264,13 +305,20 @@ XOR clusters & -0.008 & 0.008 & -0.008 & 0.237\\
 Eight added noise dimensions & 0.000 & 0.001 & 0.000 & 0.530\\\bottomrule
 \end{tabular}
 \end{center}
+The paired seed records reveal an effect hidden by the means. Against $D_0$, the two-step method wins, ties and loses on respectively $(12,2,16)$ of the 30 two-blob seeds, $(22,2,6)$ for circles and $(4,2,24)$ for moons (absolute tolerance $10^{-12}$ for ties). Thus even the positive mean difference in the two-blob row coexists with more individual losses than wins. These are descriptive comparisons on the same datasets.
+
 The circles result depends strongly on geometry: at inner-to-outer radius ratio $0.40$, two iterations gave mean ARI $1.00$ over 20 seeds for noise $0.035$, whereas at ratio $0.46$ the mean was $0.135$. A five-neighbor spectral graph also yielded ARI $1.00$ in the latter case: spectral-10 is therefore \emph{not} a tuned spectral baseline. Outlier contamination and duplication of observations change results substantially. The transformation is transductive, and it costs $O(n^3)$ time per iteration; the optimized implementation uses $O(n^2)$ memory. The experiments do not establish general superiority or original algorithmic novelty.
 
-\section{Research agenda}
-Open problems include a short proof of the local contraction, four-point attraction basins, rates for larger samples and uniform-in-time extension bounds for free iterates. Clustering still requires held-out evaluation with an estimated class count and tuned baselines. Originality requires a broader literature review.
+\section{Scope and open questions}
+The one-step MADD formula, its established clustering applications and the three-coordinate Ducci asymptotics have direct precedents. The claims offered for external review are the dynamics on general finite dissimilarities, the sharp local three-step inequality for four points, its quantitative consequences for the limit, and the dependence of the limiting partition on replication. The constant $1/2$ in Theorem~\ref{thm:q} is sharp. The sufficient threshold $6$, the H\"older exponent $1/4$, and the pointwise stability constant $7$ have not been proved optimal. The arbitrary four-point basins, sharp rates for larger samples, a short proof of contraction without enumeration and useful uniform-in-time extension estimates for the free iteration remain open here. The numerical comparison uses known class counts and does not establish a general clustering advantage.
 
+\paragraph{Reproducibility.}
+The external review package includes the unchanged historical materials, the certificate tree, and an entry point \texttt{reproducir.py} that checks the dual bounds, the archived table, the copy formulas and the limit example independently with the direct finite-matrix update. The exact checks use the Python standard library. Optional tests of the numerical implementation use the scientific Python stack.
 \small
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{Pal2016} A. K. Pal, P. K. Mondal and A. K. Ghosh, \emph{High dimensional nearest neighbor classification based on mean absolute differences of inter-point distances}, Pattern Recognition Letters 74 (2016), 1--8. \href{https://doi.org/10.1016/j.patrec.2016.01.018}{Article}.
+\bibitem{Sarkar2020} S. Sarkar and A. K. Ghosh, \emph{On perfect clustering of high dimension, low sample size data}, IEEE Transactions on Pattern Analysis and Machine Intelligence (2020). \href{https://doi.org/10.1109/TPAMI.2019.2912599}{Article}. \href{https://arxiv.org/pdf/1612.09121}{Author version, equation (2) and Lemma 2}.
+\bibitem{BrockmanZerr} G. Brockman and R. J. Zerr, \emph{Asymptotic behavior of certain Ducci sequences}, Fibonacci Quarterly 45 (2007). \href{https://www.fq.math.ca/Papers1/45-2/quartzerr02_2007.pdf}{Article}.
 \bibitem{CoifmanLafon2006} R. R. Coifman and S. Lafon, ``Diffusion maps,'' \emph{Applied and Computational Harmonic Analysis} \textbf{21} (2006), 5--30, \href{https://doi.org/10.1016/j.acha.2006.04.006}{doi:10.1016/j.acha.2006.04.006}.
 \bibitem{Jin2014} R. Jin, V. E. Lee and L. Li, ``Scalable and axiomatic ranking of network role similarity,'' \emph{ACM Transactions on Knowledge Discovery from Data} \textbf{8}(1) (2014), \href{https://doi.org/10.1145/2518176}{doi:10.1145/2518176}.
 \bibitem{Dubnov2002} S. Dubnov, R. El-Yaniv, Y. Gdalyahu, E. Schneidman, N. Tishby and G. Yona, \emph{A new nonparametric pairwise clustering algorithm based on iterative estimation of distance profiles}, Machine Learning \textbf{47} (2002), 35--61. \href{https://doi.org/10.1023/A:1013631728342}{doi:10.1023/A:1013631728342}.
