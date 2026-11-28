@@ -65,12 +65,16 @@ def main():
             raise ValueError(f"Huella incorrecta: {name}")
     projects = sorted(folder for group in ("proyectos", "complementarios")
                       for folder in (ROOT / group).iterdir() if folder.is_dir())
-    documents = [ROOT / "README.md", ROOT / "docs/index.html", *sorted((ROOT / "docs").glob("*.md"))]
-    catalog = documents[0].read_text(encoding="utf-8")
+    docs = ROOT / "docs"
+    catalog = docs / "catalogo.html"
+    documents = [ROOT / "README.md", *sorted(docs.glob("*.html")), *sorted(docs.glob("*.md"))]
+    catalog_links = Links()
+    catalog_links.feed(catalog.read_text(encoding="utf-8"))
+    targets = set(catalog_links.targets)
     for folder in projects:
         index = folder / "README.md"
-        if index.relative_to(ROOT).as_posix() not in catalog:
-            raise ValueError(f"Falta una ficha en la portada: {folder.name}")
+        if f"../{index.relative_to(ROOT).as_posix()}" not in targets:
+            raise ValueError(f"Falta una ficha en el catálogo: {folder.name}")
         documents.extend([index, folder / "VERSION.md"])
     documents.append(ROOT / "proyectos/negative-binomial-mle/reproduccion_local/README.md")
     links = sum(check_document(path) for path in documents)

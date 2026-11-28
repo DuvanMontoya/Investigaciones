@@ -1,0 +1,231 @@
+:root {
+  --ink: #202f32;
+  --muted: #465e5d;
+  --line: #c9d0c9;
+  --paper: #f7f6ef;
+  --accent: #0a645c;
+  --wash: #e4ede6;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 5%;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: .22em;
+}
+
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #9e582d;
+  outline-offset: 3px;
+}
+
+nav,
+.links {
+  display: flex;
+  gap: 8px 17px;
+  flex-wrap: wrap;
+}
+
+nav {
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  font-family: "Baskervville", Georgia, serif;
+  font-weight: normal;
+  margin: 0;
+  line-height: 1.14;
+}
+
+h1 {
+  font-size: clamp(2.55rem, 5.8vw, 5rem);
+  letter-spacing: -.05em;
+  max-width: 860px;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  letter-spacing: -.025em;
+}
+
+h3 { font-size: 1.5rem; }
+
+.formula { white-space: nowrap; }
+
+p { line-height: 1.55; }
+
+.hero {
+  padding: clamp(38px, 7vw, 78px) 0 clamp(28px, 5vw, 54px);
+}
+
+.hero.catalogue { padding-bottom: 18px; }
+
+.role {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.statement {
+  font-family: "Baskervville", Georgia, serif;
+  font-size: 1.3rem;
+  max-width: 740px;
+  margin: 17px 0 0;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 27px;
+  margin-top: 20px;
+}
+
+.highlight {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  padding: 17px 0 4px;
+  scroll-margin-top: 15px;
+}
+
+.highlight.lead {
+  grid-column: 1 / -1;
+  padding: 24px clamp(18px, 3vw, 35px);
+  background: var(--wash);
+  border-top: 2px solid var(--accent);
+}
+
+.highlight.lead h3 { font-size: clamp(1.8rem, 3.7vw, 2.6rem); }
+
+.highlight p {
+  max-width: 670px;
+  margin: 9px 0 15px;
+}
+
+.highlight .discipline {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.highlight .links {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.archive-link {
+  margin-top: 34px;
+  font-weight: 650;
+}
+
+.controls {
+  display: flex;
+  gap: 14px 22px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.controls label:first-child {
+  flex: 1;
+  min-width: min(250px, 100%);
+}
+
+input, select {
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid #94a7a2;
+  border-radius: 3px;
+  background: white;
+  padding: .7em;
+  width: 100%;
+}
+
+.group { margin: 28px 0 35px; }
+.group > h2 { font-size: 1.7rem; margin-bottom: 12px; }
+.entry { border-top: 1px solid var(--line); }
+
+summary {
+  cursor: pointer;
+  padding: 14px 3px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 24%) 18px;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+summary::after {
+  content: "+";
+  color: var(--accent);
+  font-size: 1.24rem;
+  text-align: right;
+}
+
+details[open] > summary::after { content: "−"; }
+
+.title { font-size: 1.03rem; font-weight: 650; }
+.format { color: var(--muted); }
+.detail { padding: 0 16px 18px 3px; max-width: 880px; }
+.detail p { margin: .2em 0 .8em; }
+.detail p.meta { font-size: .9rem; color: var(--muted); }
+.detail a { font-size: .94rem; }
+
+footer {
+  margin-top: 35px;
+  padding: 20px 0 32px;
+  border-top: 1px solid var(--line);
+  font-size: .94rem;
+}
+
+.empty { margin: 24px 0; }
+
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 700px) {
+  nav { align-items: start; font-size: .95rem; }
+  .statement { font-size: 1.16rem; }
+  .highlights { grid-template-columns: 1fr; gap: 17px; }
+  .controls label { width: 100%; }
+  summary { grid-template-columns: minmax(0, 1fr) 20px; gap: 4px; }
+  .format { grid-row: 2; font-size: .88rem; }
+  summary::after { grid-column: 2; grid-row: 1 / 3; }
+}
