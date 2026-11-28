@@ -24,7 +24,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Desigualdad de independencia](proyectos/daoi-independence/README.md) | Óptimo global por comparación de tres candidatos y clasificación exacta de los exponentes racionales que admiten radicales. |
 | [Cierre certificado](proyectos/certified-integration-closure/README.md) | Criterio de integración elemental para sumas finitas de exponenciales de polinomios con pesos racionales. El verificador admite polos algebraicos. |
 | [Órbitas de polígonos](proyectos/nested-polygon-orbits/README.md) | Tasa óptima cos(π/n), área orientada y límites normalizados por fase. |
-| [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Cuatro fases cotejadas sobre las mismas diez trayectorias y equivalencia local entre distorsión del reloj y arrastre. |
+| [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Contraste de la rodadura ideal, predicción al retener liberaciones y distancias finales e identificación a igual velocidad en varios ángulos. |
 | [Rigidez inerte](proyectos/inert-rigidity/README.md) | Error de escala raíz cuadrada por un factor logarítmico, cota superior para salidas primas e infinitud de salidas con a lo sumo ocho factores primos. |
 | [Geometría de las medias](proyectos/geometry-of-means/README.md) | Criterios de monotonía y convergencia, y cotas globales óptimas para medias operatoriales con dos momentos fijados. |
 | [Torre polar de medias](proyectos/polar-tower-of-means/README.md) | Clasificación poscrítica para toda cuaterna concíclica, cálculo para los cinco sólidos platónicos y transporte entre raíces sucesivas. |

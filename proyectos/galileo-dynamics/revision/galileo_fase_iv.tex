@@ -1,6 +1,6 @@
 % !TeX program = lualatex
-% Proyecto Galileo -- Fase IV. Fuente original, reproducible.
-% Compilar: lualatex articulo; biber articulo; lualatex articulo; lualatex articulo
+% Proyecto Galileo -- Fase IV. Edición revisada, reproducible.
+% Compilar: lualatex galileo_fase_iv; biber galileo_fase_iv; repetir LuaLaTeX.
 \documentclass[10pt,a4paper]{article}
 \usepackage[spanish,es-nodecimaldot]{babel}
 \usepackage{fontspec}
@@ -12,6 +12,7 @@
 \setmathfont{Latin Modern Math}
 \usepackage[margin=21mm,top=23mm,bottom=21.5mm,headheight=15pt,headsep=8.5pt]{geometry}
 \usepackage{microtype,graphicx,amsthm,booktabs,tabularx,array,siunitx,xcolor,multirow,enumitem,caption,fancyhdr,titlesec,hyperref,bookmark,csquotes}
+\usepackage{needspace}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,positioning,babel}
@@ -93,7 +94,7 @@ Material & \texttt{galileo\_fase\_iv.tex}, PDF de LuaLaTeX, datos, código Pytho
 \clearpage
 
 \section*{Resumen}
-Se ejecuta una prueba retrospectiva de predicción dinámica sin calibrar la aceleración con los tiempos de la muestra. Se utilizan datos públicos de cinco recorridos de béisbol y cinco de ping-pong sobre una canaleta de aluminio inclinada nominalmente $24^\circ$ \cite{sharma2026,sharmadata2026}. Para rodadura sin deslizamiento en dos apoyos simétricos, con momento de inercia ideal y disipación nula, se predicen aceleraciones $2{,}785$ y $2{,}112\,\mathrm{m/s^2}$. Las aceleraciones ajustadas retrospectivamente a los datos son $0{,}896$ y $0{,}807\,\mathrm{m/s^2}$. A $84$ pulgadas, donde hay cinco mediciones por objeto, el exceso temporal medio es $0{,}954$ y $0{,}892$ segundos; los intervalos bootstrap agrupados por liberación del 95\% excluyen cero. Sin embargo, una parábola con amplitud calibrada en otros ensayos predice mucho mejor: el RMSE cae de $717$ a $62$ ms en béisbol y de $672$ a $137$ ms en ping-pong. Demostramos que la inclinación efectiva, la inercia y una resistencia constante no son identificables separadamente mediante una sola curva temporal. Se audita también un estudio con 36 videos de calibración a $45^\circ$ \cite{lascaleia2014}: sus aceleraciones publicadas a $30^\circ$, $45^\circ$ y $60^\circ$ reproducen el mismo modelo, por lo que esa coincidencia no es validación independiente. Se propone un procedimiento experimental de calibración separada, mediciones cinemáticas y rotacionales y replicación entre instrumentos para distinguir una simple falla del modelo ideal de una anomalía genuina respecto de la mecánica clásica.
+Se ejecuta una prueba retrospectiva de predicción dinámica sin calibrar la aceleración con los tiempos de la muestra. Se utilizan datos públicos de cinco recorridos de béisbol y cinco de ping-pong sobre una canaleta de aluminio inclinada nominalmente $24^\circ$ \cite{sharma2026,sharmadata2026}. Para rodadura sin deslizamiento en dos apoyos simétricos, con momento de inercia ideal y disipación nula, se predicen aceleraciones $2{,}785$ y $2{,}112\,\mathrm{m/s^2}$. Las aceleraciones ajustadas retrospectivamente a los datos son $0{,}896$ y $0{,}807\,\mathrm{m/s^2}$. A $84$ pulgadas, donde hay cinco mediciones por objeto, el exceso temporal medio es $0{,}954$ y $0{,}892$ segundos; los intervalos bootstrap agrupados por liberación del 95\% excluyen cero. Sin embargo, una parábola con amplitud calibrada en otros ensayos predice mucho mejor: el RMSE cae de $717$ a $62$ ms en béisbol y de $672$ a $137$ ms en ping-pong. El reanálisis añade una predicción de distancias finales y muestra que el resultado depende del objeto y del tramo. Derivamos una reconstrucción a igual velocidad para separar inercia y pérdidas bajo hipótesis de contacto comunes. Se audita también un estudio con 36 videos de calibración a $45^\circ$ \cite{lascaleia2014}: sus aceleraciones publicadas a $30^\circ$, $45^\circ$ y $60^\circ$ reproducen el mismo modelo, por lo que esa coincidencia no es validación independiente. Se propone un procedimiento experimental de calibración separada, mediciones cinemáticas y rotacionales y replicación entre instrumentos para distinguir una simple falla del modelo ideal de una anomalía genuina respecto de la mecánica clásica.
 
 \textbf{Palabras clave:} Galileo; predicción sin ajuste; rodadura; identificabilidad; aceleración; incertidumbre sistemática; física reproducible; mecánica newtoniana.
 \begin{result}
@@ -128,6 +129,7 @@ Pérdidas \emph{(hipótesis)} & Cero & Cero\\\bottomrule
 \end{tabular}
 \end{table}
 
+\Needspace{6\baselineskip}
 \section{Predicción ideal deducida antes de ajustar trayectorias}
 \subsection{Deducción mediante la energía}
 Para una esfera de radio $R$ sostenida por dos bordes separados transversalmente por $w$, su radio efectivo de rodadura es
@@ -219,6 +221,60 @@ Ping-pong & 671,6 & 136,5 & 79,7\%\\\bottomrule
 
 Ajustando $C$ a todos los recorridos de cada tipo solo para identificar la magnitud observada, $a_{\rm obs}=2/C^2$ vale $0{,}8959$ y $0{,}8070\,\mathrm{m/s^2}$. Por tanto, los cocientes $a_{\rm obs}/a_{\rm ideal}$ son aproximadamente $0{,}322$ y $0{,}382$. \textbf{Un desacuerdo grande en la aceleración no equivale a una desviación significativa del exponente temporal 2.}
 
+\subsection{Predicción al retener una liberación y las distancias finales}
+Se compararon tres fórmulas para el tiempo registrado a distancia $s$,
+\[
+ t_0(s)=C\sqrt{s},\qquad
+ t_\Delta(s)=C\sqrt{s}+\Delta,\qquad
+ t_D(s)=C\sqrt{s}+Ds.
+\]
+Cada fórmula se ajustó por mínimos cuadrados, sin la marca de origen.
+$\Delta$ representa un posible desplazamiento constante de las marcas
+positivas. El término $Ds$ tiene al menos dos interpretaciones locales.
+Si $\dot v=a_0-\lambda v$ desde reposo, con $a_0>0$, la expansión
+$s=a_0t^2/2-a_0\lambda t^3/6+O(t^4)$ da, al invertir,
+\[
+ t=\sqrt{2s/a_0}+\frac{\lambda}{3a_0}s+O(s^{3/2}).
+\]
+Si el movimiento tiene aceleración constante y el reloj marca
+$\tau=t+\gamma t^2+O(t^3)$, el coeficiente correspondiente es
+$2\gamma/a_0$. Estos dos efectos dan el mismo coeficiente si
+$\gamma=\lambda/6$. Los ajustes permiten ambos signos de $D$ para
+comprobar la dirección de la curvatura que sugieren los datos.
+
+En la primera comparación se retuvo una liberación entera y se ajustaron
+los otros cuatro recorridos en todas las marcas positivas. En la segunda
+se ajustaron los otros cuatro recorridos sólo hasta 60 pulgadas y se
+predijeron exclusivamente las marcas posteriores a 60 pulgadas de la
+liberación retenida. Así también se prueba la extrapolación en distancia.
+El protocolo se repitió para cada liberación.
+
+\begin{table}[ht!]
+\caption{RMSE sobre marcas retenidas, en ms, con idénticas filas de prueba para los tres modelos en cada comparación.}
+\centering
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Objeto & Marcas de prueba & $n$ & $t_0$ & $t_\Delta$ & $t_D$\\\midrule
+Béisbol   & Todas las positivas & 75 & 62,3 & 61,8 & 62,3\\
+Ping-pong & Todas las positivas & 74 & 136,5 & 138,7 & 137,9\\
+Béisbol   & Más de 60 pulgadas  & 25 & 34,4 & 58,5 & 36,3\\
+Ping-pong & Más de 60 pulgadas  & 24 & 119,3 & 100,4 & 114,9\\\bottomrule
+\end{tabular}
+\end{table}
+
+Con todas las marcas, los segundos parámetros cambiaron poco el error
+de predicción. En el tramo final de ping-pong, ambos lo redujeron en los
+cinco cortes examinados (48, 54, 60, 66 y 72 pulgadas), aunque el modelo
+con menor error cambió según el corte. En béisbol, el desplazamiento
+lo aumentó en los cinco cortes y la curvatura sólo lo redujo en uno.
+Al usar todas las distancias, los cinco valores de $D$ en ping-pong
+fueron negativos, mientras el arrastre lineal pasivo por sí solo daría
+$D\ge0$ cerca del inicio. El signo de un ajuste en un tramo finito no
+identifica de manera física el coeficiente local. Los pliegues
+comparten datos de entrenamiento, los cortes comparten marcas y el
+reanálisis es retrospectivo. Los resultados describen este montaje.
+Aún falta una lectura independiente para distinguir reloj, contacto y
+pérdidas.
+
 \section{¿Ángulo, pérdidas o inercia? Un problema de no identificabilidad}
 \subsection{Una equivalencia exacta de modelos}
 Agreguemos una pérdida tangencial constante $F_{\ell}=\mu_{\rm eq}mg\cos\theta$ (una \emph{parametrización equivalente}, no una identificación de rozamiento real). Bajo hipótesis de inercia constante y rodadura pura,
@@ -256,6 +312,54 @@ datos exactos son incompatibles con el modelo pasivo propuesto. Ángulos muy
 próximos amplifican el error de medida. Una tercera inclinación permitiría
 contrastar la predicción con esos dos parámetros ya fijados. Los diez
 recorridos disponibles corresponden a una sola inclinación.
+
+\subsection{Reconstrucción a igual velocidad y prueba en otro ángulo}
+Supongamos rodadura sin deslizamiento, el mismo $\kappa$ entre ángulos
+y pérdidas longitudinales por unidad de masa de la forma
+$g\cos\theta\,\mu(v)$, donde $\mu(v)$ es una función desconocida
+común al montaje. A una \emph{misma velocidad física} medida $v$,
+la aceleración normalizada satisface
+\[
+ y_i(v)=a_i(v)/g=u\sin\theta_i-q(v)\cos\theta_i,\qquad
+ u=(1+\kappa)^{-1},\quad q(v)=u\mu(v).
+\]
+La matriz anterior es invertible punto a punto. Con
+$d=\sin(\theta_2-\theta_1)\ne0$,
+\[
+ u=\frac{y_2(v)\cos\theta_1-y_1(v)\cos\theta_2}{d},\qquad
+ q(v)=\frac{y_2(v)\sin\theta_1-y_1(v)\sin\theta_2}{d}.
+\]
+La primera expresión debe ser constante en todo intervalo de velocidades
+común. También se exige $0<u\le1$ y $q(v)\ge0$ si la resistencia es
+pasiva. Esto convierte la constancia de la inercia en una restricción
+verificable. Una vez calibradas ambas funciones, se obtiene
+$y_3(v)=u\sin\theta_3-q(v)\cos\theta_3$ para un ángulo retenido.
+Si $a_3(v)>0$ desde el reposo hasta la velocidad de interés, el tiempo
+y la posición predichos se obtienen integrando $1/a_3(v)$ y $v/a_3(v)$
+respecto de $v$, desde cero. Estas integrales requieren que la
+calibración cubra todo ese intervalo. Las dos filas son unitarias
+y su producto escalar es $\cos(\theta_2-\theta_1)$.
+Por tanto el menor valor singular es
+$\sqrt{1-|\cos(\theta_2-\theta_1)|}$. El error euclídeo en
+$(u,q(v))$ se acota por el error euclídeo en las aceleraciones
+normalizadas dividido por ese valor, si los ángulos son exactos.
+
+Si existe además una fuerza de arrastre independiente de la normal,
+se puede ensayar el modelo ampliado
+\[
+ y_i(v)=u\sin\theta_i-q(v)\cos\theta_i-p(v).
+\]
+Aquí $p(v)$ mide la contribución del arrastre a la aceleración
+normalizada. Tres ángulos distintos módulo $2\pi$ permiten recuperar
+$(u,q(v),p(v))$ a igual velocidad. Si la matriz de filas
+$(\sin\theta_i,-\cos\theta_i,-1)$ fuera singular, una recta contendría
+los tres puntos distintos $(\sin\theta_i,\cos\theta_i)$ de la
+circunferencia unidad. Esto es imposible. La regla pasiva impone
+además $p(v)\ge0$ y la constancia de $u$ sigue siendo comprobable.
+En este diseño se necesita un cuarto ángulo para una validación
+angular independiente de los tres usados al reconstruir.
+Con una sola inclinación se observa una única combinación de los
+tres términos, aun si se conoce toda la curva de velocidad.
 
 \subsection{La medición que resolvería más fácilmente la ambigüedad}
 Para $L=2{,}286$ m, el ángulo declarado implica una caída vertical $\Delta h=L\sin24^\circ\approx0{,}930$ m. Los ángulos equivalentes de $7{,}52^\circ$ y $8{,}94^\circ$ implicarían caídas de aproximadamente $0{,}299$ y $0{,}355$ m. \emph{Bastaría medir de modo trazable la altura de ambos extremos del recorrido para discriminar gran parte de la hipótesis geométrica.} Esta comparación no prueba que el artículo midiera mal su inclinación: describe una auditoría física que todavía falta ejecutar.
@@ -338,7 +442,7 @@ La investigación consiguió una predicción numérica que no se ajustó a los t
 
 \clearpage
 \section*{Apéndice A. Comprobaciones y reproducibilidad}
-Las tablas y figuras de la edición de octubre se generan con \texttt{src/analisis\_fase4.py} sin llamadas a internet, usando solo \texttt{numpy}, \texttt{pandas}, \texttt{scipy} y \texttt{matplotlib}. El archivo \texttt{datos/sharma\_2026\_original\_transcripcion.csv} contiene 159 filas con tiempo numérico de las 160 filas del repositorio original; la fila con NA fue excluida, sin imputación; incluye diez orígenes; el cálculo estadístico usa 149 tiempos válidos de desplazamiento positivo. La suma de cuadrados del comparador galileano se calcula con otras cuatro liberaciones para predecir la quinta, y se repite diez veces. En la revisión, \texttt{verificar\_galileo.py} calcula los cuantiles con los 3125 remuestreos por pelota y reproduce las diez predicciones de validación cruzada. El código y los datos de octubre se conservan en \texttt{../principal/}.
+Las tablas y figuras de la edición de octubre se generan con \texttt{src/analisis\_fase4.py} sin llamadas a internet, usando solo \texttt{numpy}, \texttt{pandas}, \texttt{scipy} y \texttt{matplotlib}. El archivo \texttt{datos/sharma\_2026\_original\_transcripcion.csv} contiene 159 filas con tiempo numérico de las 160 filas del repositorio original; la fila con NA fue excluida, sin imputación; incluye diez orígenes; el cálculo estadístico usa 149 tiempos válidos de desplazamiento positivo. La suma de cuadrados del comparador galileano se calcula con otras cuatro liberaciones para predecir la quinta, y se repite diez veces. En la revisión, \texttt{verificar\_galileo.py} calcula los cuantiles con los 3125 remuestreos por pelota y reproduce las diez predicciones de validación cruzada. El verificador repite las comparaciones por tramo y comprueba en aritmética racional la reconstrucción a igual velocidad y la predicción en un ángulo retenido. El código y los datos de octubre se conservan en \texttt{../principal/}.
 
 \begin{tabularx}{\linewidth}{@{}>{\ttfamily\small}p{91mm}X@{}}\toprule
 Archivo & Contenido\\\midrule

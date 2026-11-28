@@ -11,15 +11,17 @@ La fase IV compara los tiempos de diez recorridos con la predicción ideal de ro
 ## Qué está demostrado
 
 - Bajo rodadura ideal con dos apoyos simétricos y fricción longitudinal, la normal de cada borde es oblicua. El coeficiente estático mínimo por contacto es 0,1293 para béisbol y 0,1814 para ping-pong con los parámetros publicados.
-- Una sola inclinación identifica la aceleración efectiva. Dos inclinaciones medidas y distintas, con el mismo régimen de contacto, permiten recuperar inercia efectiva y resistencia constante a partir de sus aceleraciones. Es una afirmación de identificabilidad del modelo.
+- Una sola inclinación identifica la aceleración efectiva. Con rodadura y contacto comunes, dos inclinaciones calibradas permiten recuperar la inercia efectiva y una resistencia dependiente de la velocidad y proporcional a la normal. La comparación debe hacerse a igual velocidad física. Si se añade un arrastre independiente de la normal, hacen falta tres inclinaciones para identificar los parámetros y una cuarta para probar la predicción angular.
 
 ## Qué muestran los datos
 
 Los 159 tiempos transcritos coinciden, por objeto, ensayo y distancia, con la fuente primaria. A 84 pulgadas, las cinco liberaciones de cada objeto tardaron más que la predicción ideal. Se reprodujeron los diez pliegues de validación. Los 3125 remuestreos ordenados por objeto dan intervalos percentiles de [0,934; 0,974] s y [0,810; 0,986] s para la diferencia media, condicionados al montaje. Con cinco signos positivos, el contraste bilateral exacto de signos arroja 0,0625 por objeto. [CSV primario en la revisión cotejada](https://github.com/devangel77b/427bdemairo-lab1/blob/1a794cc284c6a694260d67edd79243b2943c2f22/figures/demairo.csv)
 
+Al entrenar con cuatro liberaciones hasta 60 pulgadas y predecir las marcas posteriores a esa distancia de la liberación retenida, el RMSE de ping-pong fue de 119,3 ms para la parábola calibrada, 100,4 ms al permitir un desplazamiento temporal y 114,9 ms al permitir curvatura. En béisbol, los errores fueron 34,4, 58,5 y 36,3 ms. Se repitió la comparación en cinco cortes. Para ping-pong, los dos modelos ampliados mejoran la extrapolación en los cinco, aunque el orden entre ambos cambia. Con todas las distancias, la parábola calibrada describe los recorridos retenidos con errores similares a los de los modelos ampliados.
+
 ## Qué sigue abierto
 
-Faltan medidas independientes de inercia, geometría de contacto, pérdidas y reloj. Los diez recorridos comparten pista y ángulo. La causa física del desacuerdo sigue indeterminada. La revisión histórica coteja las cuatro transcripciones y 1341 residuos publicados de las fases II y III. Sus diez recorridos son los mismos. Para ping-pong, dar el mismo peso a cada marca da 136,5479 ms de error y dar igual peso a cada liberación da 136,5049 ms. El modelo de reloj cuadrático y el arrastre lineal pueden coincidir hasta tercer orden, y un reloj cúbico puede imitar también el cuarto. Queda pendiente una calibración independiente que permita distinguirlos.
+Faltan medidas independientes de inercia, geometría de contacto, pérdidas y reloj. Los diez recorridos comparten pista y ángulo. La causa física del desacuerdo sigue indeterminada. Falta aplicar la reconstrucción a velocidades medidas en varias inclinaciones y contrastarla con una inclinación retenida. La revisión histórica coteja las cuatro transcripciones y 1341 residuos publicados de las fases II y III. Sus diez recorridos son los mismos. Para ping-pong, dar el mismo peso a cada marca da 136,5479 ms de error y dar igual peso a cada liberación da 136,5049 ms. El modelo de reloj cuadrático y el arrastre lineal pueden coincidir hasta tercer orden, y un reloj cúbico puede imitar también el cuarto. Queda pendiente una calibración independiente que permita distinguirlos.
 
 ## Fases históricas revisadas
 
