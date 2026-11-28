@@ -5,7 +5,7 @@
 % ------------------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-noquoting]{babel}
+\usepackage[spanish,es-noquoting,es-ucroman]{babel}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage[a4paper,margin=2.55cm,headheight=15pt]{geometry}
@@ -1479,6 +1479,23 @@ La dinámica de una iteración de medias se reduce a una dinámica unidimensiona
 \]
 \end{resultado}
 
+\begin{teorema}[Cuándo convergen las iteraciones y con qué error]
+Sean las dos medias simétricas, continuas, internas y homogéneas. Definamos
+\[
+ d(v)=\tfrac12(\eta_1(v)+\eta_2(v)),\qquad T(v)=\tfrac12|\eta_1(v)-\eta_2(v)|,\qquad v\ge0.
+\]
+Todas las parejas iniciales convergen a la diagonal si y solo si $T(v)<v$ para todo $v>0$. Entonces hay una única media invariante $I$. Con $v_0=|u|$, $v_{n+1}=T(v_n)$ y $G_n$ el centro geométrico del paso $n$, resulta
+\[
+ \log I(a,b)=\log G_0+\sum_{j\ge0}d(v_j),\qquad
+ |\log I(a,b)-\log G_n|\le v_n .
+\]
+\end{teorema}
+\begin{proof}
+Por internidad, $|d(v)|+T(v)=\max(|\eta_1(v)|,|\eta_2(v)|)\le v$.
+Por tanto $v_n$ decrece y su límite es un punto fijo de $T$ por continuidad. Bajo la desigualdad estricta, ese límite vale cero. Además $\sum_{j\ge n}|d(v_j)|\le\sum_{j\ge n}(v_j-v_{j+1})=v_n$. Converge el logaritmo del centro y las dos entradas tienen el mismo límite. Este límite define una media, invariante al desplazar la órbita un paso. Cualquier media invariante pertenece a todos los intervalos entre las entradas sucesivas. Al contraerse estos a un punto se obtiene unicidad, incluso entre medias invariantes sin hipótesis de continuidad. Recíprocamente, $T(v)=v>0$ obliga a que los perfiles tomen los valores opuestos $v,-v$. La pareja sin ordenar conserva sus extremos para siempre.
+\end{proof}
+La fórmula especializa a estos perfiles el principio de medias invariantes de Matkowski y Pasteczka (\url{https://arxiv.org/abs/2005.10623}). En cada paso el intervalo $[G_n e^{-v_n},G_n e^{v_n}]$ certifica el error.
+
 \section{La iteración aritmético-geométrica}
 
 La iteración aritmético-geométrica clásica es
@@ -1600,6 +1617,34 @@ De $\eta=-\log\cosh u+\log H(\tanh^2u)$ resulta $a=m_1$ y
 $\eta^{(4)}(0)=2-16m_1+24m_2-12m_1^2$. La varianza es no negativa y $0\le y^2\le y$, luego $m_1^2\le m_2\le m_1$. Ambas cotas se alcanzan para todo $a$: la inferior con $\nu=\delta_a$ y la superior con $\nu=(1-a)\delta_0+a\delta_1$.
 \end{proof}
 Así, $\eta(u)=\tfrac15\tanh^4u$ define una media escalar monótona: es par, vale cero en el origen y $|\eta'|\le4/5$. Su curvatura es cero, pero $\eta^{(4)}(0)=24/5>3$, superior al máximo permitido cuando $a=1/2$. Dos derivadas en la igualdad no bastan para decidir la extensión a matrices.
+
+\begin{teorema}[Envolventes con dos momentos fijados]
+Sean $a=m_1$, $b=m_2$ en la representación anterior, con $0<a<1$. Entonces $a^2\le b\le a$. Pongamos
+\[
+ t=b/a,\qquad c=(a-b)/(1-a),\qquad w=(b-a^2)/(1-2a+b).
+\]
+Para todas las medias simétricas de Kubo--Ando que tienen esos momentos y todo $0\le q<1$ se cumple
+\[
+ 1-\frac{a^2}{b}+\frac{a^2/b}{1-tq}
+ \ \le H(q)\le\frac{1-w}{1-cq}+\frac{w}{1-q}.
+\]
+Cada cota se alcanza en todo el intervalo con una sola medida, independiente de $q$. Para $a=0$ o $a=1$ la única medida es $\delta_0$ o $\delta_1$, respectivamente.
+\end{teorema}
+\begin{proof}
+Las leyes $\nu_-=(1-a^2/b)\delta_0+(a^2/b)\delta_t$ y $\nu_+=(1-w)\delta_c+w\delta_1$ tienen masa uno y momentos $a,b$. Para $0<q<1$ consideremos $k(y)=(1-yq)^{-1}$. El polinomio cuadrático que interpola su valor en $0$ y su valor y derivada en $t$ es minorante en $[0,1]$: el resto de Hermite tiene el signo de $y(y-t)^2$, pues $k^{(3)}(z)=6q^3/(1-qz)^4>0$. Interpolar el valor y derivada en $c$ y el valor en $1$ da una mayorante, por el signo de $(y-c)^2(y-1)$. La integral de cada polinomio cuadrático depende solo de $1,a,b$. Evaluarla con la respectiva medida de contacto da las cotas. Para $q=0$ todos los valores son uno.
+\end{proof}
+
+\begin{corolario}[Fracción que sobrevive al tender una entrada a cero]
+Para cualquier media de esta clase $R_M=\nu(\{1\})/2$. Si $0<a<1$ y $a^2\le b<a$, el rango exacto a momentos fijos es
+\[
+ 0\le R_M\le\frac{b-a^2}{2(1-2a+b)}.
+\]
+Si $b=a$ la única media tiene $R_M=a/2$.
+\end{corolario}
+\begin{proof}
+Para $a_0\ge b_0$ se tiene $M(a_0,b_0)/a_0=(1-\sqrt q)H(q)$. Al tender $q$ a uno, el integrando $(1-\sqrt q)/(1-yq)$ está entre cero y uno y converge a cero excepto en $y=1$, donde converge a $1/2$. La convergencia dominada da la fórmula. Para $b<a$ la ley inferior evita $1$ y la superior tiene allí masa $w$; sus mezclas recorren todos los valores y conservan los momentos. Si $b=a$ se anula $\int y(1-y)\,d\nu$, de modo que solo queda la ley de Bernoulli con masa $a$ en uno.
+\end{proof}
+Por ejemplo, $\eta''(0)=\eta^{(4)}(0)=0$ corresponde a $a=1/2$, $b=3/8$. Con ambas derivadas fijadas, la fracción que sobrevive puede ser cualquier número entre cero y $1/6$.
 
 \section{Ejemplos de funciones representadoras}
 
