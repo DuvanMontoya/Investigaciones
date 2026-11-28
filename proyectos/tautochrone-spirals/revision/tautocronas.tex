@@ -1,16 +1,17 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[spanish]{babel}
+\usepackage[provide=*,spanish]{babel}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[margin=26mm]{geometry}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{teorema}{Teorema}
-\title{Tautocronía en un campo central\\[3pt]\large Existencia global y clasificación local de la curvatura}
+\title{Tautocronía en un campo central\\[3pt]\large Tiempo de caída, curvatura y clasificación de las ramas algebraicas}
 \author{Colección de investigaciones de Robert Duan Montoya Cardona}
 \date{27 de noviembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-Se caracteriza la caída desde el reposo al origen en una curva plana con radio monótono. La inversión de Abel determina todos los tiempos realizables sobre un intervalo. Para potenciales radiales analíticos se clasifica exactamente cuándo la curva llega con ángulo finito y cuándo su curvatura permanece acotada. En particular, un término cúbico positivo tras el cuadrático permite una dirección límite, pero obliga a una curvatura divergente.
+Se caracteriza la caída desde el reposo al origen en una curva plana con radio monótono. La inversión de Abel determina todos los tiempos realizables sobre un intervalo. Para potenciales radiales analíticos se clasifica exactamente cuándo la curva llega con ángulo finito y cuándo su curvatura permanece acotada. En particular, un término cúbico positivo tras el cuadrático permite una dirección límite, pero obliga a una curvatura divergente. Para potenciales racionales en el radio, el único arco tautócrono contenido en una curva algebraica es el segmento radial del potencial cuadrático. Construimos también una rama algebraica no radial con un potencial algebraico no racional.
 \end{abstract}
 \section{Tiempo de caída y condición global}
 Sea $\Phi$ continua en $[0,R]$, de clase $C^1$ y con $\Phi'>0$ en $(0,R]$, con $\Phi(0)=0$. Se consideran curvas polares de longitud finita hasta el centro, regulares para $r>0$, sin imponer suavidad en el extremo. Sea $s(r)$ su longitud desde el centro. Si $U=\Phi(r)$, $S(U)=s(r)$ y la energía inicial por unidad de masa es $E$, entonces
@@ -60,5 +61,36 @@ Para $\Phi=a(r+\beta r^{2n+1}/(2n+1))^2$, $\beta>0$, $n\ge1$, se tiene $s'=1+\be
 \]
 La condición de ángulo finito no se reduce al límite $h\to\sqrt a$ en el caso no analítico. Por ejemplo, si $h^2/a-1=(\log(1/r))^{-\gamma}$, $0<r<e^{-1}$, el cambio $v=\log(1/r)$ reduce la variación angular a $\int_1^\infty v^{-\gamma/2}\,dv$. Para $\gamma>0$ hay ángulo finito exactamente si $\gamma>2$. Estos $h$ dan potenciales válidos tomando $\Phi(r)=(\int_0^r h(t)\,dt)^2$.
 
-La clasificación es local en el origen. Para extender una rama hasta un radio determinado hay que comprobar la cota global sobre $h$. Sigue abierta aquí la clasificación de los potenciales polinómicos cuyas curvas son algebraicas en coordenadas cartesianas.
+La clasificación de la curvatura es local. Para extender una rama hasta un radio determinado sigue siendo necesaria la cota global sobre $h$.
+
+\section{Cuándo es algebraica la trayectoria cartesiana}
+Llamaremos algebraico a un arco contenido en el conjunto de ceros de algún polinomio real no nulo en las coordenadas cartesianas. No se exige que toda la curva real definida por el polinomio sea recorrida por el móvil.
+
+\begin{teorema}
+Supóngase que el potencial $\Phi(r)$ es racional en $r$, regular en cero, con $\Phi(0)=0$ y con las condiciones de crecimiento de la primera sección en el intervalo de caída. Para el tiempo fijado por $a=\pi^2/(8T_*^2)$, una rama tautócrona de radio variable puede contener un subarco cartesiano algebraico de longitud positiva si y solo si $\Phi(r)=ar^2$. En ese caso la rama es un segmento radial. En particular, la afirmación clasifica todos los potenciales polinómicos del problema.
+\end{teorema}
+\begin{proof}
+En el subarco escribamos $z=e^{i\theta}$ y $x+iy=rz$, $x-iy=r/z$. Una relación polinómica no nula en $x,y$ da una relación no nula en $r,z$ tras eliminar potencias negativas de $z$: los monomios $(x+iy)^j(x-iy)^k$ se transforman en $r^{j+k}z^{j-k}$, con pares de exponentes distintos. Como $r$ varía en un intervalo, $z$ es algebraica sobre $\mathbb C(r)$. Basta tomar un germen fuera de los radios de ramificación. Por la ecuación de la longitud de arco se cumple la identidad en ese cuerpo de funciones algebraicas
+\[
+ \left(r\,\frac{z'}{z}\right)^2
+     = 1-\frac{\Phi'(r)^2}{4a\Phi(r)} .
+\]
+
+En torno a cualquier radio complejo finito $r_0$, una rama algebraica no nula se escribe en un parámetro local $r-r_0=t^e$ como $z=t^k u(t)$, con $e\ge1$, $k$ entero y $u$ holomorfa, $u(0)\ne0$ (expansión de Puiseux). Por tanto
+\[
+ (r-r_0)\frac{z'}{z}=\frac{k}{e}+\frac{t}{e}\frac{u'(t)}{u(t)} .
+\]
+En $r_0=0$ resulta que $rz'/z$ tiene límite racional. En el infinito, usar $1/r=t^e$ da el mismo resultado con signo contrario. Así, el miembro derecho de la identidad es acotado en cero e infinito. En un punto finito $r_0\ne0$ puede tener un polo de orden a lo sumo dos. Se usan aquí ramas de la identidad algebraica; el movimiento físico sólo necesita existir en el intervalo inicial.
+
+Si la función racional $\Phi$ tuviera un polo finito no nulo de orden $d\ge1$, el cociente $\Phi'^2/\Phi$ tendría un polo de orden $d+2$, imposible. Por regularidad en cero, $\Phi$ es entonces un polinomio. Si su grado es $d>2$, el cociente crece como una constante no nula por $r^{d-2}$ en el infinito. Si el término lineal en cero es distinto de cero, presenta un polo simple allí. Ambas posibilidades quedan excluidas, y el crecimiento real positivo deja sólo $\Phi=br^2$ con $b>0$. La identidad se reduce a $(rz'/z)^2=1-b/a$. El límite racional en cero tiene cuadrado no negativo y la realidad de la curva exige $(r\theta')^2=b/a-1\ge0$. De aquí $a=b$ y $\theta'=0$. Recíprocamente, todo rayo es una rama algebraica para $\Phi=ar^2$ y el tiempo calculado en la primera sección.
+\end{proof}
+
+\subsection*{Un arco algebraico no radial cuando el potencial deja de ser racional}
+Considérese $x=t-t^3/3$, $y=t^2$, con $t\ge0$. Cumple $x^2=y(1-y/3)^2$. Su rapidez es $1+t^2$, de modo que la longitud desde cero es $s=t+t^3/3$. Además $r^2=t^2+t^4/3+t^6/9$ es estrictamente creciente para $t>0$. Esto define sobre todo $r\ge0$ un potencial mediante $\Phi(r)=a(t+t^3/3)^2$. Es creciente y la igualdad $\Phi=as^2$ garantiza la tautocronía exacta. Eliminar $t$ con $X=r^2$, $Y=\Phi/a$ da
+\[
+ 3(2X-Y)^2=(Y-X)(3+Y-X)^2,\qquad Y-X=t^4/3 .
+\]
+Así, $\Phi$ es algebraica. Si fuera racional, el teorema obligaría a que este arco fuera radial. Cerca del origen $\Phi=a r^2+(a/3)r^4+O(r^6)$, de donde la clasificación previa predice magnitud de curvatura dos. Se obtiene también directamente de $x'(0)=1$, $y'(0)=0$ e $y''(0)=2$.
+
+Queda por clasificar qué potenciales algebraicos no racionales admiten tales arcos. Para la representación local clásica empleada en la prueba, véase C.\,T.\,C. Wall, \emph{Singular Points of Plane Curves}, Cambridge University Press, \href{https://www.cambridge.org/core/books/abs/singular-points-of-plane-curves/puiseux-theorem/430DD12CCBE2AE3C9729C7783E3BDDC3}{capítulo sobre el teorema de Puiseux}.
 \end{document}
