@@ -1,6 +1,7 @@
 """Recalcula la expresión histórica y contrasta los factores de criba por enumeración."""
 import csv
 import math
+from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
@@ -97,6 +98,60 @@ def check_boxes_and_moments():
     return boxes
 
 
+def check_signs():
+    for r, expected in ((1, (9,2,8)), (2, (45,3,20)), (5, (305,8,56)),
+                        (10, (1245,20,176)), (25, (7825,80,736))):
+        radius = 2*r
+        values = [radius*radius - x*x - y*y for x in range(-radius,radius+1)
+                  for y in range(-radius,radius+1) if x*x+y*y < radius*radius]
+        primes = [v for v in values if sp.isprime(v)]
+        assert (len(values), len(set(primes)), len(primes)) == expected
+        by_norm = {}
+        for n in range(radius*radius):
+            # El carácter cuadrático módulo cuatro se anula en los divisores pares.
+            count = 1 if n == 0 else 4*sum((1 if d%4 == 1 else -1)
+                                           for d in sp.divisors(n) if d%2)
+            if count:
+                by_norm[radius*radius - n] = count
+        assert dict(Counter(values)) == by_norm
+
+    for h, r, step in ((20, 5, 3), (32, 18, 5), (30, 25, 7)):
+        radius = 2*r
+        if radius <= h:
+            area = math.pi*radius**2
+        elif radius >= math.sqrt(2)*h:
+            area = 4*h*h
+        else:
+            segment = radius**2*math.acos(h/radius) - h*math.sqrt(radius**2-h*h)
+            area = math.pi*radius**2 - 4*segment
+        counts = [[0]*step for _ in range(step)]
+        for x in range(-h,h+1):
+            for y in range(-h,h+1):
+                if x*x + y*y < radius*radius:
+                    counts[x%step][y%step] += 1
+        assert all(abs(n - area/step**2) <= 8*h/step+2 for row in counts for n in row)
+
+
+def check_quadratic_weights():
+    for field, r, z in ((3,1,9), (4,5,15), (7,7,24), (20,3,18)):
+        support = [d for d in range(1,z+1) if sp.mobius(d)]
+        def rate(d):
+            return math.prod((Fraction(local_count(field,r,p),p*p) for p in sp.factorint(d)),
+                             start=Fraction(1))
+        rates = {d: rate(d) for d in support}
+        g = {d: math.prod((rates[p]/(1-rates[p]) for p in sp.factorint(d)), start=Fraction(1))
+             for d in support}
+        total = sum(g.values())
+        y = {d: int(sp.mobius(d))*g[d]/total for d in support}
+        weights = {d: sum(int(sp.mobius(t//d))*y[t] for t in support if t%d == 0)/rates[d]
+                   for d in support}
+        assert weights[1] == 1 and all(abs(weights[d]) <= d*d for d in support)
+        assert all(sum(weights[t]*rates[t] for t in support if t%d == 0) == y[d]
+                   for d in support)
+        main = sum(weights[d]*weights[e]*rate(math.lcm(d,e)) for d in support for e in support)
+        assert main == 1/total
+
+
 def check():
     rows = list(evaluated_rows())
     with Path(__file__).with_name("constantes.csv").open(encoding="utf8",newline="") as handle:
@@ -111,6 +166,8 @@ def check():
                 count = sum((x*x+b*x*y+c*y*y-4*r*r) % p == 0
                             for x in range(p) for y in range(p))
                 assert count == local_count(d,r,p)
+    check_signs()
+    check_quadratic_weights()
     boxes = check_boxes_and_moments()
     print(f"Once constantes, 462 conteos locales, {boxes} cajas y momentos periódicos comprobados.")
 

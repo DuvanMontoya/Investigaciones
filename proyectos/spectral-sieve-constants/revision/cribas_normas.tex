@@ -1,6 +1,9 @@
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\setlength{\emergencystretch}{1em}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=27mm]{geometry}
 \usepackage[hidelinks]{hyperref}
@@ -13,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Para un radio entero fijo y la retícula completa de enteros de un cuerpo cuadrático imaginario se calcula la densidad de exclusión simultánea de divisores primos hasta una cota. El producto normalizado converge también cuando la caja y la cota de criba crecen juntas con $\log z\,\log\log z=o(\log H)$. La dependencia del radio da una varianza límite estrictamente positiva. Se recalcula por dos vías el valor de la expresión histórica asociada al discriminante y se corrigen las tres cifras visibles del borrador.
+Para un radio entero fijo y la retícula completa de enteros de un cuerpo cuadrático imaginario se calcula la densidad de exclusión simultánea de divisores primos hasta una cota. El producto normalizado converge también cuando la caja y la cota de criba crecen juntas con $\log z\,\log\log z=o(\log H)$. La dependencia del radio da una varianza límite estrictamente positiva. Para radio fijo se distingue el conjunto finito de valores primos positivos de $4R^2-N(c)$ del conjunto infinito de primos representados por su opuesto. Si crecen radio y caja, la parte positiva de la criba adquiere un factor de área. Se recalcula por dos vías el valor de la expresión histórica asociada al discriminante y se corrigen las tres cifras visibles del borrador.
 \end{abstract}
 \section{Qué se cuenta}
 Sea $-D$ un discriminante fundamental negativo, $K=\mathbb Q(\sqrt{-D})$ y $1,\omega$ una base entera. Para $R\in\mathbb Z_{>0}$ escribimos $f_R(c)=4R^2-N_{K/\mathbb Q}(c)$.
@@ -90,6 +93,50 @@ La varianza límite $M_2-M_1^2$ es estrictamente positiva.
 Al desarrollar el producto sobre $p\mid R$ se obtiene una suma sobre divisores impares libres de cuadrados $d\mid R$ con coeficiente $g_j(d)=\prod_{p\mid d}(b_p^j-1)$. La tabla da $b_p=1+O(1/p)$ y, por tanto, $\sum_d|g_j(d)|/d=\prod_{p>2}(1+|b_p^j-1|/p)<\infty$. Para cada $d$, el peso de su contribución es $\lfloor T/d\rfloor/T\le1/d$ y tiende a $1/d$. La convergencia dominada prueba el producto. Con $u=1/p$, la diferencia entre el factor local de $M_2$ y el cuadrado del de $M_1$ es $u(1-u)(b_p-1)^2$. Todos estos factores son positivos y $b_p\ne1$ para cualquier primo impar. Dividir los dos productos convergentes prueba $M_2/M_1^2>1$.
 \end{proof}
 
+\section{Primos positivos, primos en valor absoluto y cambio de radio}
+Fijemos el campo y su base entera. Escribamos $Q(x,y)=N(x+y\omega)$, forma positiva definida de discriminante $-D$. Para $R$ fijo, $f_R>0$ exige $Q(x,y)<4R^2$, una elipse acotada. El número de puntos con $f_R$ primo positivo se estabiliza exactamente en cuanto la caja contiene esa elipse. Su densidad, incluso tras multiplicar por $\log H$, es cero.
+
+En los enteros de Gauss, $H\ge2R$ basta. La siguiente tabla cuenta puntos enteros y además identifica cuántos valores primos positivos diferentes producen.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$R$ & Puntos con $f_R>0$ & Primos distintos & Puntos con $f_R$ primo\\\midrule
+1&9&2&8\\
+2&45&3&20\\
+5&305&8&56\\
+10&1245&20&176\\
+25&7825&80&736\\\bottomrule
+\end{tabular}
+\end{center}
+El verificador coteja la enumeración con $r_2(n)=4\sum_{d\mid n}\chi_{-4}(d)$ para $n\ge1$ y $r_2(0)=1$, agrupando por $n=4R^2-f_R$.
+
+\subsection*{Qué se sabe para el signo contrario}
+Para $g_R=-f_R$ la conclusión cambia. Sea $V_R(H)$ el número de primos positivos \emph{distintos} entre los $g_R(x,y)$ de la caja y $B_R(H)$ el número de puntos de la caja que los producen. Para cada $R$ y campo fijos,
+\[
+ V_R(H)\asymp_{K,R,\omega}\frac{H^2}{(\log H)^{3/2}},\qquad
+ V_R(H)\le B_R(H)\ll_{K,R,\omega}\frac{H^2}{\log H}.
+\]
+La primera comparación aplica el teorema 1(ii) de Iwaniec. En efecto, $Q-4R^2$ es primitivo porque el coeficiente de $x^2$ es uno. Es irreducible sobre los racionales, ya que una factorización en formas afines daría una factorización racional de su parte cuadrática de discriminante negativo. Las dos derivadas son linealmente independientes por el determinante no nulo de la forma. Con $y=0$ y $x$ impar se obtienen impares positivos arbitrariamente grandes. El discriminante cuadrático es $-D$ y el segundo invariante de Iwaniec vale $(-D)(-4R^2)=4DR^2\ne0$. Por su teorema, los primos representados hasta $X$ tienen orden $X/(\log X)^{3/2}$. Hay constantes $c,C>0$ tales que $c(x^2+y^2)\le Q(x,y)\le C(x^2+y^2)$. Para $H$ grande, cualquier representación de un primo hasta $cH^2/2$ cae en la caja; a la inversa, en ella $g_R\le2CH^2$. Esta comparación transfiere las dos cotas a $V_R(H)$.
+
+Damos la cota superior con multiplicidades para distinguir ambas preguntas. Para $d$ libre de cuadrados ponga $a_d=\prod_{p\mid d}a_p$, $g(d)=\prod_{p\mid d}a_p/(1-a_p)$, y $a_1=g(1)=1$. Trunque en $Z=\lfloor L^{1/10}\rfloor$, con $L=2H+1$. Todas las sumas en $d,e,r$ de este párrafo son sobre enteros libres de cuadrados hasta $Z$. Para pesos reales $\lambda_1=1$, el indicador de supervivencia a los primos hasta $Z$ está acotado por $(\sum_{d\mid g_R(x,y)}\lambda_d)^2$. En su promedio, el término principal es
+\[
+ \sum_{d,e}\lambda_d\lambda_e a_{[d,e]}
+   =\sum_r\frac{y_r^2}{g(r)},\qquad
+ y_r=\sum_{r\mid d}\lambda_d a_d .
+\]
+La identidad resulta de $a_{[d,e]}=a_da_e/a_{(d,e)}$ y $1/a_{(d,e)}=\sum_{r\mid(d,e)}1/g(r)$. Tome $G=\sum_rg(r)$, $y_r=\mu(r)g(r)/G$ y recupere $\lambda_d a_d=\sum_{d\mid r}\mu(r/d)y_r$ por inversión de Möbius. Se obtiene $\lambda_1=1$, término principal $1/G$ y $|\lambda_d|\le1/a_d\le d^2$. La estimación de clases en la caja para $[d,e]\le Z^2$ acota el error total por $3Z^8/L$, sumando a lo sumo $Z^2$ pares.
+
+Fuera de los divisores de $2RD$, en primos descompuestos $p g(p)=1-1/(p^2-p+1)$ y en inertes $pg(p)>1$. Los factores excepcionales son positivos. El producto de $\min(1,pg(p))$ es por tanto positivo y $g(d)\gg_{K,R}1/d$. Hasta $t$ hay al menos $\lfloor t\rfloor-t\sum_{k\ge2} k^{-2}$ enteros libres de cuadrados, por exclusión de múltiplos de cuadrados. La suma parcial da $G\gg\log Z$. Así, la proporción superviviente es $O(1/\log H)$. Para un primo $g_R\le Z$, la forma satisface $Q\le4R^2+Z$, con $O_{K,R,\omega}(Z+1)$ puntos. Todos los primos mayores sobreviven y se obtiene la cota para $B_R(H)$. En particular, también la densidad ordinaria de puntos con $|f_R|$ primo es cero. Estas cotas no identifican un equivalente asintótico para el número de puntos con multiplicidad.
+
+\subsection*{El factor de área cuando crece el radio}
+Sea $\Omega_{H,R}=[-H,H]^2\cap\{Q<4R^2\}$ y sea $A_R^+(H,z)$ la proporción en la caja completa que sobrevive a la criba y pertenece a $\Omega_{H,R}$. En el mismo régimen $\log z\log\log z=o(\log H)$ con $z\to\infty$ se cumple
+\[
+ \frac{A_R^+(H,z)}{P_R(z)}
+ = \frac{\operatorname{area}(\Omega_{H,R})}{(2H+1)^2}+o(1).
+\]
+Para verlo, en cada clase de pares módulo $d\le L$, el número de puntos en $\Omega_{H,R}$ es $\operatorname{area}(\Omega_{H,R})/d^2+O(H/d+1)$. En efecto, cada corte horizontal es un intervalo cuya cuenta en una clase difiere de su longitud dividida por $d$ en a lo sumo dos. Se suman $O(H/d+1)$ filas. La longitud del corte, prolongada por cero, es unimodal por convexidad y tiene variación total a lo sumo $4H$. Su suma en una progresión de paso $d$ difiere de la integral dividida por $d$ en a lo sumo esa variación, comparando cada celda con uno de sus extremos. Al multiplicar por las $d^2a_d$ clases permitidas para una intersección de divisibilidades y dividir por $L^2$, el error es $O(a_d d/L)$. Las dos sumas de Bonferroni de la sección anterior tienen ahora el mismo factor de área en los términos principales y el mismo orden de error. Esto prueba la fórmula, con error aditivo uniforme en $R$.
+
+Si $R/H\to r>0$ en un campo fijo, el factor de área tiende a $\operatorname{area}([-1,1]^2\cap\{Q<4r^2\})/4$, pues la frontera tiene área nula. En los enteros de Gauss con $R/H\to1/4$ es $\pi/16$. El resultado cuenta valores positivos sin divisores pequeños y conserva la multiplicidad de los puntos de la retícula.
+
 \section{Evaluación de la expresión histórica}
 Para el número de clases $h$ y el número de unidades $w$, el programa del borrador calcula
 \[
@@ -120,6 +167,7 @@ $D$ & $h$ & $w$ & $E_D$ (redondeado)\\\midrule
 \end{center}
 Los ocho primeros casos son los enumerados por el programa original. Los últimos tres son controles de esta edición, dos con $h=2$. El borrador daba $0.4626\ldots$, $0.72248736\ldots$ y $0.848857\ldots$ para $D=3,4,7$. Los dos métodos de evaluación de $L(1,\chi)$ concuerdan con error absoluto inferior a $10^{-74}$ a la precisión de trabajo. El archivo \texttt{constantes.csv} conserva 26 cifras significativas.
 \section{Alcance y cuestiones abiertas}
-La estimación simultánea llega a cotas de criba subpotenciales en el rango demostrado. Deducir una densidad de valores primos requeriría controlar también los divisores mayores, el signo del valor y el paso de valores cribados a primos. Falta definir cualquier estadística alternativa para la que $E_D$ sea una constante de densidad y demostrar esa identificación. También sigue sin identificarse la selección completa de los once casos anunciados en la versión histórica. El factor $w^{-1}$ por sí solo no explica las variaciones de $E_D$, como muestran los valores con $w=2$.
+La estimación simultánea llega a cotas de criba subpotenciales en el rango demostrado. Para radio fijo, los valores primos positivos de $f_R$ forman un conjunto finito. Para el signo contrario se conocen las cotas anteriores. Queda por obtener aquí una fórmula asintótica con multiplicidades y estudiar la primalidad positiva en un régimen de radio creciente. Falta definir cualquier estadística alternativa para la que $E_D$ sea una constante de densidad y demostrar esa identificación. También sigue sin identificarse la selección completa de los once casos anunciados en la versión histórica. El factor $w^{-1}$ por sí solo no explica las variaciones de $E_D$, como muestran los valores con $w=2$.
 \paragraph{Referencias.} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$}, 2.ª ed., Wiley, 2013, para formas reducidas y discriminantes. H. Davenport, \emph{Multiplicative Number Theory}, 3.ª ed., Springer, 2000, para fórmulas de clase y productos sobre primos.
+H. Iwaniec, \emph{Primes represented by quadratic polynomials in two variables}, Acta Arithmetica 24 (1974), 435--459, \href{https://doi.org/10.4064/aa-24-5-435-459}{teorema 1(ii)}.
 \end{document}
