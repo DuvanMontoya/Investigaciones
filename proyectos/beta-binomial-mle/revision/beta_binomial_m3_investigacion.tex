@@ -44,7 +44,7 @@
 \vspace{10pt}
 {\color{gris}Informe científico y manuscrito de trabajo\par}
 {Preparado para Robert Duan Montoya Cardona\par}
-{Manuscrito del 20 de octubre de 2026. Edición matemática revisada.\par}
+{Manuscrito del 20 de octubre de 2026. Revisión matemática del 27 de noviembre de 2026.\par}
 \vspace{10pt}
 \begin{abstract}
 Se estudia el estimador de máxima verosimilitud de los dos parámetros positivos de la
@@ -59,7 +59,7 @@ familia genérica. La incidencia de verosimilitud demuestra irreducibilidad geom
 monodromía no resoluble; un certificado adicional de discriminante determina el grupo
 geométrico $S_9$. Un teorema de Khovanskii excluye además fórmulas funcionales
 por cuadraturas en abiertos de frecuencias normalizadas, con una clase explícita de operaciones.
-Se obtienen fórmulas racionales para muestras simétricas y para una
+Para todo $m\ge2$ se prueba que el número genérico de puntos críticos complejos es $m(5m-9)/2$, resolviendo las resonancias persistentes de los pesos. Se obtienen fórmulas racionales para muestras simétricas y para una
 subfamilia asimétrica definida por una condición cúbica de compatibilidad. Se presentan
 representaciones convergentes mediante series e integrales y se delimitan sus diferencias
 respecto de una fórmula finita. Los antecedentes localizados impiden reivindicar novedad
@@ -1025,16 +1025,54 @@ $m$ & Frecuencias & Grado del factor residual observado\\\midrule
 5 & $(2,3,1,4,5,2)$; $(3,1,2,5,4,3)$ & 40 en ambos casos\\\bottomrule
 \end{tabular}
 \end{center}
-Los números $1,9,22,40$ coinciden con $m(5m-9)/2$.
-\textbf{Esta fórmula es una conjetura de grado, no un teorema de este informe.}
-Para $m\ge4$ no se demostró que los grados observados sean genéricos, no se completó
-una saturación geométrica uniforme ni se certificaron grupos de Galois.
+La tabla cuenta raíces de eliminantes especializados. El siguiente cálculo demuestra el número genérico de \emph{pares críticos complejos} para todo $m$. El grado de una coordenada de un par requiere además que esa coordenada separe los pares de una fibra genérica.
 
-Una posible ruta usa el arreglo de rectas $\alpha=-j$, $\beta=-j$ y
-$\alpha+\beta=-j$. Los pesos de la función de verosimilitud están relacionados;
-hay resonancias persistentes. Aplicar directamente un resultado para pesos independientes
-de arreglos o variedades muy afines \cite{chks,huh} sería insuficiente. Se requiere resolver
-los puntos base y comprobar las hipótesis antes de extrapolar un patrón.
+\subsection{Grado de verosimilitud para cualquier número de ensayos}
+\begin{theorem}[Número de puntos críticos para datos genéricos]
+Para $m\ge2$, fuera de un subconjunto algebraico propio de los pesos complejos $(n_0,\ldots,n_m)$, las dos ecuaciones de score tienen, en el complemento de sus rectas polares, exactamente
+\[
+                     d_m=\frac{m(5m-9)}2
+\]
+soluciones $(\alpha,\beta)$ distintas y simples. Por tanto los grados de verosimilitud para $m=4,5,6,7$ son $22,40,63,91$. El conteo incluye soluciones complejas y carece de interpretación como número de máximos físicos.
+\end{theorem}
+\begin{proof}
+Escribamos $a=\alpha$, $b=\beta$. Sea $A$ el complemento afín de las $3m$ rectas $a=-i$, $b=-j$, $a+b=-k$, con índices de cero a $m-1$. Las probabilidades $q_x$ son funciones racionales en el plano proyectivo y estudiamos la forma
+$\omega=\sum_{x=0}^m n_x\,d\log q_x$. Su anulación en $A$ equivale al sistema de scores. Los residuos sobre las tres familias de rectas son respectivamente $c_i,d_j,-N$ definidos arriba. Los pesos $n_x$ varían libremente, pero estos residuos \emph{no} son independientes.
+
+\emph{Resolución de los polos.}
+En el plano proyectivo hacemos una explosión en cada punto de intersección de al menos tres rectas, incluidos los de paralelismo en el infinito. Se puede hacer la misma explosión en esos tres puntos cuando $m=2$. Las rectas transformadas y los divisores excepcionales se encuentran ahora con cruces normales simples. El residuo en cada divisor excepcional es la suma de residuos de las rectas que pasaban por su centro. En el infinito las tres sumas son $\sum_x xn_x$, $\sum_x(m-x)n_x$ y $-mN$, genéricamente no nulas. La recta del infinito misma tiene residuo cero, porque el numerador y el denominador de cada $q_x$ tienen el mismo grado.
+
+En el plano afín hay una intersección triple cuando $k=i+j\le m-1$. El residuo excepcional es
+\[
+ c_i+d_j-N=\sum_{i<x<m-j}n_x .
+\]
+Como forma lineal es idénticamente cero exactamente en las $m$ triples con $i+j=m-1$. Sean $X$ la superficie proyectiva obtenida y $D$ la unión de las rectas polares transformadas y los excepcionales de residuo genéricamente no nulo. En $X$ la forma es una sección regular del fibrado $\Omega_X^1(\log D)$: el diferencial logarítmico de una función racional solo tiene polos logarítmicos, y un residuo nulo elimina la parte polar transversal. Para pesos genéricos, la sección no tiene ceros en $D$; en cada estrato de $D$ al menos un coeficiente residual en una base logarítmica es no nulo.
+
+\emph{Rango en el abierto y en las curvas añadidas.}
+En $U=X\setminus D$ consideramos los diferenciales de cocientes consecutivos
+\[
+ \theta_i=d\log(q_{i+1}/q_i)=
+ \frac{da}{a+i}-\frac{db}{b+m-1-i},\qquad 0\le i<m.
+\]
+Pertenecen al espacio de secciones generado por los scores de categorías. En $A$, el determinante de $\theta_i,\theta_j$ para $i\ne j$ tiene numerador $(i-j)(a+b+m-1)$ y denominador no nulo. Así generan las dos direcciones del cotangente.
+
+La parte de $U$ sobre el infinito es una recta proyectiva menos tres puntos. Escribiendo $t=1/(a+b)$, $p=a/(a+b)$, los cocientes son proporcionales a $(p+it)/(1-p+(m-1-i)t)$. En $t=0$, el coeficiente de $dp$ en todos los $\theta_i$ es $1/[p(1-p)]$. Los de $dt$ son $i/p-(m-1-i)/(1-p)$ y son distintos. El rango vuelve a ser dos.
+
+Sobre la triple persistente $(-i,-j)$, $i+j=m-1$, escribimos $a+i=t$, $b+j=vt$. En el excepcional sin sus tres puntos de intersección, $t=0$ y $v\ne0,-1,\infty$. El cociente de índice $i$ es proporcional a $1/v$, con diferencial logarítmico $-dv/v$. Para cualquier $\ell\ne i$, el cociente es proporcional a $(\ell-i+t)/(i-\ell+vt)$; su diferencial logarítmico sobre $t=0$ es $(1+v)\,dt/(\ell-i)$. Son independientes. Esto controla todas las curvas que se han añadido a $A$.
+
+Como la evaluación de las secciones es sobreyectiva en $U$, la incidencia de ceros sobre $U$ es un fibrado de núcleos lineales de codimensión dos en los pesos. Su dimensión total coincide con la del espacio de pesos. Por suavidad genérica en característica cero, una sección genérica tiene ceros simples y aislados o carece de ceros. Sobre cada una de las curvas añadidas la incidencia tiene una dimensión menos, de modo que una sección genérica no se anula allí.
+
+\emph{Número de ceros.}
+El número de ceros se obtiene integrando $c_2(\Omega_X^1(\log D))$, pues $X$ es compacta y la sección es transversal. Para una superficie lisa con divisor de cruces normales simples este número es $\chi(U)$: la sucesión de residuos da $c(\Omega_X^1(\log D))=c(\Omega_X^1)\prod_i(1-[D_i])^{-1}$; por adjunción, el término de grado dos es $\chi(X)-\sum_i\chi(D_i)+\sum_{i<j}D_i\cdot D_j$. Esta es inclusión--exclusión. Es la forma de superficie del método logarítmico de grado de verosimilitud \cite{chks,huh}.
+
+Para $A$, hay $3m^2$ pares de rectas no paralelas y $m(m+1)/2$ triples. Cada triple contribuye $2$ a la corrección de intersecciones en vez de $3$. Así,
+\[
+ \chi(A)=1-3m+3m^2-\frac{m(m+1)}2 .
+\]
+La recta del infinito sin tres puntos y los $m$ excepcionales sin tres puntos son disjuntos en $U$, y cada uno tiene característica $-1$. Luego $\chi(U)=\chi(A)-1-m=m(5m-9)/2$. Al ser positiva, la cuenta también garantiza la existencia de ceros genéricos.
+\end{proof}
+
+Como comprobación independiente, el verificador elimina $a$ en las coordenadas $(a,s=a+b)$ para seis muestras, con $m=2,\ldots,7$. Tras retirar los factores en los polos de $s$ y las degeneraciones del coeficiente principal, los seis resultantes son libres de cuadrados y tienen los grados previstos. Estos ejemplos no determinan por sí solos el grupo de Galois general.
 
 \section{Verificación, intentos descartados y estatus científico}
 
@@ -1075,7 +1113,7 @@ Fibra de frecuencias estacionarias & Segmento; extremos con una frecuencia cero;
 Galois por reducción modular & Tipos $(9)$, $(1,8)$, $(2,7)$. & Certifica $S_9$ y la obstrucción por radicales.\\
 Incidencia y monodromía & Irreducibilidad geométrica; discriminante modular y grupo $S_9$; aplicación de Khovanskii. & Excluye fórmulas funcionales en la clase definida de cuadraturas.\\
 Series GKZ/Lagrange y residuos & Representaciones exactas, ramas controladas. & No equivalen a una fórmula elemental finita.\\
-Grados en $m=4,5$ & Factores residuales de grados 22 y 40. & Evidencia de patrón; falta teorema general.\\\bottomrule
+Grados en $m=4,5$ & Factores residuales de grados 22 y 40. & El teorema general cuenta pares críticos; el grupo general sigue abierto.\\\bottomrule
 \end{longtable}
 
 \subsection{Clasificación de las conclusiones}
@@ -1091,7 +1129,7 @@ no representabilidad funcional por las cuadraturas especificadas.
 y los certificados de Hessiana. Son verificables con los programas adjuntos; no se
 presentan como prueba formal comprobada por un asistente lógico.
 
-\textbf{Conjeturado:} grado genérico $m(5m-9)/2$ para $m\ge2$.
+\textbf{Demostrado para todo $m\ge2$:} grado de verosimilitud $m(5m-9)/2$, entendido como número genérico de pares críticos complejos.
 
 \textbf{Pendiente:} originalidad; textos de Bertoli-Barsotti y del manuscrito anunciado
 por Berend et al.; grupos de Galois para $m\ge4$; clasificación completa de todas las

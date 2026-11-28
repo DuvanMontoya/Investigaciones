@@ -8,9 +8,13 @@ Con tres ensayos por observación, el informe reduce el problema de máxima vero
 
 Para tres ensayos, la clasificación interior requiere h > 0 y Δ > 0. La prueba cubre también las fronteras. Para los conteos (3, 1, 2, 5), la concentración y ambos parámetros generan un cuerpo de grado nueve con clausura normal de grupo S₉. Para (3, 0, 2, 0), la revisión prueba grado cinco y grupo S₅ para los tres estimadores. El grado cae aunque persiste la obstrucción por radicales.
 
+## Número de puntos críticos para cualquier número de ensayos
+
+Para m ≥ 2 y frecuencias genéricas, el sistema tiene exactamente **m(5m − 9)/2 pares críticos complejos simples**. La prueba resuelve los polos en el plano proyectivo, comprueba el rango del sistema sobre las curvas excepcionales y cuenta los ceros por la característica de Euler. Un cálculo independiente con resultantes reproduce los grados 1, 9, 22, 40, 63 y 91 para m de 2 a 7. [Verificador de los seis grados](revision/verificar_grado_general.py)
+
 ## Cuestiones abiertas
 
-La prioridad bibliográfica, la clasificación de las especializaciones resolubles y el grado genérico para cuatro o más ensayos siguen abiertos. Los grados 22 y 40 corresponden a ejemplos calculados.
+La prioridad bibliográfica y la clasificación de las especializaciones resolubles siguen abiertas. Para cuatro o más ensayos falta determinar el grupo de Galois general y establecer cuándo una sola coordenada distingue todos los pares. El grado complejo por sí solo tampoco cuenta los máximos físicos.
 
 [Leer la edición revisada](revision/beta_binomial_m3_investigacion.pdf) · [Fuente LaTeX](revision/beta_binomial_m3_investigacion.tex) · [Verificación de la revisión](revision/verificar_quintica.py)
 
