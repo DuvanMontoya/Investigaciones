@@ -1,16 +1,24 @@
-# Anclaje de valuaciones en R²−c²
+# Anclaje de valuaciones en la familia R² − c²
 
-Teoría de números · Manuscrito v5
+**Edición para revisión externa · 28 de noviembre de 2026**
 
-¿Cuándo puede R² − c² representarse como norma en un campo cuadrático? El artículo distingue las condiciones locales, la estructura del grupo de clases y el problema de contar soluciones globales.
+[Leer el PDF revisado, 48 páginas](revision/anclaje_valuaciones.pdf) · [Fuente LaTeX](revision/anclaje_valuaciones.tex) · [Guía para el dictamen](REVISION_EXTERNA.md)
 
-## Resultados demostrados y comprobados
+El manuscrito cuenta cuántos cortes enteros c de un radio R dan una norma cuadrática R² − c². Para cada discriminante fundamental fijo obtiene las escalas del primer y segundo momento del conteo de normas de ideales. En los nueve campos imaginarios de número de clase uno también se pueden interpretar como normas de elementos.
 
-El artículo formula el primer y el segundo momento del número de normas de ideales para un discriminante fundamental fijo. La revisión desarrolla una consecuencia más fuerte del primer momento. Si su constante es AΔ y la del segundo momento es VΔ, entonces **VΔ ≥ 4AΔ²/3**. La prueba aplica sumación parcial al peso R antes de usar Cauchy–Schwarz. El factor 4/3 mejora la cota anterior AΔ².
+## Resultado de esta edición
 
-Se revisaron el paso de los truncamientos al segundo momento y las hipótesis del resultado de Loughran y Matthiesen que interviene en las correlaciones. Se ejecutaron los cinco programas de auditoría de la v5. Las once tablas regeneradas distinguen identidades simbólicas, conteos finitos y aproximaciones a densidades locales.
+En esos nueve campos, el promedio que combina el conteo con la corrección aritmética local tiene una constante positiva. La demostración la expresa como una serie absolutamente convergente de primeros momentos sobre los múltiplos de cada entero. Esto determina el coeficiente principal del error cuadrático del modelo local. Para el campo gaussiano, el primo 2 aporta un factor exacto de 6/7 a la serie del momento mixto.
 
-[Artículo revisado](revision/anclaje_valuaciones.pdf) · [Fuente LaTeX](revision/anclaje_valuaciones.tex) · [Tablas de la nueva ejecución](revision/resultados/README.md)
+## Pregunta abierta
+
+¿Se anula el coeficiente del error cuadrático? Una respuesta afirmativa demostraría que el modelo predice el conteo con error relativo tendente a cero para casi todos los radios. Una discrepancia en un solo módulo fijo bastaría para dar una respuesta negativa a la pregunta sobre el coeficiente. La revisión incluye la desigualdad que permitiría certificarla.
+
+## Reproducción y originales
+
+Los controles reproducen once tablas de la v5 y contrastan el momento mixto mediante enumeración exacta en los nueve campos. La guía recoge el alcance de las pruebas, los antecedentes y las cuestiones para el árbitro. [Ejecutar los controles](reproducir.py) · [Ver las tablas](revision/resultados/README.md)
+
+[PDF de la v5 original](principal/Articulo_Anclaje_Valuaciones_Global_v5.pdf) · [Fuente original](principal/Articulo_Anclaje_Valuaciones_Global_v5.tex) · [Revisión anterior](edicion_2026-11-27/anclaje_valuaciones.pdf) · [Inventario de huellas de los 87 archivos de origen](ORIGINALES.sha256)
 
 ## Descenso en los primos ramificados
 
@@ -29,14 +37,6 @@ La revisión identifica la ley global promediada de esta edición con el teorema
 Para cualquier primo impar, el número de fallos locales en el intervalo se obtiene exactamente de la suma alternada de los dígitos de 2(R/pᵐ) − 1 en base p. El error de la aproximación de Haar a la densidad tiene orden a lo sumo logarítmico dividido por R. Se exhibe una familia que alcanza ese orden y refuta la cota histórica incluso para el primo 3 fijo. El control independiente enumera 2495 intervalos, coteja las diez filas de agosto y verifica 300 ejemplos de la familia.
 
 [Manuscrito histórico corregido](revision/anclaje_historico.pdf) · [LaTeX](revision/anclaje_historico.tex) · [Verificador](revision/verificar_discrepancia.py). Se señalan en el PDF las figuras históricas pendientes de recuperación.
-
-## Cuestiones abiertas
-
-El primer momento determina la nueva cota inferior, pero la varianza respecto del modelo local requiere además un momento mixto. Tampoco se obtiene uniformidad en el discriminante ni una evaluación efectiva del valor exacto de VΔ. La revisión incluye los momentos globales y la relación entre el conteo discreto y las densidades locales en primos impares. El historial incluye la auditoría de un manuscrito anterior y sus conclusiones se aplican a esa versión.
-
-## Lectura científica
-
-La v5 distingue las normas de ideales de las normas de elementos. Para leer los resultados asintóticos, conviene empezar por las hipótesis de cada afirmación. El momento mixto necesario para justificar concentración alrededor del modelo local sigue abierto.
 
 ## Material de trabajo
 

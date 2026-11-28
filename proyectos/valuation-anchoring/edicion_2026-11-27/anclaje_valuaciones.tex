@@ -1,0 +1,3278 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,spanish,es-nodecimaldot]{babel}
+\usepackage{csquotes}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\ifdefined\pdfmapfile\pdfmapfile{+txfonts.map}\fi
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.65cm,headheight=14pt]{geometry}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=99]{biblatex}
+\addbibresource{../principal/referencias_v5.bib}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\crefname{theorem}{teorema}{teoremas}
+\Crefname{theorem}{Teorema}{Teoremas}
+\crefname{proposition}{proposición}{proposiciones}
+\Crefname{proposition}{Proposición}{Proposiciones}
+\crefname{lemma}{lema}{lemas}
+\Crefname{lemma}{Lema}{Lemas}
+\crefname{corollary}{corolario}{corolarios}
+\Crefname{corollary}{Corolario}{Corolarios}
+\crefname{definition}{definición}{definiciones}
+\Crefname{definition}{Definición}{Definiciones}
+\crefname{remark}{observación}{observaciones}
+\Crefname{remark}{Observación}{Observaciones}
+\crefname{conjecture}{conjetura}{conjeturas}
+\Crefname{conjecture}{Conjetura}{Conjeturas}
+\crefname{table}{cuadro}{cuadros}
+\Crefname{table}{Cuadro}{Cuadros}
+\crefname{figure}{figura}{figuras}
+\Crefname{figure}{Figura}{Figuras}
+\crefname{section}{sección}{secciones}
+\Crefname{section}{Sección}{Secciones}
+\crefname{equation}{ecuación}{ecuaciones}
+\Crefname{equation}{Ecuación}{Ecuaciones}
+
+\definecolor{linkblue}{RGB}{20,60,120}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Anclaje de valuaciones en la familia R2-c2: normas cuadraticas, densidades locales y momentos globales},
+  pdfauthor={Robert Duan Montoya Cardona}
+}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.15em}
+\setlist{itemsep=0.25em,topsep=0.35em}
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Anclaje de valuaciones en $R^2-c^2$}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{corollary}[theorem]{Corolario}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\newtheorem{conjecture}[theorem]{Conjetura}
+\newtheorem{example}[theorem]{Ejemplo}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observación}
+\newtheorem{warning}[theorem]{Advertencia}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Norm}{\operatorname N}
+\newcommand{\vp}{v_p}
+\newcommand{\Hclass}{\mathscr H}
+\newcommand{\Fdisc}{\mathscr D}
+\newcommand{\Iideal}{\mathcal I}
+\newcommand{\Nel}{N^{\mathrm{el}}}
+\newcommand{\Nid}{N^{\mathrm{id}}}
+\newcommand{\Dset}{\mathscr D_\Delta}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\radd}{r_\Delta}
+\newcommand{\qadd}{q_\Delta}
+\newcommand{\Energy}{E_\Delta}
+\newcommand{\Vsecond}{V_\Delta}
+
+\title{\texorpdfstring{\bfseries
+Anclaje de valuaciones en la familia $R^2-c^2$:\\[0.35em]
+\large normas cuadráticas, densidades locales\\
+y momentos globales}{Anclaje de valuaciones en la familia R2-c2: normas cuadraticas, densidades locales y momentos globales}}
+\author{Robert Duan Montoya Cardona}
+\date{Versión 5.0 del 24 de julio de 2026. Revisión del 27 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sea $K=\Q(\sqrt\Delta)$ un campo cuadrático de discriminante fundamental
+$\Delta\ne1$ y
+\[
+M_R(c)=R^2-c^2=(R-c)(R+c),\qquad 1\le c<R.
+\]
+Se distinguen sistemáticamente cuatro nociones: norma local, norma de ideal,
+norma de ideal principal y norma de elemento. Para todo campo cuadrático, un
+entero positivo es norma de un ideal integral si y solo si cada primo inerte
+aparece con exponente par; en los nueve campos cuadráticos imaginarios de
+número de clase uno, este criterio coincide con el de norma positiva de un
+entero algebraico.
+
+En la parte local se demuestra que, para $p$ impar, toda anomalía en la paridad
+de $v_p(M_R(c))$ está confinada a la capa $v_p(c)=v_p(R)$. Se calculan las
+densidades de Haar correspondientes, incluido $p=2$ y los lugares ramificados
+de los nueve campos imaginarios de clase uno, y se define un factor finito de
+respuesta $H_\Delta^{\mathrm{loc}}(R)$.
+
+En la parte global, si $N_\Delta^{\mathrm{id}}(R)$ cuenta los $c$ para los que
+$M_R(c)$ es norma de ideal, se prueba, para cada $\Delta$ fijo,
+\[
+ \sum_{R\le X}N_\Delta^{\mathrm{id}}(R)
+ \sim A_\Delta\frac{X^2}{\log X},
+\]
+y una versión ponderada que implica equidistribución macroscópica. La serie de
+Dirichlet del indicador se trata mediante una formulación precisa de
+Selberg--Delange. Para el segundo momento se verifica, hipótesis por hipótesis,
+el teorema 1.9 de Loughran--Matthiesen para funciones multiplicativas
+frobenianas; esto da la energía aditiva
+\[
+ \sum_{n\le Y}r_\Delta(n)^2
+ \sim \mathfrak E_\Delta\frac{Y^3}{\log^2Y}.
+\]
+Una identidad exacta por núcleos inertes y una estimación $L^2$ de la cola
+permiten concluir
+\[
+ \sum_{R\le X}N_\Delta^{\mathrm{id}}(R)^2
+ \sim V_\Delta\frac{X^3}{\log^2X},
+ \qquad 0<\tfrac43 A_\Delta^2\le V_\Delta<\infty.
+\]
+En ocho discriminantes el descenso en un primo ramificado mejora la cota inferior. En particular, $V_{-4}\ge 12 A_{-4}^2/7$. La constante $V_\Delta$ es el límite monótono de sumas dobles de constantes de
+correlación determinadas por el teorema externo; no se afirma que sea un único
+producto de Euler ni que se disponga de un algoritmo numérico uniforme para
+ella. La varianza centrada respecto de
+$C_\Delta H_\Delta^{\mathrm{loc}}(R)R/\log R$ continúa abierta porque falta un
+momento mixto ponderado. Las afirmaciones de prioridad se formulan únicamente
+como resultado de una búsqueda bibliográfica documentada.
+\end{abstract}
+
+\begin{otherlanguage}{english}
+\begin{abstract}
+Let $K=\mathbb Q(\sqrt\Delta)$ be a quadratic field of fundamental
+discriminant $\Delta\ne1$ and put
+$M_R(c)=R^2-c^2=(R-c)(R+c)$ for $1\le c<R$. We systematically distinguish
+local norms, ideal norms, principal ideal norms, and element norms. In every
+quadratic field, a positive integer is the norm of an integral ideal if and
+only if every inert prime occurs to an even exponent; in the nine imaginary
+quadratic fields of class number one this is also the criterion for a positive
+norm of an algebraic integer.
+
+For odd $p$, every parity anomaly of $v_p(M_R(c))$ is confined to the critical
+layer $v_p(c)=v_p(R)$. We compute the corresponding Haar densities, including
+$p=2$ and the ramified places in the nine class-number-one fields, and define a
+finite response factor $H_\Delta^{\mathrm{loc}}(R)$.
+
+If $N_\Delta^{\mathrm{id}}(R)$ counts ideal norms, then for each fixed
+$\Delta$ we prove
+\[
+ \sum_{R\le X}N_\Delta^{\mathrm{id}}(R)
+ \sim A_\Delta X^2/\log X,
+\]
+together with a weighted macroscopic equidistribution theorem. The Dirichlet
+series is handled using a precise Selberg--Delange theorem. For the second
+moment, every hypothesis of Loughran--Matthiesen's Theorem 1.9 is checked for
+the ideal-norm indicator, yielding
+\[
+ \sum_{n\le Y}r_\Delta(n)^2
+ \sim \mathfrak E_\Delta Y^3/\log^2Y.
+\]
+An exact inert-kernel identity and an $L^2$ tail estimate then give
+\[
+ \sum_{R\le X}N_\Delta^{\mathrm{id}}(R)^2
+ \sim V_\Delta X^3/\log^2X,
+ \qquad 0<\tfrac43 A_\Delta^2\le V_\Delta<\infty.
+\]
+Here $V_\Delta$ is the monotone limit of double sums of correlation constants
+specified by the external theorem; we do not claim a single Euler product or a
+uniform numerical algorithm. The centered variance around
+$C_\Delta H_\Delta^{\mathrm{loc}}(R)R/\log R$ remains open because the required
+weighted mixed moment is not presently available. Priority claims are limited
+to what can be supported by a documented literature search.
+Ramified-prime descent improves the lower bound in eight discriminants and gives $V_{-4}\ge 12 A_{-4}^2/7$ in the Gaussian case.
+\end{abstract}
+\end{otherlanguage}
+
+\medskip
+\noindent\textbf{Palabras clave.}
+Normas en cuerpos cuadráticos; densidades $p$-ádicas; formas cuadráticas binarias;
+grupo de clases; funciones multiplicativas frobenianas; energía aditiva; segundos momentos; Selberg--Delange.
+
+\noindent\textbf{MSC 2020.}
+11R11, 11E25, 11N25, 11N32, 11P55, 11S15.
+
+\tableofcontents
+
+\section{Introducción}
+
+\subsection{Contexto histórico}
+
+El caso prototípico es $K=\Q(i)$. El teorema de los dos cuadrados caracteriza
+los enteros representables como $x^2+y^2$ mediante la paridad de los exponentes
+de los primos $p\equiv3\pmod4$; su formulación moderna se interpreta como un
+criterio de normas gaussianas. Landau demostró en 1908 que el número de tales
+enteros hasta $x$ es asintótico a una constante por
+$x/\sqrt{\log x}$~\cite{Landau1908}. Bernays extendió en 1912 esta escala a las
+representaciones por formas cuadráticas binarias positivas definidas
+\cite{Bernays1912}; véanse también James~\cite{James1938} y
+Cox~\cite{Cox2013}. Mediante la correspondencia clásica entre formas
+cuadráticas binarias primitivas e ideales, la clase principal gobierna las
+normas principales, mientras que permitir todas las clases elimina la condición
+de principalidad. Esta es la razón histórica por la cual el conteo de normas de
+ideales es más uniforme que el conteo de normas de elementos cuando el grupo de
+clases no es trivial.
+
+La teoría algebraica de números separa tres nociones que en clase uno pueden
+parecer idénticas: norma local, norma de ideal y norma de elemento. La
+factorización de ideales muestra que las normas de ideales están controladas
+solo por los primos inertes, mientras que las normas de elementos exigen además
+una condición de principalidad en el grupo de clases. Esta distinción será
+esencial tanto para formular correctamente los teoremas como para extender la
+ley global más allá de los nueve campos de clase uno.
+
+Desde el punto de vista analítico, Selberg--Delange proporciona el conteo de
+conjuntos multiplicativos de densidad cero; el marco moderno puede consultarse
+en Tenenbaum~\cite{Tenenbaum2015} y de la Bretèche--Tenenbaum
+\cite{BretecheTenenbaum2021}. Para cotas superiores uniformes de funciones
+multiplicativas sobre valores polinómicos son antecedentes fundamentales
+Nair--Tenenbaum~\cite{NairTenenbaum1998}, Henriot~\cite{Henriot2012,HenriotErratum2014}
+y, para sumas múltiples, de la Bretèche~\cite{Breteche2001}. Friedlander e Iwaniec estudiaron valores de
+polinomios cuadráticos representados por formas cuadráticas mediante criba de
+dimensión media~\cite{FriedlanderIwaniec1978}. Trabajos posteriores analizan
+correlaciones de funciones de representación, entre ellos
+Matthiesen~\cite{Matthiesen2012}, Smilansky~\cite{Smilansky2013} y
+Freiberg--Kurlberg--Rosenzweig~\cite{FKR2017}. Chamizo estudia, en cambio,
+correlaciones desplazadas de la función de \emph{número} de representaciones
+como suma de dos cuadrados~\cite{Chamizo2022}, y Browning--Matthiesen tratan
+variedades definidas por formas norma y productos de formas lineales
+\cite{BrowningMatthiesen2017}. Esos trabajos son antecedentes cercanos, pero
+no identifican el soporte binario ni el promedio triangular considerado aquí.
+Una nota posterior de Matthiesen~\cite{MatthiesenCorrigendum2015} corrige
+mediante un fortalecimiento una insuficiencia en el Theorem~16.4 del artículo
+de 2012; dicho teorema no se usa aquí. El presente problema es distinto de esos antecedentes. No se fija un solo
+polinomio univariado ni se pondera por el número de representaciones. Se estudia
+la familia bivariada
+\[
+M_R(c)=R^2-c^2=(R-c)(R+c),\qquad 1\le c<R,
+\]
+y se explota simultáneamente su rigidez local y la geometría del promedio sobre
+$(R,c)$.
+
+\subsection{Origen geométrico y pregunta aritmética}
+
+Al cortar la esfera
+\[
+x^2+y^2+z^2=R^2
+\]
+por el plano $z=c$, el radio cuadrado de la sección es $R^2-c^2$. La pregunta
+aritmética es cuándo ese entero pertenece a un conjunto de normas cuadráticas.
+La identidad
+\[
+(R-c)+(R+c)=2R
+\]
+impone una correlación fuerte entre los dos factores. Para un $R$ fijo, esta
+correlación dificulta imponer simultáneamente todas las condiciones inertes. Al
+promediar también sobre $R$, sin embargo, el cambio de variables
+\[
+(u,v)=(R-c,R+c)
+\]
+llena una región triangular y transforma el problema en un conteo de pares con
+el mismo núcleo inerte.
+
+\subsection{Dos niveles globales}
+
+Sea $\Fdisc$ el conjunto de discriminantes fundamentales de campos cuadráticos,
+con $\Delta\ne1$. Para $\Delta\in\Fdisc$ definiremos
+$\Nid_\Delta(R)$ como el conteo asociado a normas de ideales. Este objeto existe
+y tiene una ley global para todo campo cuadrático, real o imaginario. Cuando
+$\Delta\in\Hclass$, donde
+\[
+\Hclass=\{-3,-4,-7,-8,-11,-19,-43,-67,-163\},
+\]
+el grupo de clases es trivial y el campo es imaginario; entonces norma de ideal
+y norma positiva de elemento coinciden. En ese caso escribimos simplemente
+$N_\Delta(R)$ y podemos combinar la ley global con las densidades locales de
+normas de elementos.
+
+\subsection{Convenciones de dominio, signos y alcance}
+
+Todos los ideales son integrales y no nulos. Su norma es un entero positivo.
+Para un elemento $\alpha\in\mathcal O_K$ se distingue
+\[
+ N_{K/\Q}(\alpha),\qquad
+ N_{K/\Q}((\alpha))=|N_{K/\Q}(\alpha)|,
+ \qquad N_{K/\Q}(\mathfrak a).
+\]
+La teoría de normas de elementos de este trabajo se formula para $\Delta<0$,
+donde $N_{K/\Q}(\alpha)=\alpha\bar\alpha\ge0$. En un campo cuadrático real, la
+norma de un generador de un ideal principal puede tener cualquiera de los dos
+signos; la existencia de un generador de norma positiva involucra la firma de
+las unidades y, de forma natural, el grupo de clases estrecho. Por ello no se
+identifican aquí normas positivas de elementos con normas de ideales en campos
+reales. Los teoremas globales para $\Delta>0$ cuentan exclusivamente normas de
+ideales.
+
+Se adopta $\N=\{1,2,\ldots\}$. Para $R\in\N$ se define $N_\Delta^{\mathrm{id}}(R)$ por el conteo vacío cuando $R=1$, de modo que $N_\Delta^{\mathrm{id}}(1)=0$; todas las expresiones que contienen $R/\log R$ comienzan en $R=2$. El valor $M_R(c)=0$ no aparece en los conteos
+globales porque $1\le c<R$; solo se incluye en las definiciones locales como un
+conjunto de medida cero. Todos los límites globales fijan primero $\Delta$ y
+hacen $X\to\infty$; no se afirma uniformidad en el discriminante.
+
+\subsection{Resultados principales}
+
+Los resultados se organizan en diez bloques.
+
+\begin{enumerate}
+\item Se da un criterio exacto en el grupo de clases para que un entero positivo
+sea norma de un entero algebraico. Paralelamente, se demuestra que, en cualquier
+campo cuadrático, ser norma de ideal equivale a tener exponentes pares en todos
+los primos inertes.
+
+\item Para todo primo impar se demuestra el principio de la capa crítica:
+fuera de $v_p(c)=v_p(R)$, la valuación de $R^2-c^2$ es forzosamente par.
+
+\item Se calculan las densidades locales exactas en primos inertes, en el primo
+$2$ y en todos los lugares ramificados de los nueve campos de $\Hclass$.
+
+\item Se define el corrector local finito
+\[
+H_\Delta^{\mathrm{loc}}(R)
+ =\prod_{p\mid R}
+ \frac{\lambda_{p,\Delta}^{(v_p(R))}}
+      {\lambda_{p,\Delta}^{(0)}}
+\]
+y se demuestra una asintótica de Mertens para el producto de densidades base.
+
+\item Para todo $\Delta\in\Fdisc$ se demuestra la ley universal de normas de
+ideales
+\[
+\sum_{R\le X}\Nid_\Delta(R)
+ \sim A_\Delta\frac{X^2}{\log X},
+\]
+con $A_\Delta$ dado por un producto de Euler absolutamente convergente.
+
+\item Se demuestra una forma ponderada más fuerte. Tras escalar por $X$, las
+parejas exitosas se distribuyen macroscópicamente como la medida
+$2A_\Delta\,dr\,dc$ en la región $0<c<r$.
+
+\item Para $\Delta\in\Hclass$ se calcula el valor medio $M_\Delta$ de
+$H_\Delta^{\mathrm{loc}}$ y se obtiene
+\[
+\sum_{R\le X}N_\Delta(R)
+ \sim C_\Delta
+ \sum_{R\le X}H_\Delta^{\mathrm{loc}}(R)\frac{R}{\log R}.
+\]
+Todos los productos infinitos se cancelan en $C_\Delta$, que se simplifica a una
+expresión elemental.
+
+\item Se prueba una ley de energía aditiva. Si
+\[
+r_\Delta(n)=\sum_{a+b=n}b_\Delta(a)b_\Delta(b),
+\]
+entonces
+\[
+\sum_{n\le Y}r_\Delta(n)^2
+ \sim \mathfrak E_\Delta\frac{Y^3}{\log^2Y}.
+\]
+La demostración aplica el teorema de Loughran--Matthiesen para funciones
+multiplicativas frobenianas a cuatro formas lineales.
+
+\item Mediante la descomposición exacta por núcleos inertes y un control
+$L^2$ de la cola, se cierra la brecha logarítmica completa:
+\[
+\sum_{R\le X}\Nid_\Delta(R)^2
+ \sim V_\Delta\frac{X^3}{\log^2X}.
+\]
+La constante $V_\Delta$ es el límite de una serie doble convergente de constantes de
+correlación especificadas por el teorema externo.
+
+\item Se deducen consecuencias distributivas: una proporción positiva de los
+radios de cada intervalo diádico satisface
+$\Nid_\Delta(R)\gg R/\log R$, y para toda función
+$\omega(X)\to\infty$ se tiene
+$\Nid_\Delta(R)\ll \omega(X)R/\log R$ para casi todo $R$.
+Se acompaña la teoría con algoritmos exactos y auditorías numéricas.
+\end{enumerate}
+
+\subsection{Por qué importan los distintos niveles}
+
+Los resultados no son una lista de cálculos independientes. Cada nivel responde
+una pregunta diferente y prepara el siguiente.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Las densidades locales identifican \emph{qué parte de la factorización de
+$R$} modifica la probabilidad de norma. Sin esta estratificación, las grandes
+oscilaciones de $N_\Delta(R)$ parecen ruido.
+\item La distinción entre normas de ideales y de elementos separa una ley
+universal, gobernada por la descomposición de primos, de una dificultad genuina
+de principalidad, gobernada por el grupo de clases.
+\item La reducción triangular muestra que una correlación difícil para $R$ fijo
+puede volverse una convolución tratable después de introducir un promedio
+adicional. Este mecanismo es potencialmente reutilizable en otras familias de
+formas lineales.
+\item La ley ponderada conserva la geometría de las parejas, no solo su número.
+Permite deducir distribuciones límite y distinguir fenómenos macroscópicos de
+fluctuaciones aritméticas finas.
+\item El segundo momento no centrado ya puede cerrarse mediante correlaciones de
+cuatro formas lineales. La frontera real se desplaza a la varianza centrada, al
+término mixto con $H_\Delta^{\mathrm{loc}}$ y a las normas principales fuera de
+clase uno.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=linkblue,rounded corners=2pt,align=center,
+              text width=4.15cm,minimum height=1.35cm,inner sep=5pt,
+              fill=blue!3},
+  arr/.style={-{Latex[length=2.2mm]},thick,draw=linkblue}
+]
+\node[box] (geo) at (0,0) {Geometría\\$R^2-c^2$};
+\node[box] (fac) at (5.15,0) {Factorización correlacionada\\$(R-c)(R+c)$};
+\node[box] (loca) at (10.30,0) {Anclaje local\\$v_p(c)=v_p(R)$};
+\node[box] (kern) at (10.30,-2.35) {Núcleo inerte y cambio\\$(R,c)\leftrightarrow(u,v)$};
+\node[box] (glob) at (5.15,-2.35) {Selberg--Delange y\\ley global ponderada};
+\node[box] (front) at (0,-2.35) {Segundo momento\\$X^3/\log^2X$};
+\draw[arr] (geo)--(fac);
+\draw[arr] (fac)--(loca);
+\draw[arr] (loca)--(kern);
+\draw[arr] (kern)--(glob);
+\draw[arr] (glob)--(front);
+\end{tikzpicture}
+\caption{Dependencia lógica de los resultados. El segundo momento no centrado
+queda probado; la varianza centrada respecto del corrector local constituye la
+siguiente frontera.}
+\label{fig:logicalmap}
+\end{figure}
+
+\subsection{Qué es estándar, qué se especializa y qué no se certifica}
+
+El criterio de factorización de ideales, los grupos locales de normas, la
+variación regular, Selberg--Delange y el teorema de correlaciones frobenianas
+son herramientas externas. Los cálculos de densidad se obtienen mediante esas
+herramientas clásicas aplicadas a la familia concreta $R^2-c^2$. La ley de
+energía es una consecuencia especializada del teorema general de
+Loughran--Matthiesen; la transferencia desde esa energía al segundo momento de
+$N_\Delta^{\mathrm{id}}$ usa la descomposición por núcleos y la cola $L^2$
+desarrolladas aquí.
+
+La búsqueda documentada en catálogos de revistas, arXiv, zbMATH Open,
+Crossref y en registros públicamente indexables asociados a MathSciNet y
+Google Scholar no localizó una fuente que enuncie esta combinación exacta de primer momento,
+ley ponderada y segundo momento para la familia $R^2-c^2$. En consecuencia, la
+formulación editorial correcta es: \emph{aparentemente nuevo como
+especialización explícita y como transferencia a esta familia, hasta donde
+permite establecer la búsqueda bibliográfica documentada}. No se afirma
+prioridad absoluta.
+
+\subsection{Alcance lógico}
+
+\begin{center}
+\begin{tabularx}{0.95\textwidth}{>{\raggedright\arraybackslash}X
+                                    >{\raggedright\arraybackslash}p{0.38\textwidth}}
+\toprule
+Afirmación & Estatus en este trabajo\\
+\midrule
+Criterio de norma de elemento mediante el grupo de clases & Teorema\\
+Criterio de norma de ideal para todo campo cuadrático & Teorema\\
+Densidades inertes y ramificadas en $\Hclass$ & Teoremas locales exactos\\
+Asintótica de Mertens para el producto local base & Teorema\\
+Ley global de normas de ideales para todo $\Delta\in\Fdisc$ & Teorema\\
+Equidistribución macroscópica ponderada & Teorema\\
+Energía aditiva de $r_\Delta$ & Teorema; especialización verificada de Loughran--Matthiesen\\
+Segundo momento no centrado de $\Nid_\Delta(R)$ & Teorema, tras control $L^2$ de la cola\\
+Ley global normalizada mediante $H_\Delta^{\mathrm{loc}}$ en $\Hclass$ & Teorema\\
+Varianza centrada alrededor del corrector local & Conjetura; falta el momento mixto\\
+Normas principales cuando $h(\Delta)>1$ & Problema abierto\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Notación principal}
+
+\begin{center}
+\begin{tabularx}{0.94\textwidth}{p{0.25\textwidth}X}
+\toprule
+Símbolo & Significado\\
+\midrule
+$\chi_\Delta$ & carácter cuadrático de Kronecker del campo\\
+$\Iideal_\Delta$ & conjunto de normas de ideales integrales no nulos\\
+$\Norm_{K/\Q}(\OK)$ & conjunto de normas de enteros algebraicos\\
+$b_\Delta:\N\to\{0,1\}$ & indicador de $n\in\Iideal_\Delta$\\
+$\kappa_\Delta:\N\to\Dset$ & núcleo cuadrado-libre formado por los primos inertes con exponente impar\\
+$\lambda_{p,\Delta}^{(m)}$ ($m\ge0$) & densidad local cuando $v_p(R)=m$\\
+$H_\Delta^{\mathrm{loc}}(R)$ & cociente finito de respuesta local respecto al estrato base\\
+$K_\Delta$ & constante de Selberg--Delange para normas de ideales\\
+$A_\Delta$ & constante de la ley global no normalizada\\
+$M_\Delta$ & valor medio de $H_\Delta^{\mathrm{loc}}$ en $\Hclass$\\
+$C_\Delta=2A_\Delta/M_\Delta$ & constante global normalizada en $\Hclass$\\
+$r_\Delta:\N\to\N_0$ & número ordenado de descomposiciones $n=a+b$ con $a,b$ normas de ideales\\
+$q_\Delta:\N\to\N_0$ & número no ordenado de esas descomposiciones, con $a<b$\\
+$\mathfrak E_\Delta$ & constante de energía aditiva\\
+$V_{\Delta,D}$, $V_\Delta$ & constantes truncada y completa del segundo momento de $\Nid_\Delta(R)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Organización}
+
+Las secciones algebraicas y locales desarrollan la teoría algebraica y local. La \cref{sec:localresponse} construye
+el corrector y la \cref{sec:mertenslocal} estudia su producto base. Las
+\cref{sec:global,sec:weighted} prueban las leyes globales para normas de ideales.
+La \cref{sec:normalized} vuelve a los campos de clase uno. La
+\cref{sec:secondmoment} desarrolla la energía aditiva, la descomposición exacta
+del segundo momento y el control de la cola. Las últimas secciones presentan
+experimentos, la varianza centrada que permanece abierta y los demás frentes de
+investigación.
+
+\section{Normas de elementos, normas de ideales y grupo de clases}\label{sec:norms}
+
+Comenzamos con normas de elementos en el caso imaginario, donde son positivas y
+la condición de principalidad puede formularse sin ambigüedad de signo. Sea
+$\Delta<0$ un discriminante fundamental,
+$K=\Q(\sqrt\Delta)$ y $\OK$ su anillo de enteros. Escribimos $\chi_\Delta$ para
+el carácter cuadrático de Kronecker. Para un primo $p$:
+\[
+\chi_\Delta(p)=
+\begin{cases}
+ 1,&p\text{ split},\\
+-1,&p\text{ inerte},\\
+ 0,&p\text{ ramificado}.
+\end{cases}
+\]
+
+\subsection{Norma de elemento frente a norma de ideal}
+
+La condición estudiada es
+\[
+n\in \Norm_{K/\Q}(\OK)
+ :=\{\Norm_{K/\Q}(\alpha):\alpha\in\OK\}.
+\]
+No basta con que exista un ideal de norma $n$: el ideal debe ser principal.
+Tampoco basta invocar un principio local--global para normas racionales, porque
+se exige un generador integral.
+
+\begin{proposition}[Criterio con grupo de clases]\label{prop:classcriterion}
+Sea
+\[
+n=\prod_{p\,\mathrm{split}}p^{e_p}
+   \prod_{q\,\mathrm{inerte}}q^{f_q}
+   \prod_{r\mid\Delta}r^{g_r}.
+\]
+Para cada primo split $p$, elíjase uno de los dos ideales primos
+$\mathfrak p_p\mid p$; para cada primo ramificado $r$, escríbase
+$(r)=\mathfrak r_r^2$. Entonces $n$ es norma de un entero de $K$ si y solo si:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $f_q$ es par para todo primo inerte $q$;
+\item existen enteros $a_p$, $0\le a_p\le e_p$, tales que
+\[
+\prod_{p\,\mathrm{split}}[\mathfrak p_p]^{2a_p-e_p}
+\prod_{r\mid\Delta}[\mathfrak r_r]^{g_r}=1
+\qquad\text{en }\Cl(\OK).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Supóngase primero que $n=\Norm(\alpha)$. La factorización de $(\alpha)$ sobre un
+primo split $p$ tiene la forma
+\[
+\mathfrak p_p^{a_p}\overline{\mathfrak p}_p^{e_p-a_p}.
+\]
+Sobre un primo ramificado $r$ aparece $\mathfrak r_r^{g_r}$. Si $q$ es inerte,
+el único ideal primo sobre $q$ es $(q)$ y su norma es $q^2$; por ello $f_q$ debe
+ser par y el exponente ideal es $f_q/2$. Al pasar al grupo de clases, los factores
+inertes desaparecen porque $(q)$ es principal, mientras que
+$[\overline{\mathfrak p}_p]=[\mathfrak p_p]^{-1}$. Como $(\alpha)$ es principal,
+se obtiene la condición de clase.
+
+Recíprocamente, supónganse las dos condiciones y fórmese el ideal
+\[
+\mathfrak a=
+\prod_{p\,\mathrm{split}}
+ \mathfrak p_p^{a_p}\overline{\mathfrak p}_p^{e_p-a_p}
+\prod_{q\,\mathrm{inerte}}(q)^{f_q/2}
+\prod_{r\mid\Delta}\mathfrak r_r^{g_r}.
+\]
+Su norma es $n$ y la condición en $\Cl(\OK)$ implica que $\mathfrak a$ es
+principal, digamos $\mathfrak a=(\alpha)$. Como $K$ es imaginario cuadrático,
+$\Norm(\alpha)=\alpha\overline\alpha>0$, y por tanto $\Norm(\alpha)=n$.
+\end{proof}
+
+\begin{corollary}[Criterio en número de clase uno]\label{cor:classone}
+Si $h(\Delta)=1$, entonces, para todo $n\ge1$,
+\[
+n\in\Norm_{K/\Q}(\OK)
+\quad\Longleftrightarrow\quad
+\vp(n)\equiv0\pmod2
+\quad\text{para todo primo inerte }p.
+\]
+\end{corollary}
+
+\begin{proof}
+Cuando el grupo de clases es trivial, la segunda condición de
+\cref{prop:classcriterion} es automática; la condición inerte permanece necesaria
+y suficiente.
+\end{proof}
+
+\subsection{Normas de ideales en un campo cuadrático arbitrario}
+
+Sea $\Fdisc$ el conjunto de discriminantes fundamentales $\Delta\ne1$ y sea
+$K=\Q(\sqrt\Delta)$. Para la factorización de ideales y la relación entre norma y clase se usa la teoría estándar de \cite[Capítulos~I y~VI]{Neukirch1999}. Definimos
+\[
+\Iideal_\Delta
+ =\{\Norm\mathfrak a:\mathfrak a\subset\OK
+   \text{ ideal integral no nulo}\}.
+\]
+
+\begin{proposition}[Criterio universal de norma de ideal]\label{prop:idealnorm}
+Para todo $\Delta\in\Fdisc$ y todo entero $n\ge1$,
+\[
+n\in\Iideal_\Delta
+\quad\Longleftrightarrow\quad
+v_p(n)\equiv0\pmod2
+\quad\text{para todo }p\text{ inerte en }K.
+\]
+\end{proposition}
+
+\begin{proof}
+Si $p$ es split, cada uno de los dos primos sobre $p$ tiene norma $p$; si $p$ es
+ramificado, el único primo sobre $p$ también tiene norma $p$; si $p$ es inerte,
+el ideal primo es $(p)$ y tiene norma $p^2$. La necesidad sigue de factorizar un
+ideal integral en ideales primos. Recíprocamente, dados exponentes pares en los
+primos inertes, se construye un ideal eligiendo un primo sobre cada primo split,
+el primo ramificado correspondiente y $(p)^{v_p(n)/2}$ en cada lugar inerte.
+Su norma es $n$.
+\end{proof}
+
+Definimos para todo $\Delta\in\Fdisc$ el indicador multiplicativo
+\begin{equation}\label{eq:bideal}
+b_\Delta(n)=\ind_{\{n\in\Iideal_\Delta\}}
+ =\prod_{\chi_\Delta(p)=-1}
+   \ind_{\{v_p(n)\text{ par}\}}.
+\end{equation}
+Si $\Delta\in\Hclass$, entonces
+\[
+\Iideal_\Delta=\Norm_{K/\Q}(\OK),
+\]
+por \cref{cor:classone}; esta igualdad es especial de la situación imaginaria
+de número de clase uno.
+
+\begin{warning}[Campos reales y signo]
+Si $\Delta>0$, un ideal principal $(\alpha)$ de norma $n$ solo garantiza
+$|N_{K/\Q}(\alpha)|=n$. Convertirlo en un elemento de norma $+n$ puede requerir
+una unidad de norma $-1$ y no queda gobernado únicamente por el grupo de clases
+ordinario. Ningún resultado para $N_\Delta^{\mathrm{id}}$ en campos reales se
+reformula aquí como resultado sobre normas positivas de elementos.
+\end{warning}
+
+\begin{example}[Por qué el carácter no basta cuando $h(\Delta)>1$]
+Para $K=\Q(\sqrt{-5})$ se tiene $\Delta=-20$ y
+\[
+\Norm(a+b\sqrt{-5})=a^2+5b^2.
+\]
+El primo $3$ es split, porque $x^2+5\equiv x^2-1\pmod3$ tiene raíces. Sin
+embargo, $a^2+5b^2=3$ no tiene soluciones enteras. Así, exigir exponentes pares
+solo en los primos inertes no caracteriza normas principales cuando el grupo de
+clases no es trivial.
+\end{example}
+
+\subsection{Los dos conteos}
+
+Para $\Delta\in\Fdisc$ definimos
+\[
+\Nid_\Delta(R)
+ =\#\{1\le c<R:M_R(c)\in\Iideal_\Delta\}.
+\]
+Por \cref{prop:idealnorm},
+\begin{equation}\label{eq:Nidindicator}
+\Nid_\Delta(R)
+ =\sum_{c=1}^{R-1}b_\Delta\bigl((R-c)(R+c)\bigr).
+\end{equation}
+Si $\Delta<0$, también puede definirse el conteo de normas de elementos
+\[
+\Nel_\Delta(R)
+ =\#\{1\le c<R:M_R(c)\in\Norm_{K/\Q}(\OK)\}.
+\]
+Para $\Delta\in\Hclass$ ambos coinciden, y desde ese momento escribimos
+\begin{equation}\label{eq:Nindicator}
+N_\Delta(R)=\Nid_\Delta(R)=\Nel_\Delta(R).
+\end{equation}
+La dificultad puntual consiste en promediar $b_\Delta$ sobre dos formas lineales
+cuya suma es fija.
+
+\section{Grupos locales de normas}\label{sec:localgroups}
+
+Escribimos $K_p=K\otimes_{\Q}\Q_p$; si $p$ es split, se trata del álgebra
+étale $\Q_p\times\Q_p$, y en los demás casos de un campo cuadrático. Para un
+$R\in\Z_p\setminus\{0\}$ fijo con $m=\vp(R)$ definimos
+\begin{equation}\label{eq:lambda}
+\lambda_{p,\Delta}^{(m)}(R)
+ =\mu_p\{c\in\Z_p:M_R(c)\in
+ \Norm_{K_p/\Q_p}(K_p^\times)\cup\{0\}\},
+\end{equation}
+donde $\mu_p$ es la medida de Haar normalizada. Los cálculos de las secciones
+siguientes prueban, para todos los lugares que se utilizan en el artículo, que
+esta cantidad depende de $R$ únicamente a través de $m$; desde entonces se
+suprime $R$ y se escribe $\lambda_{p,\Delta}^{(m)}$. El punto $M_R(c)=0$ tiene
+medida cero y se incluye solo para evitar excepciones notacionales.
+
+\begin{proposition}[Grupos locales relevantes]\label{prop:localnormgroups}
+Se cumplen las siguientes descripciones.
+\begin{enumerate}
+\item Si $p$ es split, todo elemento de $\Q_p^\times$ es norma.
+\item Si $p$ es inerte, $K_p/\Q_p$ es cuadrática no ramificada y
+\[
+x\in\Norm(K_p^\times)\Longleftrightarrow \vp(x)\text{ es par}.
+\]
+\item Si $\Delta=-p$ con $p$ impar, entonces $p\equiv3\pmod4$, el lugar $p$ es
+ramificado y, para $x=p^ku$ con $u\in\Z_p^\times$,
+\[
+x\in\Norm(K_p^\times)
+\Longleftrightarrow u\bmod p\text{ es un cuadrado}.
+\]
+\item En $\Q_2(i)$,
+\[
+2^ku\in\Norm(\Q_2(i)^\times)
+\Longleftrightarrow u\equiv1\pmod4.
+\]
+\item En $\Q_2(\sqrt{-2})$,
+\[
+2^ku\in\Norm(\Q_2(\sqrt{-2})^\times)
+\Longleftrightarrow u\equiv1\text{ o }3\pmod8.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+En el caso split, la norma $(x,y)\mapsto xy$ de
+$\Q_p\times\Q_p$ es sobreyectiva. Si la extensión es cuadrática no ramificada,
+la valuación de una norma es el doble de la valuación del elemento. A la
+inversa, la norma sobre las unidades es sobreyectiva: lo es en los cuerpos
+residuales $\F_{p^2}^\times\to\F_p^\times$ y, por levantamiento sucesivo, en
+los grupos de unidades principales. Esto prueba los dos primeros apartados;
+véase también Serre~\cite[Capítulos~V y XIV]{Serre1979}.
+
+Para $K_p=\Q_p(\sqrt{-p})$, $p$ impar, póngase
+$\pi=\sqrt{-p}$. Se tiene $N(\pi)=p$. Si
+$a,b\in\Z_p$ y $a+b\pi$ es una unidad, entonces
+$N(a+b\pi)=a^2+pb^2\equiv a^2\pmod p$, de modo que la unidad residual de una
+norma es cuadrada. Recíprocamente, toda unidad cuya reducción es cuadrada posee
+una raíz cuadrada en $\Z_p^\times$ por Hensel y es, por tanto, la norma de un
+elemento de $\Q_p^\times\subset K_p^\times$. Multiplicar por potencias de
+$N(\pi)=p$ da el tercer apartado.
+
+En $\Q_2(i)$ se tiene $N(1+i)=2$. Una norma unitaria es congruente con $1$
+módulo $4$. Recíprocamente, si $u\equiv1\pmod8$, entonces $u$ es un cuadrado
+en $\Q_2$; si $u\equiv5\pmod8$, entonces $u-4\equiv1\pmod8$ es un cuadrado y
+$u=a^2+2^2=N(a+2i)$. Así las unidades norma son exactamente las congruentes con
+$1$ módulo $4$. Finalmente, en $\Q_2(\sqrt{-2})$ se tiene
+$N(\sqrt{-2})=2$ y $N(a+b\sqrt{-2})=a^2+2b^2$. Una norma unitaria es
+$1$ o $3$ módulo $8$; si $u\equiv1\pmod8$ es un cuadrado, y si
+$u\equiv3\pmod8$, entonces $u-2\equiv1\pmod8$ es un cuadrado y
+$u=N(a+\sqrt{-2})$. Esto prueba los dos últimos apartados.
+\end{proof}
+
+\begin{remark}
+En número de clase uno, el criterio global de \cref{cor:classone} ya es exacto.
+Las densidades ramificadas se utilizarán para medir cómo responde la familia
+cuando cambia $\vp(R)$, no para introducir una segunda obstrucción global
+independiente.
+\end{remark}
+
+\section{La capa crítica en primos impares}\label{sec:oddlocal}
+
+\subsection{Descomposición por valuaciones}
+
+\begin{lemma}[Distribución de una valuación]\label{lem:valuationdistribution}
+Si $X$ es Haar-uniforme en $\Z_p$, entonces, para $k\ge0$,
+\[
+\Pr(\vp(X)=k)=\frac{p-1}{p^{k+1}},
+\qquad
+\Pr(\vp(X)\ge k)=p^{-k}.
+\]
+\end{lemma}
+
+\begin{proof}
+La bola $p^k\Z_p$ tiene medida $p^{-k}$. La primera identidad se obtiene
+restando las medidas de $p^k\Z_p$ y $p^{k+1}\Z_p$.
+\end{proof}
+
+\begin{lemma}[Principio de la capa crítica]\label{lem:critical}
+Sea $p$ impar y escríbase $R=p^mr$, con $r\in\Z_p^\times$. Si
+$t=\vp(c)\ne m$, entonces
+\[
+\vp(R-c)=\vp(R+c)=\min\{t,m\},
+\]
+y por tanto
+\[
+\vp(M_R(c))=2\min\{t,m\}.
+\]
+Si $t=m$ y $c=p^mu$, con $u\in\Z_p^\times$, entonces
+\[
+\vp(M_R(c))=2m+\vp(r^2-u^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Si $t<m$, entonces
+\[
+R\pm c=p^t(p^{m-t}r\pm u),
+\]
+y el término entre paréntesis es una unidad. Si $t>m$, entonces
+\[
+R\pm c=p^m(r\pm p^{t-m}u),
+\]
+y de nuevo el término entre paréntesis es una unidad. En la capa $t=m$ se
+factoriza $p^{2m}$ en $R^2-c^2$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (0,0)--(12,0);
+\draw[thick] (4,-0.35)--(4,0.35);
+\draw[thick] (8,-0.35)--(8,0.35);
+\node[align=center] at (2,0.9) {$\vp(c)<m$\\$\vp(M_R(c))=2\vp(c)$};
+\node[align=center,font=\bfseries] at (6,1.05) {$\vp(c)=m$\\capa crítica\\única fuente de anomalía};
+\node[align=center] at (10,0.9) {$\vp(c)>m$\\$\vp(M_R(c))=2m$};
+\node at (6,-0.8) {masa de la capa: $(p-1)p^{-m-1}$};
+\end{tikzpicture}
+\caption{La anomalía de paridad está anclada en una única capa de valuación.}
+\label{fig:critical}
+\end{figure}
+
+\subsection{Distribución cerca de las dos raíces}
+
+\begin{lemma}[Levantamiento de raíces simples]\label{lem:rootlifting}
+Sea $p$ impar, $r\in\Z_p^\times$ fijo y $U$ Haar-uniforme en
+$\Z_p^\times$. Para todo $j\ge1$,
+\[
+\Pr\bigl(\vp(r^2-U^2)=j\bigr)=\frac{2}{p^j},
+\]
+y
+\[
+\Pr\bigl(\vp(r^2-U^2)\ge j\bigr)
+ =\frac{2}{(p-1)p^{j-1}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Módulo $p^j$, la congruencia $U^2\equiv r^2$ tiene exactamente las dos
+soluciones $U\equiv\pm r$, porque ambas raíces son simples. Entre las
+$\varphi(p^j)=(p-1)p^{j-1}$ clases unidades, la probabilidad de divisibilidad por
+$p^j$ es $2/\varphi(p^j)$. La probabilidad de valuación exacta $j$ se obtiene
+restando los niveles $j$ y $j+1$.
+\end{proof}
+
+\begin{theorem}[Densidad de paridad para primos impares]\label{thm:oddinert}
+Sea $p\ge3$, $m=\vp(R)$ y sea $c$ Haar-uniforme en $\Z_p$. Entonces
+\[
+\Pr\bigl(\vp(M_R(c))\text{ impar}\bigr)
+ =\frac{2}{p^m(p+1)},
+\]
+\[
+\Pr\bigl(\vp(M_R(c))\text{ par}\bigr)
+ =1-\frac{2}{p^m(p+1)}.
+\]
+Si $p$ es inerte, la segunda probabilidad es exactamente
+$\lambda_{p,\Delta}^{(m)}$.
+\end{theorem}
+
+\begin{proof}
+Por \cref{lem:critical}, una valuación impar solo puede aparecer en la capa
+$\vp(c)=m$, cuya masa es $(p-1)p^{-m-1}$. Condicionado a esa capa,
+$c=p^mU$ y, por \cref{lem:rootlifting},
+\[
+\Pr\bigl(\vp(r^2-U^2)\text{ impar}\bigr)
+ =\sum_{j\ge0}\frac{2}{p^{2j+1}}
+ =\frac{2p}{p^2-1}.
+\]
+Multiplicando ambas probabilidades se obtiene
+\[
+\frac{p-1}{p^{m+1}}\cdot\frac{2p}{p^2-1}
+ =\frac{2}{p^m(p+1)}.
+\]
+La interpretación como condición de norma en un lugar inerte sigue de
+\cref{prop:localnormgroups}.
+\end{proof}
+
+\begin{remark}
+Para $m=0$,
+\[
+\lambda_{p,\Delta}^{(0)}=\frac{p-1}{p+1}=1-\frac2p+O(p^{-2}).
+\]
+Como los primos inertes tienen densidad de Dirichlet $1/2$, el producto de estos
+factores tiene dimensión efectiva uno y decrece como $1/\log x$.
+\end{remark}
+
+\section[El lugar 2 cuando es inerte]{El lugar $2$ cuando es inerte}\label{sec:twoinert}
+
+Si $\Delta$ es impar fundamental, $2$ es split para $\Delta\equiv1\pmod8$ e
+inerte para $\Delta\equiv5\pmod8$.
+
+\begin{lemma}[Suma y diferencia de unidades $2$-ádicas]\label{lem:twoUnits}
+Si $a,b\in\Z_2^\times$, exactamente uno de $a-b$ y $a+b$ tiene valuación $1$;
+el otro tiene valuación al menos $2$.
+\end{lemma}
+
+\begin{proof}
+Si $a\equiv b\pmod4$, entonces $a-b\equiv0\pmod4$ y
+$a+b\equiv2\pmod4$. Si $a\equiv-b\pmod4$, los papeles se intercambian.
+\end{proof}
+
+\begin{theorem}[Densidad cuando $2$ es inerte]\label{thm:twoinert}
+Supóngase que $2$ es inerte en $K$ y sea $m=v_2(R)$. Entonces
+\[
+\lambda_{2,\Delta}^{(m)}
+ =\Pr\bigl(v_2(M_R(c))\text{ par}\bigr)
+ =1-\frac{1}{3\cdot2^m}.
+\]
+En particular, $\lambda_{2,\Delta}^{(0)}=2/3$.
+\end{theorem}
+
+\begin{proof}
+Escríbase $R=2^mr$, con $r$ impar. Si $v_2(c)\ne m$, el argumento de
+\cref{lem:critical} produce una valuación par. La capa crítica tiene masa
+$2^{-m-1}$. En ella, $c=2^mu$, con $u$ impar, y
+\[
+v_2(M_R(c))=2m+v_2(r-u)+v_2(r+u).
+\]
+Por \cref{lem:twoUnits}, las dos últimas valuaciones son $1$ y $k\ge2$.
+Condicionado a cualquiera de las dos ramas módulo $4$,
+\[
+\Pr(k=j)=2^{-(j-1)},\qquad j\ge2.
+\]
+La suma $1+k$ es impar exactamente cuando $k$ es par; por tanto
+\[
+\Pr(\text{fallo}\mid v_2(c)=m)
+ =\sum_{\substack{j\ge2\\j\text{ par}}}2^{-(j-1)}=\frac23.
+\]
+La probabilidad total de fallo es $2^{-m-1}(2/3)=1/(3\cdot2^m)$.
+\end{proof}
+
+\subsection{Corrección de la transferencia de Haar a un intervalo finito}
+Para $p$ primo impar, $R=p^m u\ge2$, $p\nmid u$, denotemos por $F_p(R)$ la cantidad de $1\le c<R$ con $v_p(R^2-c^2)$ impar. Si $N=\sum_{i=0}^s d_i p^i$ está escrito en base $p$, ponemos $D_p(N)=\sum_{i=0}^s(-1)^id_i$.
+\begin{theorem}[Discrepancia digital exacta]
+Para $N=2u-1$ se tiene
+\[
+ F_p(R)=\frac{N-D_p(N)}{p+1},\qquad
+ F_p(R)-(R-1)\frac{2}{p^m(p+1)}
+ =\frac{2/p^m-1-D_p(N)}{p+1}.
+\]
+\end{theorem}
+\begin{proof}
+Si $p^m\nmid c$, las dos valuaciones de $R-c$ y $R+c$ coinciden, así que su suma es par. Para $c=p^mb$ con $1\le b<u$, a lo sumo uno de $u-b,u+b$ es divisible por $p$, pues $p$ es impar y no divide a $u$. Estos pares recorren una sola vez $1,\ldots,2u-1$ salvo $u$, cuya valuación es cero. Por tanto los fallos corresponden exactamente a enteros de este intervalo con valuación impar. Su número vale $\sum_{j\ge1}(-1)^{j-1}\lfloor N/p^j\rfloor$. La contribución del dígito $d_i$ a la suma es $d_i(p^i-(-1)^i)/(p+1)$ por la fórmula de la progresión geométrica. La segunda identidad se obtiene por resta; la predicción de Haar usa las dos clases disjuntas próximas a las raíces y la suma alternada de sus medidas.
+\end{proof}
+Como $|D_p(N)|\le(p-1)(1+\lfloor\log_p N\rfloor)$, el error en la densidad es $O((1+\log_p(2u))/(R-1))$, con constante absoluta. El orden logarítmico en el numerador es necesario, incluso con $p$ y $m$ fijos. En efecto, para
+\[
+ u_n=1+\sum_{j=1}^n p^{2j},\qquad R_n=p^m u_n
+\]
+se tiene $D_p(2u_n-1)=1+2n$. Para $p=3$ y $m=0$ el error en el conteo es exactamente $-n/2$, recuperando las diez filas de la auditoría de agosto y explicando su crecimiento para todo $n$. Para la densidad de valuación par el error cambia de signo. Por tanto la tasa $O(p^{m+1}/R)$ del lema histórico, con $p,m$ fijos, falla en general. La densidad de Haar del lugar y los resultados globales que dispongan de pruebas independientes conservan su interpretación original.
+
+\section{Lugares ramificados en los campos de clase uno}\label{sec:ramified}
+
+\subsection{Ramificación impar}
+
+Los discriminantes impares de $\Hclass$ son $\Delta=-p$ con
+$p\in\{3,7,11,19,43,67,163\}$, todos congruentes con $3$ módulo $4$.
+
+\begin{lemma}[Carácter de $1-x^2$]\label{lem:char}
+Sea $p\equiv3\pmod4$ y sea $\chi$ el carácter cuadrático módulo $p$. Entonces
+\[
+\sum_{x\in\F_p}\chi(1-x^2)=1.
+\]
+Entre las $p-3$ clases $x\in\F_p^\times\setminus\{\pm1\}$, exactamente
+$(p-3)/2$ producen $1-x^2$ cuadrado y $(p-3)/2$ producen no cuadrado.
+\end{lemma}
+
+\begin{proof}
+Para un polinomio cuadrático no degenerado $ax^2+bx+c$, la suma del carácter es
+$-\chi(a)$. Aquí $a=-1$ y $\chi(-1)=-1$. El término $x=0$ aporta $1$ y los
+terminos $x=\pm1$ aportan $0$; la suma sobre las unidades no singulares es por
+tanto cero.
+\end{proof}
+
+\begin{theorem}[Densidad en un primo ramificado impar]\label{thm:oddramified}
+Sea $\Delta=-p\in\Hclass$ impar, $m=\vp(R)$ y $c$ Haar-uniforme en $\Z_p$.
+Entonces
+\[
+\lambda_{p,-p}^{(m)}=\frac{p+1}{2p^{m+1}}.
+\]
+En consecuencia,
+\[
+\frac{\lambda_{p,-p}^{(m)}}{\lambda_{p,-p}^{(0)}}=p^{-m}.
+\]
+\end{theorem}
+
+\begin{proof}
+Escríbase $R=p^mr$ y $c=p^tu$, con $r,u$ unidades.
+
+Si $t<m$, la unidad residual de
+\[
+M_R(c)=p^{2t}(p^{2(m-t)}r^2-u^2)
+\]
+es $-u^2$ módulo $p$. Como $-1$ no es cuadrado, no hay norma local.
+
+Si $t>m$, la unidad residual es $r^2$, que es cuadrado; hay éxito seguro. Esta
+región tiene medida $p^{-m-1}$.
+
+En la capa $t=m$, después de dividir por el cuadrado $p^{2m}r^2$, debe decidirse
+si la unidad residual de $1-x^2$, con $x=u/r$, es cuadrada. Si
+$x\not\equiv\pm1\pmod p$, \cref{lem:char} da éxito en la mitad de las clases no
+singulares. Si $x\equiv1\pmod p$, escríbase $x=1+p^ka$, $k\ge1$, con $a$
+unidad; la unidad residual de $1-x^2$ es congruente con $-2a$ módulo $p$ y es
+cuadrada con probabilidad $1/2$. La rama $x\equiv-1$ es análoga. Por tanto, la
+probabilidad de éxito dentro de la capa crítica es $1/2$.
+
+Sumando la región $t>m$ y la mitad de la capa $t=m$,
+\[
+\lambda_{p,-p}^{(m)}
+ =p^{-m-1}+\frac12\frac{p-1}{p^{m+1}}
+ =\frac{p+1}{2p^{m+1}}.
+\]
+\end{proof}
+
+\subsection[El caso gaussiano Delta=-4]{El caso gaussiano $\Delta=-4$}
+
+\begin{lemma}[Unidades residuales en ramas singulares]\label{lem:singularUnits}
+Sea $X$ Haar-uniforme en $\Z_2^\times$ y fije $\varepsilon\in\{1,-1\}$. En la
+rama $X\equiv\varepsilon\pmod4$, condicionado a
+\[
+X=\varepsilon+2^ka,\qquad k\ge2,\quad a\in\Z_2^\times,
+\]
+la variable $a$ es Haar-uniforme en $\Z_2^\times$. La parte impar de $1-X^2$ es
+uniforme entre las clases impares módulo $4$ y también entre las clases impares
+módulo $8$.
+\end{lemma}
+
+\begin{proof}
+La parametrización $a\mapsto\varepsilon+2^ka$ identifica la medida normalizada
+de cada estrato de valuación exacta con Haar sobre $\Z_2^\times$. Para
+$\varepsilon=1$ y $\varepsilon=-1$, respectivamente, la parte impar es
+\[
+-a(1+2^{k-1}a),
+\qquad
+a(1-2^{k-1}a).
+\]
+Módulo $4$ y módulo $8$, estas aplicaciones permutan las clases impares; la
+verificación es inmediata para $k=2,3$ y, para $k\ge4$, el segundo factor es
+congruente con $1$ módulo $8$.
+\end{proof}
+
+\begin{theorem}[Densidad ramificada en $\Q_2(i)$]\label{thm:gaussian}
+Para $m=v_2(R)$,
+\[
+\lambda_{2,-4}^{(m)}=\frac{3}{2^{m+2}}.
+\]
+En particular, $\lambda_{2,-4}^{(0)}=3/4$ y el cociente de respuesta es $2^{-m}$.
+\end{theorem}
+
+\begin{proof}
+Escríbase $R=2^mr$ con $r$ impar. Si $v_2(c)<m$, la unidad residual de
+$R^2-c^2$ es $3$ módulo $4$, por lo que no es norma en $\Q_2(i)$. En la región
+$v_2(c)\ge m$, de medida $2^{-m}$, se escribe $c=2^mx$ y el factor $2^{2m}$ es
+una norma. Tras multiplicar por el cuadrado $r^{-2}$, basta considerar $1-x^2$.
+
+Si $x$ es par, $1-x^2\equiv1\pmod4$ y hay éxito; esta región aporta $1/2$. Si
+$x$ es impar, \cref{lem:singularUnits} muestra que la parte impar de $1-x^2$ es
+$1$ módulo $4$ con probabilidad $1/2$. La región impar aporta $1/4$. La
+probabilidad base es $3/4$, que al multiplicarse por $2^{-m}$ produce el
+resultado.
+\end{proof}
+
+\begin{proposition}[Descenso del conjunto de cortes]\label{prop:descenso-ramificado}
+Sea $S_\Delta(R)=\{1\le c<R:R^2-c^2\in\Norm(\OK)\}$. Tomemos $(\Delta,p)=(-4,2)$, o bien un primo impar ramificado $p\equiv3\pmod4$. Entonces
+\[
+ S_\Delta(pR)=pS_\Delta(R),\qquad N_\Delta(pR)=N_\Delta(R)
+\]
+para todo entero $R\ge1$, donde $N_\Delta$ cuenta aquí normas de elementos.
+\end{proposition}
+\begin{proof}
+Para $(-4,2)$ los cuadrados módulo cuatro son cero y uno. En una solución $x^2+y^2+c^2=(2R)^2$, el número de coordenadas impares es múltiplo de cuatro y a lo sumo tres. Todas son pares y la división por dos es reversible.
+
+Para $p$ impar, escribamos $(p)=\mathfrak p^2$. El cuerpo residual en $\mathfrak p$ es $\mathbb F_p$ y la conjugación actúa trivialmente en él. Así, la norma de un entero algebraico se reduce a un cuadrado módulo $p$. Si $p\nmid c$, el valor $(pR)^2-c^2$ se reduce a $-c^2$, que es un no residuo porque $p\equiv3\pmod4$. De aquí $c=pc'$. Si $\Norm(\alpha)=p^2(R^2-c'^2)$, el exponente de $p$ en la norma coincide con el de $\mathfrak p$ en $(\alpha)$, pues el grado residual es uno. Por tanto $\alpha\in\mathfrak p^2=p\OK$, y $\alpha/p$ representa $R^2-c'^2$. La multiplicación por $p$ da la inclusión inversa.
+\end{proof}
+
+En el caso gaussiano, $S_{-4}(1)=\varnothing$ y $S_{-4}(5)=\{3,4\}$. Así $N_{-4}(2^k)=0$ y $N_{-4}(5\cdot2^k)=2$. En la segunda familia, $5$ es escindido y el \cref{thm:gaussian} da $H_{-4}^{\loc}(5\cdot2^k)=2^{-k}$. El cociente $N_{-4}(R)\log R/(R H_{-4}^{\loc}(R))$ vale cero en la primera familia y $(2/5)\log R$ en la segunda. Queda descartado un límite puntual positivo sobre todos los radios. Cada familia contiene $O(\log X)$ radios hasta $X$.
+
+\subsection[El caso Delta=-8]{El caso $\Delta=-8$}
+
+\begin{theorem}[Densidad ramificada en $\Q_2(\sqrt{-2})$]\label{thm:minus8}
+Para $m=v_2(R)$,
+\[
+\lambda_{2,-8}^{(m)}=
+\begin{cases}
+\dfrac12,&m=0,\\[4pt]
+\dfrac{3}{2^{m+1}},&m\ge1.
+\end{cases}
+\]
+Por tanto, el cociente respecto al estrato base es $1$ para $m=0$ y
+$3/2^m$ para $m\ge1$.
+\end{theorem}
+
+\begin{proof}
+Las unidades que son normas son las clases $1$ y $3$ módulo $8$.
+
+Supóngase primero que $R$ es impar. Tras multiplicar por el cuadrado $R^{-2}$,
+se toma $R=1$. Si $c$ es par, $1-c^2$ es congruente con $1$ o $5$ módulo $8$
+con igual probabilidad, y la mitad de los casos son normas. Si $c$ es impar,
+\cref{lem:singularUnits} muestra que la parte impar de $1-c^2$ es uniforme entre
+las cuatro clases impares módulo $8$; exactamente dos de ellas son normas. Así,
+$\lambda_{2,-8}^{(0)}=1/2$.
+
+Sea $m\ge1$. En la rama $c$ impar, de masa $1/2$,
+\[
+R^2-c^2\equiv
+\begin{cases}
+3\pmod8,&m=1,\\
+7\pmod8,&m\ge2.
+\end{cases}
+\]
+La primera clase es norma y la segunda no. En la rama $c$ par, escribiendo
+$c=2c_1$,
+\[
+R^2-c^2=4\bigl((R/2)^2-c_1^2\bigr),
+\]
+y $4$ es una norma. Por tanto
+\[
+\lambda_{2,-8}^{(m)}
+ =\frac12\ind_{\{m=1\}}+\frac12\lambda_{2,-8}^{(m-1)}.
+\]
+Con el valor base $1/2$, la recurrencia da $3/4$ para $m=1$ y
+$3/2^{m+1}$ para $m\ge2$.
+\end{proof}
+
+\section{El factor completo de respuesta local}\label{sec:localresponse}
+
+\begin{definition}[Respuesta local normalizada]\label{def:Hloc}
+Para $\Delta\in\Hclass$, un primo $p$ y $m\ge0$, definimos
+\[
+h_{p,\Delta}(m)=
+\frac{\lambda_{p,\Delta}^{(m)}}{\lambda_{p,\Delta}^{(0)}}.
+\]
+El factor completo de respuesta de $R$ es
+\[
+H_\Delta^{\loc}(R)=\prod_{p\mid R}h_{p,\Delta}(\vp(R)).
+\]
+\end{definition}
+
+\begin{corollary}[Tabla explícita de respuestas]\label{cor:hptable}
+Para $m\ge0$,
+\[
+h_{p,\Delta}(m)=
+\begin{cases}
+1,&p\text{ split},\\[3pt]
+\dfrac{p^m(p+1)-2}{p^m(p-1)},&p\ge3\text{ inerte},\\[8pt]
+\dfrac{3\cdot2^m-1}{2^{m+1}},&p=2\text{ inerte},\\[8pt]
+p^{-m},&\Delta=-p\in\Hclass,\ p\text{ impar},\\[3pt]
+2^{-m},&(p,\Delta)=(2,-4),\\[3pt]
+1,&(p,\Delta,m)=(2,-8,0),\\[3pt]
+3/2^m,&(p,\Delta)=(2,-8),\ m\ge1.
+\end{cases}
+\]
+\end{corollary}
+
+\begin{proposition}[Significado exacto para un conjunto finito de lugares]
+Sea $S$ un conjunto finito de primos y equipe
+$\prod_{p\in S}\Z_p$ con la medida producto. La densidad de los vectores
+$(c_p)_{p\in S}$ que satisfacen simultáneamente las condiciones locales de norma
+es
+\[
+\Lambda_{\Delta,S}(R)=\prod_{p\in S}\lambda_{p,\Delta}^{(\vp(R))}.
+\]
+\end{proposition}
+
+\begin{proof}
+Cada condición depende únicamente de la coordenada $p$-ádica correspondiente; la
+afirmación es la definición de la medida producto.
+\end{proof}
+
+\begin{warning}
+La independencia para un conjunto finito de lugares no autoriza a reemplazar el
+conteo puntual por un producto infinito. La ley global promediada de este trabajo
+se obtendrá por un argumento diferente: cambio de variables, núcleo inerte y
+convolución.
+\end{warning}
+
+\section{El producto local base y la constante de Mertens}\label{sec:mertenslocal}
+
+Definimos
+\[
+P_\Delta(x)=\prod_{p\le x}\lambda_{p,\Delta}^{(0)},
+\qquad \Delta\in\Hclass.
+\]
+Los factores split valen $1$ y los factores ramificados son finitos. La
+divergencia logarítmica proviene de los primos impares inertes.
+
+\begin{theorem}[Asintótica de Mertens del modelo local]\label{thm:Mertens}
+Para $\Delta\in\Hclass$,
+\[
+P_\Delta(x)\sim\frac{\mathfrak B_\Delta}{\log x},
+\]
+donde
+\[
+\mathfrak B_\Delta
+ =2\e^{-\gamma}L(1,\chi_\Delta)
+ \left(1-\frac{\chi_\Delta(2)}2\right)
+ \lambda_{2,\Delta}^{(0)}
+ \prod_{\substack{p\mid\Delta\\p\ge3}}
+ \frac{\lambda_{p,\Delta}^{(0)}}{1-1/p}.
+\]
+El producto vacío vale $1$.
+\end{theorem}
+
+\begin{proof}
+Para un primo impar inerte,
+\[
+\lambda_{p,\Delta}^{(0)}=\frac{1-1/p}{1+1/p}.
+\]
+Por consiguiente,
+\[
+\prod_{\substack{3\le p\le x\\\chi_\Delta(p)=-1}}
+\frac{1-1/p}{1+1/p}
+=
+\left(\prod_{3\le p\le x}(1-1/p)\right)
+\left(\prod_{3\le p\le x}(1-\chi_\Delta(p)/p)^{-1}\right)
+\left(\prod_{\substack{p\mid\Delta\\3\le p\le x}}(1-1/p)^{-1}\right).
+\]
+La fórmula de Mertens sin el primo $2$ da
+\[
+\prod_{3\le p\le x}(1-1/p)\sim\frac{2\e^{-\gamma}}{\log x}.
+\]
+Además,
+\[
+\prod_{p\ge3}(1-\chi_\Delta(p)/p)^{-1}
+=L(1,\chi_\Delta)\left(1-\frac{\chi_\Delta(2)}2\right).
+\]
+Multiplicando por el factor base en $2$ y por las densidades de los primos
+impares ramificados se obtiene la fórmula.
+\end{proof}
+
+\begin{remark}
+$\mathfrak B_\Delta$ es la constante rigurosa del producto de densidades locales base. No
+coincide automáticamente con una constante global. En \cref{sec:global} se
+derivará la constante global por un conteo independiente.
+\end{remark}
+
+Para $h(\Delta)=1$, la fórmula analítica de clases es
+\[
+L(1,\chi_\Delta)=\frac{2\pi}{w_\Delta\sqrt{|\Delta|}},
+\qquad
+w_{-3}=6,\quad w_{-4}=4,\quad w_\Delta=2\text{ en los demás casos}.
+\]
+
+\begin{table}[ht]
+\centering
+\caption{Constante del producto local base.}
+\begin{tabular}{cr@{\qquad}cr@{\qquad}cr}
+\toprule
+$\Delta$&$\mathfrak B_\Delta$&$\Delta$&$\mathfrak B_\Delta$&$\Delta$&$\mathfrak B_\Delta$\\
+\midrule
+$-3$&$0.678917$&$-4$&$0.661454$&$-7$&$0.444455$\\
+$-8$&$0.623625$&$-11$&$0.638195$&$-19$&$0.449623$\\
+$-43$&$0.281798$&$-67$&$0.222022$&$-163$&$0.139863$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ley global para normas de ideales}\label{sec:global}
+
+En esta sección $\Delta\in\Fdisc$ es arbitrario. Definimos
+\[
+S_\Delta^{\mathrm{id}}(X)
+ =\sum_{2\le R\le X}\Nid_\Delta(R).
+\]
+El objetivo es demostrar una asintótica completa que no depende de la
+trivialidad del grupo de clases. Para $\Delta\in\Hclass$, el resultado será
+automáticamente una ley para normas de elementos.
+
+\subsection{Cambio de variables y núcleo inerte}
+
+\begin{definition}[Núcleo inerte]
+Para $\Delta\in\Fdisc$, definimos
+\[
+\kappa_\Delta(n)=
+\prod_{\substack{\chi_\Delta(p)=-1\\\vp(n)\text{ impar}}}p.
+\]
+\end{definition}
+
+\begin{proposition}[Identidad del núcleo]\label{prop:kernelidentity}
+Para $u,v\ge1$,
+\[
+b_\Delta(uv)=1
+\quad\Longleftrightarrow\quad
+\kappa_\Delta(u)=\kappa_\Delta(v).
+\]
+\end{proposition}
+
+\begin{proof}
+Para cada primo inerte $p$, la paridad de $\vp(uv)$ es la suma módulo $2$ de las
+paridades de $\vp(u)$ y $\vp(v)$. Es cero para todos los primos inertes si y solo
+si los dos vectores de paridades coinciden, equivalencia codificada por la
+igualdad de los núcleos.
+\end{proof}
+
+\begin{proposition}[Reducción triangular exacta]\label{prop:triangle}
+Para todo $X\ge2$,
+\[
+S_\Delta^{\mathrm{id}}(X)=
+\sum_{\substack{u<v\\u\equiv v\ (\mathrm{mod}\ 2)\\u+v\le2X}}
+\ind_{\{\kappa_\Delta(u)=\kappa_\Delta(v)\}}.
+\]
+\end{proposition}
+
+\begin{proof}
+En \cref{eq:Nidindicator} se hace
+\[
+u=R-c,\qquad v=R+c.
+\]
+La aplicación es biyectiva entre
+\[
+2\le R\le X,
+\qquad 1\le c<R,
+\]
+y los pares positivos que satisfacen
+\[
+u<v,
+\qquad u\equiv v\pmod2,
+\qquad u+v\le2X.
+\]
+La condición de norma se transforma mediante la proposición anterior.
+\end{proof}
+
+Sea
+\[
+\Dset=
+\{d\ge1:d\text{ es cuadrado-libre y }p\mid d\Rightarrow
+\chi_\Delta(p)=-1\}.
+\]
+
+\begin{proposition}[Descomposición única por el núcleo]\label{prop:ddecomp}
+Si $\kappa_\Delta(u)=\kappa_\Delta(v)=d$, existen de manera única $a,b\ge1$
+tales que
+\[
+u=da,\qquad v=db,
+\qquad b_\Delta(a)=b_\Delta(b)=1.
+\]
+Recíprocamente, toda elección $d\in\Dset$ y $a,b$ con
+$b_\Delta(a)=b_\Delta(b)=1$ produce
+$\kappa_\Delta(da)=\kappa_\Delta(db)=d$.
+\end{proposition}
+
+\begin{proof}
+Para cada primo inerte, $d$ contiene una copia de $p$ exactamente cuando el
+exponente en $u$ y en $v$ es impar. Al dividir por $d$, todos esos exponentes se
+vuelven pares. La unicidad es inmediata.
+\end{proof}
+
+Si $d$ es impar, la condición $u\equiv v\pmod2$ equivale a
+$a\equiv b\pmod2$. Si $d$ es par, ambos $u$ y $v$ son pares y la condición es
+automática. El segundo caso solo puede ocurrir cuando $2$ es inerte.
+
+\subsection{Densidad de las normas por Selberg--Delange}
+
+Consideremos la serie de Dirichlet
+\[
+\mathcal B_\Delta(s)=\sum_{n\ge1}\frac{b_\Delta(n)}{n^s},
+\qquad \Re s>1.
+\]
+
+\begin{proposition}[Factorización de la serie de normas]\label{prop:Bfactor}
+Se tiene
+\[
+\mathcal B_\Delta(s)
+=\prod_{\chi_\Delta(p)\ne-1}(1-p^{-s})^{-1}
+ \prod_{\chi_\Delta(p)=-1}(1-p^{-2s})^{-1},
+\]
+y
+\[
+\mathcal B_\Delta(s)=\zeta(s)^{1/2}G_\Delta(s),
+\]
+donde
+\[
+G_\Delta(s)=
+L(s,\chi_\Delta)^{1/2}
+\prod_{\chi_\Delta(p)=-1}(1-p^{-2s})^{-1/2}
+\prod_{p\mid\Delta}(1-p^{-s})^{-1/2}.
+\]
+La función $G_\Delta$ es holomorfa y no nula en un entorno de $s=1$.
+\end{proposition}
+
+\begin{proof}
+El primer producto de Euler expresa exactamente que los exponentes inertes deben
+ser pares. Para la segunda identidad, compárese primo a primo con
+$\zeta(s)^{1/2}L(s,\chi_\Delta)^{1/2}$. Los productos adicionales convergen
+absolutamente para $\Re s>1/2$. Como $L(1,\chi_\Delta)>0$, existe un disco
+simplemente conexo alrededor de $s=1$ libre de ceros de $L(s,\chi_\Delta)$;
+en él elegimos la raíz holomorfa que es positiva en $s=1$. Esta elección fija
+coherentemente todas las potencias fraccionarias que intervienen.
+\end{proof}
+
+\begin{theorem}[Conteo de normas de ideales]\label{thm:normcount}
+Para $\Delta\in\Fdisc$,
+\[
+B_\Delta(x):=\sum_{n\le x}b_\Delta(n)
+\sim K_\Delta\frac{x}{\sqrt{\log x}},
+\]
+donde
+\[
+K_\Delta=\frac{G_\Delta(1)}{\sqrt\pi}
+=\frac1{\sqrt\pi}
+\left[
+L(1,\chi_\Delta)
+\prod_{\chi_\Delta(p)=-1}(1-p^{-2})^{-1}
+\prod_{p\mid\Delta}(1-p^{-1})^{-1}
+\right]^{1/2}.
+\]
+Más precisamente, existe una expansión de Selberg--Delange y, en particular,
+\[
+B_\Delta(x)=K_\Delta\frac{x}{\sqrt{\log x}}
+\left(1+O_\Delta\left(\frac1{\log x}\right)\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Aplicamos el Théorème 2.1 de de la Bretèche--Tenenbaum
+\cite[Théorème~2.1, p.~352]{BretecheTenenbaum2021}, con $f=b_\Delta$ y
+$r=1/2$. Sus hipótesis se verifican así. Primero, $b_\Delta$ es multiplicativa,
+no negativa y acotada por $1$. Fuera de los primos ramificados,
+$b_\Delta(p)=(1+\chi_\Delta(p))/2$. Equivalentemente, su restricción a los
+primos es frobeniana de media $1/2$; el Lemma~2.4(3) de
+Loughran--Matthiesen \cite[Lemma~2.4(3), p.~4789]{LoughranMatthiesen2024}
+(o, de manera clásica, Chebotarev efectivo para el campo fijo) da para todo $A>0$
+\[
+ \sum_{p\le x}b_\Delta(p)\log p
+ =\frac{x}{2}+O_{\Delta,A}\!\left(\frac{x}{(\log x)^A}\right).
+\]
+Segundo, eligiendo cualquier $\sigma\in(1/2,1)$,
+\[
+ \sum_p\left\{\frac{b_\Delta(p)^2}{p^{2\sigma}}
+ +\sum_{\nu\ge2}\frac{b_\Delta(p^\nu)}{p^{\nu\sigma}}\right\}<\infty,
+\]
+porque $0\le b_\Delta(p^\nu)\le1$. El coeficiente principal de dicho teorema es
+\[
+ \frac1{\Gamma(1/2)}
+ \prod_p\left(1-\frac1p\right)^{1/2}
+ \sum_{\nu\ge0}\frac{b_\Delta(p^\nu)}{p^\nu}
+ =\frac{G_\Delta(1)}{\sqrt\pi}=K_\Delta.
+\]
+El error relativo $O_\Delta(1/\log x)$ resulta tomando $A>1$ en esa
+formulación. Esta derivación evita depender de una paráfrasis genérica del
+método y fija la rama positiva de las raíces cuadradas en $s=1$.
+\end{proof}
+
+\begin{corollary}[Estratos de paridad]\label{cor:paritycounts}
+Sea $B_{\Delta,0}(x)$ el número de normas impares $n\le x$ y
+$B_{\Delta,1}(x)$ el número de normas pares. Entonces
+\[
+B_{\Delta,j}(x)\sim\rho_{\Delta,j}K_\Delta
+\frac{x}{\sqrt{\log x}},
+\]
+donde
+\[
+(\rho_{\Delta,0},\rho_{\Delta,1})=
+\begin{cases}
+(1/2,1/2),&\chi_\Delta(2)\ne-1,\\[3pt]
+(3/4,1/4),&\chi_\Delta(2)=-1.
+\end{cases}
+\]
+Aquí $j=0$ representa impares y $j=1$ pares.
+\end{corollary}
+
+\begin{proof}
+Si $2$ no es inerte, el factor local de $\mathcal B_\Delta$ en $2$ es
+$(1-2^{-s})^{-1}$. La subserie impar se obtiene multiplicando por
+$1-2^{-s}$ y la subserie par por $2^{-s}$; en $s=1$ ambos multiplicadores valen
+$1/2$.
+
+Si $2$ es inerte, el factor local es $(1-2^{-2s})^{-1}$. El estrato impar tiene
+multiplicador $1-2^{-2s}$, que vale $3/4$ en $s=1$, y el estrato par admisible
+(exponente par positivo) tiene multiplicador $2^{-2s}$, que vale $1/4$.
+Selberg--Delange se aplica de nuevo porque los multiplicadores son holomorfos.
+\end{proof}
+
+\subsection{Una convolución triangular}
+
+\begin{lemma}[Convolución de un conjunto regularmente variante]\label{lem:triangleconv}
+Sea $\mathcal A\subset\N$ y supóngase que
+\[
+A(x):=\#(\mathcal A\cap[1,x])
+\sim c\frac{x}{\sqrt{\log x}},
+\qquad c>0.
+\]
+Entonces
+\[
+\#\{(a,b)\in\mathcal A^2:a+b\le Y\}
+\sim \frac{c^2}{2}\frac{Y^2}{\log Y},
+\]
+y
+\[
+\#\{a<b:a,b\in\mathcal A,\ a+b\le Y\}
+\sim \frac{c^2}{4}\frac{Y^2}{\log Y}.
+\]
+\end{lemma}
+
+\begin{proof}
+La función $A$ es regularmente variante de índice $1$; usaremos el teorema de
+convergencia uniforme de la teoría de variación regular
+\cite[Capítulo~1]{BGT1987}. Definamos una medida de
+probabilidad sobre $[0,1]$ por
+\[
+\mu_Y([0,t])=\frac{A(tY)}{A(Y)}.
+\]
+Para cada $0<t<1$, la variación regular da
+$\mu_Y([0,t])\to t$; por tanto $\mu_Y$ converge débilmente a la medida de
+Lebesgue en $[0,1]$.
+
+El número ordenado de pares es la integral de Stieltjes
+\[
+T(Y)=\int_{1^-}^{Y-1}A(Y-t)\dd A(t).
+\]
+Dividiendo por $A(Y)^2$ y usando $t=Yu$,
+\[
+\frac{T(Y)}{A(Y)^2}
+=\int_{[0,1]}
+ \frac{A(Y(1-u))}{A(Y)}\dd\mu_Y(u)+o(1).
+\]
+Fijemos $0<\delta<1-\varepsilon<1$. En
+$[\delta,1-\varepsilon]$, el cociente converge uniformemente a $1-u$ por el
+teorema de convergencia uniforme para funciones regularmente variantes. El
+extremo inferior aporta a lo sumo
+$\mu_Y([0,\delta])=A(\delta Y)/A(Y)=O(\delta)$, mientras que el extremo
+superior aporta a lo sumo
+$A(\varepsilon Y)/A(Y)=O(\varepsilon)$, uniformemente para $Y$ grande. Se hace
+primero $Y\to\infty$ y después $\delta,\varepsilon\to0$, obteniendo
+\[
+\frac{T(Y)}{A(Y)^2}\longrightarrow\int_0^1(1-u)\dd u=\frac12.
+\]
+Como $A(Y)^2\sim c^2Y^2/\log Y$, resulta la primera fórmula.
+
+La diagonal tiene cardinalidad $A(Y/2)=o(Y^2/\log Y)$. Al eliminarla, los pares
+restantes se dividen simétricamente entre $a<b$ y $b<a$, lo que da la segunda
+fórmula.
+\end{proof}
+
+\begin{corollary}[Pares de normas con condición de paridad]\label{cor:pairnorms}
+Sea $Q_\Delta(Y)$ el número de pares $a<b$, $a+b\le Y$, con
+$b_\Delta(a)=b_\Delta(b)=1$ y $a\equiv b\pmod2$. Entonces
+\[
+Q_\Delta(Y)
+\sim \vartheta_\Delta K_\Delta^2\frac{Y^2}{4\log Y},
+\]
+donde
+\[
+\vartheta_\Delta=
+\begin{cases}
+\dfrac12,&\chi_\Delta(2)\ne-1,\\[4pt]
+\dfrac58,&\chi_\Delta(2)=-1.
+\end{cases}
+\]
+Sin restricción de paridad, el factor $\vartheta_\Delta$ se reemplaza por $1$.
+\end{corollary}
+
+\begin{proof}
+Se aplica \cref{lem:triangleconv} por separado a los estratos par e impar de
+\cref{cor:paritycounts}. El factor relativo es
+\[
+\rho_{\Delta,0}^2+\rho_{\Delta,1}^2,
+\]
+que vale $1/2$ o $5/8$. La ausencia de restricción usa
+$(\rho_{\Delta,0}+\rho_{\Delta,1})^2=1$.
+\end{proof}
+
+\subsection{Demostración de la asintótica global}
+
+\begin{theorem}[Ley global universal de normas de ideales]\label{thm:globalA}
+Para todo $\Delta\in\Fdisc$,
+\[
+S_\Delta^{\mathrm{id}}(X)=\sum_{2\le R\le X}\Nid_\Delta(R)
+\sim A_\Delta\frac{X^2}{\log X},
+\]
+donde
+\[
+A_\Delta
+ =\eta_\Delta K_\Delta^2
+ \prod_{\chi_\Delta(p)=-1}(1+p^{-2}),
+\]
+con
+\[
+\eta_\Delta=
+\begin{cases}
+\dfrac12,&\chi_\Delta(2)\ne-1,\\[4pt]
+\dfrac7{10},&\chi_\Delta(2)=-1.
+\end{cases}
+\]
+Equivalentemente,
+\[
+A_\Delta
+ =\eta_\Delta\frac{L(1,\chi_\Delta)}{\pi}
+ \prod_{\chi_\Delta(p)=-1}\frac{1+p^{-2}}{1-p^{-2}}
+ \prod_{p\mid\Delta}(1-p^{-1})^{-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+Por \cref{prop:triangle,prop:ddecomp},
+\[
+S_\Delta^{\mathrm{id}}(X)=\sum_{d\in\Dset}P_{\Delta,d}(2X/d),
+\]
+donde $P_{\Delta,d}(Y)$ cuenta los pares $a<b$, $a+b\le Y$, de normas
+$b_\Delta(a)=b_\Delta(b)=1$, con la condición adicional de igual paridad si
+$d$ es impar. Si $d$ es par, la paridad de $u=da$ y $v=db$ es automática.
+
+Póngase $D=(\log X)^2$. Para $d\le D$, se tiene
+$\log(2X/d)\sim\log X$ uniformemente. Por \cref{cor:pairnorms},
+\[
+P_{\Delta,d}(2X/d)
+\sim \vartheta(d)K_\Delta^2\frac{X^2}{d^2\log X}
+\]
+uniformemente para $d\le D$, donde
+\[
+\vartheta(d)=
+\begin{cases}
+1/2,&\chi_\Delta(2)\ne-1,\\
+5/8,&\chi_\Delta(2)=-1\text{ y }d\text{ impar},\\
+1,&\chi_\Delta(2)=-1\text{ y }d\text{ par}.
+\end{cases}
+\]
+Para justificar la uniformidad, sea $E_j(Y)$ el cociente entre el conteo de
+pares del tipo $j$ y su término principal, menos $1$. La convergencia de
+\cref{cor:pairnorms} implica
+\[
+\varepsilon(T):=\max_j\sup_{Y\ge T}|E_j(Y)|\longrightarrow0.
+\]
+Como $2X/d\ge2X/D\to\infty$, el error es uniformemente
+$O(\varepsilon(2X/D))$ para todos los $d\le D$.
+
+La cola es elemental:
+\[
+P_{\Delta,d}(2X/d)\le \frac12(2X/d)^2,
+\]
+por lo que
+\[
+\sum_{\substack{d\in\Dset\\d>D}}P_{\Delta,d}(2X/d)
+\ll X^2\sum_{d>D}d^{-2}
+\ll \frac{X^2}{D}
+=o\left(\frac{X^2}{\log X}\right).
+\]
+Así,
+\[
+S_\Delta^{\mathrm{id}}(X)
+\sim K_\Delta^2\frac{X^2}{\log X}
+\sum_{d\in\Dset}\frac{\vartheta(d)}{d^2}.
+\]
+
+Si $2$ no es inerte, todo $d\in\Dset$ es impar y
+\[
+\sum_{d\in\Dset}\frac{\vartheta(d)}{d^2}
+=\frac12\prod_{\chi_\Delta(p)=-1}(1+p^{-2}).
+\]
+
+Si $2$ es inerte, se separan $d$ impar y $d=2d'$:
+\[
+\sum_{d\in\Dset}\frac{\vartheta(d)}{d^2}
+=\left(\frac58+\frac14\right)
+\prod_{\substack{\chi_\Delta(p)=-1\\p>2}}(1+p^{-2})
+=\frac78\prod_{\substack{\chi_\Delta(p)=-1\\p>2}}(1+p^{-2}).
+\]
+Como $1+2^{-2}=5/4$, esto es
+\[
+\frac7{10}\prod_{\chi_\Delta(p)=-1}(1+p^{-2}).
+\]
+La segunda forma de $A_\Delta$ se obtiene sustituyendo la expresión de
+$K_\Delta^2$ de \cref{thm:normcount}.
+\end{proof}
+
+\begin{remark}[Dónde desaparece la barrera de correlación]
+Para un $R$ fijo, las formas $R-c$ y $R+c$ están rígidamente correlacionadas. Al
+sumar sobre $R$, el cambio de variables llena una región triangular en dos
+variables independientes, salvo por una condición de paridad. La igualdad de los
+núcleos inertes se separa mediante un parámetro cuadrado-libre $d$, y el problema
+se reduce a una convolución de dos copias del conjunto de normas. La barrera
+puntual no se resuelve: se evita gracias al promedio adicional.
+\end{remark}
+
+\begin{corollary}[Normas de elementos en los campos de clase uno]\label{cor:global-element}
+Si $\Delta\in\Hclass$, entonces
+\[
+\sum_{2\le R\le X}N_\Delta(R)
+ \sim A_\Delta\frac{X^2}{\log X}.
+\]
+\end{corollary}
+
+\begin{proof}
+En $\Hclass$, las normas de ideales y las normas de elementos coinciden por
+\cref{cor:classone,prop:idealnorm}.
+\end{proof}
+
+\section{Ley ponderada y equidistribución macroscópica}\label{sec:weighted}
+
+La asintótica total contiene una información geométrica más fuerte. Sea
+\[
+\Omega=\{(r,c)\in\mathbb R^2:r>0,\ 0<c<r\}.
+\]
+Para $W\in C_c(\Omega)$ definimos
+\[
+S_{\Delta,W}^{\mathrm{id}}(X)
+ =\sum_{R\ge2}\sum_{1\le c<R}
+ b_\Delta(R^2-c^2)W(R/X,c/X).
+\]
+
+\begin{lemma}[Convergencia de las medidas de normas]\label{lem:vague}
+Sea $j\in\{0,1\}$, donde $j=0$ designa los enteros impares y $j=1$ los pares.
+Defina
+\[
+\nu_{\Delta,j,Y}
+ =\frac{\sqrt{\log Y}}{Y}
+  \sum_{\substack{n\ge1\;:\;b_\Delta(n)=1\\n\text{ en el estrato }j}}
+  \delta_{n/Y}.
+\]
+Entonces, cuando $Y\to\infty$,
+\[
+\nu_{\Delta,j,Y}\xrightarrow{\mathrm{vago}}
+\rho_{\Delta,j}K_\Delta\,dx
+\quad\text{en }(0,\infty),
+\]
+con los coeficientes de \cref{cor:paritycounts}.
+\end{lemma}
+
+\begin{proof}
+Para todo intervalo semiabierto compacto $I=\left(a,b\right]\subset(0,\infty)$,
+\[
+\nu_{\Delta,j,Y}(I)
+ =\frac{\sqrt{\log Y}}Y
+  \bigl(B_{\Delta,j}(bY)-B_{\Delta,j}(aY)\bigr)
+ \longrightarrow\rho_{\Delta,j}K_\Delta(b-a),
+\]
+porque $\log(aY)\sim\log(bY)\sim\log Y$. La convergencia sobre intervalos
+cuyos extremos tienen medida límite cero implica convergencia vaga; también
+puede obtenerse por sumación parcial contra funciones de $C_c^1$ y aproximación
+uniforme.
+\end{proof}
+
+\begin{theorem}[Equidistribución macroscópica]\label{thm:weighted}
+Para todo $\Delta\in\Fdisc$ y todo $W\in C_c(\Omega)$,
+\[
+S_{\Delta,W}^{\mathrm{id}}(X)
+ \sim
+ 2A_\Delta\frac{X^2}{\log X}
+ \int_\Omega W(r,c)\,dr\,dc.
+\]
+Equivalentemente, las medidas
+\[
+\frac{\log X}{X^2}
+\sum_{R\ge2}\sum_{1\le c<R}
+ b_\Delta(R^2-c^2)\,\delta_{(R/X,c/X)}
+\]
+convergen vagamente en $\Omega$ a
+$2A_\Delta\,dr\,dc$.
+\end{theorem}
+
+\begin{proof}
+Se usa la descomposición exacta de \cref{prop:ddecomp}. Para
+$d\in\Dset$ póngase $Y=X/d$ y
+\[
+\Phi(x,y)=W\left(\frac{x+y}{2},\frac{y-x}{2}\right).
+\]
+Como $W$ tiene soporte compacto contenido en $\Omega$, la función $\Phi$ es
+continua, compactamente soportada en la región $0<x<y$. Por
+\cref{lem:vague}, la convergencia de los productos de medidas da, para cada uno
+de los dos tipos de paridad,
+\[
+\sum_{a,b} b_\Delta(a)b_\Delta(b)\Phi(a/Y,b/Y)
+ \sim \vartheta(d)K_\Delta^2\frac{Y^2}{\log Y}
+ \int_{0<x<y}\Phi(x,y)\,dx\,dy,
+\]
+donde $\vartheta(d)$ es el mismo factor que en la demostración de
+\cref{thm:globalA}. El cambio
+\[
+r=\frac{x+y}{2},\qquad c=\frac{y-x}{2}
+\]
+tiene jacobiano absoluto $2$, de modo que
+\[
+\int_{0<x<y}\Phi(x,y)\,dx\,dy
+ =2\int_\Omega W(r,c)\,dr\,dc.
+\]
+
+Tomamos $D=(\log X)^2$. Para cada combinación permitida de paridades,
+sea $e_W(Y)$ el error de la suma anterior después de dividir por
+$Y^2/\log Y$. La convergencia vaga de los productos de medidas implica
+$e_W(Y)\to0$; por tanto
+\[
+\sup_{Y\ge X/D}|e_W(Y)|\longrightarrow0.
+\]
+Esta observación da la uniformidad necesaria para todos los $d\le D$. Además,
+$\log(X/d)\sim\log X$ uniformemente. Al sumar sobre $d\le D$ aparece
+\[
+\sum_{d\in\Dset}\frac{\vartheta(d)}{d^2}
+ =\frac{A_\Delta}{K_\Delta^2}.
+\]
+La cola $d>D$ es
+$O_W(X^2\sum_{d>D}d^{-2})=O_W(X^2/D)$, que es
+$o(X^2/\log X)$. Esto prueba la fórmula.
+\end{proof}
+
+\begin{corollary}[Distribución de la altura relativa]\label{cor:relativeheight}
+Sean $0<a<b$ y $0<\alpha<\beta<1$. Entonces
+\[
+\sum_{aX<R\le bX}
+ \#\left\{1\le c<R:
+  \alpha<\frac cR<\beta,\ M_R(c)\in\Iideal_\Delta\right\}
+ \sim A_\Delta(\beta-\alpha)(b^2-a^2)
+ \frac{X^2}{\log X}.
+\]
+En particular, en cualquier ventana macroscópica de $R$, la razón $c/R$ es
+asintóticamente uniforme en $(0,1)$ entre las parejas exitosas.
+\end{corollary}
+
+\begin{proof}
+Se aproxima el indicador de la región
+$a<r\le b$, $\alpha r<c<\beta r$ por funciones continuas compactamente
+soportadas. Su área es
+$(\beta-\alpha)(b^2-a^2)/2$, y se aplica
+\cref{thm:weighted}.
+\end{proof}
+
+\begin{corollary}[Independencia macroscópica de radio y altura relativa]
+\label{cor:independence}
+Elija uniformemente una pareja exitosa entre
+\[
+\{(R,c):2\le R\le X,\ 1\le c<R,\ M_R(c)\in\Iideal_\Delta\}.
+\]
+Entonces
+\[
+\left(\frac RX,\frac cR\right)
+\xrightarrow{\mathrm d}(U,T),
+\]
+donde $U$ y $T$ son independientes, $T$ es uniforme en $(0,1)$ y $U$ tiene
+densidad $2u\,du$ en $(0,1)$. Equivalentemente, para funciones continuas
+$f,g$ en $[0,1]$,
+\[
+\frac{1}{S_\Delta^{\mathrm{id}}(X)}
+\sum_{2\le R\le X}\sum_{1\le c<R}
+ b_\Delta(M_R(c))f(R/X)g(c/R)
+\longrightarrow
+\left(\int_0^1 2u f(u)\,du\right)
+\left(\int_0^1 g(t)\,dt\right).
+\]
+En particular, para $m,n\ge0$,
+\[
+\frac{1}{S_\Delta^{\mathrm{id}}(X)}
+\sum_{2\le R\le X}\sum_{1\le c<R}
+ b_\Delta(M_R(c))
+ \left(\frac RX\right)^m\left(\frac cR\right)^n
+\longrightarrow \frac{2}{(m+2)(n+1)}.
+\]
+\end{corollary}
+
+\begin{proof}
+La medida límite de \cref{thm:weighted}, restringida al triángulo
+$0<c<r<1$ y normalizada por su masa, es $2\,dr\,dc$. Con el cambio
+$c=rt$ se tiene $dr\,dc=r\,dr\,dt$, de modo que la medida de probabilidad
+límite es
+\[
+2r\,dr\,dt.
+\]
+Esta densidad se factoriza como $(2r\,dr)(dt)$. Para pasar de la convergencia
+vaga en $\Omega$ a convergencia débil sobre el triángulo cerrado hay que excluir
+escape de masa. La parte con $R\le\varepsilon X$ tiene masa relativa
+$S_\Delta^{\mathrm{id}}(\varepsilon X)/S_\Delta^{\mathrm{id}}(X)
+\to\varepsilon^2$ por \cref{thm:globalA}; las franjas próximas a
+$c=0$ y $c=R$ se controlan mediante \cref{cor:relativeheight}, y la franja
+próxima a $R=X$ tiene masa límite $1-(1-\varepsilon)^2$. Dejando
+$\varepsilon\to0$ se obtiene tightness y, por aproximación, la convergencia
+para toda función continua del triángulo. La factorización anterior prueba la
+independencia y la fórmula de momentos sigue integrando $u^m t^n$.
+\end{proof}
+
+\section{Valor medio del corrector local y ley normalizada}\label{sec:normalized}
+
+\subsection{Un lema de valor medio}
+
+\begin{lemma}[Valor medio por convolución]\label{lem:meanvalue}
+Sea $F:\N\to\C$ multiplicativa. Supóngase que, para $g=F*\mu$,
+\[
+\sum_{n\ge1}\frac{|g(n)|}{n}<\infty.
+\]
+Entonces
+\[
+\sum_{n\le x}F(n)=Mx+o(x),
+\qquad
+M=\sum_{n\ge1}\frac{g(n)}n
+=\prod_p\left(1-\frac1p\right)
+ \sum_{m\ge0}\frac{F(p^m)}{p^m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Como $F=\mathbf 1*g$,
+\[
+\sum_{n\le x}F(n)
+=\sum_{d\le x}g(d)\left\lfloor\frac xd\right\rfloor
+=x\sum_{d\le x}\frac{g(d)}d+O\left(\sum_{d\le x}|g(d)|\right).
+\]
+La primera suma converge a $M$. Además,
+$\sum |g(d)|/d<\infty$ implica
+$x^{-1}\sum_{d\le x}|g(d)|\to0$ por sumación parcial. La factorización de Euler
+es absoluta.
+\end{proof}
+
+\subsection[Calculo del valor medio]{Cálculo de $M_\Delta$}
+
+\begin{theorem}[Valor medio de $H_\Delta^{\loc}$]\label{thm:Hmean}
+La función $H_\Delta^{\loc}$ es multiplicativa y
+\[
+\sum_{R\le X}H_\Delta^{\loc}(R)=M_\Delta X+o(X),
+\]
+donde
+\[
+M_\Delta=m_{2,\Delta}
+\prod_{\substack{p\ge3\\\chi_\Delta(p)=-1}}
+\frac{p^2+1}{p^2-1}
+\prod_{\substack{r\mid\Delta\\r\ge3}}
+\frac{r}{r+1},
+\]
+y
+\[
+m_{2,\Delta}=
+\begin{cases}
+1,&\chi_\Delta(2)=1,\\[3pt]
+7/6,&\chi_\Delta(2)=-1,\\[3pt]
+2/3,&\Delta=-4,\\[3pt]
+1,&\Delta=-8.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+La multiplicatividad es inmediata de \cref{def:Hloc}. Para aplicar
+\cref{lem:meanvalue}, nótese que, para un primo impar inerte,
+\[
+h_{p,\Delta}(1)-1=\frac2p,
+\qquad
+h_{p,\Delta}(m)-h_{p,\Delta}(m-1)=\frac{2}{p^m}\quad(m\ge2).
+\]
+Por tanto, la suma local asociada a $g=H_\Delta^{\loc}*\mu$ es
+$O(p^{-2})$, y la suma sobre los primos converge. Los lugares ramificados y el
+primo $2$ son finitos.
+
+Resta calcular los factores
+\[
+\left(1-\frac1p\right)
+\sum_{m\ge0}\frac{h_{p,\Delta}(m)}{p^m}.
+\]
+Para $p\ge3$ inerte, la suma geométrica da
+\[
+\frac{p^2+1}{p^2-1}.
+\]
+Para $p=2$ inerte, da $7/6$. Para un primo impar ramificado,
+$h_{p,\Delta}(m)=p^{-m}$ y el factor es $p/(p+1)$. En $\Delta=-4$,
+$h_{2,-4}(m)=2^{-m}$ y el factor es $2/3$. En $\Delta=-8$,
+$h_{2,-8}(0)=1$ y $h_{2,-8}(m)=3/2^m$ para $m\ge1$, lo que da factor $1$.
+Los primos split aportan $1$.
+\end{proof}
+
+\begin{corollary}[Promedio ponderado]\label{cor:Hweighted}
+Para $\Delta\in\Hclass$,
+\[
+\sum_{2\le R\le X}H_\Delta^{\loc}(R)\frac{R}{\log R}
+\sim\frac{M_\Delta}{2}\frac{X^2}{\log X}.
+\]
+\end{corollary}
+
+\begin{proof}
+Se aplica sumación parcial a
+$\sum_{R\le t}H_\Delta^{\loc}(R)=M_\Delta t+o(t)$ y a la función
+$t/\log t$. El término principal es
+\[
+M_\Delta\int_2^X\frac{t}{\log t}\dd t
+\sim\frac{M_\Delta}{2}\frac{X^2}{\log X}.
+\]
+\end{proof}
+
+\subsection{La constante global normalizada}
+
+\begin{theorem}[Ley global normalizada]\label{thm:globalC}
+Para todo $\Delta\in\Hclass$,
+\[
+\sum_{2\le R\le X}N_\Delta(R)
+\sim C_\Delta
+\sum_{2\le R\le X}H_\Delta^{\loc}(R)\frac{R}{\log R},
+\]
+donde
+\[
+C_\Delta=\frac{2A_\Delta}{M_\Delta}.
+\]
+Además,
+\[
+C_\Delta
+=\frac{L(1,\chi_\Delta)}{\pi}\,
+\tau_{2,\Delta}
+\prod_{\substack{r\mid\Delta\\r\ge3}}
+\frac{r+1}{r-1},
+\]
+con
+\[
+\tau_{2,\Delta}=
+\begin{cases}
+2,&\chi_\Delta(2)=-1,\\
+1,&\chi_\Delta(2)=1,\\
+3,&\Delta=-4,\\
+2,&\Delta=-8.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+La primera afirmación resulta al comparar \cref{thm:globalA,cor:Hweighted}.
+Para simplificar la constante, obsérvese que
+\[
+K_\Delta^2\prod_{\chi_\Delta(p)=-1}(1+p^{-2})
+=\frac{L(1,\chi_\Delta)}{\pi}
+\prod_{\chi_\Delta(p)=-1}\frac{p^2+1}{p^2-1}
+\prod_{p\mid\Delta}(1-p^{-1})^{-1}.
+\]
+Los factores de los primos impares inertes se cancelan exactamente con los del
+valor medio $M_\Delta$. Para cada primo impar ramificado $r$, el cociente entre
+$(1-r^{-1})^{-1}$ y $r/(r+1)$ es $(r+1)/(r-1)$. Los cuatro comportamientos en
+$2$ se obtienen combinando $\eta_\Delta$, el posible factor inerte
+$(1+2^{-2})/(1-2^{-2})=5/3$, el factor ramificado $(1-2^{-1})^{-1}=2$ y
+$m_{2,\Delta}$. El resultado es la tabla de $\tau_{2,\Delta}$.
+\end{proof}
+
+\begin{corollary}[Constantes elementales en número de clase uno]
+Para $\Delta\in\Hclass$,
+\[
+C_\Delta
+=\frac{2\tau_{2,\Delta}}{w_\Delta\sqrt{|\Delta|}}
+\prod_{\substack{r\mid\Delta\\r\ge3}}
+\frac{r+1}{r-1}.
+\]
+En particular, las constantes son las del \cref{tab:Cconstants}.
+\end{corollary}
+
+\begin{table}[ht]
+\centering
+\caption{Constante global normalizada demostrada.}
+\label{tab:Cconstants}
+\begin{tabular}{ccl}
+\toprule
+$\Delta$&$C_\Delta$ exacta&Valor decimal\\
+\midrule
+$-3$&$\displaystyle\frac{4}{3\sqrt3}$&$0.769800359$\\
+$-4$&$\displaystyle\frac34$&$0.750000000$\\
+$-7$&$\displaystyle\frac{4}{3\sqrt7}$&$0.503952631$\\
+$-8$&$\displaystyle\frac1{\sqrt2}$&$0.707106781$\\
+$-11$&$\displaystyle\frac{12}{5\sqrt{11}}$&$0.723627227$\\
+$-19$&$\displaystyle\frac{20}{9\sqrt{19}}$&$0.509812742$\\
+$-43$&$\displaystyle\frac{44}{21\sqrt{43}}$&$0.319520814$\\
+$-67$&$\displaystyle\frac{68}{33\sqrt{67}}$&$0.251743097$\\
+$-163$&$\displaystyle\frac{164}{81\sqrt{163}}$&$0.158586066$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Qué se ha demostrado]
+La ley global promediada es ahora un teorema, no una conjetura. La constante no
+se obtiene multiplicando ingenuamente densidades locales: surge del conteo
+triangular y solo después se compara con el valor medio de
+$H_\Delta^{\loc}$. La cancelación de productos infinitos explica por qué la
+constante normalizada final es elemental.
+\end{remark}
+
+\begin{warning}[Qué no demuestra la ley normalizada]
+La identidad asintótica de \cref{thm:globalC} compara dos primeros momentos. Por
+sí sola no caracteriza de manera única a $H_\Delta^{\loc}$: cualquier función
+aritmética positiva con valor medio no nulo podría emplearse para fabricar una
+comparación promedio con una constante reajustada. El corrector
+$H_\Delta^{\loc}$ se distingue porque sus factores proceden de densidades
+locales exactas y porque reduce drásticamente la dispersión en los experimentos.
+Demostrar que es el corrector \emph{puntual} adecuado requiere un segundo
+momento o una ley para casi todo $R$; esa afirmación permanece abierta.
+\end{warning}
+
+
+\section{Energía aditiva y segundo momento global}\label{sec:secondmoment}
+
+El primer momento determina la escala promedio, pero no controla la dispersión.
+La cantidad natural es
+\[
+\sum_{R\le X}\Nid_\Delta(R)^2.
+\]
+En esta sección cerramos la brecha de un factor $\log X$ que quedaba entre las
+cotas de Cauchy--Schwarz y la desigualdad trivial $\Nid_\Delta(R)\le R$.
+La prueba no requiere una descomposición en arcos mayores y menores. El insumo
+profundo es un teorema ya disponible sobre correlaciones de funciones
+multiplicativas frobenianas a lo largo de sistemas de formas lineales.
+
+\subsection{Auditoría de la formulación de Fourier}
+
+Definamos
+\[
+S_\Delta(\alpha;Y)=\sum_{n\le Y}b_\Delta(n)e(n\alpha),
+\qquad e(x)=e^{2\pi i x}.
+\]
+La identidad de Parseval correcta es
+\[
+\int_0^1|S_\Delta(\alpha;Y)|^4\,d\alpha
+ =\sum_{n\le2Y}r_{\Delta,Y}(n)^2,
+\]
+donde
+\[
+r_{\Delta,Y}(n)
+ =\sum_{\substack{a+b=n\\a,b\le Y}}b_\Delta(a)b_\Delta(b).
+\]
+Por tanto, esta integral controla una convolución truncada en los sumandos y no,
+sin ajustes, una suma impuesta únicamente por $n\le Y$. Además, si se define
+\[
+T_\Delta(n)=\#\{a,b\in\mathcal I_\Delta:a+b=n,
+                     \ a\equiv b\pmod2\},
+\]
+la congruencia $a\equiv b\pmod2$ equivale simplemente a que $n$ sea par.
+Finalmente, $b_\Delta$ no tiene media cero: su media es del orden
+$(\log Y)^{-1/2}$.
+
+Estas precisiones no invalidan el enfoque armónico, pero muestran que la energía
+relevante debe formularse con cuidado. En particular, una cota de arcos menores
+\[
+\sup_{\alpha\in\mathfrak m}|S_\Delta(\alpha;Y)|
+ \ll \frac{Y}{(\log Y)^{1/2+\delta}}
+\]
+combinada solo con Parseval cuadrático hace despreciable el aporte menor frente
+a $Y^3/\log^2Y$ únicamente cuando $\delta>1/4$. El argumento que sigue evita
+esta dificultad al contar directamente soluciones de cuatro formas lineales.
+
+\subsection{Funciones multiplicativas frobenianas y teorema externo exacto}
+
+Usamos la terminología de Loughran--Matthiesen. Una función sobre los primos es
+frobeniana si, fuera de un conjunto finito, es una función de clase del
+Frobenius en una extensión de Galois fija. Una función multiplicativa
+$\rho:\N\to\C$ es $\varepsilon$-débilmente frobeniana si su restricción a los
+primos es frobeniana, $|\rho(n)|\ll_\varepsilon n^\varepsilon$ y existe
+$H\in\N$ con $|\rho(p^k)|\le H^k$ para todos $p,k$; es frobeniana si esto vale
+para todo $\varepsilon\in(0,1)$. La media $m(\rho)$ es el promedio de la función
+de clase sobre el grupo de Galois
+\cite[Definitions~2.1, 2.6 y 2.7, pp.~4787 y 4790]{LoughranMatthiesen2024}.
+
+\begin{theorem}[Loughran--Matthiesen, formulación usada]
+\label{thm:frobenian-linear}
+Sean $\rho_1,\ldots,\rho_t$ funciones multiplicativas frobenianas, reales, no
+negativas y con $m(\rho_j)\ne0$. Extiéndanse a $\Z$ asignando valor cero a los
+enteros no positivos. Sean $L_1,\ldots,L_t\in\Z[x_1,\ldots,x_k]$ polinomios
+afines de grado uno cuyas partes no constantes sean dos a dos linealmente
+independientes. Sean $\mathscr K\subset[-1,1]^k$ convexa, de medida positiva, y
+$\mathbf a\in\R^k$. Entonces existe $\mathfrak C\ge0$ tal que
+\[
+ \sum_{\mathbf x\in(Y\mathscr K+\mathbf a)\cap\Z^k}
+ \prod_{j=1}^t\rho_j(L_j(\mathbf x))
+ =\bigl(\mathfrak C+o(1)\bigr)Y^k
+  \prod_{j=1}^t(\log Y)^{m(\rho_j)-1}.
+\]
+Además, $\mathfrak C>0$ si y solo si existen un punto entero $\mathbf x$ con
+$\prod_j\rho_j(L_j(\mathbf x))>0$ y un punto $\mathbf y\in\mathscr K$ en el que
+las partes lineales satisfacen $L_j(\mathbf y)>L_j(\mathbf0)$ para todo $j$.
+\end{theorem}
+
+Este es exactamente el Theorem~1.9 de
+\cite[Theorem~1.9, pp.~4783--4784]{LoughranMatthiesen2024}, construido sobre el marco de correlaciones de
+\cite{Matthiesen2020}. Su Remark~3.12
+describe la constante como una combinación alternante de productos de Euler.
+En particular, la ausencia de obstrucciones locales no basta en general para
+asegurar positividad: el propio artículo exhibe la posibilidad de obstrucciones
+globales. En las aplicaciones siguientes verificamos directamente el criterio
+de positividad cuando lo necesitamos.
+
+\begin{center}
+\small
+\begin{tabularx}{0.96\textwidth}{p{0.31\textwidth}X p{0.20\textwidth}}
+\toprule
+Hipótesis externa & Verificación para $b_\Delta$ y las formas usadas & Fuente\\
+\midrule
+Multiplicativa, real y no negativa & $b_\Delta\in\{0,1\}$ y es multiplicativa por el criterio de paridad inerte & \cref{eq:bideal}\\
+Restricción frobeniana a primos & Fuera de $p\mid\Delta$, vale $1$ en Frobenius trivial y $0$ en Frobenius no trivial de $\operatorname{Gal}(K/\Q)$ & Defs. 2.1, 2.6\\
+Crecimiento en $n$ & $|b_\Delta(n)|\le1\ll_\varepsilon n^\varepsilon$ & inmediata\\
+Potencias primas & Inerte: $b_\Delta(p^k)=\ind_{2\mid k}$; split o ramificado: $b_\Delta(p^k)=1$; puede tomarse $H=1$ & \cref{eq:bideal}\\
+Media no nula & La función de clase toma valores $1,0$ en las dos clases de un grupo de orden $2$, luego $m(b_\Delta)=1/2$ & Def. 2.1\\
+Formas & En cada aplicación se escriben explícitamente y sus vectores de coeficientes se comprueban dos a dos independientes; el Theorem~1.9 no exige primitividad separada & \cref{thm:additive-energy,lem:cross-correlation}\\
+Región & Convexa, de medida positiva; si excede $[-1,1]^k$, se reescala por una constante fija & pruebas respectivas\\
+Positividad & Se exhiben un punto entero soportado y un punto interior con partes lineales positivas cuando se afirma una constante estrictamente positiva & criterio de Thm. 1.9\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{lemma}\label{lem:b-frobenian}
+Para cada discriminante cuadrático fundamental fijo $\Delta\ne1$, el indicador
+$b_\Delta$ de normas de ideales es una función multiplicativa frobeniana no
+negativa con
+\[
+ m(b_\Delta)=\frac12.
+\]
+\end{lemma}
+
+\begin{proof}
+Las verificaciones se recogen en la tabla anterior. En particular, la sucesión
+completa en potencias primas es
+\[
+ b_\Delta(p^k)=
+ \begin{cases}
+  \ind_{2\mid k},&\chi_\Delta(p)=-1,\\
+  1,&\chi_\Delta(p)\in\{0,1\},
+ \end{cases}
+ \qquad k\ge0.
+\]
+No se usa únicamente el valor $b_\Delta(p)$: la condición uniforme de la
+Definition~2.6 se verifica con $H=1$.
+\end{proof}
+
+\subsection{La energía aditiva básica}
+
+Definimos el número ordenado de representaciones aditivas
+\[
+r_\Delta(n)=\sum_{\substack{a,b\ge1\\a+b=n}}
+ b_\Delta(a)b_\Delta(b)
+\]
+y su energía truncada
+\[
+E_\Delta(Y)=\sum_{n\le Y}r_\Delta(n)^2.
+\]
+
+\begin{theorem}[Energía aditiva de las normas de ideales]
+\label{thm:additive-energy}
+Para cada $\Delta\in\Fdisc$ existe una constante
+$\mathfrak E_\Delta>0$ tal que
+\[
+E_\Delta(Y)
+ =\left(\mathfrak E_\Delta+o(1)\right)
+  \frac{Y^3}{\log^2Y}.
+\]
+En particular,
+\[
+E_\Delta(Y)\ll_\Delta \frac{Y^3}{\log^2(2Y)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Al expandir el cuadrado, $E_\Delta(Y)$ cuenta las cuádruplas positivas
+$(a,b,c,d)$ tales que
+\[
+a+b=c+d\le Y
+\]
+y los cuatro enteros son normas de ideales. Eliminamos $d$ mediante
+$d=a+b-c$. El conteo queda
+\[
+\sum_{(a,b,c)\in Y\mathscr K\cap\mathbb Z^3}
+ b_\Delta(a)b_\Delta(b)b_\Delta(c)b_\Delta(a+b-c),
+\]
+donde
+\[
+\mathscr K=
+\{(x,y,z):x,y,z>0,\ z<x+y,\ x+y\le1\}.
+\]
+Las cuatro partes lineales tienen vectores
+$(1,0,0)$, $(0,1,0)$, $(0,0,1)$ y $(1,1,-1)$, que son dos a dos linealmente
+independientes. La región $\mathscr K\subset[0,1]^3$ es convexa y tiene medida
+positiva; las formas son positivas en su interior. Por
+\cref{lem:b-frobenian}, cada función tiene media frobeniana $1/2$. El
+\cref{thm:frobenian-linear} da entonces la potencia
+\[
+Y^3(\log Y)^{4(1/2-1)}=\frac{Y^3}{\log^2Y}.
+\]
+El criterio exacto de positividad también se verifica: el punto entero
+$(1,1,1)$ hace que las cuatro formas valgan $1$, y el punto
+$(1/5,1/5,1/5)$ pertenece al interior de $\mathscr K$ y hace positivas las
+cuatro partes lineales. Por ello $\mathfrak E_\Delta>0$. La cota final se
+obtiene de la asintótica para $Y$ grande y de la cota trivial para los valores
+restantes.
+\end{proof}
+
+\begin{remark}[Forma de la constante]
+La teoría citada proporciona una expresión para $\mathfrak E_\Delta$ como una
+combinación alternante de productos de Euler. No afirmamos que sea un solo
+producto de Euler ni que la expresión se haya reducido aquí a una fórmula
+numérica certificada. Reemplazar esa
+estructura por un producto singular sin demostrar la identidad sería
+injustificado.
+\end{remark}
+
+
+\begin{corollary}[Energía con la restricción de paridad]
+\label{cor:parity-energy}
+Sea
+\[
+T_\Delta(n)=
+\#\{(a,b)\in\mathcal I_\Delta^2:a+b=n,\ a\equiv b\pmod2\}.
+\]
+Existe una constante $\mathfrak E_\Delta^{(2)}>0$ tal que
+\[
+\sum_{n\le Y}T_\Delta(n)^2
+ =\left(\mathfrak E_\Delta^{(2)}+o(1)\right)
+  \frac{Y^3}{\log^2Y}.
+\]
+\end{corollary}
+
+\begin{proof}
+Como $a\equiv b\pmod2$ si y solo si $a+b$ es par,
+$T_\Delta(n)=\ind_{2\mid n}r_\Delta(n)$. Al expandir el cuadrado se cuenta el
+mismo sistema que en \cref{thm:additive-energy}, con la congruencia
+$a+b\equiv0\pmod2$. Para cada clase
+$\boldsymbol\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3)\in
+(\Z/2\Z)^3$ con $\varepsilon_1+\varepsilon_2\equiv0\pmod2$, escribimos
+$(a,b,c)=2\mathbf u+\boldsymbol\varepsilon$. La región se convierte en
+$(Y/2)\mathscr K-\boldsymbol\varepsilon/2$ y las cuatro expresiones son
+polinomios afines enteros cuyas partes no constantes siguen siendo dos a dos
+linealmente independientes. Se aplica \cref{thm:frobenian-linear} a cada una de
+las cuatro clases admisibles y se suman las constantes. La clase
+$(1,1,1)$ contiene el punto $(a,b,c)=(1,1,1)$; además, el punto real
+$(1/5,1/5,1/5)\in\mathscr K$ hace positivas las cuatro partes lineales del
+sistema transformado. Por el criterio exacto del Theorem~1.9, la constante
+total es estrictamente positiva.
+\end{proof}
+
+\begin{remark}[Relación con la literatura sobre huecos]
+El trabajo de Freiberg, Kurlberg y Rosenzweig~\cite{FKR2017} estudia
+distribuciones
+de huecos y un marco de tipo Hardy--Littlewood para sumas de dos cuadrados. No
+contiene, por sí solo, la estimación $L^4$ requerida aquí. La asintótica anterior
+proviene directamente del teorema de correlaciones frobenianas, que ya incorpora
+el indicador del conjunto delgado y las cuatro formas lineales.
+\end{remark}
+
+\subsection{Descomposición exacta del conteo por núcleos}
+
+Definimos el número no ordenado
+\[
+q_\Delta(n)=
+\#\{1\le a<b:a+b=n,\ b_\Delta(a)b_\Delta(b)=1\}.
+\]
+Como la única representación ordenada fija por el intercambio es
+$a=b=n/2$, se tiene
+\begin{equation}\label{eq:q-r}
+q_\Delta(n)
+ =\frac12\left(r_\Delta(n)-\ind_{2\mid n}b_\Delta(n/2)\right),
+\qquad 0\le q_\Delta(n)\le\frac12r_\Delta(n).
+\end{equation}
+
+\begin{proposition}[Descomposición exacta por el núcleo inerte]
+\label{prop:exact-kernel-q}
+Para todo $R\ge2$,
+\[
+\boxed{
+\Nid_\Delta(R)
+ =\sum_{\substack{d\in\Dset\\d\mid2R}}
+  q_\Delta\left(\frac{2R}{d}\right).}
+\]
+\end{proposition}
+
+\begin{proof}
+Sea $(u,v)=(R-c,R+c)$ una pareja exitosa. Por
+\cref{prop:kernelidentity}, $u$ y $v$ tienen el mismo núcleo inerte
+$d=\kappa_\Delta(u)=\kappa_\Delta(v)\in\Dset$. Escribiendo
+$u=da$ y $v=db$, los exponentes inertes de $a$ y $b$ son pares, de modo que
+$b_\Delta(a)=b_\Delta(b)=1$. Además,
+\[
+a+b=\frac{u+v}{d}=\frac{2R}{d},\qquad a<b.
+\]
+
+Recíprocamente, una terna $(d,a,b)$ contada en el miembro derecho produce
+$u=da$, $v=db$ y
+\[
+R=\frac{d(a+b)}2,\qquad c=\frac{d(b-a)}2.
+\]
+La condición $d(a+b)=2R$ garantiza que $R$ es el radio fijado. Como $a+b$ y
+$b-a$ tienen la misma paridad y $d(a+b)$ es par, también $d(b-a)$ es par; por tanto $c$ es entero. Además $0<c<R$ y
+$\kappa_\Delta(u)=\kappa_\Delta(v)=d$. Las dos construcciones son inversas.
+\end{proof}
+
+\subsection{Correlaciones cruzadas para un truncamiento fijo}
+
+Para $D\ge1$ ponemos
+\[
+N_{\Delta,D}(R)
+ =\sum_{\substack{d\in\Dset,\ d\le D\\d\mid2R}}
+ q_\Delta\left(\frac{2R}{d}\right).
+\]
+
+Fijemos $d,e\in\Dset$. Sean
+\[
+\ell=[d,e],\qquad s=(\ell,2),\qquad
+\alpha=\frac{2\ell}{sd},\qquad
+\beta=\frac{2\ell}{se}.
+\]
+Como $d$ y $e$ son cuadrado-libres, también lo es $\ell$. Si $\ell$ es
+impar, $s=1$ y $\alpha=2(\ell/d)$, $\beta=2(\ell/e)$; si $\ell$ es
+par, $s=2$ y $\alpha=\ell/d$, $\beta=\ell/e$. En ambos casos
+$\alpha,\beta\in\N$. Además,
+\[
+ d,e\mid2R\quad\Longleftrightarrow\quad \ell\mid2R
+ \quad\Longleftrightarrow\quad \frac{\ell}{s}\mid R.
+\]
+La última equivalencia usa $s=1$ y $(\ell,2)=1$ cuando $\ell$ es impar, y
+$\ell=2(\ell/2)$ con $\ell/2$ impar cuando $\ell$ es par. Por tanto
+existe un único $m\ge1$ tal que
+\[
+R=\frac{\ell}{s}m,
+\]
+y entonces $2R/d=\alpha m$, $2R/e=\beta m$. En consecuencia,
+\begin{equation}\label{eq:cross-de}
+\sum_{\substack{R\le X\\d,e\mid2R}}
+ q_\Delta(2R/d)q_\Delta(2R/e)
+ =\sum_{m\le sX/\ell}q_\Delta(\alpha m)q_\Delta(\beta m).
+\end{equation}
+
+\begin{lemma}[Correlación cruzada]\label{lem:cross-correlation}
+Para cada par fijo de enteros positivos $\alpha,\beta$ existe una constante
+$\mathfrak C_\Delta(\alpha,\beta)\ge0$, determinada por el Theorem~1.9
+para las cuatro formas indicadas, tal que
+\[
+\sum_{m\le M}r_\Delta(\alpha m)r_\Delta(\beta m)
+ =\left(\mathfrak C_\Delta(\alpha,\beta)+o(1)\right)
+  \frac{M^3}{\log^2M}.
+\]
+En consecuencia,
+\[
+\sum_{m\le M}q_\Delta(\alpha m)q_\Delta(\beta m)
+ =\left(\frac{\mathfrak C_\Delta(\alpha,\beta)}4+o(1)\right)
+  \frac{M^3}{\log^2M}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expandiendo las dos convoluciones, la primera suma cuenta
+\[
+ \sum_{\substack{m\le M\\0<a<\alpha m\\0<c<\beta m}}
+ b_\Delta(a)b_\Delta(\alpha m-a)
+ b_\Delta(c)b_\Delta(\beta m-c).
+\]
+En las variables $(m,a,c)$ aparecen las formas
+\[
+ a,\qquad \alpha m-a,\qquad c,\qquad \beta m-c,
+\]
+con vectores $(0,1,0)$, $(\alpha,-1,0)$, $(0,0,1)$ y
+$(\beta,0,-1)$. Son dos a dos linealmente independientes para
+$\alpha,\beta\ge1$. La región
+\[
+ \mathscr K_{\alpha,\beta}
+ =\{(t,x,z):0<t\le1,\ 0<x<\alpha t,\ 0<z<\beta t\}
+\]
+es convexa y de medida positiva. Para ajustarla literalmente a la condición
+$\mathscr K\subset[-1,1]^3$ de \cref{thm:frobenian-linear}, tomamos
+$L=\max\{1,\alpha,\beta\}$ y observamos que
+$M\mathscr K_{\alpha,\beta}=(LM)(\mathscr K_{\alpha,\beta}/L)$; el factor fijo
+$L^3$ se absorbe en la constante. Esto da la primera asintótica para
+$\alpha,\beta$ fijos, sin afirmar uniformidad en dichos parámetros.
+
+Por \cref{eq:q-r}, escribiendo
+$\delta(n)=\ind_{2\mid n}b_\Delta(n/2)\in\{0,1\}$, la diferencia entre
+$q_\Delta(\alpha m)q_\Delta(\beta m)$ y
+$r_\Delta(\alpha m)r_\Delta(\beta m)/4$ está dominada por una combinación de
+$r_\Delta(\alpha m)$, $r_\Delta(\beta m)$ y $1$. Como
+$r_\Delta(n)\le n-1$,
+\[
+ \sum_{m\le M}r_\Delta(\alpha m)+
+ \sum_{m\le M}r_\Delta(\beta m)+O(M)=O_{\alpha,\beta}(M^2)
+ =o(M^3/\log^2M).
+\]
+Esto prueba la segunda fórmula.
+\end{proof}
+
+\begin{remark}[Dependencia en los parámetros]
+La estimación anterior se usa únicamente para cada par fijo $(\alpha,\beta)$,
+equivalentemente para cada par fijo de núcleos $(d,e)$ antes de tomar
+$D\to\infty$. No se deduce ni se necesita un error uniforme en $d,e$.
+\end{remark}
+
+\begin{proposition}[Segundo momento con truncamiento fijo]
+\label{prop:fixed-D-second}
+Para cada $D$ fijo,
+\[
+\sum_{R\le X}N_{\Delta,D}(R)^2
+ =\left(V_{\Delta,D}+o(1)\right)\frac{X^3}{\log^2X},
+\]
+donde
+\begin{equation}\label{eq:VD}
+V_{\Delta,D}
+ =\frac14
+  \sum_{\substack{d,e\in\Dset\\d,e\le D}}
+  \left(\frac{( [d,e],2)}{[d,e]}\right)^3
+  \mathfrak C_\Delta\!\left(
+     \frac{2[d,e]}{([d,e],2)d},
+     \frac{2[d,e]}{([d,e],2)e}
+  \right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Se expande el cuadrado de $N_{\Delta,D}$. Para cada uno de los finitos pares
+$(d,e)$ se aplica \cref{eq:cross-de,lem:cross-correlation} y se usa
+$\log(sX/\ell)\sim\log X$. La suma de los términos principales es exactamente
+\cref{eq:VD}.
+\end{proof}
+
+\subsection[Control L2 de la cola]{Control $L^2$ de la cola de núcleos}
+
+Sea
+\[
+T_{\Delta,D}(R)=\Nid_\Delta(R)-N_{\Delta,D}(R).
+\]
+El paso decisivo es que la cola puede hacerse pequeña en la escala natural del
+segundo momento, uniformemente después de tomar $X\to\infty$.
+
+\begin{lemma}[Cola cuadrática]\label{lem:L2-tail}
+Existe una constante $C_{\Delta,\mathrm{cola}}>0$ tal que, para todo $D\ge1$,
+\[
+\limsup_{X\to\infty}
+ \frac{\log^2X}{X^3}
+ \sum_{R\le X}T_{\Delta,D}(R)^2
+ \le \frac{C_{\Delta,\mathrm{cola}}}{D}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fijamos, por ejemplo, $\eta=1/2$; mantener $0<\eta<1$ produce el mismo
+resultado. Por Cauchy--Schwarz ponderada,
+\begin{align*}
+T_{\Delta,D}(R)^2
+&\le
+\left(\sum_{\substack{d>D\\d\mid2R\\d\in\Dset}}d^{-1-\eta}\right)
+\left(\sum_{\substack{d>D\\d\mid2R\\d\in\Dset}}
+ d^{1+\eta}q_\Delta(2R/d)^2\right)\\
+&\ll_\eta D^{-\eta}
+\sum_{\substack{d>D\\d\mid2R\\d\in\Dset}}
+ d^{1+\eta}q_\Delta(2R/d)^2,
+\end{align*}
+porque $\sum_{d>D}d^{-1-\eta}\ll_\eta D^{-\eta}$. Al sumar sobre $R\le X$,
+poner $n=2R/d$ y eliminar tanto la condición $dn$ par como la restricción
+$d\in\Dset$ solo aumenta la suma; por ello
+\[
+ \sum_{R\le X}T_{\Delta,D}(R)^2
+ \ll_\eta D^{-\eta}
+ \sum_{D<d\le2X}d^{1+\eta}
+ \sum_{n\le2X/d}q_\Delta(n)^2.
+\]
+Por \cref{eq:q-r,thm:additive-energy}, para $Y\ge2$,
+\[
+ \sum_{n\le Y}q_\Delta(n)^2
+ \le\frac14E_\Delta(Y)
+ \ll_\Delta\frac{Y^3}{\log^2(2Y)}.
+\]
+Si $d\le X^{1/2}$, entonces $Y=2X/d\ge2X^{1/2}$ y
+$\log(2Y)\gg\log X$. La contribución de este rango es
+\[
+ \ll_{\Delta,\eta}
+ \frac{D^{-\eta}X^3}{\log^2X}
+ \sum_{d>D}d^{-2+\eta}
+ \ll_{\Delta,\eta}\frac{X^3}{D\log^2X};
+\]
+aquí se usa
+$D^{-\eta}\sum_{d>D}d^{-2+\eta}\ll_\eta D^{-1}$, que es el punto que
+produce exactamente la potencia $D^{-1}$.
+
+Para $d>X^{1/2}$ usamos la cota elemental
+$\sum_{n\le Y}q_\Delta(n)^2\le\sum_{n\le Y}n^2\ll Y^3$. Después de normalizar,
+su contribución es
+\[
+ \ll_\eta D^{-\eta}(\log X)^2
+ \sum_{d>X^{1/2}}d^{-2+\eta}
+ \ll_\eta D^{-\eta}(\log X)^2X^{-(1-\eta)/2}=o_D(1).
+\]
+Tomando primero $X\to\infty$ y conservando $\eta=1/2$ fijo, queda la cota
+anunciada con una constante dependiente de $\Delta$.
+\end{proof}
+
+\subsection{Ley completa del segundo momento}
+
+\begin{theorem}[Segundo momento global]\label{thm:full-second-moment}
+Para cada discriminante cuadrático fundamental fijo $\Delta\ne1$ existe una
+constante
+\[
+0<\tfrac43 A_\Delta^2\le V_\Delta<\infty
+\]
+tal que
+\begin{equation}\label{eq:full-second}
+\boxed{
+\sum_{R\le X}\Nid_\Delta(R)^2
+ =\left(V_\Delta+o(1)\right)
+  \frac{X^3}{\log^2X}.}
+\end{equation}
+Además,
+\[
+V_\Delta=\lim_{D\to\infty}V_{\Delta,D},
+\]
+de modo que $V_\Delta$ es la serie doble convergente, de términos no negativos,
+obtenida al dejar $D\to\infty$ en \cref{eq:VD}. Si
+$\Delta\in\Hclass$, puede sustituirse $\Nid_\Delta$ por $N_\Delta$.
+\end{theorem}
+
+\begin{proof}
+Como $N_{\Delta,D}(R)$ crece con $D$, las constantes
+$V_{\Delta,D}$ son no decrecientes. Por \cref{prop:fixed-D-second}, el
+truncamiento $D=1$ tiene una cota cuadrática en la escala
+$X^3/\log^2X$; la desigualdad triangular junto con \cref{lem:L2-tail} para
+$D=1$ da la misma cota superior para $\Nid_\Delta$. Como
+$0\le N_{\Delta,D}(R)\le\Nid_\Delta(R)$, se sigue que
+$(V_{\Delta,D})_D$ está acotada y converge a un límite finito $V_\Delta$.
+
+Introduzcamos las normas normalizadas
+\[
+\mathcal M_X
+ =\frac{\log^2X}{X^3}\sum_{R\le X}\Nid_\Delta(R)^2,
+\qquad
+\mathcal M_{D,X}
+ =\frac{\log^2X}{X^3}\sum_{R\le X}N_{\Delta,D}(R)^2.
+\]
+La desigualdad triangular en $\ell^2$ da
+\[
+\left|\sqrt{\mathcal M_X}-\sqrt{\mathcal M_{D,X}}\right|
+\le
+\left(
+\frac{\log^2X}{X^3}
+\sum_{R\le X}T_{\Delta,D}(R)^2
+\right)^{1/2}.
+\]
+Para $D$ fijo, $\mathcal M_{D,X}\to V_{\Delta,D}$; por
+\cref{lem:L2-tail}, el lado derecho tiene límite superior
+$O_\Delta(D^{-1/2})$. Dejando primero $X\to\infty$ y luego $D\to\infty$ se
+obtiene $\mathcal M_X\to V_\Delta$.
+
+Para obtener una cota inferior que tenga en cuenta la escala de $R$, sea
+$F(t)=\sum_{R\le t}\Nid_\Delta(R)$. Por \cref{thm:globalA},
+$F(t)\sim A_\Delta t^2/\log t$. La sumación parcial da
+\[
+ \sum_{R\le X}R\Nid_\Delta(R)
+ =XF(X)-\int_1^XF(t)\,\dd t
+ \sim \frac{2A_\Delta}{3}\frac{X^3}{\log X}.
+\]
+En efecto, $\int_2^X t^2/\log t\,\dd t\sim X^3/(3\log X)$ por
+derivación del equivalente. El término integrado $o(t^2/\log t)$ es
+$o(X^3/\log X)$ separando un intervalo inicial fijo y acotando el resto.
+Ahora Cauchy--Schwarz, con el peso $R$, y $\sum_{R\le X}R^2\sim X^3/3$
+implican
+\[
+ \sum_{R\le X}\Nid_\Delta(R)^2
+ \ \ge\ \frac{\bigl(\sum_{R\le X} R\Nid_\Delta(R)\bigr)^2}
+                   {\sum_{R\le X}R^2}
+ =\left(\frac{4A_\Delta^2}{3}+o(1)\right)\frac{X^3}{\log^2X}.
+\]
+Se obtiene $V_\Delta\ge4A_\Delta^2/3>0$. La cota utiliza la ley de
+primer momento con $\Delta$ fijo; determinar la constante exacta o una
+varianza centrada requiere información adicional. Para número de clase
+uno se aplica \cref{eq:Nindicator}.
+\end{proof}
+
+\begin{corollary}[Momentos por valuación y mejora de la cota inferior]\label{cor:momentos-por-valuacion}
+En los ocho discriminantes $\Delta=-4,-3,-7,-11,-19,-43,-67,-163$, tome $p=2$ para $\Delta=-4$ y $p=|\Delta|$ en los demás casos. Para $j=1,2$ y $k\ge0$ fijo, la fracción asintótica del momento de orden $j$ que corresponde a $v_p(R)=k$ es
+\[
+ (1-p^{-(j+1)})p^{-k(j+1)}.
+\]
+Además,
+\[
+ V_\Delta\ \ge\ \frac43\,\frac{(p+1)^2}{p^2+p+1}\,A_\Delta^2 .
+\]
+En particular $V_{-4}\ge12 A_{-4}^2/7$.
+\end{corollary}
+\begin{proof}
+Los ocho campos tienen número de clase uno, de modo que el conteo de ideales sin multiplicidad coincide con el de elementos sin multiplicidad de representación. Escribamos $F_j(X)=\sum_{R\le X}N_\Delta(R)^j$. Por la \cref{prop:descenso-ramificado}, la suma en $v_p(R)=k$ es exactamente $F_j(X/p^k)-F_j(X/p^{k+1})$. Los teoremas de primer y segundo momento dan $F_j(X)\sim B_j X^{j+1}/(\log X)^j$, con $B_1=A_\Delta$, $B_2=V_\Delta$. La sustitución da la fracción anunciada.
+
+En $p\nmid R$, la sumación parcial utilizada arriba da
+\[
+ \sum_{\substack{R\le X\\p\nmid R}}R N_\Delta(R)
+ \sim \frac23(1-p^{-2})A_\Delta X^3/\log X.
+\]
+En este mismo conjunto, la suma de $R^2$ es asintótica a $(1-p^{-1})X^3/3$ y la de $N_\Delta(R)^2$ a $(1-p^{-3})V_\Delta X^3/\log^2X$. Por Cauchy--Schwarz,
+\[
+ (1-p^{-3})V_\Delta\ge\frac43\frac{(1-p^{-2})^2}{1-p^{-1}}A_\Delta^2.
+\]
+La simplificación da la cota enunciada.
+\end{proof}
+
+\begin{remark}[Nivel real de explicitud]
+Cada coeficiente de \cref{eq:VD} queda determinado por la expresión del
+Theorem~1.9 para un sistema concreto de cuatro formas lineales, y
+$V_\Delta=\lim_DV_{\Delta,D}$. La \cref{lem:L2-tail} implica
+$|\sqrt{V_\Delta}-\sqrt{V_{\Delta,D}}|\ll_\Delta D^{-1/2}$, pero la
+constante implícita no se hace efectiva aquí y tampoco se implementa la
+combinación alternante de productos de Euler de cada coeficiente. Por tanto, la
+descripción es estructural, no un algoritmo certificado de evaluación. No se
+ha demostrado una factorización de $V_\Delta$ como un único producto de Euler.
+\end{remark}
+
+\subsection{Consecuencias distributivas}
+
+\begin{corollary}[Escala exacta y proporción positiva]
+\label{cor:positive-proportion}
+Para todo $\Delta\in\Fdisc$,
+\[
+\sum_{R\le X}\Nid_\Delta(R)^2
+ \asymp_\Delta\frac{X^3}{\log^2X}.
+\]
+Más aún, existen constantes $c_\Delta,\delta_\Delta>0$ tales que, para todo $X$
+suficientemente grande,
+\[
+\#\left\{X<R\le2X:
+\Nid_\Delta(R)\ge c_\Delta\frac{X}{\log X}\right\}
+\ge\delta_\Delta X.
+\]
+\end{corollary}
+
+\begin{proof}
+La primera afirmación es \cref{thm:full-second-moment}. En $(X,2X]$, el primer
+momento es
+\[
+\sum_{X<R\le2X}\Nid_\Delta(R)
+ =\left(3A_\Delta+o(1)\right)\frac{X^2}{\log X},
+\]
+y el segundo momento es
+\[
+\left(7V_\Delta+o(1)\right)\frac{X^3}{\log^2X}.
+\]
+La desigualdad de Paley--Zygmund aplicada a la medida uniforme del intervalo
+diádico produce la conclusión.
+\end{proof}
+
+\begin{corollary}[Cota superior para casi todo radio]
+\label{cor:almost-all-upper}
+Sea $\omega(X)\to\infty$. Entonces
+\[
+\#\left\{X<R\le2X:
+\Nid_\Delta(R)>\omega(X)\frac{X}{\log X}\right\}
+\ll_\Delta\frac{X}{\omega(X)^2}.
+\]
+En particular,
+\[
+\Nid_\Delta(R)
+ \ll \omega(R)\frac{R}{\log R}
+\]
+para un conjunto de enteros de densidad natural uno.
+\end{corollary}
+
+\begin{proof}
+Se aplica Markov al segundo momento del intervalo $(X,2X]$. El umbral al
+cuadrado es
+\[
+\omega(X)^2\frac{X^2}{\log^2X}.
+\] La afirmación de densidad uno se obtiene por una
+descomposición diádica, reemplazando si es necesario $\omega$ por una minorante
+monótona que también tienda a infinito.
+\end{proof}
+
+\subsection{La varianza centrada: el obstáculo exacto}
+
+Para $\Delta\in\Hclass$ y $R\ge2$ escribimos
+\[
+\mu_\Delta(R)
+ =C_\Delta H_\Delta^{\loc}(R)\frac{R}{\log R}.
+\]
+El segundo momento no centrado no basta por sí solo para demostrar que
+$N_\Delta(R)\sim\mu_\Delta(R)$ para casi todo $R$. La identidad exacta es
+\begin{equation}\label{eq:centered-decomposition}
+\sum_{2\le R\le X}(N_\Delta(R)-\mu_\Delta(R))^2
+ =\sum_{2\le R\le X}N_\Delta(R)^2
+ -2\sum_{2\le R\le X}N_\Delta(R)\mu_\Delta(R)
+ +\sum_{2\le R\le X}\mu_\Delta(R)^2.
+\end{equation}
+
+\begin{proposition}[Segundo momento del modelo local]
+\label{prop:H2-model}
+El producto
+\[
+ M_{\Delta,2}
+ =\prod_p\left(1-\frac1p\right)
+  \sum_{m\ge0}\frac{h_{p,\Delta}(m)^2}{p^m}
+\]
+converge absolutamente y
+\[
+ \sum_{2\le R\le X}\mu_\Delta(R)^2
+ =\left(\frac{C_\Delta^2M_{\Delta,2}}3+o(1)\right)
+  \frac{X^3}{\log^2X}.
+\]
+Para referencia, los factores no triviales son
+\[
+ \begin{array}{ll}
+ p\ge3\text{ inerte}:&
+ \displaystyle\frac{p^4-p^3+4p^2-p+1}{p^4-p^3-p+1},\\[7pt]
+ p\ge3\text{ ramificado}:&
+ \displaystyle\frac{p^2}{p^2+p+1},\\[7pt]
+ p=2\text{ inerte}:&39/28,\\
+ \Delta=-4:&4/7,\\
+ \Delta=-8:&8/7.
+ \end{array}
+\]
+Los primos split aportan $1$.
+\end{proposition}
+
+\begin{proof}
+Aplicamos \cref{lem:meanvalue} a
+$F(R)=H_\Delta^{\loc}(R)^2$. Para $p\ge3$ inerte, escribiendo
+\[
+ h_{p,\Delta}(m)=\frac{p+1}{p-1}-\frac{2}{(p-1)p^m}\quad(m\ge1),
+\]
+se obtiene
+$F(p)-1=O(1/p)$ y
+$F(p^m)-F(p^{m-1})=O(p^{-m})+O(p^{-m-1})$ para $m\ge2$; por tanto la suma
+local de $|(F*\mu)(p^m)|/p^m$ es $O(p^{-2})$. Los lugares ramificados y $p=2$
+son finitos. Así,
+\[
+ \sum_{R\le X}H_\Delta^{\loc}(R)^2=M_{\Delta,2}X+o(X).
+\]
+Las fórmulas locales se obtienen sumando series geométricas. Por ejemplo, en un
+primo impar ramificado $h(p^m)=p^{-m}$, y el factor es
+$(1-p^{-1})(1-p^{-3})^{-1}=p^2/(p^2+p+1)$; los otros casos se calculan de la
+misma manera.
+
+Finalmente, la sumación parcial aplicada a la función
+$w(t)=t^2/\log^2t$ da
+\[
+ \sum_{R\le X}H_\Delta^{\loc}(R)^2\frac{R^2}{\log^2R}
+ =\frac{M_{\Delta,2}}3\frac{X^3}{\log^2X}
+ +o\!\left(\frac{X^3}{\log^2X}\right),
+\]
+porque $\int_2^X t^2/\log^2t\,dt\sim X^3/(3\log^2X)$. Multiplicar por
+$C_\Delta^2$ concluye.
+\end{proof}
+
+Los términos primero y tercero de \cref{eq:centered-decomposition} están ahora
+determinados. El término genuinamente nuevo es
+\[
+\sum_{2\le R\le X}N_\Delta(R)H_\Delta^{\loc}(R)\frac{R}{\log R}.
+\]
+Una asintótica para esta correlación ponderada, con la constante exacta que haga
+cancelar el término principal de \cref{eq:centered-decomposition}, es el
+siguiente objetivo. Solo después de esa cancelación puede afirmarse
+\[
+\sum_{2\le R\le X}(N_\Delta(R)-\mu_\Delta(R))^2
+ =o\left(\frac{X^3}{\log^2X}\right).
+\]
+Tal estimación sí implicaría, mediante Chebyshev en intervalos diádicos y el
+control elemental de las valuaciones ramificadas, la fórmula para casi todo
+$R$.
+
+\section{Experimento exacto y reproducible}
+
+Los experimentos no son necesarios para las demostraciones. Se usan como pruebas
+de estrés finitas para cuatro fenómenos: las densidades locales, la reducción de
+dispersión producida por $H_\Delta^{\loc}(R)$, la ley global fuera de clase uno
+y los momentos de la equidistribución macroscópica y la escala del segundo momento en el caso gaussiano.
+
+\subsection{Algoritmo exacto}
+
+La identidad
+\[
+N_\Delta(R)
+=\#\{1\le c<R:\kappa_\Delta(R-c)=\kappa_\Delta(R+c)\}
+\]
+permite calcular todos los núcleos hasta $2R$ mediante un tamiz de menor factor
+primo y evaluar el conteo sin factorizar números del tamaño de $R^2$.
+
+\subsection{Diseño independiente y resultados finitos}
+
+Los programas de la Versión 5 fueron escritos separadamente de los de la
+Versión 4. La auditoría local enumera clases módulo $p^k$ para
+$p\in\{2,3,5,7\}$ y $k\le14$. La auditoría global contrasta el indicador por
+valuaciones, la igualdad de núcleos y la descomposición por $q_\Delta$ para
+quince discriminantes: los nueve de $\Hclass$, dos campos imaginarios de clase
+no trivial y cuatro campos reales. Las convoluciones se calculan exactamente
+mediante una transformada teórico-numérica módulo $998244353$; antes de usar el
+resultado se certifica que todo coeficiente es menor que el módulo y se
+contrasta directamente el rango inicial. Los principales controles son:
+
+\begin{center}
+\small
+\begin{tabularx}{0.97\textwidth}{p{0.29\textwidth}p{0.29\textwidth}X}
+\toprule
+Prueba & Rango & Resultado finito\\
+\midrule
+Densidades locales & cinco tipos locales; módulos hasta $2^{14}$ y $3^9$; varias partes unidades de $R$ & error máximo en el nivel más fino: $9.77\cdot10^{-4}$\\
+Identidad por núcleos y por $q_\Delta$ & quince discriminantes, $2\le R\le5000$ & cero discrepancias\\
+Criterio directo por factorización de $R^2-c^2$ & quince discriminantes, $2\le R\le400$ & cero discrepancias\\
+Identidad $r_\Delta\leftrightarrow q_\Delta$ & quince discriminantes, $2\le n\le500$ & cero discrepancias\\
+Cambios triangular y $(d,e)\mapsto(\ell,s,\alpha,\beta)$ & doce pruebas, incluidos núcleos pares y los casos $d=e$, $d\mid e$ y $(d,e)=1$ & cero discrepancias\\
+Simplificaciones de constantes & veintiuna identidades exactas en \texttt{SymPy} & todas verificadas\\
+Valores medios de $H_\Delta^{\loc}$ y $(H_\Delta^{\loc})^2$ & los nueve campos de $\Hclass$, $X=5000$ & desviaciones relativas máximas $4.83\cdot10^{-4}$ y $3.91\cdot10^{-3}$ frente a productos truncados en $10^5$\\
+Ley ponderada & nueve campos, $X=500$ y $1000$ & en $X=1000$, $|\operatorname{Cov}(R/X,c/R)|\le2.48\cdot10^{-3}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Para el primer momento, en $X=5000$ el cociente entre
+$S_\Delta^{\mathrm{id}}(X)\log X/X^2$ y el producto de Euler truncado se
+encuentra entre $1.044$ y $1.269$ en los quince discriminantes ensayados. Esta
+aproximación lenta es compatible con una convergencia logarítmica, pero no se
+usa para estimar el error asintótico. Los datos completos se distribuyen en
+los CSV de densidades y constantes locales, identidades globales, relación
+$r_\Delta$--$q_\Delta$, cambios de variables, simplificaciones simbólicas,
+primer momento, medias de $H_\Delta^{\loc}$, ley ponderada, segundo momento y
+correlaciones de núcleos. Cada archivo identifica propósito, rango y
+limitaciones en \path{README_REPRODUCIBILIDAD_v5.md}.
+
+Como auditoría específica del nuevo teorema se calculó, para $\Delta=-4$, la
+energía $E_{-4}(2X)$, el segundo momento de $N_{-4}(R)$, la correlación con el
+modelo local y las colas truncadas de la descomposición por núcleos. En la tabla
+se normalizan los momentos por $X^3/\log^2X$ y la cola por la misma escala.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Auditoría finita del segundo momento para $\Delta=-4$.}
+\begin{tabular}{rrrrr}
+\toprule
+$X$ & $E_{-4}(2X)$ & $\sum N_{-4}^2$ &
+$\sum(N_{-4}-\mu_{-4})^2$ & cola $D=100$\\
+\midrule
+$2000$  &0.213768&0.309883&0.006188&$1.98\cdot10^{-5}$\\
+$5000$  &0.201702&0.294641&0.004437&$1.79\cdot10^{-5}$\\
+$10000$ &0.194102&0.284882&0.003446&$1.56\cdot10^{-5}$\\
+$20000$ &0.188038&0.276910&0.002720&$1.39\cdot10^{-5}$\\
+$30000$ &0.184968&0.272958&0.002386&$1.32\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La disminución del momento centrado es evidencia numérica a favor de la ley para
+casi todo $R$, pero no es una demostración: el teorema probado en
+\cref{thm:full-second-moment} determina el momento no centrado, mientras que la
+cancelación exacta de \cref{eq:centered-decomposition} requiere todavía el
+momento mixto. La rápida disminución de la cola $D=100$ es compatible con
+\cref{lem:L2-tail}, pero no determina su constante implícita.
+
+\subsection{Reproducibilidad y separación respecto del código de la versión 4}
+
+El paquete de la Versión 5 contiene cinco implementaciones independientes:
+\begin{quote}\small\raggedright
+\path{auditoria_local_exacta_v5.py};\par
+\path{auditoria_global_exacta_v5.py};\par
+\path{auditoria_segundo_momento_v5.py};\par
+\path{auditoria_cambios_variables_v5.py};\par
+\path{auditoria_constantes_simbolica_v5.py}.
+\end{quote}
+Se usa aritmética entera, racional o simbólica siempre que es viable. La única
+transformada rápida es una NTT exacta en un cuerpo finito, con cota previa que
+excluye reducción modular de los coeficientes verdaderos; no se usa redondeo en
+coma flotante. Los CSV generados, las versiones de software, los rangos y las
+limitaciones están descritos en \path{README_REPRODUCIBILIDAD_v5.md}. Las
+huellas SHA--256 definitivas se encuentran en
+\path{CHECKSUMS_SHA256.txt}. Ningún experimento se usa como premisa de una
+demostración.
+
+\section{La frontera que permanece abierta}
+
+\subsection{El momento mixto y la ley para casi todo radio}
+
+La \cref{prop:descenso-ramificado} refuta la ley puntual para todos los radios en el caso gaussiano. Sus dos sucesiones excepcionales son compatibles con la formulación en densidad que se examina aquí.
+
+El \cref{thm:full-second-moment} cierra la escala no centrada, pero no autoriza
+la inferencia
+\[
+N_\Delta(R)
+ \sim C_\Delta H_\Delta^{\loc}(R)\frac{R}{\log R}
+\]
+para casi todo $R$. La razón es algebraicamente visible en
+\cref{eq:centered-decomposition}: además del segundo momento de $N_\Delta$ se
+necesita la correlación de $N_\Delta$ con el corrector local.
+
+\begin{conjecture}[Varianza centrada]\label{conj:centered}
+Para cada $\Delta\in\Hclass$,
+\[
+\sum_{2\le R\le X}
+\left(
+N_\Delta(R)-C_\Delta H_\Delta^{\loc}(R)\frac{R}{\log R}
+\right)^2
+=o\left(\frac{X^3}{\log^2X}\right).
+\]
+\end{conjecture}
+
+\begin{corollary}[Consecuencia de la varianza centrada]\label{cor:centered-implies-ae}
+Si \cref{conj:centered} es verdadera, entonces
+\[
+N_\Delta(R)
+ =\left(C_\Delta+o(1)\right)
+ H_\Delta^{\loc}(R)\frac{R}{\log R}
+\]
+para un conjunto de enteros $R$ de densidad natural uno.
+\end{corollary}
+
+\begin{proof}
+En un intervalo $(X,2X]$, Chebyshev hace excepcional un conjunto $o(X)$ para el
+cual la diferencia absoluta supera $\varepsilon X/\log X$. Los factores inertes
+de $H_\Delta^{\loc}$ son al menos $1$, y solo los finitos lugares ramificados
+pueden hacerlo pequeño. Para cualquier $L$ fijo, fuera del conjunto donde alguna
+valuación ramificada excede $L$, cuya densidad puede hacerse arbitrariamente
+pequeña, $H_\Delta^{\loc}(R)$ está uniformemente separado de cero. Se obtiene la
+convergencia relativa y después se deja $L\to\infty$.
+\end{proof}
+
+El objetivo operativo exacto es, por tanto, demostrar una asintótica para
+\[
+\sum_{2\le R\le X}N_\Delta(R)H_\Delta^{\loc}(R)\frac{R}{\log R}
+\]
+cuya constante produzca la cancelación de orden $X^3/\log^2X$. Este problema es
+más fino que la energía aditiva no ponderada, porque $H_\Delta^{\loc}(R)$ acopla
+simultáneamente todas las valuaciones de la variable que parametriza las cuatro
+formas lineales.
+
+\subsection{Normas principales cuando el grupo de clases no es trivial}
+
+Debe corregirse una posible linealización engañosa. Si
+\[
+a_{\mathcal C}(n)=\#\{\mathfrak a:\Norm\mathfrak a=n,
+                                  [\mathfrak a]=\mathcal C\},
+\]
+la ortogonalidad de caracteres del grupo de clases da el \emph{número} de
+ideales principales de norma $n$:
+\[
+a_{1}(n)
+ =\frac1{h(\Delta)}
+  \sum_{\psi\in\widehat{\Cl(\OK)}}
+  \sum_{\Norm\mathfrak a=n}\psi([\mathfrak a]).
+\]
+No da el indicador de existencia
+\[
+\ind_{\{a_1(n)>0\}}.
+\]
+Pasar del conteo con multiplicidad al soporte es una operación no lineal. En
+particular, no es correcto escribir el indicador de norma principal como una
+simple media de caracteres de clase.
+
+Una estrategia rigurosa tendría que controlar la multiplicidad $a_1(n)$ y su
+soporte, por ejemplo mediante momentos, una criba de soporte o una identidad
+adicional. Los valores de funciones $L$ de Hecke pueden entrar en las constantes,
+pero su mera aparición en la serie generadora de $a_1(n)$ no resuelve el
+indicador. Los primeros casos razonables para estudiar son
+$\Delta=-15$ y $\Delta=-20$, ambos con grupo de clases de orden $2$.
+
+\subsection{Uniformidad en el discriminante}
+
+Todos los teoremas globales del artículo fijan $\Delta$ antes de hacer
+$X\to\infty$. El trabajo de Henriot~\cite{Henriot2012,HenriotErratum2014}
+proporciona cotas superiores de tipo Nair--Tenenbaum con dependencia explícita
+en el discriminante, pero no entrega automáticamente una asintótica uniforme
+para nuestro problema. Una versión en la región
+$|\Delta|\le(\log X)^A$ requeriría, entre otros ingredientes,
+Selberg--Delange uniforme para las torsiones relevantes, control de
+$L(1,\chi_\Delta)$ y tratamiento de posibles ceros excepcionales. No afirmamos
+aquí una cota de error uniforme que no haya sido demostrada.
+
+\subsection{Programa inmediato}
+
+El orden matemáticamente eficiente de los siguientes trabajos es:
+
+\begin{enumerate}
+\item \textbf{Momento mixto para $\Delta=-4$.} Explotar la forma explícita de
+$H_{-4}^{\loc}$ y adaptar la correlación frobeniana de cuatro formas con un peso
+multiplicativo en el parámetro $R$. El objetivo es probar
+\cref{conj:centered} en el caso gaussiano.
+
+\item \textbf{Varianza centrada para todo $\Delta\in\Hclass$.} Una vez entendido
+el peso local en el caso gaussiano, incorporar los factores inertes, el primo
+$2$ y los lugares ramificados generales.
+
+\item \textbf{Soporte de normas principales para $h(\Delta)>1$.} Separar
+claramente conteos de ideales con multiplicidad e indicadores de existencia, y
+atacar primero los grupos de clases de orden $2$.
+
+\item \textbf{Uniformidad en $\Delta$.} Solo después de estabilizar las
+constantes y los momentos para $\Delta$ fijo, desarrollar una versión uniforme
+con hipótesis explícitas sobre el conductor y los ceros excepcionales.
+\end{enumerate}
+
+\section{Conclusión}
+
+La familia $R^2-c^2$ posee una rigidez local y una flexibilidad global que se
+complementan. Localmente, el defecto de paridad está anclado en la capa
+$v_p(c)=v_p(R)$, lo que produce densidades exactas y un corrector finito ligado
+a la factorización de $R$. Globalmente, la transformación
+$(R,c)\mapsto(R-c,R+c)$ convierte la condición de norma en igualdad de núcleos
+inertes y hace posible separar el conteo por parámetros cuadrado-libres.
+
+El primer momento es universal para normas de ideales en todo campo cuadrático
+fijo y, en clase uno, cuenta también normas de elementos. La ley ponderada
+conserva la geometría de las parejas y demuestra equidistribución macroscópica.
+La comparación con el valor medio de $H_\Delta^{\loc}$ produce constantes
+normalizadas elementales en los nueve campos imaginarios de clase uno.
+
+La auditoría confirma, tras corregir la formulación del teorema externo, que la frontera no se encuentra en la
+escala del segundo momento no centrado. La función indicadora $b_\Delta$ es
+frobeniana de media $1/2$, y la energía aditiva se convierte en una correlación
+de cuatro formas lineales. La descomposición exacta
+\[
+\Nid_\Delta(R)
+ =\sum_{\substack{d\in\Dset\\d\mid2R}}q_\Delta(2R/d)
+\]
+permite transferir esa energía al conteo original; un argumento $L^2$ controla
+uniformemente los núcleos grandes. El resultado es la asintótica
+\[
+\sum_{R\le X}\Nid_\Delta(R)^2
+ \sim V_\Delta\frac{X^3}{\log^2X},
+\]
+que determina la escala y la constante límite del momento no centrado.
+
+Este teorema ya implica información distributiva genuina: una proporción
+positiva de radios alcanza la escala natural $R/\log R$, y casi todos los radios
+satisfacen una cota superior de esa escala salvo un factor arbitrariamente
+lento. Sin embargo, el segundo momento no centrado no identifica por sí solo el
+perfil puntual. La frontera exacta es ahora el momento mixto con
+$H_\Delta^{\loc}$ y la cancelación de la varianza centrada. Más allá quedan el
+soporte de normas principales en grupos de clases no triviales y la uniformidad
+cuando el discriminante crece.
+
+\section*{Disponibilidad de datos y código}
+
+Tres programas independientes y sus archivos CSV acompañan al manuscrito. Los cálculos no sustituyen las demostraciones; sirven
+para detectar errores de implementación, comprobar identidades locales en
+cocientes finitos y contrastar la escala de las constantes globales.
+
+\section*{Declaración sobre herramientas y responsabilidad}
+
+Se emplearon herramientas de cálculo simbólico, programación y asistencia de
+lenguaje para localizar posibles fallos, redactar pruebas de estrés y preparar
+el material reproducible. Todas las afirmaciones conservadas se exponen con una
+demostración o con una referencia primaria cuyas hipótesis se verifican en el
+texto. Los programas son evidencia finita y no sustituyen esas demostraciones.
+La responsabilidad matemática y editorial corresponde al autor.
+
+\appendix
+
+\section{Resumen de constantes y productos}
+
+Para referencia, reunimos las constantes principales:
+\[
+K_\Delta^2
+=\frac{L(1,\chi_\Delta)}{\pi}
+\prod_{\chi_\Delta(p)=-1}(1-p^{-2})^{-1}
+\prod_{p\mid\Delta}(1-p^{-1})^{-1},
+\]
+\[
+A_\Delta
+=\eta_\Delta K_\Delta^2
+\prod_{\chi_\Delta(p)=-1}(1+p^{-2}),
+\]
+\[
+M_\Delta=m_{2,\Delta}
+\prod_{\substack{p\ge3\\\chi_\Delta(p)=-1}}
+\frac{p^2+1}{p^2-1}
+\prod_{\substack{r\mid\Delta\\r\ge3}}
+\frac{r}{r+1},
+\]
+\[
+C_\Delta=\frac{2A_\Delta}{M_\Delta}.
+\]
+La identidad
+\[
+(1-p^{-2})^{-1}(1+p^{-2})=\frac{p^2+1}{p^2-1}
+\]
+explica la cancelación de todos los primos inertes impares al pasar de
+$A_\Delta$ a $C_\Delta$.
+
+\section{Una serie de Dirichlet doble como comprobación estructural}
+
+Defina
+\[
+\mathcal F_\Delta(s,t)=
+\sum_{u,v\ge1}
+\frac{\ind_{\{\kappa_\Delta(u)=\kappa_\Delta(v)\}}}{u^sv^t}.
+\]
+Para un primo inerte, la condición local es que los exponentes de $p$ en $u$ y
+$v$ tengan la misma paridad; por tanto el factor local es
+\[
+\sum_{\substack{a,b\ge0\\a\equiv b\ (\mathrm{mod}\ 2)}}p^{-as-bt}
+=\frac{1+p^{-s-t}}{(1-p^{-2s})(1-p^{-2t})}.
+\]
+En los primos no inertes, el factor es
+$((1-p^{-s})(1-p^{-t}))^{-1}$. De aquí se obtiene formalmente
+\[
+\mathcal F_\Delta(s,t)
+=\mathcal B_\Delta(s)\mathcal B_\Delta(t)
+\prod_{\chi_\Delta(p)=-1}(1+p^{-s-t}).
+\]
+Cerca de $(s,t)=(1,1)$, el último producto converge absolutamente y
+\[
+\mathcal F_\Delta(s,t)
+\asymp \frac{\text{función holomorfa no nula}}
+{(s-1)^{1/2}(t-1)^{1/2}}.
+\]
+Esta factorización concuerda con el orden $X^2/\log X$ obtenido por la prueba de
+convolución. No se necesita un teorema tauberiano multivariable para la
+demostración principal, pero la serie doble ofrece una verificación conceptual.
+
+\section{Lista de comprobaciones matemáticas}
+
+Para reducir el riesgo de errores, se realizaron las siguientes comprobaciones,
+independientes de la estructura expositiva de las pruebas.
+
+\begin{enumerate}
+\item Enumeración de clases módulo $p^k$ para las densidades inertes impares y
+los lugares ramificados impares.
+\item Enumeración módulo $2^k$ para $\Q_2(i)$,
+$\Q_2(\sqrt{-2})$ y el caso no ramificado inerte.
+\item Verificación simbólica exacta de $21$ identidades: factores de valor
+medio, factores de segundo momento y cancelaciones que producen $C_\Delta$.
+\item Cálculo exacto de $S_\Delta(X)$ para quince discriminantes, incluidos
+campos reales y campos imaginarios fuera de clase uno, y comparación con
+$A_\Delta X^2/\log X$.
+\item Verificación de dominios lógicos: la teoría de normas de elementos se
+restringe al caso imaginario, mientras que el núcleo inerte y la ley de normas
+de ideales se formulan para todo discriminante cuadrático fundamental.
+\item Comprobación numérica de la ley ponderada y de la distribución de la altura
+relativa en ventanas macroscópicas.
+\item Cálculo independiente mediante transformada teórica de números exacta
+(NTT) de $E_{-4}(2X)$, del segundo momento de $N_{-4}$, del momento centrado
+experimental y de las colas por núcleos hasta $X=30000$; los coeficientes no se
+obtienen por redondeo de punto flotante y se contrastan con factorización
+directa en rangos pequeños.
+\item Verificación lógica de que el segundo momento no centrado no sustituye el
+momento mixto necesario para la varianza centrada.
+\item Compilación LaTeX repetida, comprobación de referencias, preflight del PDF
+y renderizado visual de todas las páginas.
+\end{enumerate}
+
+Estas verificaciones no demuestran prioridad bibliográfica ni sustituyen el
+arbitraje por especialistas. Su propósito es hacer falsables los cálculos y
+separar claramente teoremas, comprobaciones finitas y conjeturas.
+
+\section{Matriz resumida de dependencias externas}
+
+\begin{longtable}{p{0.25\textwidth}p{0.23\textwidth}p{0.42\textwidth}}
+\toprule
+Resultado de este artículo & Fuente primaria & Verificación esencial\\
+\midrule
+\endfirsthead
+\toprule
+Resultado de este artículo & Fuente primaria & Verificación esencial\\
+\midrule
+\endhead
+Conteo de $b_\Delta$ & de la Bretèche--Tenenbaum, Théorème 2.1 & No negatividad, suma prima con media $1/2$, convergencia de potencias primas y constante con $1/\Gamma(1/2)$\\
+Energía aditiva & Loughran--Matthiesen, Theorem 1.9 & Frobenianidad completa de $b_\Delta$, cuatro partes lineales independientes, región convexa y criterio de positividad\\
+Correlaciones cruzadas & Loughran--Matthiesen, Theorem 1.9 & Parámetros $\alpha,\beta$ fijos, reescalamiento de región, ausencia de uniformidad requerida\\
+Grupos locales de normas & Serre, capítulos V y XIV & Extensiones no ramificadas, ramificadas impares y dos extensiones cuadráticas de $\Q_2$\\
+Variación regular & Bingham--Goldie--Teugels, capítulo 1 & Convergencia uniforme y control de extremos en la convolución triangular\\
+\bottomrule
+\end{longtable}
+
+\section{Estatuto lógico después de la auditoría}
+
+Los criterios algebraicos, las densidades locales, la factorización de la serie
+de Dirichlet, el primer momento, la ley ponderada, el valor medio del corrector,
+la energía aditiva, la identidad por núcleos, la cola $L^2$ y el segundo momento
+no centrado se conservan como resultados demostrados, con las precisiones y
+correcciones incorporadas. La identificación puntual del corrector local, la
+varianza centrada, el momento mixto, las normas principales fuera de clase uno
+y cualquier uniformidad en $\Delta$ permanecen como problemas abiertos. La
+prioridad bibliográfica no se certifica de forma absoluta.
+
+
+\printbibliography[title={Referencias}]
+
+\end{document}

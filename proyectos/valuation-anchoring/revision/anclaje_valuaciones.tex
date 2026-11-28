@@ -14,6 +14,9 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}}
+\makeatother
 \usepackage{fancyhdr}
 \usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=99]{biblatex}
 \addbibresource{../principal/referencias_v5.bib}
@@ -106,7 +109,7 @@ Anclaje de valuaciones en la familia $R^2-c^2$:\\[0.35em]
 \large normas cuadráticas, densidades locales\\
 y momentos globales}{Anclaje de valuaciones en la familia R2-c2: normas cuadraticas, densidades locales y momentos globales}}
 \author{Robert Duan Montoya Cardona}
-\date{Versión 5.0 del 24 de julio de 2026. Revisión del 27 de noviembre de 2026}
+\date{Versión 5.0 del 24 de julio de 2026. Edición para revisión externa del 28 de noviembre de 2026}
 
 \begin{document}
 \maketitle
@@ -155,12 +158,14 @@ permiten concluir
 En ocho discriminantes el descenso en un primo ramificado mejora la cota inferior. En particular, $V_{-4}\ge 12 A_{-4}^2/7$. La constante $V_\Delta$ es el límite monótono de sumas dobles de constantes de
 correlación determinadas por el teorema externo; no se afirma que sea un único
 producto de Euler ni que se disponga de un algoritmo numérico uniforme para
-ella. La varianza centrada respecto de
-$C_\Delta H_\Delta^{\mathrm{loc}}(R)R/\log R$ continúa abierta porque falta un
-momento mixto ponderado. Las afirmaciones de prioridad se formulan únicamente
-como resultado de una búsqueda bibliográfica documentada.
+ella. En los nueve campos imaginarios de clase uno demostramos una asintótica
+para el momento mixto con el factor local. Su coeficiente se expresa por una
+serie absolutamente convergente de primeros momentos sobre múltiplos. El error
+cuadrático centrado tiene una constante principal no negativa. Determinar si
+vale cero, condición suficiente para la ley relativa en densidad uno, sigue abierto.
 \end{abstract}
 
+\clearpage
 \begin{otherlanguage}{english}
 \begin{abstract}
 Let $K=\mathbb Q(\sqrt\Delta)$ be a quadratic field of fundamental
@@ -199,10 +204,11 @@ An exact inert-kernel identity and an $L^2$ tail estimate then give
 \]
 Here $V_\Delta$ is the monotone limit of double sums of correlation constants
 specified by the external theorem; we do not claim a single Euler product or a
-uniform numerical algorithm. The centered variance around
-$C_\Delta H_\Delta^{\mathrm{loc}}(R)R/\log R$ remains open because the required
-weighted mixed moment is not presently available. Priority claims are limited
-to what can be supported by a documented literature search.
+uniform numerical algorithm. For the nine imaginary class-number-one fields
+we obtain a mixed-moment asymptotic from an absolutely convergent series of
+first moments over multiples. The centered mean-square error has a nonnegative
+leading coefficient. Its vanishing would imply the relative law on a set of natural density one.
+This vanishing remains open.
 Ramified-prime descent improves the lower bound in eight discriminants and gives $V_{-4}\ge 12 A_{-4}^2/7$ in the Gaussian case.
 \end{abstract}
 \end{otherlanguage}
@@ -427,9 +433,10 @@ formas lineales.
 Permite deducir distribuciones límite y distinguir fenómenos macroscópicos de
 fluctuaciones aritméticas finas.
 \item El segundo momento no centrado ya puede cerrarse mediante correlaciones de
-cuatro formas lineales. La frontera real se desplaza a la varianza centrada, al
-término mixto con $H_\Delta^{\mathrm{loc}}$ y a las normas principales fuera de
-clase uno.
+cuatro formas lineales. Los primeros momentos en múltiplos y la inversión de
+Möbius dan además la asintótica de la correlación con el corrector local.
+Quedan abiertos el valor de la constante centrada y el soporte de las normas
+principales fuera de clase uno.
 \end{enumerate}
 
 \begin{figure}[ht]
@@ -495,7 +502,8 @@ Equidistribución macroscópica ponderada & Teorema\\
 Energía aditiva de $r_\Delta$ & Teorema; especialización verificada de Loughran--Matthiesen\\
 Segundo momento no centrado de $\Nid_\Delta(R)$ & Teorema, tras control $L^2$ de la cola\\
 Ley global normalizada mediante $H_\Delta^{\mathrm{loc}}$ en $\Hclass$ & Teorema\\
-Varianza centrada alrededor del corrector local & Conjetura; falta el momento mixto\\
+Momento mixto en los nueve campos de clase uno & Teorema, serie absolutamente convergente\\
+Error cuadrático respecto del corrector local & Coeficiente demostrado; su anulación es conjetural\\
 Normas principales cuando $h(\Delta)>1$ & Problema abierto\\
 \bottomrule
 \end{tabularx}
@@ -534,9 +542,9 @@ el corrector y la \cref{sec:mertenslocal} estudia su producto base. Las
 \cref{sec:global,sec:weighted} prueban las leyes globales para normas de ideales.
 La \cref{sec:normalized} vuelve a los campos de clase uno. La
 \cref{sec:secondmoment} desarrolla la energía aditiva, la descomposición exacta
-del segundo momento y el control de la cola. Las últimas secciones presentan
-experimentos, la varianza centrada que permanece abierta y los demás frentes de
-investigación.
+del segundo momento y el control de la cola. La \cref{sec:mixed-review}
+obtiene el momento mixto. Las últimas secciones presentan los experimentos y
+la conjetura sobre la anulación del término principal del error cuadrático.
 
 \section{Normas de elementos, normas de ideales y grupo de clases}\label{sec:norms}
 
@@ -2669,7 +2677,7 @@ implican
 \]
 Se obtiene $V_\Delta\ge4A_\Delta^2/3>0$. La cota utiliza la ley de
 primer momento con $\Delta$ fijo; determinar la constante exacta o una
-varianza centrada requiere información adicional. Para número de clase
+fórmula numérica de la varianza centrada requiere información adicional. Para número de clase
 uno se aplica \cref{eq:Nindicator}.
 \end{proof}
 
@@ -2844,21 +2852,152 @@ porque $\int_2^X t^2/\log^2t\,dt\sim X^3/(3\log^2X)$. Multiplicar por
 $C_\Delta^2$ concluye.
 \end{proof}
 
-Los términos primero y tercero de \cref{eq:centered-decomposition} están ahora
-determinados. El término genuinamente nuevo es
+\subsection{El momento mixto en los nueve campos de clase uno}
+\label{sec:mixed-review}
+
+Fijamos $\Delta\in\Hclass$ y abreviamos $N=N_\Delta=\Nid_\Delta$,
+$H=H_\Delta^{\loc}$, $A=A_\Delta$, $C=C_\Delta$ y $V=V_\Delta$.
+Ponemos $N(1)=0$. La restricción a múltiplos de un entero conserva la
+geometría de las dos formas que cuentan un núcleo inerte fijo.
+
+\begin{lemma}[Primer momento sobre múltiplos]\label{lem:mixed-multiples}
+Para cada entero fijo $Q\ge1$ existe $A_{\Delta,Q}$ tal que
 \[
-\sum_{2\le R\le X}N_\Delta(R)H_\Delta^{\loc}(R)\frac{R}{\log R}.
+ S_Q(X):=\sum_{\substack{R\le X\\Q\mid R}}N(R)
+  =\bigl(A_{\Delta,Q}+o(1)\bigr)\frac{X^2}{\log X}.
 \]
-Una asintótica para esta correlación ponderada, con la constante exacta que haga
-cancelar el término principal de \cref{eq:centered-decomposition}, es el
-siguiente objetivo. Solo después de esa cancelación puede afirmarse
+Se tiene $A_{\Delta,1}=A$ y $0\le A_{\Delta,Q}\le\sqrt{V/Q}$.
+\end{lemma}
+\begin{proof}
+En la \cref{prop:exact-kernel-q} retenemos inicialmente los núcleos $d\le D$.
+Para uno de ellos, $Q\mid R$ y $d\mid2R$ equivalen a $R=Lm$, donde
+$L=\operatorname{mcm}(Q,d/\gcd(d,2))$. Así $\alpha=2L/d$ es un entero
+positivo y la contribución es $\sum_{m\le X/L}q_\Delta(\alpha m)$.
+Esta suma cuenta los puntos enteros en el triángulo
+$0<m\le X/L$, $0<a<\alpha m/2$ con peso
+$b_\Delta(a)b_\Delta(\alpha m-a)$. La desigualdad estricta elimina
+la diagonal. Incluir los bordes alteraría la suma en $O_{d,Q}(X)$.
+Los vectores $(0,1)$ y $(\alpha,-1)$ son independientes. El triángulo
+reescalado tiene área positiva y cabe en una caja fija, que por homotecia
+puede tomarse unitaria. Por el \cref{lem:b-frobenian} y el \cref{thm:frobenian-linear}
+cada forma aporta el exponente $-1/2$ al logaritmo. Se obtiene un límite
+para cada sumando normalizado por $X^2/\log X$, y por tanto para la suma
+finita de núcleos. Solo se ha aplicado el teorema externo con $d,Q$ fijos.
+
+La suma omitida está entre cero y
+$\sqrt{X/Q}\,(\sum_{R\le X}T_{\Delta,D}(R)^2)^{1/2}$. Por el
+\cref{lem:L2-tail} su límite superior, tras normalizar, es
+$O_\Delta((QD)^{-1/2})$. Los límites truncados crecen con $D$ y están
+acotados por $A$ gracias al \cref{thm:globalA}. Al dejar $D\to\infty$
+se obtiene $A_{\Delta,Q}$. Aplicando Cauchy--Schwarz al conteo completo
+se tiene $S_Q(X)^2\le (X/Q)\sum_{R\le X}N(R)^2$.
+El \cref{thm:full-second-moment} da la cota anunciada.
+\end{proof}
+
+\begin{theorem}[Asintótica del momento mixto]\label{thm:mixed-review}
+Sea $g=H*\mu$, con $\mu$ la función de Möbius. La serie
 \[
-\sum_{2\le R\le X}(N_\Delta(R)-\mu_\Delta(R))^2
- =o\left(\frac{X^3}{\log^2X}\right).
+ J_\Delta=\sum_{Q\ge1}g(Q)A_{\Delta,Q}
 \]
-Tal estimación sí implicaría, mediante Chebyshev en intervalos diádicos y el
-control elemental de las valuaciones ramificadas, la fórmula para casi todo
-$R$.
+converge absolutamente y $J_\Delta>0$. Se tiene
+\begin{align}
+ \sum_{R\le X} N(R)H(R)
+ &= (J_\Delta+o(1))\,X^2/\log X, \label{eq:mixed-review}\\
+ \sum_{2\le R\le X} N(R)H(R)\frac{R}{\log R}
+ &= \left(\frac{2J_\Delta}{3}+o(1)\right)\frac{X^3}{\log^2 X}.
+ \label{eq:mixed-review-weight}
+\end{align}
+\end{theorem}
+\begin{proof}
+Por el \cref{cor:hptable}, en un primo impar inerte $g(p^j)=2/p^j$
+para $j\ge1$, y en uno descompuesto $g(p^j)=0$. En los finitos lugares
+restantes las diferencias $h_{p,\Delta}(j)-h_{p,\Delta}(j-1)$ están
+acotadas. Para $s>0$ el producto de Euler positivo de $|g|$ satisface
+\[
+ \sum_{Q\ge1}\frac{|g(Q)|}{Q^s}<\infty .
+\]
+En efecto, cada factor inerte impar difiere de $1$ en
+$O_s(p^{-1-s})$ y cada factor excepcional es finito. Por inversión de
+Möbius, $H(R)=\sum_{Q\mid R}g(Q)$. Para $X\ge2$,
+Cauchy--Schwarz y el segundo momento dan uniformemente en $Q$
+\[
+ \frac{\log X}{X^2}S_Q(X)\ll_\Delta Q^{-1/2}.
+\]
+Al truncar la expansión de $H$ en $Q\le Y$, el error normalizado es
+\[
+ \ll_\Delta \sum_{Q>Y}|g(Q)|Q^{-1/2}
+ \ll_\Delta Y^{-1/4}\sum_{Q>Y}|g(Q)|Q^{-1/4}
+ \ll_\Delta Y^{-1/4}.
+\] Esto permite pasar al límite en $X$ y después en $Y$.
+Se obtienen la convergencia absoluta y \cref{eq:mixed-review}.
+
+Para ver la positividad, sea $p$ el único primo ramificado de este
+discriminante. Los demás factores de $H$ son al menos uno. Fijemos $k$
+tal que $\sqrt{V/p^k}<A/2$. Fuera de los múltiplos de $p^k$ el factor
+ramificado está acotado inferiormente por un número positivo $h_*$, el mínimo
+de sus primeros $k$ valores. Por el \cref{lem:mixed-multiples},
+$J_\Delta\ge h_*(A-A_{\Delta,p^k})>0$. Finalmente, la sumación parcial
+con $w(t)=t/\log t$ resta al término de borde
+$(J_\Delta+o(1))X^3/\log^2X$ una integral de término principal
+$J_\Delta X^3/(3\log^2X)$, pues $w'(t)=(\log t-1)/\log^2t$.
+Esto da \cref{eq:mixed-review-weight}.
+\end{proof}
+
+\begin{corollary}[Constante del error cuadrático]\label{cor:centered-review}
+Para los nueve discriminantes considerados,
+\begin{align*}
+ \sum_{2\le R\le X}\bigl(N(R)-\mu_\Delta(R)\bigr)^2
+ &= (W_\Delta+o(1))\frac{X^3}{\log^2X},\\
+ W_\Delta &= V_\Delta-\frac43 C_\Delta J_\Delta
+                 +\frac13 C_\Delta^2 M_{\Delta,2}\ \ge 0.
+\end{align*}
+La \cref{conj:centered} equivale a $W_\Delta=0$.
+Para cada $Q\ge1$ se tiene además
+\[
+ M_{\Delta,Q}^{\mathrm{mult}}
+   :=\sum_{d\ge1}\frac{g(d)}{\operatorname{mcm}(d,Q)},\qquad
+ W_\Delta\ge Q\left(A_{\Delta,Q}-\frac{C_\Delta}{2}
+                  M_{\Delta,Q}^{\mathrm{mult}}\right)^2 .
+\]
+\end{corollary}
+\begin{proof}
+Sustitúyanse el \cref{thm:mixed-review}, la \cref{prop:H2-model} y el
+\cref{thm:full-second-moment} en \cref{eq:centered-decomposition}.
+La suma de cuadrados da el signo. Para la desigualdad adicional,
+la media de $H(R)\ind_{Q\mid R}$ tiende a $M_{\Delta,Q}^{\mathrm{mult}}$:
+al expandir $H$ aparece $\lfloor X/\operatorname{mcm}(d,Q)\rfloor/X$,
+dominado en la serie por $1/d$. La sumación parcial con $t/\log t$ da
+para la suma de $\mu_\Delta(R)$ en estos múltiplos el coeficiente
+$C_\Delta M_{\Delta,Q}^{\mathrm{mult}}/2$ en la escala $X^2/\log X$.
+Cauchy--Schwarz acota el cuadrado de la suma de las diferencias en
+esos radios por $(X/Q)\sum_{2\le R\le X}(N(R)-\mu_\Delta(R))^2$.
+Al dividir y pasar al límite resulta la desigualdad.
+\end{proof}
+
+\begin{corollary}[Factor ramificado del momento mixto]\label{cor:mixed-ram}
+En los ocho casos de la \cref{prop:descenso-ramificado}, sea $p$ el primo
+de descenso. Entonces
+\[
+ J_\Delta=\frac{1-p^{-2}}{1-p^{-3}}\!
+       \sum_{\substack{q\ge1\\p\nmid q}}g(q)A_{\Delta,q}.
+\]
+Para $\Delta=-4$ el factor es $6/7$.
+\end{corollary}
+\begin{proof}
+Cuando $p\nmid q$, el descenso $N(pR)=N(R)$ da exactamente
+$S_{p^kq}(X)=S_q(X/p^k)$ y por tanto
+$A_{\Delta,p^kq}=p^{-2k}A_{\Delta,q}$ para $k$ fijo.
+Se agrupa la serie absolutamente convergente de $J_\Delta$ según
+$v_p(Q)$. Como $h_{p,\Delta}(k)=p^{-k}$, el factor local es
+$\sum_{k\ge0} g(p^k)p^{-2k}=(1-p^{-2})/(1-p^{-3})$.
+\end{proof}
+
+Un desacuerdo en un solo módulo de la desigualdad del
+\cref{cor:centered-review} implicaría $W_\Delta>0$.
+La coincidencia en un conjunto finito de módulos deja abierto el valor de
+$W_\Delta$. El control en $Y$ se refiere a la cola de la serie de
+coeficientes. El teorema de correlación se usa a módulo fijo y no proporciona
+aquí una tasa de convergencia en $X$ uniforme en los módulos.
 
 \section{Experimento exacto y reproducible}
 
@@ -2941,12 +3080,10 @@ $30000$ &0.184968&0.272958&0.002386&$1.32\cdot10^{-5}$\\
 \end{tabular}
 \end{table}
 
-La disminución del momento centrado es evidencia numérica a favor de la ley para
-casi todo $R$, pero no es una demostración: el teorema probado en
-\cref{thm:full-second-moment} determina el momento no centrado, mientras que la
-cancelación exacta de \cref{eq:centered-decomposition} requiere todavía el
-momento mixto. La rápida disminución de la cola $D=100$ es compatible con
-\cref{lem:L2-tail}, pero no determina su constante implícita.
+En el rango de la tabla disminuye el error cuadrático normalizado.
+Decidir si el término principal se anula exige identificar la constante de
+el \cref{cor:centered-review}. Los datos finitos tampoco fijan la constante
+implícita de la cota de cola del \cref{lem:L2-tail}.
 
 \subsection{Reproducibilidad y separación respecto del código de la versión 4}
 
@@ -2969,7 +3106,7 @@ demostración.
 
 \section{La frontera que permanece abierta}
 
-\subsection{El momento mixto y la ley para casi todo radio}
+\subsection{La anulación de la constante y la ley para casi todo radio}
 
 La \cref{prop:descenso-ramificado} refuta la ley puntual para todos los radios en el caso gaussiano. Sus dos sucesiones excepcionales son compatibles con la formulación en densidad que se examina aquí.
 
@@ -2979,9 +3116,8 @@ la inferencia
 N_\Delta(R)
  \sim C_\Delta H_\Delta^{\loc}(R)\frac{R}{\log R}
 \]
-para casi todo $R$. La razón es algebraicamente visible en
-\cref{eq:centered-decomposition}: además del segundo momento de $N_\Delta$ se
-necesita la correlación de $N_\Delta$ con el corrector local.
+para casi todo $R$. El \cref{cor:centered-review} identifica la combinación
+de constantes cuya anulación bastaría para deducir esa conclusión.
 
 \begin{conjecture}[Varianza centrada]\label{conj:centered}
 Para cada $\Delta\in\Hclass$,
@@ -3014,14 +3150,10 @@ pequeña, $H_\Delta^{\loc}(R)$ está uniformemente separado de cero. Se obtiene 
 convergencia relativa y después se deja $L\to\infty$.
 \end{proof}
 
-El objetivo operativo exacto es, por tanto, demostrar una asintótica para
-\[
-\sum_{2\le R\le X}N_\Delta(R)H_\Delta^{\loc}(R)\frac{R}{\log R}
-\]
-cuya constante produzca la cancelación de orden $X^3/\log^2X$. Este problema es
-más fino que la energía aditiva no ponderada, porque $H_\Delta^{\loc}(R)$ acopla
-simultáneamente todas las valuaciones de la variable que parametriza las cuatro
-formas lineales.
+La cuestión abierta es la identidad
+$3V_\Delta+C_\Delta^2M_{\Delta,2}=4C_\Delta J_\Delta$.
+Una vía de refutación consiste en buscar un módulo fijo para el que fallen
+las igualdades necesarias del \cref{cor:centered-review}.
 
 \subsection{Normas principales cuando el grupo de clases no es trivial}
 
@@ -3070,14 +3202,13 @@ aquí una cota de error uniforme que no haya sido demostrada.
 El orden matemáticamente eficiente de los siguientes trabajos es:
 
 \begin{enumerate}
-\item \textbf{Momento mixto para $\Delta=-4$.} Explotar la forma explícita de
-$H_{-4}^{\loc}$ y adaptar la correlación frobeniana de cuatro formas con un peso
-multiplicativo en el parámetro $R$. El objetivo es probar
-\cref{conj:centered} en el caso gaussiano.
+\item \textbf{Constante centrada para $\Delta=-4$.} Comparar
+$A_{-4,Q}$ y $C_{-4}M_{-4,Q}^{\mathrm{mult}}/2$ en módulos inertes.
+El \cref{cor:mixed-ram} ya determina el factor debido a $2$.
 
-\item \textbf{Varianza centrada para todo $\Delta\in\Hclass$.} Una vez entendido
-el peso local en el caso gaussiano, incorporar los factores inertes, el primo
-$2$ y los lugares ramificados generales.
+\item \textbf{Los demás campos de clase uno.} Determinar en qué
+discriminantes vale $W_\Delta=0$. El caso $\Delta=-8$ requiere un tratamiento
+propio del lugar ramificado en $2$.
 
 \item \textbf{Soporte de normas principales para $h(\Delta)>1$.} Separar
 claramente conteos de ideales con multiplicidad e indicadores de existencia, y
@@ -3123,16 +3254,17 @@ Este teorema ya implica información distributiva genuina: una proporción
 positiva de radios alcanza la escala natural $R/\log R$, y casi todos los radios
 satisfacen una cota superior de esa escala salvo un factor arbitrariamente
 lento. Sin embargo, el segundo momento no centrado no identifica por sí solo el
-perfil puntual. La frontera exacta es ahora el momento mixto con
-$H_\Delta^{\loc}$ y la cancelación de la varianza centrada. Más allá quedan el
-soporte de normas principales en grupos de clases no triviales y la uniformidad
-cuando el discriminante crece.
+perfil puntual. El momento mixto tiene un coeficiente positivo $J_\Delta$.
+La conjetura de concentración exige que $W_\Delta=0$. También quedan abiertos
+el soporte de normas principales en grupos de clases no triviales y la
+uniformidad cuando el discriminante crece.
 
 \section*{Disponibilidad de datos y código}
 
-Tres programas independientes y sus archivos CSV acompañan al manuscrito. Los cálculos no sustituyen las demostraciones; sirven
-para detectar errores de implementación, comprobar identidades locales en
-cocientes finitos y contrastar la escala de las constantes globales.
+Los cinco programas históricos de la v5 regeneran once tablas. En la revisión,
+un control adicional contrasta los primeros momentos sobre múltiplos, la
+inversión de Möbius, las identidades del término mixto y el descenso ramificado.
+Los rangos y los comandos figuran en la guía de revisión externa.
 
 \section*{Declaración sobre herramientas y responsabilidad}
 
@@ -3232,8 +3364,8 @@ relativa en ventanas macroscópicas.
 experimental y de las colas por núcleos hasta $X=30000$; los coeficientes no se
 obtienen por redondeo de punto flotante y se contrastan con factorización
 directa en rangos pequeños.
-\item Verificación lógica de que el segundo momento no centrado no sustituye el
-momento mixto necesario para la varianza centrada.
+\item Contraste del conteo directo con las dos formas lineales en múltiplos,
+de la expansión por divisores del momento mixto y de su control de cola.
 \item Compilación LaTeX repetida, comprobación de referencias, preflight del PDF
 y renderizado visual de todas las páginas.
 \end{enumerate}
@@ -3254,8 +3386,9 @@ Resultado de este artículo & Fuente primaria & Verificación esencial\\
 \midrule
 \endhead
 Conteo de $b_\Delta$ & de la Bretèche--Tenenbaum, Théorème 2.1 & No negatividad, suma prima con media $1/2$, convergencia de potencias primas y constante con $1/\Gamma(1/2)$\\
-Energía aditiva & Loughran--Matthiesen, Theorem 1.9 & Frobenianidad completa de $b_\Delta$, cuatro partes lineales independientes, región convexa y criterio de positividad\\
+Energía aditiva & Loughran--Matthiesen, Theorem 1.9 & Frobenianidad completa de $b_\Delta$, cuatro partes lineales dos a dos independientes, región convexa y criterio de positividad\\
 Correlaciones cruzadas & Loughran--Matthiesen, Theorem 1.9 & Parámetros $\alpha,\beta$ fijos, reescalamiento de región, ausencia de uniformidad requerida\\
+Momento mixto & Loughran--Matthiesen, Theorem 1.9 & Dos formas a módulo y núcleo fijos, cola cuadrática y serie absoluta de coeficientes de Möbius\\
 Grupos locales de normas & Serre, capítulos V y XIV & Extensiones no ramificadas, ramificadas impares y dos extensiones cuadráticas de $\Q_2$\\
 Variación regular & Bingham--Goldie--Teugels, capítulo 1 & Convergencia uniforme y control de extremos en la convolución triangular\\
 \bottomrule
@@ -3267,12 +3400,14 @@ Los criterios algebraicos, las densidades locales, la factorización de la serie
 de Dirichlet, el primer momento, la ley ponderada, el valor medio del corrector,
 la energía aditiva, la identidad por núcleos, la cola $L^2$ y el segundo momento
 no centrado se conservan como resultados demostrados, con las precisiones y
-correcciones incorporadas. La identificación puntual del corrector local, la
-varianza centrada, el momento mixto, las normas principales fuera de clase uno
-y cualquier uniformidad en $\Delta$ permanecen como problemas abiertos. La
-prioridad bibliográfica no se certifica de forma absoluta.
+correcciones incorporadas. En $\Hclass$ se añade la asintótica del momento
+mixto y la fórmula para $W_\Delta$. Permanecen abiertos su anulación,
+la ley relativa para casi todo radio, el soporte de normas principales en
+grupos de clases no triviales y la uniformidad en $\Delta$. La atribución
+de prioridad queda limitada al alcance de la bibliografía cotejada.
 
 
+\AtNextBibliography{\small}
 \printbibliography[title={Referencias}]
 
 \end{document}

@@ -83,6 +83,7 @@ def main():
         run(PROJECTS / "valuation-anchoring/revision", "verificar_edicion_julio.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_descenso_ramificado.py")
         run(PROJECTS / "valuation-anchoring/revision", "verificar_discrepancia.py")
+        run(PROJECTS / "valuation-anchoring/revision", "verificar_momento_mixto.py")
         run(PROJECTS / "parity-resonance/revision", "verificar_signos.py")
         run(PROJECTS / "daoi-independence/revision", "verificar_daoi.py")
         run(PROJECTS / "daoi-independence/revision", "verificar_optimo.py")
