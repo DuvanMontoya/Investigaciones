@@ -22,7 +22,7 @@ Estudiante de Estadística e investigador independiente. Mi trabajo se concentra
 | [Anclaje de valuaciones](proyectos/valuation-anchoring/README.md) | Descenso exacto en ocho campos, refutación de la ley puntual histórica, identidad de discrepancia y cota gaussiana V₋₄ ≥ 12A₋₄²/7. |
 | [Signos locales y globales de twists cuadráticos](proyectos/parity-resonance/README.md) | Densidades de acierto 2/3 y 1/2, sesgo del predictor y comprobación directa en 3042 curvas elípticas. |
 | [Desigualdad de independencia](proyectos/daoi-independence/README.md) | Óptimo global por comparación de tres candidatos y clasificación exacta de los exponentes racionales que admiten radicales. |
-| [Cierre certificado](proyectos/certified-integration-closure/README.md) | Reducción para pesos racionales y prueba de no elementalidad de la primitiva de exp(x²) cos(2x). |
+| [Cierre certificado](proyectos/certified-integration-closure/README.md) | Criterio de integración elemental para sumas finitas de exponenciales de polinomios con pesos racionales. El verificador admite polos algebraicos. |
 | [Órbitas de polígonos](proyectos/nested-polygon-orbits/README.md) | Tasa óptima cos(π/n), área orientada y límites normalizados por fase. |
 | [Proyecto Galileo](proyectos/galileo-dynamics/README.md) | Cuatro fases cotejadas sobre las mismas diez trayectorias y equivalencia local entre distorsión del reloj y arrastre. |
 | [Rigidez inerte](proyectos/inert-rigidity/README.md) | Error de escala raíz cuadrada por un factor logarítmico, cota superior para salidas primas e infinitud de salidas con a lo sumo ocho factores primos. |
@@ -56,7 +56,7 @@ En la familia binomial negativa con soporte empírico en 0, 1 y 2, el verificado
 
 ![Trayectorias de la pelota de béisbol y predicciones del estudio Galileo](proyectos/galileo-dynamics/principal/figuras/01_trayectoria_beisbol.png)
 
-[Leer el artículo](proyectos/galileo-dynamics/principal/articulo.pdf) · [Explorar las cuatro fases](proyectos/galileo-dynamics/README.md) · [Consultar los datos](proyectos/galileo-dynamics/principal/datos/sharma_2026_original_transcripcion.csv)
+[Leer el artículo revisado](proyectos/galileo-dynamics/revision/galileo_fase_iv.pdf) · [Explorar las cuatro fases](proyectos/galileo-dynamics/README.md) · [Consultar los datos](proyectos/galileo-dynamics/principal/datos/sharma_2026_original_transcripcion.csv)
 
 ## Investigaciones con manuscrito
 
