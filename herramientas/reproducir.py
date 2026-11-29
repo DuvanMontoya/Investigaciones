@@ -106,6 +106,7 @@ def main():
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_platonicos.py")
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_cuaternas.py")
         run(PROJECTS / "spectral-sieve-constants/revision", "verificar_criba.py")
+        run(PROJECTS / "spectral-sieve-constants/revision", "verificar_radios.py")
         run(PROJECTS / "self-gravitating-rotators/revision", "verificar_rotadores.py")
         run(PROJECTS / "neo-orbital-uncertainty/revision", "verificar_protocolo.py")
         run(PROJECTS / "gaia-distance-profile-validation/revision", "verificar_gaia.py")

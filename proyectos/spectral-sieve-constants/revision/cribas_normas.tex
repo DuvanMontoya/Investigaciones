@@ -10,13 +10,13 @@
 \newtheorem{teorema}{Teorema}
 \newcommand{\OO}{\mathcal O_K}
 \newcommand{\F}{\mathbb F}
-\title{Cribas sobre normas cuadráticas imaginarias\\[4pt]\large Factores locales, dependencia del radio y revisión numérica}
+\title{Cribas sobre normas cuadráticas imaginarias\\[4pt]\large Distribución en el radio y primos representados en la retícula gaussiana}
 \author{Colección de investigaciones de Robert Duan Montoya Cardona}
-\date{27 de noviembre de 2026}
+\date{28 de noviembre de 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Para un radio entero fijo y la retícula completa de enteros de un cuerpo cuadrático imaginario se calcula la densidad de exclusión simultánea de divisores primos hasta una cota. El producto normalizado converge también cuando la caja y la cota de criba crecen juntas con $\log z\,\log\log z=o(\log H)$. La dependencia del radio da una varianza límite estrictamente positiva. Para radio fijo se distingue el conjunto finito de valores primos positivos de $4R^2-N(c)$ del conjunto infinito de primos representados por su opuesto. Si crecen radio y caja, la parte positiva de la criba adquiere un factor de área. Se recalcula por dos vías el valor de la expresión histórica asociada al discriminante y se corrigen las tres cifras visibles del borrador.
+Al cribar los valores de $4R^2-N(c)$ sobre una retícula cuadrática imaginaria, la constante depende de los divisores primos del radio. Determinamos su distribución límite al variar el radio entero: tiene soporte en todo el semieje positivo, carece de átomos y sus momentos admiten un producto explícito. En los enteros de Gauss identificamos el producto local a radio fijo con la serie singular del problema clásico de un primo más dos cuadrados, salvo la normalización de Mertens. Deducimos la ley de los conteos positivos normalizados y su media acumulada. Para el signo opuesto y radio fijo distinguimos el equivalente en discos, el orden en cajas y el número de primos distintos.
 \end{abstract}
 \section{Qué se cuenta}
 Sea $-D$ un discriminante fundamental negativo, $K=\mathbb Q(\sqrt{-D})$ y $1,\omega$ una base entera. Para $R\in\mathbb Z_{>0}$ escribimos $f_R(c)=4R^2-N_{K/\mathbb Q}(c)$.
@@ -93,6 +93,86 @@ La varianza límite $M_2-M_1^2$ es estrictamente positiva.
 Al desarrollar el producto sobre $p\mid R$ se obtiene una suma sobre divisores impares libres de cuadrados $d\mid R$ con coeficiente $g_j(d)=\prod_{p\mid d}(b_p^j-1)$. La tabla da $b_p=1+O(1/p)$ y, por tanto, $\sum_d|g_j(d)|/d=\prod_{p>2}(1+|b_p^j-1|/p)<\infty$. Para cada $d$, el peso de su contribución es $\lfloor T/d\rfloor/T\le1/d$ y tiende a $1/d$. La convergencia dominada prueba el producto. Con $u=1/p$, la diferencia entre el factor local de $M_2$ y el cuadrado del de $M_1$ es $u(1-u)(b_p-1)^2$. Todos estos factores son positivos y $b_p\ne1$ para cualquier primo impar. Dividir los dos productos convergentes prueba $M_2/M_1^2>1$.
 \end{proof}
 
+\section{Ley de la constante al variar el radio}\label{sec:ley}
+Fijemos el campo y escojamos $R$ uniformemente entre $1$ y $T$.
+Escribamos $Z_D(R)=K_D(R)/K_D(1)$ y $a(p)=\log b_p$ para $p>2$.
+La fórmula multiplicativa anterior convierte $\log Z_D(R)$ en una función
+aditiva que sólo depende de los primos que dividen a $R$. Su distribución es
+un caso de la teoría de Erd\H{o}s y Wintner \cite{EW}. Damos las estimaciones
+para estos factores porque permiten trasladar la ley a un conteo de primos.
+
+\begin{teorema}\label{th:ley}
+Sean $(I_p)_{p>2}$ variables independientes con
+$\mathbb P(I_p=1)=1/p$ y $\mathbb P(I_p=0)=1-1/p$. Entonces
+\[
+ Z_D(R)\ \xrightarrow[T\to\infty]{\rm ley}\ 
+ Z_D^*=\exp\Big(\sum_{p>2}I_p a(p)\Big).
+\]
+La serie converge absolutamente casi seguramente. La ley no tiene átomos y
+asigna probabilidad positiva a todo intervalo abierto de $(0,\infty)$.
+Para $s$ complejo los momentos están dados por la función entera
+\[
+ \lim_{T\to\infty}\frac1T\sum_{R\le T}Z_D(R)^s
+ =\mathbb E[(Z_D^*)^s]
+ =\prod_{p>2}\left(1+\frac{b_p^s-1}{p}\right),
+ \qquad b^s=\exp(s\log b).
+\]
+\end{teorema}
+\begin{proof}
+La tabla da $|a(p)|\ll_D1/p$. Por consiguiente
+$\sum_p\mathbb E[I_p|a(p)|]<\infty$, lo que implica la convergencia absoluta.
+Para un corte en $Y$, sea $m=\prod_{2<p\le Y}p$. Sobre cada período de
+$m$ enteros, el teorema chino del resto da exactamente la ley conjunta de los
+$I_p$ con $p\le Y$. En la muestra $1,\ldots,T$ el último período aporta a
+la diferencia de promedios de una función acotada $F$ a lo sumo
+$2m\|F\|_\infty/T$. En las dos leyes, empírica y aleatoria, la cola en el
+logaritmo tiene media absoluta a lo sumo $\sum_{p>Y}|a(p)|/p\ll_D 1/Y$,
+pues $\lfloor T/p\rfloor/T\le1/p$. Para toda $F$ acotada y Lipschitz
+aplicada al logaritmo, el error de ambas colas es por tanto
+$O_D(\operatorname{Lip}(F)/Y)$. Hacer tender primero $T$ y luego $Y$ a
+infinito prueba la convergencia débil. Aplicar la exponencial transfiere el resultado.
+
+Para el promedio de potencias, la expansión sobre divisores libres de
+cuadrados de la sección anterior vale también con
+$g_s(d)=\prod_{p\mid d}(b_p^s-1)$. Sobre cada compacto de valores de $s$,
+$|b_p^s-1|\ll 1/p$. Así $\sum_d |g_s(d)|/d$ converge con una mayorante
+uniforme y la misma convergencia dominada prueba la fórmula. En el modelo
+independiente se puede pasar al límite en los productos parciales:
+$\mathbb E\exp(C\sum_p I_p |a(p)|)=
+\prod_p(1+(e^{C|a(p)|}-1)/p)<\infty$ para cada $C>0$, por
+convergencia monótona. La convergencia uniforme en compactos de los
+productos holomorfos prueba que el resultado es entero.
+
+Para probar la ausencia de átomos, tomemos los primos inertes, con $a(p)>0$.
+La suma de sus recíprocos diverge por el teorema de Dirichlet para progresiones
+aritméticas (el carácter cuadrático primitivo toma el valor $-1$ en alguna
+clase reducida). Para cada uno, realicemos $I_p$ activando una moneda
+independiente con probabilidad $2/p$ y lanzándola, con probabilidad de cara
+$1/2$, sólo si se activa. Casi seguramente se activan infinitas monedas
+por independencia y Borel--Cantelli. Condicionemos en las activaciones, en los
+demás primos y en los lanzamientos salvo los de las primeras $k$ monedas
+activas. Las selecciones que dan un valor fijo de la suma forman una
+anticadena: añadir un término aumenta estrictamente la suma.
+Una cadena de subconjuntos dada por una permutación uniforme de $k$ elementos
+visita cada conjunto de tamaño $j$ con probabilidad $1/\binom{k}{j}$
+y visita a lo sumo uno de la anticadena. De ahí que la masa condicional
+de cualquier valor esté acotada por
+$2^{-k}\binom{k}{\lfloor k/2\rfloor}$, que tiende a cero.
+
+Para el soporte, en los primos inertes $a(p)=1/p+O(p^{-2})$ y en los
+descompuestos $a(p)=-1/p+O(p^{-2})$. Ambas clases tienen suma divergente
+de recíprocos. Dado un objetivo real $u$ y una tolerancia $\varepsilon>0$,
+elijamos un corte tan alto que los sumandos siguientes tengan módulo menor
+que $\varepsilon$ y la cola absoluta esperada sea menor que $\varepsilon/2$.
+Después del corte podemos sumar un número finito de términos del signo de
+$u$ hasta quedar a distancia menor que $\varepsilon$ (si $u=0$ basta la
+suma vacía). Exigir esa selección y excluir los demás primos hasta su último
+índice es un suceso de probabilidad positiva. La cola independiente tiene
+módulo menor que $\varepsilon$ con probabilidad al menos $1/2$, por Markov.
+Así todo entorno de $u$ tiene masa positiva en la escala logarítmica.
+\end{proof}
+
+
 \section{Primos positivos, primos en valor absoluto y cambio de radio}
 Fijemos el campo y su base entera. Escribamos $Q(x,y)=N(x+y\omega)$, forma positiva definida de discriminante $-D$. Para $R$ fijo, $f_R>0$ exige $Q(x,y)<4R^2$, una elipse acotada. El número de puntos con $f_R$ primo positivo se estabiliza exactamente en cuanto la caja contiene esa elipse. Su densidad, incluso tras multiplicar por $\log H$, es cero.
 
@@ -125,7 +205,7 @@ Damos la cota superior con multiplicidades para distinguir ambas preguntas. Para
 \]
 La identidad resulta de $a_{[d,e]}=a_da_e/a_{(d,e)}$ y $1/a_{(d,e)}=\sum_{r\mid(d,e)}1/g(r)$. Tome $G=\sum_rg(r)$, $y_r=\mu(r)g(r)/G$ y recupere $\lambda_d a_d=\sum_{d\mid r}\mu(r/d)y_r$ por inversión de Möbius. Se obtiene $\lambda_1=1$, término principal $1/G$ y $|\lambda_d|\le1/a_d\le d^2$. La estimación de clases en la caja para $[d,e]\le Z^2$ acota el error total por $3Z^8/L$, sumando a lo sumo $Z^2$ pares.
 
-Fuera de los divisores de $2RD$, en primos descompuestos $p g(p)=1-1/(p^2-p+1)$ y en inertes $pg(p)>1$. Los factores excepcionales son positivos. El producto de $\min(1,pg(p))$ es por tanto positivo y $g(d)\gg_{K,R}1/d$. Hasta $t$ hay al menos $\lfloor t\rfloor-t\sum_{k\ge2} k^{-2}$ enteros libres de cuadrados, por exclusión de múltiplos de cuadrados. La suma parcial da $G\gg\log Z$. Así, la proporción superviviente es $O(1/\log H)$. Para un primo $g_R\le Z$, la forma satisface $Q\le4R^2+Z$, con $O_{K,R,\omega}(Z+1)$ puntos. Todos los primos mayores sobreviven y se obtiene la cota para $B_R(H)$. En particular, también la densidad ordinaria de puntos con $|f_R|$ primo es cero. Estas cotas no identifican un equivalente asintótico para el número de puntos con multiplicidad.
+Fuera de los divisores de $2RD$, en primos descompuestos $p g(p)=1-1/(p^2-p+1)$ y en inertes $pg(p)>1$. Los factores excepcionales son positivos. El producto de $\min(1,pg(p))$ es por tanto positivo y $g(d)\gg_{K,R}1/d$. Hasta $t$ hay al menos $\lfloor t\rfloor-t\sum_{k\ge2} k^{-2}$ enteros libres de cuadrados, por exclusión de múltiplos de cuadrados. La suma parcial da $G\gg\log Z$. Así, la proporción superviviente es $O(1/\log H)$. Para un primo $g_R\le Z$, la forma satisface $Q\le4R^2+Z$, con $O_{K,R,\omega}(Z+1)$ puntos. Todos los primos mayores sobreviven y se obtiene la cota para $B_R(H)$. En particular, también la densidad ordinaria de puntos con $|f_R|$ primo es cero. La sección~\ref{sec:gauss} precisa la conclusión con multiplicidad en la retícula gaussiana.
 
 \subsection*{El factor de área cuando crece el radio}
 Sea $\Omega_{H,R}=[-H,H]^2\cap\{Q<4R^2\}$ y sea $A_R^+(H,z)$ la proporción en la caja completa que sobrevive a la criba y pertenece a $\Omega_{H,R}$. En el mismo régimen $\log z\log\log z=o(\log H)$ con $z\to\infty$ se cumple
@@ -133,9 +213,132 @@ Sea $\Omega_{H,R}=[-H,H]^2\cap\{Q<4R^2\}$ y sea $A_R^+(H,z)$ la proporción en l
  \frac{A_R^+(H,z)}{P_R(z)}
  = \frac{\operatorname{area}(\Omega_{H,R})}{(2H+1)^2}+o(1).
 \]
-Para verlo, en cada clase de pares módulo $d\le L$, el número de puntos en $\Omega_{H,R}$ es $\operatorname{area}(\Omega_{H,R})/d^2+O(H/d+1)$. En efecto, cada corte horizontal es un intervalo cuya cuenta en una clase difiere de su longitud dividida por $d$ en a lo sumo dos. Se suman $O(H/d+1)$ filas. La longitud del corte, prolongada por cero, es unimodal por convexidad y tiene variación total a lo sumo $4H$. Su suma en una progresión de paso $d$ difiere de la integral dividida por $d$ en a lo sumo esa variación, comparando cada celda con uno de sus extremos. Al multiplicar por las $d^2a_d$ clases permitidas para una intersección de divisibilidades y dividir por $L^2$, el error es $O(a_d d/L)$. Las dos sumas de Bonferroni de la sección anterior tienen ahora el mismo factor de área en los términos principales y el mismo orden de error. Esto prueba la fórmula, con error aditivo uniforme en $R$.
+Para verlo, en cada clase de pares módulo $d\le L$, el número de puntos en $\Omega_{H,R}$ es $\operatorname{area}(\Omega_{H,R})/d^2+O(H/d+1)$. En efecto, cada corte horizontal es un intervalo cuya cuenta en una clase difiere de su longitud dividida por $d$ en a lo sumo dos. Se suman $O(H/d+1)$ filas. La longitud del corte, prolongada por cero, es unimodal por convexidad y tiene variación total a lo sumo $4H$. Su suma en una progresión de paso $d$ difiere de la integral dividida por $d$ en a lo sumo esa variación, comparando cada celda con uno de sus extremos. Al multiplicar por las $d^2a_d$ clases permitidas para una intersección de divisibilidades y dividir por $L^2$, el error es $O(a_d d/L)$. Las dos sumas truncadas de Bonferroni tienen ahora el mismo factor de área en los términos principales y el mismo orden de error. Esto prueba la fórmula, con error aditivo uniforme en $R$.
 
 Si $R/H\to r>0$ en un campo fijo, el factor de área tiende a $\operatorname{area}([-1,1]^2\cap\{Q<4r^2\})/4$, pues la frontera tiene área nula. En los enteros de Gauss con $R/H\to1/4$ es $\pi/16$. El resultado cuenta valores positivos sin divisores pequeños y conserva la multiplicidad de los puntos de la retícula.
+
+\section{Cuándo el producto de criba aparece en un conteo de primos}\label{sec:gauss}
+En esta sección $Q=x^2+y^2$, $\chi=\chi_{-4}$ y $a=4R^2$. Ponemos
+$\operatorname{Li}(t)=\int_2^t du/\log u$. El número $r_2(n)$ cuenta los
+pares ordenados de enteros con signos, incluidos los ejes. Definimos
+\[
+ T^+(R)=\sum_{p<a}r_2(a-p),\qquad
+ T^-_R(X)=\sum_{p\le X}r_2(p+a).
+\]
+La primera suma cuenta el disco positivo completo, que cabe en la caja si
+$H\ge2R$. La segunda impone $x^2+y^2\le X+a$ y cuenta los puntos cuyo
+valor $x^2+y^2-a$ es primo positivo. En ambas sumas $p$ recorre primos.
+
+\begin{teorema}[Especialización de resultados publicados]\label{th:radial}
+Defínase la serie singular $S_R$ mediante el producto absolutamente convergente
+\[
+ S_R=\prod_{\ell\nmid 2R}\left(1+\frac{\chi(\ell)}{\ell(\ell-1)}\right)
+     \prod_{\substack{\ell\mid R\\\ell>2}}\left(1-\frac{\chi(\ell)}{\ell}\right).
+\]
+Se tiene $S_R=e^\gamma K_4(R)$. Para cualquier $A>0$, al crecer $R$,
+\[
+ T^+(R)=\pi S_R\operatorname{Li}(4R^2)+O_A\big(4R^2/(\log(4R^2))^A\big).
+\]
+Para cada $R$ fijo, al crecer $X$,
+\[
+ T^-_R(X)\sim\pi S_R\operatorname{Li}(X).
+\]
+En la caja gaussiana $[-H,H]^2$, para $R$ fijo,
+$B_R(H)\asymp_R H^2/\log H$. La multiplicidad media por primo distinto,
+$B_R(H)/V_R(H)$, es de orden $\sqrt{\log H}$.
+\end{teorema}
+\begin{proof}
+Cuando $\ell\nmid 2R$ la tabla de la sección 1 da el primer factor.
+Para $\ell\mid R$ impar el factor normalizado vale $1-1/\ell$ si se
+descompone y $1+1/\ell$ si es inerte. Para $\ell=2$ vale uno. Esto prueba
+la identidad con $K_4(R)$. En la fórmula publicada de Hardy--Littlewood
+para un primo más dos cuadrados, probada incondicionalmente por Linnik,
+la serie singular se escribe \cite[ec.~(1.2)]{BGLM}
+\[
+ \prod_\ell\left(1+\frac{\chi(\ell)}{\ell(\ell-1)}\right)
+ \prod_{\ell\mid a}\frac{(\ell-1)(\ell-\chi(\ell))}
+                            {\ell^2-\ell+\chi(\ell)} .
+\]
+En cada divisor de $a$ se simplifica a $1-\chi(\ell)/\ell$, también para
+$\ell=2$. Tomar $a=4R^2$ y el error de Assing, Blomer y Li
+\cite[teorema 1.2]{ABL} da la primera estimación. La convención sobre los
+ejes cambia el conteo en exactamente cuatro si $4R-1$ es primo y en cero
+en otro caso: de $(2R-|x|)(2R+|x|)=p$ resulta $|x|=2R-1$.
+El origen produce un compuesto. El error absorbe esta diferencia.
+
+Para el segundo signo usamos \cite[teorema 2.2 y ec.~(2.1)]{ABL}
+con signo $+1$, desplazamiento fijo $f=a$, extremo inferior cero y los
+caracteres primitivos de conductores $1$ y $4$, la unidad y $\chi$.
+Son distintos y $X+a\asymp X$. La convolución es $r_2/4$ por la fórmula
+de Jacobi. En esta especialización $\mu(4)=0$, $\mu(1)=1$ y
+$4L(1,\chi)=\pi$. El factor $c(\chi,a)$ de los autores es precisamente
+el producto $S_R$. Se obtiene
+\[
+ \sum_{n\le X}\Lambda(n)\,r_2(n+a)=\pi S_R X+O_{A,R}(X/(\log X)^A).
+\]
+Las potencias primas de exponente al menos dos aportan
+$O_{R,\varepsilon}(X^{1/2+\varepsilon}\log^2 X)$ por
+$r_2(m)\le4\tau(m)\ll_\varepsilon m^\varepsilon$.
+La sumación parcial para retirar $\log p$ prueba el equivalente radial.
+
+Para $H^2>a+2$, los discos inscrito y circunscrito dan
+\[
+ T^-_R(H^2-a)\le B_R(H)\le T^-_R(2H^2-a).
+\]
+Puesto que $\operatorname{Li}(t)\sim t/\log t$, el cociente de $B_R(H)$
+por $\pi S_R H^2/\log(H^2)$ tiene límite inferior al menos uno y límite
+superior a lo sumo dos. Esto determina el orden en la caja. Dividir por
+el orden de $V_R(H)$ dado por Iwaniec en la sección anterior da el de la
+multiplicidad media.
+\end{proof}
+
+\subsection*{Las fluctuaciones observables al cambiar de radio}
+El teorema anterior permite interpretar la ley de la sección~\ref{sec:ley}
+en términos de puntos con valor primo. Denotemos por $M_1$ el primer momento
+de $Z_4$ y por $S_1=e^\gamma K_4(1)$ la serie singular en $R=1$.
+Para $R$ uniforme entre $1$ y $T$, se tiene
+\[
+ \frac{T^+(R)}{\pi S_1\operatorname{Li}(4R^2)}
+ \ \xrightarrow[T\to\infty]{\rm ley}\ Z_4^*,\qquad
+ \sum_{R\le T}T^+(R)\sim\frac{2\pi S_1 M_1}{3}
+                         \frac{T^3}{\log T}.
+\]
+En efecto, al dividir la primera estimación del teorema~\ref{th:radial} por
+$\pi S_1\operatorname{Li}(4R^2)$ la diferencia con $Z_4(R)$ es
+$O_A((\log(2R))^{1-A})$ cuando $R$ crece. Con $A>1$ tiende a cero y,
+por consiguiente, también tiende a cero en probabilidad al elegir el radio
+uniformemente hasta $T$. Esto prueba la afirmación en ley.
+
+Para la segunda afirmación se usa
+$\sum_{R\le u} S_R=S_1 M_1 u+o(u)$ y la sumación parcial con el peso
+creciente $w(u)=\operatorname{Li}(4u^2)$. El resultado es
+$S_1 M_1\int_1^T w(u)\,du+o(T^3/\log T)$: en la fórmula de sumación
+parcial el error $o(u)$ contribuye $o(Tw(T))$, ya que $w'\ge0$.
+Como $w(u)\sim 2u^2/\log u$, la integral equivale a
+$2T^3/(3\log T)$. La suma de los errores de la fórmula de primos es
+$O_A(T^3/(\log T)^A)$, separando $R\le\sqrt T$ del resto.
+Esta deducción identifica qué fluctuación persiste después de dividir el
+conteo por su escala radial. No presupone independencia entre los primos
+representados en radios consecutivos.
+
+
+\subsection*{Comprobaciones finitas que distinguen las tres regiones}
+Con $R=5$ y el signo $x^2+y^2-100$, la columna de la caja cuenta
+todos sus puntos y la última columna cuenta una sola vez cada primo que
+aparece en ella. Los discos están cortados en norma por $H^2$ y $2H^2$.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$H$ & Disco inscrito & Caja & Disco circunscrito & Distintos en caja\\\midrule
+12&24&32&64&4\\
+24&160&200&328&23\\
+48&616&768&1128&86\\\bottomrule
+\end{tabular}
+\end{center}
+Para el otro signo y radios $R=50,100$ los discos positivos completos dan
+$2476$ y $8488$ puntos, frente a $246$ y $803$ valores primos distintos.
+El verificador coteja cada primo con su multiplicidad exacta por divisores.
+Los ejemplos son controles de las convenciones de conteo.
+
 
 \section{Evaluación de la expresión histórica}
 Para el número de clases $h$ y el número de unidades $w$, el programa del borrador calcula
@@ -166,8 +369,50 @@ $D$ & $h$ & $w$ & $E_D$ (redondeado)\\\midrule
 \end{tabular}
 \end{center}
 Los ocho primeros casos son los enumerados por el programa original. Los últimos tres son controles de esta edición, dos con $h=2$. El borrador daba $0.4626\ldots$, $0.72248736\ldots$ y $0.848857\ldots$ para $D=3,4,7$. Los dos métodos de evaluación de $L(1,\chi)$ concuerdan con error absoluto inferior a $10^{-74}$ a la precisión de trabajo. El archivo \texttt{constantes.csv} conserva 26 cifras significativas.
-\section{Alcance y cuestiones abiertas}
-La estimación simultánea llega a cotas de criba subpotenciales en el rango demostrado. Para radio fijo, los valores primos positivos de $f_R$ forman un conjunto finito. Para el signo contrario se conocen las cotas anteriores. Queda por obtener aquí una fórmula asintótica con multiplicidades y estudiar la primalidad positiva en un régimen de radio creciente. Falta definir cualquier estadística alternativa para la que $E_D$ sea una constante de densidad y demostrar esa identificación. También sigue sin identificarse la selección completa de los once casos anunciados en la versión histórica. El factor $w^{-1}$ por sí solo no explica las variaciones de $E_D$, como muestran los valores con $w=2$.
-\paragraph{Referencias.} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$}, 2.ª ed., Wiley, 2013, para formas reducidas y discriminantes. H. Davenport, \emph{Multiplicative Number Theory}, 3.ª ed., Springer, 2000, para fórmulas de clase y productos sobre primos.
-H. Iwaniec, \emph{Primes represented by quadratic polynomials in two variables}, Acta Arithmetica 24 (1974), 435--459, \href{https://doi.org/10.4064/aa-24-5-435-459}{teorema 1(ii)}.
+\section{Alcance del manuscrito}
+El cociente $16/21$ al cambiar el radio gaussiano de $1$ a $5$ excluye la
+identificación del número histórico $E_D$, que sólo depende de $D$, con la
+constante de esta criba para todos los radios. La tabla histórica requiere
+además las correcciones numéricas de la sección anterior. Su interpretación
+para otra estadística exigiría especificar la población, el peso y el orden
+de los límites. Los tres casos que completaban los once del borrador siguen
+sin identificarse en el programa conservado.
+
+La fórmula radial para primos gaussianos es un antecedente publicado.
+Aquí se relacionan sus factores con los de la criba y se deducen la ley y
+la media de los conteos al variar $R$. La prioridad de estas deducciones
+para la sucesión particular $4R^2$ requiere cotejo bibliográfico.
+En la caja gaussiana a radio fijo, los discos dan el orden con multiplicidad.
+Un equivalente con coeficiente geométrico exacto en esa caja requiere
+control de la distribución angular u otro argumento para el dominio cuadrado.
+También merece revisión el caso de una caja que recorte el disco positivo al
+crecer $R$. La estimación de área de la criba controla divisores pequeños y
+por sí sola no cuenta primos. La extensión de la correspondencia explícita
+a una norma de clase principal para discriminante general debe tener en cuenta
+la multiplicidad por unidades y la selección de clase de ideales; Fogels
+estudió primos desplazados y normas de clases de ideales \cite{Fogels}.
+Estas cuestiones delimitan lo que falta en este manuscrito.
+
+\begin{thebibliography}{9}
+\bibitem{ABL} E. Assing, V. Blomer y J. Li,
+\emph{Uniform Titchmarsh divisor problems}, Advances in Mathematics 393 (2021), 108076.
+\href{https://doi.org/10.1016/j.aim.2021.108076}{Artículo}.
+\bibitem{BGLM} V. Blomer, L. Grimmelt, J. Li y S. L. Rydin Myerson,
+\emph{Additive problems with almost prime squares}, Geometric and Functional Analysis
+33 (2023), 1173--1242. \href{https://doi.org/10.1007/s00039-023-00635-w}{Artículo, ecuación (1.2)}.
+\bibitem{Cox} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$},
+2.ª ed., Wiley, 2013.
+\bibitem{Davenport} H. Davenport, \emph{Multiplicative Number Theory},
+3.ª ed., Springer, 2000.
+\bibitem{EW} P. Erd\H{o}s y A. Wintner,
+\emph{Additive arithmetical functions and statistical independence},
+American Journal of Mathematics 61 (1939), 713--721.
+\href{https://static.renyi.hu/~p_erdos/1939-01.pdf}{Texto original}.
+\bibitem{Fogels} E. Fogels, \emph{On shifted primes}, Acta Arithmetica 27 (1975), 333--352.
+\href{https://doi.org/10.4064/aa-27-1-333-352}{Texto original}.
+\bibitem{Iwaniec} H. Iwaniec,
+\emph{Primes represented by quadratic polynomials in two variables},
+Acta Arithmetica 24 (1974), 435--459.
+\href{https://doi.org/10.4064/aa-24-5-435-459}{Teorema 1(ii)}.
+\end{thebibliography}
 \end{document}

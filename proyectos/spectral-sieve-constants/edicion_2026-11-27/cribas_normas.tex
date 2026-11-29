@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[provide=*,spanish]{babel}
+\setlength{\emergencystretch}{1em}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{teorema}{Teorema}
+\newcommand{\OO}{\mathcal O_K}
+\newcommand{\F}{\mathbb F}
+\title{Cribas sobre normas cuadráticas imaginarias\\[4pt]\large Factores locales, dependencia del radio y revisión numérica}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Para un radio entero fijo y la retícula completa de enteros de un cuerpo cuadrático imaginario se calcula la densidad de exclusión simultánea de divisores primos hasta una cota. El producto normalizado converge también cuando la caja y la cota de criba crecen juntas con $\log z\,\log\log z=o(\log H)$. La dependencia del radio da una varianza límite estrictamente positiva. Para radio fijo se distingue el conjunto finito de valores primos positivos de $4R^2-N(c)$ del conjunto infinito de primos representados por su opuesto. Si crecen radio y caja, la parte positiva de la criba adquiere un factor de área. Se recalcula por dos vías el valor de la expresión histórica asociada al discriminante y se corrigen las tres cifras visibles del borrador.
+\end{abstract}
+\section{Qué se cuenta}
+Sea $-D$ un discriminante fundamental negativo, $K=\mathbb Q(\sqrt{-D})$ y $1,\omega$ una base entera. Para $R\in\mathbb Z_{>0}$ escribimos $f_R(c)=4R^2-N_{K/\mathbb Q}(c)$.
+Para $H\in\mathbb N$ tomamos los $(2H+1)^2$ puntos $c=x+y\omega$ con $|x|,|y|\le H$. Sea $A_R(H,z)$ la proporción de puntos para los cuales ningún primo $p\le z$ divide $f_R(c)$. La variable contada es el punto de la retícula, con sus multiplicidades de norma.
+\begin{teorema}
+Si $\chi(p)=(\frac{-D}{p})$ es el símbolo de Kronecker y $\nu_p$ cuenta las soluciones de $N(c)=4R^2$ en $\OO/p\OO$, entonces
+\[
+\begin{array}{c|ccc}
+ &\chi(p)=1&\chi(p)=-1&\chi(p)=0\\\hline
+p\nmid2R&p-1&p+1&2p\\
+p\mid2R&2p-1&1&p
+\end{array}
+\]
+Para $z$ fijo se cumple $\lim_{H\to\infty}A_R(H,z)=\prod_{p\le z}(1-\nu_p/p^2)$ y
+\[
+\lim_{z\to\infty}\log z\lim_{H\to\infty} A_R(H,z)
+=e^{-\gamma}\prod_p\frac{1-\nu_p/p^2}{1-1/p}>0 .
+\]
+\end{teorema}
+\begin{proof}
+En el caso descompuesto el álgebra residual es $\F_p\times\F_p$ y la norma es el producto. Para cada valor objetivo no nulo hay $p-1$ elecciones del primer factor, que determinan el segundo. Para cero se obtiene la unión de los dos ejes de cardinal $2p-1$. En el caso inerte la norma multiplicativa de $\F_{p^2}$ es $u\mapsto u^{p+1}$, sobreyectiva por ciclicidad y con núcleo de orden $p+1$. Sólo el cero tiene norma cero.
+
+En el caso ramificado el álgebra es $\F_p[\epsilon]/(\epsilon^2)$ y el determinante de la multiplicación por $a+b\epsilon$ es $a^2$. Para objetivo cero se impone $a=0$ y $b$ es libre. Para objetivo no nulo el primo es impar, $a=\pm 2R$ y $b$ sigue libre. Esto también explica por qué el caso ramificado sobre $2$ siempre entra en la segunda fila.
+
+Con $m=\prod_{p\le z}p$, cada clase de coordenadas módulo $m$ tiene proporción límite $m^{-2}$ en la caja. El teorema chino del resto da el primer producto. Para $p\nmid 2RD$ el factor normalizado es
+\[
+1+\frac{\chi(p)}{p(p-1)} .
+\]
+Las desviaciones respecto de uno son absolutamente sumables. Todos los factores excepcionales son positivos por la tabla (el caso $2p$ sólo ocurre para $p>2$). El teorema del producto de Mertens, $\prod_{p\le z}(1-1/p)\sim e^{-\gamma}/\log z$, da el límite indicado.
+\end{proof}
+\paragraph{Un contraste exacto.} En $\mathbb Q(i)$ el primo $5$ se descompone. Al pasar de $R=1$ a $R=5$ sólo cambia su factor y el cociente entre los límites es $(1-9/25)/(1-4/25)=16/21$. Una expresión que dependa únicamente de $D$ no puede dar ambos límites.
+\section{La caja y la cota de criba pueden crecer juntas}
+Escribamos $L=2H+1$, $a_p=\nu_p/p^2$, $\lambda=\sum_{p\le z}a_p$ y $P_R(z)=\prod_{p\le z}(1-a_p)$.
+\begin{teorema}
+Para todo entero par $k\ge2$ con $z^k\le L$,
+\[
+ |A_R(H,z)-P_R(z)|\le \frac{\lambda^k}{k!}
+       +3\frac{z^k}{L}e^\lambda .
+\]
+Si $z\to\infty$ y $\log z\,\log\log z=o(\log H)$, entonces $A_R(H,z)/P_R(z)\to1$ uniformemente en el radio y en el discriminante. Para cada campo y radio fijos, $\log z\,A_R(H,z)$ tiende a la misma constante positiva que en el teorema anterior. Por ejemplo, se admite $z=\exp((\log H)^\alpha)$ para todo $0<\alpha<1$ fijo.
+\end{teorema}
+\begin{proof}
+Para un conjunto $S$ de primos hasta $z$, sean $d=\prod_{p\in S}p$ y $a(S)=\prod_{p\in S}a_p$. Por el teorema chino del resto existen $d^2a(S)$ clases de pares de coordenadas en las que todos los primos de $S$ dividen el valor. Cada coordenada en una clase determinada aparece $L/d+\delta$ veces con $|\delta|\le1$. Si $d\le L$, el error de la proporción de la intersección frente a $a(S)$ está acotado por
+\[
+ a(S)\big(2d/L+(d/L)^2\big)\le 3a(S)d/L .
+\]
+Las desigualdades de Bonferroni en los órdenes $k-1$ y $k$ encierran la proporción buscada entre las dos sumas alternadas truncadas. En un modelo de sucesos independientes de probabilidades $a_p$, las mismas sumas encierran a $P_R(z)$ y su diferencia es $\sum_{|S|=k}a(S)\le\lambda^k/k!$. En cualquiera de las sumas, el paso de la caja al modelo independiente cuesta a lo sumo
+$3(z^k/L)\prod_{p\le z}(1+a_p)\le3(z^k/L)e^\lambda$. Esto da la cota finita.
+
+La tabla local da $a_p\le2/p$ y $a_2\le3/4$. Por Mertens $\lambda\le 2\log\log z+O(1)$. Además $P_R(z)\gg(\log z)^{-2}$ uniformemente: para $p\ge5$, $\log(1-a_p)=-a_p+O(p^{-2})$, y los dos factores pequeños están separados de cero. Tomemos el menor entero par $k\ge24\log\log z$ para $z$ grande. Por la hipótesis, $z^k=H^{o(1)}$. Como $k!\ge(k/e)^k$, el primer error es a lo sumo $(e\lambda/k)^k\le(1/3)^k$ para $z$ suficientemente grande. Ambos errores son $o((\log z)^{-2})$. La cota inferior del producto permite dividir y concluir.
+\end{proof}
+
+\section{Qué cambia al promediar los radios}
+Denotemos por $K_D(R)$ el límite positivo de la criba normalizada y por $b_p$ el cociente $K_D(p)/K_D(1)$ para $p$ impar. Dividiendo las dos filas de la tabla local se obtiene
+\[
+ b_p=\begin{cases}
+ (p-1)^2/(p^2-p+1),&\chi(p)=1,\\
+ (p^2-1)/(p^2-p-1),&\chi(p)=-1,\\
+ (p-1)/(p-2),&\chi(p)=0.
+ \end{cases}
+ \qquad K_D(R)=K_D(1)\prod_{\substack{p\mid R\\p>2}} b_p .
+\]
+El exponente de cada divisor primo desaparece del cociente. El objetivo $4R^2$ ya se anula módulo dos para todo radio.
+\begin{teorema}
+Para $j=1,2$ y un campo fijo, existe el siguiente promedio:
+\[
+ M_j=\lim_{T\to\infty}\frac1T\sum_{R\le T}
+       \left(\frac{K_D(R)}{K_D(1)}\right)^j
+ =\prod_{p>2}\left(1+\frac{b_p^j-1}{p}\right).
+\]
+La varianza límite $M_2-M_1^2$ es estrictamente positiva.
+\end{teorema}
+\begin{proof}
+Al desarrollar el producto sobre $p\mid R$ se obtiene una suma sobre divisores impares libres de cuadrados $d\mid R$ con coeficiente $g_j(d)=\prod_{p\mid d}(b_p^j-1)$. La tabla da $b_p=1+O(1/p)$ y, por tanto, $\sum_d|g_j(d)|/d=\prod_{p>2}(1+|b_p^j-1|/p)<\infty$. Para cada $d$, el peso de su contribución es $\lfloor T/d\rfloor/T\le1/d$ y tiende a $1/d$. La convergencia dominada prueba el producto. Con $u=1/p$, la diferencia entre el factor local de $M_2$ y el cuadrado del de $M_1$ es $u(1-u)(b_p-1)^2$. Todos estos factores son positivos y $b_p\ne1$ para cualquier primo impar. Dividir los dos productos convergentes prueba $M_2/M_1^2>1$.
+\end{proof}
+
+\section{Primos positivos, primos en valor absoluto y cambio de radio}
+Fijemos el campo y su base entera. Escribamos $Q(x,y)=N(x+y\omega)$, forma positiva definida de discriminante $-D$. Para $R$ fijo, $f_R>0$ exige $Q(x,y)<4R^2$, una elipse acotada. El número de puntos con $f_R$ primo positivo se estabiliza exactamente en cuanto la caja contiene esa elipse. Su densidad, incluso tras multiplicar por $\log H$, es cero.
+
+En los enteros de Gauss, $H\ge2R$ basta. La siguiente tabla cuenta puntos enteros y además identifica cuántos valores primos positivos diferentes producen.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$R$ & Puntos con $f_R>0$ & Primos distintos & Puntos con $f_R$ primo\\\midrule
+1&9&2&8\\
+2&45&3&20\\
+5&305&8&56\\
+10&1245&20&176\\
+25&7825&80&736\\\bottomrule
+\end{tabular}
+\end{center}
+El verificador coteja la enumeración con $r_2(n)=4\sum_{d\mid n}\chi_{-4}(d)$ para $n\ge1$ y $r_2(0)=1$, agrupando por $n=4R^2-f_R$.
+
+\subsection*{Qué se sabe para el signo contrario}
+Para $g_R=-f_R$ la conclusión cambia. Sea $V_R(H)$ el número de primos positivos \emph{distintos} entre los $g_R(x,y)$ de la caja y $B_R(H)$ el número de puntos de la caja que los producen. Para cada $R$ y campo fijos,
+\[
+ V_R(H)\asymp_{K,R,\omega}\frac{H^2}{(\log H)^{3/2}},\qquad
+ V_R(H)\le B_R(H)\ll_{K,R,\omega}\frac{H^2}{\log H}.
+\]
+La primera comparación aplica el teorema 1(ii) de Iwaniec. En efecto, $Q-4R^2$ es primitivo porque el coeficiente de $x^2$ es uno. Es irreducible sobre los racionales, ya que una factorización en formas afines daría una factorización racional de su parte cuadrática de discriminante negativo. Las dos derivadas son linealmente independientes por el determinante no nulo de la forma. Con $y=0$ y $x$ impar se obtienen impares positivos arbitrariamente grandes. El discriminante cuadrático es $-D$ y el segundo invariante de Iwaniec vale $(-D)(-4R^2)=4DR^2\ne0$. Por su teorema, los primos representados hasta $X$ tienen orden $X/(\log X)^{3/2}$. Hay constantes $c,C>0$ tales que $c(x^2+y^2)\le Q(x,y)\le C(x^2+y^2)$. Para $H$ grande, cualquier representación de un primo hasta $cH^2/2$ cae en la caja; a la inversa, en ella $g_R\le2CH^2$. Esta comparación transfiere las dos cotas a $V_R(H)$.
+
+Damos la cota superior con multiplicidades para distinguir ambas preguntas. Para $d$ libre de cuadrados ponga $a_d=\prod_{p\mid d}a_p$, $g(d)=\prod_{p\mid d}a_p/(1-a_p)$, y $a_1=g(1)=1$. Trunque en $Z=\lfloor L^{1/10}\rfloor$, con $L=2H+1$. Todas las sumas en $d,e,r$ de este párrafo son sobre enteros libres de cuadrados hasta $Z$. Para pesos reales $\lambda_1=1$, el indicador de supervivencia a los primos hasta $Z$ está acotado por $(\sum_{d\mid g_R(x,y)}\lambda_d)^2$. En su promedio, el término principal es
+\[
+ \sum_{d,e}\lambda_d\lambda_e a_{[d,e]}
+   =\sum_r\frac{y_r^2}{g(r)},\qquad
+ y_r=\sum_{r\mid d}\lambda_d a_d .
+\]
+La identidad resulta de $a_{[d,e]}=a_da_e/a_{(d,e)}$ y $1/a_{(d,e)}=\sum_{r\mid(d,e)}1/g(r)$. Tome $G=\sum_rg(r)$, $y_r=\mu(r)g(r)/G$ y recupere $\lambda_d a_d=\sum_{d\mid r}\mu(r/d)y_r$ por inversión de Möbius. Se obtiene $\lambda_1=1$, término principal $1/G$ y $|\lambda_d|\le1/a_d\le d^2$. La estimación de clases en la caja para $[d,e]\le Z^2$ acota el error total por $3Z^8/L$, sumando a lo sumo $Z^2$ pares.
+
+Fuera de los divisores de $2RD$, en primos descompuestos $p g(p)=1-1/(p^2-p+1)$ y en inertes $pg(p)>1$. Los factores excepcionales son positivos. El producto de $\min(1,pg(p))$ es por tanto positivo y $g(d)\gg_{K,R}1/d$. Hasta $t$ hay al menos $\lfloor t\rfloor-t\sum_{k\ge2} k^{-2}$ enteros libres de cuadrados, por exclusión de múltiplos de cuadrados. La suma parcial da $G\gg\log Z$. Así, la proporción superviviente es $O(1/\log H)$. Para un primo $g_R\le Z$, la forma satisface $Q\le4R^2+Z$, con $O_{K,R,\omega}(Z+1)$ puntos. Todos los primos mayores sobreviven y se obtiene la cota para $B_R(H)$. En particular, también la densidad ordinaria de puntos con $|f_R|$ primo es cero. Estas cotas no identifican un equivalente asintótico para el número de puntos con multiplicidad.
+
+\subsection*{El factor de área cuando crece el radio}
+Sea $\Omega_{H,R}=[-H,H]^2\cap\{Q<4R^2\}$ y sea $A_R^+(H,z)$ la proporción en la caja completa que sobrevive a la criba y pertenece a $\Omega_{H,R}$. En el mismo régimen $\log z\log\log z=o(\log H)$ con $z\to\infty$ se cumple
+\[
+ \frac{A_R^+(H,z)}{P_R(z)}
+ = \frac{\operatorname{area}(\Omega_{H,R})}{(2H+1)^2}+o(1).
+\]
+Para verlo, en cada clase de pares módulo $d\le L$, el número de puntos en $\Omega_{H,R}$ es $\operatorname{area}(\Omega_{H,R})/d^2+O(H/d+1)$. En efecto, cada corte horizontal es un intervalo cuya cuenta en una clase difiere de su longitud dividida por $d$ en a lo sumo dos. Se suman $O(H/d+1)$ filas. La longitud del corte, prolongada por cero, es unimodal por convexidad y tiene variación total a lo sumo $4H$. Su suma en una progresión de paso $d$ difiere de la integral dividida por $d$ en a lo sumo esa variación, comparando cada celda con uno de sus extremos. Al multiplicar por las $d^2a_d$ clases permitidas para una intersección de divisibilidades y dividir por $L^2$, el error es $O(a_d d/L)$. Las dos sumas de Bonferroni de la sección anterior tienen ahora el mismo factor de área en los términos principales y el mismo orden de error. Esto prueba la fórmula, con error aditivo uniforme en $R$.
+
+Si $R/H\to r>0$ en un campo fijo, el factor de área tiende a $\operatorname{area}([-1,1]^2\cap\{Q<4r^2\})/4$, pues la frontera tiene área nula. En los enteros de Gauss con $R/H\to1/4$ es $\pi/16$. El resultado cuenta valores positivos sin divisores pequeños y conserva la multiplicidad de los puntos de la retícula.
+
+\section{Evaluación de la expresión histórica}
+Para el número de clases $h$ y el número de unidades $w$, el programa del borrador calcula
+\[
+E_D=\frac{2\pi e^{-\gamma}}{w\sqrt D}
+\sqrt{\frac{L(1,\chi)}{\zeta(2)}}\prod_{p\mid D}\frac p{p-1}.
+\]
+El número de clases se obtiene enumerando las formas primitivas reducidas de discriminante $-D$ con $|b|\le a\le c$, escogiendo $b\ge0$ en las fronteras. Se usa $L(1,\chi)=2\pi h/(w\sqrt D)$ y se contrasta mediante
+\[
+L(1,\chi)=-D^{-1}\sum_{a=1}^{D}\chi(a)\psi(a/D).
+\]
+En efecto, al agrupar la serie en clases módulo $D$ los términos constantes de la expansión en fracciones simples de la digamma $\psi$ se cancelan por $\sum_a\chi(a)=0$.
+\begin{center}
+\begin{tabular}{rrrc}\toprule
+$D$ & $h$ & $w$ & $E_D$ (redondeado)\\\midrule
+3 & 1 & 6 & 0.3087005614 \\
+4 & 1 & 4 & 0.6094091800 \\
+7 & 1 & 2 & 0.6608337925 \\
+11 & 1 & 2 & 0.4439327188 \\
+19 & 1 & 2 & 0.2827384537 \\
+43 & 1 & 2 & 0.1486232681 \\
+67 & 1 & 2 & 0.1056680635 \\
+163 & 1 & 2 & 0.0537651510 \\
+8 & 1 & 2 & 1.0248999898 \\
+15 & 2 & 2 & 0.8480409210 \\
+20 & 2 & 2 & 0.9112792746 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Los ocho primeros casos son los enumerados por el programa original. Los últimos tres son controles de esta edición, dos con $h=2$. El borrador daba $0.4626\ldots$, $0.72248736\ldots$ y $0.848857\ldots$ para $D=3,4,7$. Los dos métodos de evaluación de $L(1,\chi)$ concuerdan con error absoluto inferior a $10^{-74}$ a la precisión de trabajo. El archivo \texttt{constantes.csv} conserva 26 cifras significativas.
+\section{Alcance y cuestiones abiertas}
+La estimación simultánea llega a cotas de criba subpotenciales en el rango demostrado. Para radio fijo, los valores primos positivos de $f_R$ forman un conjunto finito. Para el signo contrario se conocen las cotas anteriores. Queda por obtener aquí una fórmula asintótica con multiplicidades y estudiar la primalidad positiva en un régimen de radio creciente. Falta definir cualquier estadística alternativa para la que $E_D$ sea una constante de densidad y demostrar esa identificación. También sigue sin identificarse la selección completa de los once casos anunciados en la versión histórica. El factor $w^{-1}$ por sí solo no explica las variaciones de $E_D$, como muestran los valores con $w=2$.
+\paragraph{Referencias.} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$}, 2.ª ed., Wiley, 2013, para formas reducidas y discriminantes. H. Davenport, \emph{Multiplicative Number Theory}, 3.ª ed., Springer, 2000, para fórmulas de clase y productos sobre primos.
+H. Iwaniec, \emph{Primes represented by quadratic polynomials in two variables}, Acta Arithmetica 24 (1974), 435--459, \href{https://doi.org/10.4064/aa-24-5-435-459}{teorema 1(ii)}.
+\end{document}
