@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Predicción de fragmentación en redes tróficas\\[3pt]\large De 54 comunidades de Zúrich a 12 redes de AquaNet}
+\author{Colección de investigaciones de Robert Duan Montoya Cardona}
+\date{27 de noviembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+En 54 sitios de Zúrich comprobamos si seis descriptores de perfiles de distancia mejoran una regresión que ya emplea once propiedades clásicas de la red. Al retirar del entrenamiento los diez sitios de composición más parecida al evaluado, la mejora del $R^2$ para la fragmentación simulada por eliminación aleatoria es $0.0686$. La extensión empeora la predicción de las dos variables ambientales medidas. En una segunda prueba entrenamos solo en Zúrich y evaluamos doce redes de AquaNet. Para la retirada aleatoria, añadir los perfiles reduce el error externo con tres semillas. La ventaja depende de cómo se formula la predicción. Al calcular una referencia combinatoria por componentes iniciales y ajustar sólo la pérdida adicional, los perfiles aumentan el error externo para las tres semillas aleatorias y para el grado inicial.
+\end{abstract}
+\section{Datos y diseño}
+Perrelet et al. midieron la composición local mediante ADN ambiental y construyeron las redes tróficas filtrando una red regional de interacciones potenciales. El expediente de octubre contiene once descriptores clásicos por sitio y seis de perfiles de distancia para la representación simetrizada. Los tres desenlaces de fragmentación cuantifican el tamaño relativo del mayor componente tras retirar nodos en simulaciones. Los dos desenlaces observados son la fracción de suelo gris y la variable de dióxido de nitrógeno.
+
+En la matriz de abundancias original agrupamos los dos registros de cada sitio. Sean $A_i$ los taxones con abundancia positiva en al menos uno de los dos. Para cada uno de los 1431 pares publicamos los conteos de intersección y unión, que determinan la similitud de Jaccard $|A_i\cap A_j|/|A_i\cup A_j|$. Se conserva el conjunto de 54 sitios. No se emplea la variable respuesta para seleccionar los sitios de entrenamiento.
+
+Cada sitio se predice una vez bajo tres protocolos. En el primero se entrena en los otros 53. En el segundo se excluyen además los diez sitios de mayor similitud con el evaluado resolviendo empates por número de sitio ascendente. En el tercero se excluyen diez sitios por sorteo reproducible (semilla $20261127+i$ para el sitio $i$). Estos dos últimos entrenamientos tienen 43 sitios. El sorteo es un control de tamaño de muestra con una realización por sitio.
+
+Conservamos la penalización ridge $\alpha=30$ del estudio previo. En cada ajuste, se centran los predictores y se dividen por su desviación estándar poblacional en los sitios de entrenamiento. El intercepto queda libre y la matriz normalizada $X$ satisface $(X^\top X+30I)\widehat b=X^\top(y-\bar y)$. Se agrupan las 54 predicciones externas al ajuste para calcular $R^2=1-\sum_i(y_i-\widehat y_i)^2/\sum_i(y_i-\bar y)^2$. Los 54 errores reutilizan sitios de entrenamiento, por lo que no son 54 réplicas independientes del experimento.
+\section{Resultados}
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+ &\multicolumn{2}{c}{Excluir diez similares}&\multicolumn{2}{c}{$\Delta R^2$ de control}\\
+Respuesta & Clásico & Con firma & Otros 53 & Excluir diez al azar\\\midrule
+Retirada aleatoria & .8012 & .8698 & +.0437 & +.0418\\
+Grado recalculado & .8401 & .8572 & +.0126 & +.0103\\
+Grado inicial & .7750 & .7895 & +.0133 & +.0090\\
+Fracción de suelo gris & -.1636 & -.2104 & -.0430 & -.0675\\
+Dióxido de nitrógeno & .0045 & -.0646 & -.0373 & -.0363\\\bottomrule
+\end{tabular}
+\end{center}
+La dirección del cambio coincide en los tres protocolos para cada desenlace. En el caso de retirada aleatoria ambos modelos pierden precisión al excluir sitios similares, y el clásico pierde más. La diferencia entre modelos crece aun cuando el rendimiento absoluto baja. Un $R^2$ negativo indica mayor suma de errores que la referencia constante dada por la media usada en el denominador.
+
+La revisión reproduce el ajuste mediante factorización de Cholesky y lo coteja con una implementación independiente de estandarización y regresión ridge. Los valores agrupados coinciden a nueve decimales en las quince comparaciones. Las cifras del informe de octubre usan 25 particiones repetidas de cinco pliegues y corresponden a un protocolo distinto.
+\section{Transferencia de Zúrich a AquaNet}
+En una segunda prueba fijamos los coeficientes con los 54 sitios de Zúrich y predecimos las doce redes de AquaNet seleccionadas para el estudio de octubre, dos de cada uno de seis hábitats. Ninguna de ellas interviene en el ajuste, la estandarización ni la elección de la penalización. La selección histórica de estas doce redes limita la generalización. Las redes de prueba tienen entre 19 y 65 nodos y las de entrenamiento entre 67 y 116. Todas las predicciones externas implican extrapolar en tamaño.
+
+Representamos cada red mediante un grafo simple no dirigido. En Zúrich retiramos las diez categorías de recursos del protocolo original y en AquaNet los nodos con atributo \texttt{ECO} igual a 2. Conservamos los nodos elegibles que quedan aislados tras este filtrado. Para esta comparación usamos seis predictores clásicos comunes a ambas colecciones: número de nodos, número de aristas, densidad, coeficiente de variación de los grados, número de componentes y distancia media. A los pares desconectados les asignamos una unidad más que la mayor distancia finita del grafo. El modelo ampliado añade seis resúmenes de las dos primeras iteraciones del operador de perfiles. Para una matriz $D$ simétrica de diagonal nula, su primera iteración tiene diagonal nula y entradas
+\[
+ T(D)_{ij}=\frac{1}{n-2}\sum_{k\ne i,j}|D_{ik}-D_{jk}|,\qquad i\ne j .
+\]
+Usamos media y desviación poblacional de los pares en cada iteración, divididas por la distancia media original, la proporción de ceros de la primera y el cociente entre las dos medias iteradas. El verificador coteja estos seis descriptores con los del expediente de octubre para las 66 redes.
+
+Para cada fracción $f$ en $F=\{0.05,0.10,0.15,0.20,0.25,0.30\}$ retiramos $k_f=\max(1,\lfloor nf\rfloor)$ nodos. El score $Y$ es el promedio en $F$ del tamaño del mayor componente superviviente dividido por el número \emph{inicial} de nodos. Un valor grande indica mayor conectividad residual. La retirada dirigida sigue el grado inicial decreciente y desempata por orden de nodo. Para la aleatoria promediamos 80 permutaciones por red y semilla. Cada permutación se reutiliza en las seis profundidades. Las tres semillas miden sensibilidad al sorteo en las mismas redes.
+
+\subsection*{Cotas y sensibilidad de la predicción}
+Tras retirar $k_f$ nodos sobreviven $n-k_f\ge1$. El mayor componente contiene entre uno y $n-k_f$ nodos. Al promediar se obtiene
+\[
+  L_n=\frac1n\ \le Y\le\
+  U_n=\frac{1}{6}\sum_{f\in F}\frac{n-k_f}{n}.
+\]
+La misma desigualdad vale para el promedio de permutaciones. Para toda predicción $p$, su proyección $p^*=\min(U_n,\max(L_n,p))$ cumple $|Y-p^*|\le |Y-p|$. En el intervalo ambos errores coinciden. Fuera de él, el extremo más próximo a $p$ se encuentra entre $p$ e $Y$. La proyección mejora o conserva el error de cada modelo por separado. El orden entre dos modelos puede cambiar.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{$R^2$ directo}&\multicolumn{2}{c}{$R^2$ con cotas}\\
+Escenario & Clásico & Con perfiles & Clásico & Con perfiles\\\midrule
+Grado inicial & $-1.1306$ & $-1.5824$ & .8341 & .9104\\
+Azar, semilla 20261010 & .4786 & .7208 & .5125 & .8064\\
+Azar, semilla 20261127 & .4872 & .7550 & .4931 & .7845\\
+Azar, semilla 260919   & .4352 & .7304 & .4469 & .7786\\\bottomrule
+\end{tabular}
+\end{center}
+En la primera semilla aleatoria la raíz del error cuadrático medio (RMSE) baja de $0.02146$ a $0.01570$ con los perfiles. Mejoran siete de las doce predicciones directas. Por grado inicial, el RMSE directo sube de $0.18242$ a $0.20083$. Ambos modelos exceden el techo en las mismas seis redes. Al imponer las cotas en ambos, el RMSE baja de $0.05090$ a $0.03741$ al añadir los perfiles: mejoran cuatro redes, empeoran dos y empatan las seis que alcanzan el techo. Usar solo el techo como predictor da un RMSE de $0.14490$ por grado y $0.02871$ en la primera semilla aleatoria. La evaluación con cotas se añadió tras observar las extrapolaciones y constituye un análisis de sensibilidad exploratorio.
+\clearpage
+\section{Referencia exacta por componentes iniciales}
+El mayor componente tras una retirada siempre queda contenido en un
+componente del grafo inicial. Sean $s_1,\ldots,s_m$ sus tamaños
+iniciales y $Z_i$ los números de nodos retirados de cada uno.
+Entonces el tamaño $G$ del mayor componente final satisface
+\[
+ G\le B=\max_i(s_i-Z_i)\le\min\{\max_i s_i,n-k\}.
+\]
+La primera cota corresponde al caso en que los supervivientes de cada
+componente inicial siguen conectados. Es una igualdad si cada componente
+inicial es completo. La desigualdad vale para cualquier grafo.
+Para la retirada por grado, el orden inicial determina los $Z_i$ y
+permite calcular $B$ en cada profundidad.
+
+Para la retirada aleatoria uniforme de $k$ nodos, $B$ tiene una
+distribución combinatoria exacta. Para un entero $h$,
+\[
+ \Pr(B\le h)=
+ \frac{[q^k]\displaystyle\prod_{i=1}^m
+       \sum_{j=\max(0,s_i-h)}^{\min(k,s_i)}
+          \binom{s_i}{j}q^j}{\binom{n}{k}}.
+\]
+En efecto, $s_i-Z_i\le h$ equivale a $Z_i\ge s_i-h$.
+Dentro del componente $i$ hay $\binom{s_i}{j}$ maneras de retirar
+$j$ nodos. La multiplicación combina componentes disjuntos y el
+coeficiente de grado $k$ impone el total de retiradas. Si
+$U=\min(\max_i s_i,n-k)$, la esperanza es
+$\mathbb E B=U-\sum_{h=0}^{U-1}\Pr(B\le h)$, por la identidad
+de suma de colas de una variable entera. Se calculan los coeficientes
+por convoluciones truncadas a grado $k$ con aritmética entera.
+Cada prefijo de una permutación uniforme tiene la distribución
+anterior. Por linealidad, la esperanza del promedio en las seis
+profundidades es la media de sus esperanzas, aun cuando se reuse
+la permutación.
+
+Dividimos $B$ por $n$ y promediamos las seis profundidades para dar
+una referencia dirigida $b$ y, usando $\mathbb E B$, una referencia
+aleatoria $b$. Esta última acota la esperanza de la verdadera
+conectividad residual. Un promedio de un número finito de
+permutaciones puede superar esa referencia.
+El límite uniforme dado por $\min(\max_i s_i,n-k)$ sí vale para
+cada permutación. En la muestra de AquaNet ningún promedio simulado
+superó la referencia esperada.
+
+\subsection*{Cuánto añaden los perfiles al separar la pérdida interna}
+Se repite la transferencia con los mismos 54 sitios de entrenamiento,
+las mismas 12 redes de evaluación y $\alpha=30$. Se comparan la
+referencia por sí sola, el ajuste de $Y$ y el ajuste del déficit
+$b-Y$. En este último caso la predicción es
+$b-\widehat{(b-Y)}$. Los modelos clásicos y ampliados reciben los
+mismos límites físicos. Para grado se usa la cota dirigida $b$ como
+techo y para azar, la cota uniforme por componentes iniciales.
+El límite inferior sigue siendo $1/n$. La referencia se calcula
+a partir de los grafos antes de simular la fragmentación.
+Esta comparación es retrospectiva.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+ & &\multicolumn{2}{c}{Ajuste directo de $Y$}
+    &\multicolumn{2}{c}{Ajuste del déficit}\\
+Escenario & Referencia & Clásico & Perfiles & Clásico & Perfiles\\\midrule
+Grado inicial & .13203 & .05090 & .03741 & .04486 & .05138\\
+Azar, 20261010 & .01849 & .02075 & .01308 & .01133 & .01162\\
+Azar, 20261127 & .01937 & .02127 & .01387 & .01116 & .01144\\
+Azar, 260919   & .01825 & .02237 & .01416 & .01148 & .01213\\\bottomrule
+\end{tabular}
+\end{center}
+
+La tabla da RMSE en las doce redes. En la primera semilla aleatoria,
+añadir los perfiles al ajuste directo baja el error de $0.02075$ a
+$0.01308$. El ajuste del déficit con los descriptores clásicos baja
+hasta $0.01133$. En ese modelo, añadir los perfiles sube el error a
+$0.01162$. La misma inversión en el orden de los modelos se observa
+para las otras dos semillas y para grado inicial.
+
+Como sensibilidad se omite por turno un hábitat de la evaluación,
+sin cambiar el entrenamiento. Entre las 18 comparaciones aleatorias
+(tres semillas por seis omisiones), los perfiles reducen el RMSE
+directo en las 18 y el del déficit en una. Por grado inicial,
+lo reducen en cinco de las seis omisiones en el ajuste directo y
+en una en el del déficit. Las omisiones comparten redes. Estas
+comparaciones miden cuánto cambia el resultado al retirar un
+hábitat de la tabla.
+
+\section{Qué queda abierto}
+La exclusión dentro de Zúrich usa composición taxonómica. La prueba de AquaNet evalúa una segunda colección para una respuesta simulada, derivada del mismo grafo que los predictores. El diseño es retrospectivo y seis hábitats aportan solo dos redes cada uno. Falta comprobar la retirada dirigida y la comparación por componentes en una colección seleccionada de antemano. También queda pendiente contrastar los pronósticos con pérdidas de especies o cambios poblacionales observados. Los intervalos históricos remuestrean errores ya calculados por sitio, con modelos compartidos entre predicciones. Su interpretación se limita a esa colección de errores. Una inferencia poblacional necesitaría un diseño de muestreo y de validación que tratara la dependencia entre comunidades.
+\paragraph{Fuentes.}
+Perrelet et al. (2025), \emph{Ecology Letters}, \href{https://doi.org/10.1111/ele.70212}{artículo original}. La matriz de presencia usada para las exclusiones procede de \texttt{taxamat.csv} en el \href{https://github.com/KPerrelet/Urban_food_webs}{repositorio de los autores}, objeto Git \texttt{33ee89ba1c9154367731bd2fe703c10c8f2b8ea3}. Los descriptores y respuestas son los archivos \texttt{metricas\_54\_sitios.csv} y \texttt{fragilidad\_escenarios\_54.csv} del expediente de octubre.
+Los doce GraphML proceden del \href{https://github.com/davtorre/AquaNet}{repositorio AquaNet}; el archivo histórico \texttt{aquanet\_12\_redes.csv} identifica cada objeto Git. El verificador \texttt{verificar\_aquanet.py} reproduce los 28 resultados de la tabla ampliada. La opción \texttt{-{}-fuentes} recupera los objetos originales y regenera predictores y respuestas de las 66 redes. El verificador \texttt{verificar\_componentes.py} reproduce las veinte comparaciones de la revisión por componentes y permite cotejar las cotas con los mismos grafos de origen.
+\end{document}

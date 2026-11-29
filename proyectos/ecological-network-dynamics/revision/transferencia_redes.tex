@@ -5,15 +5,15 @@
 \usepackage{lmodern,amsmath,amssymb,booktabs}
 \usepackage[margin=26mm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\title{Predicción de fragmentación en redes tróficas\\[3pt]\large De 54 comunidades de Zúrich a 12 redes de AquaNet}
+\title{Predicción de fragmentación en redes tróficas\\[3pt]\large Transferencia de Zúrich a AquaNet y a diez arroyos}
 \author{Colección de investigaciones de Robert Duan Montoya Cardona}
-\date{27 de noviembre de 2026}
+\date{28 de noviembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-En 54 sitios de Zúrich comprobamos si seis descriptores de perfiles de distancia mejoran una regresión que ya emplea once propiedades clásicas de la red. Al retirar del entrenamiento los diez sitios de composición más parecida al evaluado, la mejora del $R^2$ para la fragmentación simulada por eliminación aleatoria es $0.0686$. La extensión empeora la predicción de las dos variables ambientales medidas. En una segunda prueba entrenamos solo en Zúrich y evaluamos doce redes de AquaNet. Para la retirada aleatoria, añadir los perfiles reduce el error externo con tres semillas. La ventaja depende de cómo se formula la predicción. Al calcular una referencia combinatoria por componentes iniciales y ajustar sólo la pérdida adicional, los perfiles aumentan el error externo para las tres semillas aleatorias y para el grado inicial.
+¿Mejoran los perfiles de distancia la predicción de conectividad tras una pérdida simulada de nodos? Entrenamos en 54 sitios de Zúrich y comparamos dos colecciones externas. En doce redes de AquaNet, añadir seis perfiles mejora el ajuste directo acotado y empeora el ajuste del déficit respecto a una referencia por componentes. En diez arroyos de Cheddar, con el modelo y el protocolo fijados antes del cálculo, el resultado directo se invierte: para la primera semilla aleatoria el RMSE pasa de 0.01034 a 0.11763. Al predecir el déficit ambos modelos dan 0.00393, frente a 0.00021 de la referencia sola. Una identidad lineal explica el cambio de formulación antes de proyectar. Una cuenta exacta en una red con un aislado permite distinguir la cota en cada simulación de su valor esperado.
 \end{abstract}
 \section{Datos y diseño}
-Perrelet et al. midieron la composición local mediante ADN ambiental y construyeron las redes tróficas filtrando una red regional de interacciones potenciales. El expediente de octubre contiene once descriptores clásicos por sitio y seis de perfiles de distancia para la representación simetrizada. Los tres desenlaces de fragmentación cuantifican el tamaño relativo del mayor componente tras retirar nodos en simulaciones. Los dos desenlaces observados son la fracción de suelo gris y la variable de dióxido de nitrógeno.
+Perrelet et al.~\cite{perrelet} midieron la composición local mediante ADN ambiental y construyeron las redes tróficas filtrando una red regional de interacciones potenciales. El expediente de octubre contiene once descriptores clásicos por sitio y seis de perfiles de distancia para la representación simetrizada. Los tres desenlaces de fragmentación cuantifican el tamaño relativo del mayor componente tras retirar nodos en simulaciones. Los dos desenlaces observados son la fracción de suelo gris y la variable de dióxido de nitrógeno.
 
 En la matriz de abundancias original agrupamos los dos registros de cada sitio. Sean $A_i$ los taxones con abundancia positiva en al menos uno de los dos. Para cada uno de los 1431 pares publicamos los conteos de intersección y unión, que determinan la similitud de Jaccard $|A_i\cap A_j|/|A_i\cup A_j|$. Se conserva el conjunto de 54 sitios. No se emplea la variable respuesta para seleccionar los sitios de entrenamiento.
 
@@ -65,7 +65,6 @@ Azar, semilla 260919   & .4352 & .7304 & .4469 & .7786\\\bottomrule
 \end{tabular}
 \end{center}
 En la primera semilla aleatoria la raíz del error cuadrático medio (RMSE) baja de $0.02146$ a $0.01570$ con los perfiles. Mejoran siete de las doce predicciones directas. Por grado inicial, el RMSE directo sube de $0.18242$ a $0.20083$. Ambos modelos exceden el techo en las mismas seis redes. Al imponer las cotas en ambos, el RMSE baja de $0.05090$ a $0.03741$ al añadir los perfiles: mejoran cuatro redes, empeoran dos y empatan las seis que alcanzan el techo. Usar solo el techo como predictor da un RMSE de $0.14490$ por grado y $0.02871$ en la primera semilla aleatoria. La evaluación con cotas se añadió tras observar las extrapolaciones y constituye un análisis de sensibilidad exploratorio.
-\clearpage
 \section{Referencia exacta por componentes iniciales}
 El mayor componente tras una retirada siempre queda contenido en un
 componente del grafo inicial. Sean $s_1,\ldots,s_m$ sus tamaños
@@ -150,9 +149,172 @@ en una en el del déficit. Las omisiones comparten redes. Estas
 comparaciones miden cuánto cambia el resultado al retirar un
 hábitat de la tabla.
 
-\section{Qué queda abierto}
-La exclusión dentro de Zúrich usa composición taxonómica. La prueba de AquaNet evalúa una segunda colección para una respuesta simulada, derivada del mismo grafo que los predictores. El diseño es retrospectivo y seis hábitats aportan solo dos redes cada uno. Falta comprobar la retirada dirigida y la comparación por componentes en una colección seleccionada de antemano. También queda pendiente contrastar los pronósticos con pérdidas de especies o cambios poblacionales observados. Los intervalos históricos remuestrean errores ya calculados por sitio, con modelos compartidos entre predicciones. Su interpretación se limita a esa colección de errores. Una inferencia poblacional necesitaría un diseño de muestreo y de validación que tratara la dependencia entre comunidades.
-\paragraph{Fuentes.}
-Perrelet et al. (2025), \emph{Ecology Letters}, \href{https://doi.org/10.1111/ele.70212}{artículo original}. La matriz de presencia usada para las exclusiones procede de \texttt{taxamat.csv} en el \href{https://github.com/KPerrelet/Urban_food_webs}{repositorio de los autores}, objeto Git \texttt{33ee89ba1c9154367731bd2fe703c10c8f2b8ea3}. Los descriptores y respuestas son los archivos \texttt{metricas\_54\_sitios.csv} y \texttt{fragilidad\_escenarios\_54.csv} del expediente de octubre.
-Los doce GraphML proceden del \href{https://github.com/davtorre/AquaNet}{repositorio AquaNet}; el archivo histórico \texttt{aquanet\_12\_redes.csv} identifica cada objeto Git. El verificador \texttt{verificar\_aquanet.py} reproduce los 28 resultados de la tabla ampliada. La opción \texttt{-{}-fuentes} recupera los objetos originales y regenera predictores y respuestas de las 66 redes. El verificador \texttt{verificar\_componentes.py} reproduce las veinte comparaciones de la revisión por componentes y permite cotejar las cotas con los mismos grafos de origen.
+\section{Prueba externa fijada antes del cálculo: diez arroyos}
+La comparación de AquaNet plantea una pregunta contrastable: si los ajustes
+se conservan, ¿vuelve a mejorar la predicción directa al añadir perfiles en
+otra colección? Se eligió el objeto \texttt{pHWebs} distribuido con
+Cheddar \cite{cheddar}. Layer et al.\ estudiaron veinte redes de arroyos a
+lo largo de un gradiente de pH \cite{layer}. El objeto distribuido contiene
+diez redes y se incluyen las diez. La selección del objeto, su versión,
+el filtro de nodos, las semillas, el criterio de error y los modelos quedaron
+escritos en un protocolo local antes de calcular sus resultados.
+La selección se hizo después de conocer AquaNet. Se trata de una comprobación
+externa con datos históricos, sin registro prospectivo independiente.
+
+\subsection*{Del archivo original a las predicciones}
+En cada arroyo se retiraron del grafo inicial las dos categorías de materia
+orgánica particulada, fina y gruesa. Se conservaron productores, consumidores
+y nodos aislados. La simplificación, las seis profundidades, los seis
+descriptores clásicos, los seis de perfiles y la penalización son los de la
+transferencia anterior. El empate por grado conserva el orden del archivo.
+Por red y semilla se generaron 80 permutaciones independientes, reutilizando
+cada una en las seis profundidades. Los coeficientes y la estandarización
+proceden exclusivamente de los 54 sitios de Zúrich. Cada arroyo tiene
+el mismo peso al calcular la raíz del error cuadrático medio (RMSE).
+
+Los tamaños van de 19 a 85 nodos: nueve arroyos son menores que el mínimo
+de Zúrich (67). El décimo está dentro del intervalo de tamaños de Zúrich.
+La densidad de los arroyos va de 0.393 a 0.573; en Zúrich va de 0.100 a
+0.159. Nueve arroyos tienen un solo componente y uno tiene dos, frente a
+4--16 en Zúrich. También quedan fuera del intervalo de entrenamiento, en
+las diez redes, el coeficiente de variación de grados, la distancia media
+y la proporción de ceros del primer perfil. Estos contrastes documentan
+la extrapolación. Aislar la responsabilidad de una propiedad concreta
+requeriría otro diseño.
+
+\subsection*{Cuánto cambia el error externo}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+& & \multicolumn{2}{c}{Ajuste directo} & \multicolumn{2}{c}{Ajuste del déficit}\\
+Escenario & Referencia & Clásico & Perfiles & Clásico & Perfiles\\\midrule
+Grado inicial & .013505 & .013505 & .136595 & .013505 & .022914\\
+Azar, 20261010 & .000214 & .010341 & .117631 & .003934 & .003934\\
+Azar, 20261127 & .000127 & .014655 & .118687 & .003508 & .004201\\
+Azar, 260919   & .000054 & .012933 & .121941 & .004039 & .004159\\\bottomrule
+\end{tabular}
+\end{center}
+Son RMSE después de aplicar los límites físicos de cada red. Para la
+retirada aleatoria, el ajuste directo con perfiles empeora en cada uno
+de los diez arroyos, con cada semilla. Al predecir el déficit, ambos modelos
+empatan en los diez con la primera semilla; los dos proyectan todas sus
+predicciones al techo permitido para cada permutación. En las otras dos
+semillas empatan en nueve y el modelo ampliado empeora en uno. La referencia
+sola tiene menor RMSE que los cuatro ajustes en las tres realizaciones.
+La retirada por grado inicial también cambia el balance de AquaNet:
+al añadir perfiles al ajuste directo mejoran una red, empatan tres y
+empeoran seis. Para el déficit empatan nueve y empeora una. Ninguna de las
+diez omisiones individuales de un arroyo cambia estas comparaciones
+agregadas en favor de los perfiles (un empate se conserva).
+
+\subsection*{Qué cambia matemáticamente al ajustar el déficit}
+Sea $P_X(u)$ el vector de predicciones ridge en un conjunto externo dadas
+las respuestas de entrenamiento $u$, un diseño fijo $X$, un intercepto
+sin penalizar y la misma penalización positiva. Denotemos por $b_{\rm tr}$
+y $b_{\rm ext}$ las referencias por componentes de entrenamiento y prueba.
+Las predicciones antes de proyectar satisfacen la identidad
+\[
+ \widehat y_{\rm def}-\widehat y_{\rm dir}
+       = b_{\rm ext}-P_X(b_{\rm tr})=:\delta_X .
+\]
+En efecto, si $Z$ y $Z_*$ son los predictores de entrenamiento y prueba
+estandarizados con el entrenamiento, entonces
+\[
+ P_X(u)=\bar u\,\mathbf1+
+ Z_*(Z^\top Z+\alpha I)^{-1}Z^\top(u-\bar u\,\mathbf1).
+\]
+Es una aplicación lineal de $u$. Al desarrollar
+$b_{\rm ext}-P_X(b_{\rm tr}-y_{\rm tr})$ se obtiene la identidad.
+Con $e=y_{\rm ext}-\widehat y_{\rm dir}$ y $m$ redes de prueba, la
+disminución del error cuadrático medio antes de proyectar es exactamente
+$(2e^\top\delta_X-\|\delta_X\|^2)/m$. Así, el cambio de formulación
+depende del error con que ese diseño extrapola la propia referencia y de
+su alineación con el error directo. Las identidades se comprueban en los
+dos diseños y los cuatro escenarios. La proyección posterior puede igualar
+predicciones distintas, como ocurre en la primera semilla.
+
+\subsection*{Un promedio simulado puede superar el techo en esperanza}
+Este diagnóstico se añadió al ver una discrepancia en Bere Stream. Sus
+componentes iniciales tienen 63 y 1 nodos. Para una permutación uniforme
+de los 64 nodos, sea $U$ la posición del nodo aislado y sea $k$ una de las
+seis profundidades. En todas ellas el mayor componente inicial conserva
+más de un nodo. Su número de supervivientes es
+\[
+ B_k=64-k-1+\mathbf 1_{\{U\le k\}}.
+\]
+La media del indicador es $k/64$. La covarianza entre los indicadores de dos profundidades vale $\min(j,k)/64-jk/64^2$, ya que la intersección exige
+$U\le\min(j,k)$. Si $B^\circ$ es la media de los seis $B_k$ dividida por
+64 y $K=(3,6,9,12,16,19)$, se obtiene exactamente
+\[
+ b=\mathbb E B^\circ=\frac{6699}{8192},\qquad
+ \operatorname{Var}(B^\circ)=\frac{\displaystyle\sum_{j,k\in K}
+        \bigl(\min(j,k)/64-jk/64^2\bigr)}{(6\cdot64)^2}
+     =\frac{4501}{201326592}.
+\]
+La desviación estándar de la media de $B^\circ$ en 80 permutaciones
+independientes es $0.000529$. Este valor describe el muestreo del techo.
+
+Sean $\overline Y$ y $\overline B^\circ$ las medias simuladas de la
+conectividad y de su techo por permutación usando los mismos sorteos.
+Como $Y\le B^\circ$ en cada realización, el estimador
+$\widetilde Y=b+\overline Y-\overline B^\circ$ siempre es a lo sumo $b$
+y tiene esperanza $\mathbb E Y$, por linealidad.
+Para la primera semilla $\overline Y=0.818294$ y $b=0.817749$.
+Aquí $\overline B^\circ=0.818327$ y $\widetilde Y=0.817716$.
+La desigualdad por permutación se cumple en los 80 sorteos.
+Una reducción de varianza por esta corrección depende de la covarianza de
+ambas cantidades. Los RMSE de la tabla mantienen el desenlace especificado
+en el protocolo.
+
+\section{Alcance de los resultados}
+En AquaNet, para el ajuste directo acotado, los perfiles mejoraron el
+RMSE agregado en cuatro escenarios. En los diez arroyos ese mismo ajuste
+empeora en los cuatro. El ejemplo sostiene una conclusión restringida:
+el beneficio observado en la primera transferencia depende de la colección
+y de cómo se usa la referencia estructural. En los arroyos la referencia
+sola resulta especialmente precisa para las retiradas aleatorias aquí
+simuladas. La prueba incorpora redes más densas, con menos componentes y
+una resolución taxonómica propia. No estima por separado esos efectos.
+
+La respuesta en ambas colecciones externas se deriva del grafo que
+también genera los predictores. La observación temporal de pérdidas de
+especies o de cambios poblacionales, y la evaluación entre comunidades
+comparables en tamaño, densidad y criterios de construcción, siguen
+pendientes. Los trabajos de Dunne et al.\ sobre robustez trófica
+\cite{dunne} miden extinciones secundarias; nuestro desenlace mide
+conectividad del grafo simetrizado. Dentro de Zúrich, añadir perfiles
+empeoró los dos desenlaces ambientales medidos. Las semillas repiten
+simulaciones sobre las mismas comunidades. Los resultados por omisión
+y las comparaciones por red son descriptivos. Para inferir un efecto
+poblacional hace falta un diseño que trate la dependencia entre redes.
+
+\subsection*{Datos y reproducción}
+Las matrices de Zúrich proceden del \href{https://github.com/KPerrelet/Urban_food_webs}{repositorio de Perrelet et al.};
+el objeto Git de la matriz taxonómica es
+\texttt{33ee89ba1c9154367731bd2fe703c10c8f2b8ea3}.
+Los doce grafos de \href{https://github.com/davtorre/AquaNet}{AquaNet}
+se identifican por objeto Git en el expediente histórico.
+Los diez arroyos proceden del objeto \texttt{pHWebs.RData} de
+\href{https://github.com/quicklizard99/cheddar/blob/c2fea5ff5b22e95d46d5c63baffe4b2301b80ad2/data/pHWebs.RData}{Cheddar}.
+El protocolo conserva la versión y el criterio de inclusión. Cada fila
+de las tablas de reproducción identifica el arroyo y el escenario.
+Los verificadores reconstruyen las tablas desde los resúmenes conservados.
+La opción \texttt{-{}-fuentes} del verificador de arroyos descarga el
+objeto original, comprueba su huella y repite la preparación de datos y
+las simulaciones. La guía de dictamen detalla las dependencias.
+
+\begin{thebibliography}{9}
+\bibitem{layer} K. Layer, J. O. Riede, A. G. Hildrew y G. Woodward (2010).
+\emph{Food web structure and stability in 20 streams across a wide pH gradient}.
+Advances in Ecological Research 42, 265--299.
+\href{https://doi.org/10.1016/B978-0-12-381363-3.00005-8}{Artículo}.
+\bibitem{cheddar} L. N. Hudson et al. (2013).
+\emph{Cheddar: analysis and visualisation of ecological communities in R}.
+Methods in Ecology and Evolution. \href{https://doi.org/10.1111/2041-210X.12005}{Artículo}.
+\bibitem{dunne} J. A. Dunne, R. J. Williams y N. D. Martinez (2002).
+\emph{Network structure and biodiversity loss in food webs: robustness increases
+with connectance}. Ecology Letters 5, 558--567.
+\href{https://doi.org/10.1046/j.1461-0248.2002.00354.x}{Artículo}.
+\bibitem{perrelet} K. Perrelet et al. (2025). Estudio de las redes urbanas
+de Zúrich, Ecology Letters. \href{https://doi.org/10.1111/ele.70212}{Artículo}.
+\end{thebibliography}
 \end{document}
