@@ -13,7 +13,7 @@ Se busca el supremo de la probabilidad de que |U + V| alcance un umbral bajo ind
 | Lista de candidatos para el supremo | La edición anterior prueba que bastan dos bordes y, cuando es admisible, la primera raíz de una ecuación escalar. Los candidatos son realizables con leyes explícitas. |
 | Clasificación por radicales | Para p = a/b reducido, la rama interior tiene grado a+b y monodromía simétrica. En el intervalo permitido hay solución por radicales y comparaciones para 1, 1/2 y 1/3. |
 | Serie y error de truncamiento | El teorema 9.1 proporciona los coeficientes, el radio de convergencia y un intervalo determinista para el valor óptimo. Se aplica a todo exponente real en (0, 1]. La comparación con los dos bordes se conserva al acotar el valor interior. |
-| Clasificación diferencial | El teorema 9.2 prueba una ecuación diferencial algebraica de primer orden y caracteriza exactamente los exponentes para los que la rama interior satisface una ecuación diferencial lineal con coeficientes polinómicos. El parámetro p y el momento A se mantienen fijos. |
+| Clasificación diferencial | El teorema 9.2 prueba una ecuación diferencial algebraica de primer orden y caracteriza exactamente los exponentes para los que la rama interior satisface una ecuación diferencial lineal con coeficientes polinómicos. El parámetro p y el momento A se mantienen fijos, con 0 < A < 1 para el valor interior sin normalizar. |
 
 ## Cómo revisar las dos pruebas
 

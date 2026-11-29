@@ -10,7 +10,7 @@ Si dos variables independientes U y V tienen, respectivamente, un segundo moment
 
 El óptimo se obtiene al comparar dos valores de borde y, cuando es admisible, un solo valor interior. La edición del 28 de noviembre da una serie de coeficientes positivos para calcular ese valor interior. Determina su radio exacto de convergencia y una cota del error tras cualquier número de términos. Con A = 1/4, B = 1/10 y p = 1/√2, los primeros 18 términos y una cota racional del resto encierran la probabilidad óptima entre **0,3261217481 y 0,3261219415**.
 
-El valor de la rama interior satisface, para cada p, una ecuación diferencial algebraica de primer orden. Admite una ecuación diferencial **lineal** con coeficientes polinómicos en B exactamente cuando p es racional. Para p irracional, la prueba identifica infinitos valores de ramificación en las continuaciones complejas de esa misma rama. Los resultados están en los teoremas 9.1 y 9.2.
+Con 0 < A < 1 fijo, el valor de la rama interior satisface, para cada p, una ecuación diferencial algebraica de primer orden. Admite una ecuación diferencial **lineal** con coeficientes polinómicos en B exactamente cuando p es racional. Para p irracional, la prueba identifica infinitos valores de ramificación en las continuaciones complejas de esa misma rama. Los resultados están en los teoremas 9.1 y 9.2.
 
 ## Qué está demostrado
 
