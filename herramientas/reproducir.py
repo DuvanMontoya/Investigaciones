@@ -87,6 +87,7 @@ def main():
         run(PROJECTS / "parity-resonance/revision", "verificar_signos.py")
         run(PROJECTS / "daoi-independence/revision", "verificar_daoi.py")
         run(PROJECTS / "daoi-independence/revision", "verificar_optimo.py")
+        run(PROJECTS / "daoi-independence/revision", "verificar_serie.py")
 
         closure = PROJECTS / "certified-integration-closure"
         checks = closure / "principal/anc"

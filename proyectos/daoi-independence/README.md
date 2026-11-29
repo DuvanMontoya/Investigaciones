@@ -1,8 +1,16 @@
-# Desigualdad Algebraica de Independencia
+# Desigualdad algebraica bajo independencia
 
-¿Cuál es la mayor probabilidad de que la suma de dos variables independientes alcance un umbral si conocemos el segundo momento de una y un momento de orden p de la otra?
+Edición para revisión externa del 28 de noviembre de 2026
 
-[Leer el artículo revisado (PDF)](revision/desigualdad_independencia.pdf) · [Fuente LaTeX](revision/desigualdad_independencia.tex)
+[PDF revisado, 17 páginas](revision/desigualdad_independencia.pdf) · [Fuente LaTeX](revision/desigualdad_independencia.tex) · [Guía para el dictamen](REVISION_EXTERNA.md)
+
+Si dos variables independientes U y V tienen, respectivamente, un segundo momento A y un momento absoluto B de orden p, ¿cuál es la mayor probabilidad de que el valor absoluto de su suma alcance uno? Un cambio de escala permite usar cualquier umbral positivo. Se supone 0 < p ≤ 1 y las dos distribuciones pueden ser distintas.
+
+## Resultado principal
+
+El óptimo se obtiene al comparar dos valores de borde y, cuando es admisible, un solo valor interior. La edición del 28 de noviembre da una serie de coeficientes positivos para calcular ese valor interior. Determina su radio exacto de convergencia y una cota del error tras cualquier número de términos. Con A = 1/4, B = 1/10 y p = 1/√2, los primeros 18 términos y una cota racional del resto encierran la probabilidad óptima entre **0,3261217481 y 0,3261219415**.
+
+El valor de la rama interior satisface, para cada p, una ecuación diferencial algebraica de primer orden. Admite una ecuación diferencial **lineal** con coeficientes polinómicos en B exactamente cuando p es racional. Para p irracional, la prueba identifica infinitos valores de ramificación en las continuaciones complejas de esa misma rama. Los resultados están en los teoremas 9.1 y 9.2.
 
 ## Qué está demostrado
 
@@ -22,6 +30,8 @@ El verificador reproduce las dos filas de valores exactos y de cotas para A = B 
 
 ## Qué sigue abierto
 
-Para exponentes irracionales, la evaluación del candidato interior usa la inversa monótona indicada en el artículo. Su reducción a funciones especiales específicas y la prioridad bibliográfica de la fórmula siguen abiertas.
+Queda por establecer la prioridad bibliográfica de la fórmula exacta bajo estas dos restricciones de momentos. Para los exponentes irracionales también queda abierta la identificación con otras funciones especiales que permitan aprovechar sus métodos de evaluación. El teorema diferencial se refiere al candidato interior con p fijo. En el óptimo global puede dominar un candidato de borde.
 
-[Versión y procedencia](VERSION.md) · [Volver al catálogo](../../README.md)
+[Reproducir los controles](reproducir.py) · [PDF original de noviembre](principal/DAOI_Desigualdad_Algebraica_Independencia.pdf) · [Edición del 27 de noviembre](edicion_2026-11-27/desigualdad_independencia.pdf) · [Huellas de los ocho archivos de origen](ORIGINALES.sha256)
+
+[Procedencia](VERSION.md) · [Volver al catálogo](../../docs/catalogo.html#p30)
