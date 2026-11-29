@@ -221,7 +221,7 @@
   \node[anchor=south west,text width=15.8cm] at ($(current page.south west)+(2.0,2.0)$) {
     {\large\color{white}\textbf{Robert Duan Montoya Cardona}}\\[0.45em]
     {\normalsize\color{white!78}Monografía de investigación exploratoria, autocontenida y reproducible}\\[0.35em]
-    {\normalsize\color{white!62}Edición matemática del 27 de noviembre de 2026}
+    {\normalsize\color{white!62}Edición para revisión externa del 28 de noviembre de 2026}
   };
 \end{tikzpicture}
 \end{titlepage}
@@ -235,7 +235,7 @@
 Este documento distingue estrictamente cuatro niveles: resultados demostrados aquí, consecuencias de teoremas clásicos, cálculos experimentales y conjeturas. Una verificación computacional, por extensa que sea, no reemplaza una demostración. Tampoco se afirma que una formulación sea inédita solo porque no se haya localizado en una búsqueda bibliográfica inicial.
 \end{warningbox}
 
-La construcción geométrica y sus identidades elementales se demuestran completamente. Las fórmulas de conteo basadas en el teorema de las dos sumas de cuadrados también se prueban. La complejidad media se estima por el método de la hipérbola con un resto explícito. Para el semigrupo inerte se utiliza el teorema de Selberg--Delange. La cota superior para salidas primas y la existencia de infinitas salidas con a lo sumo ocho factores son los teoremas~\ref{thm:criba-transmutacion} y~\ref{thm:ocho-factores}. El equivalente de tipo Bateman--Horn sigue siendo conjetural.
+La construcción geométrica y sus identidades elementales se demuestran completamente. Las fórmulas de conteo basadas en el teorema de las dos sumas de cuadrados también se prueban. La complejidad media se estima por el método de la hipérbola con un resto explícito. Para el semigrupo inerte se utiliza el teorema de Selberg--Delange. La cota superior para salidas primas y la existencia de infinitas salidas con a lo sumo ocho factores son los teoremas~\ref{thm:criba-transmutacion} y~\ref{thm:ocho-factores}. Sobre el semigrupo completo, la sección~\ref{sec:ley-inerte} obtiene la distribución normal de los factores y cuenta salidas sin divisores pequeños mediante el teorema de Fouvry y Tenenbaum. El equivalente de tipo Bateman--Horn sigue siendo conjetural.
 
 La idea conductora es sencilla:
 
@@ -287,7 +287,7 @@ Todo divisor primo de \(T(n)\) es \(1\pmod4\). Si la entrada \(n\) está formada
 \[
  \mathfrak T_{\mathrm{par}}\approx0.5384457,
 \]
-y la contrastamos mediante un cálculo exacto hasta \(2\times10^7\). La constante es una propuesta heurística, no un teorema.
+y la contrastamos mediante un cálculo exacto hasta \(2\times10^7\). La constante sigue siendo heurística. Para un entero elegido uniformemente en el semigrupo inerte hasta $X$, demostramos que el número de factores primos de la salida, centrado en $\log\log X$ y dividido por $\sqrt{\log\log X}$, tiene límite normal estándar. El resultado vale con y sin multiplicidad. La criba sobre todo el semigrupo produce además $\gg X/(\log X)^{3/2}$ salidas con a lo sumo ocho factores.
 
 \tableofcontents
 \listoffigures
@@ -1801,7 +1801,7 @@ Esto sugiere el exponente total \((\log X)^{-3/2}\).
 
 \section{Factores locales: beneficio y penalización}
 
-La siguiente derivación es heurística. Su propósito es construir una constante coherente, no demostrar el resultado asintótico.
+Las probabilidades de divisibilidad por cualquier conjunto fijo de primos se deducen del lema~\ref{lem:ft-inerte}. Su combinación en una fórmula para la primalidad exacta es el paso heurístico.
 
 \subsection{Primos escindidos}
 
@@ -1890,7 +1890,7 @@ Esto lleva a la constante
 \end{equation}
 
 \begin{warningbox}
-La fórmula \eqref{eq:Tpar} es una constante heurística propuesta para un problema sobre un conjunto multiplicativo delgado. No es una consecuencia automática del teorema original de Bateman--Horn, porque el parámetro \(n\) no recorre todos los enteros. Su justificación rigurosa requeriría resultados de distribución y criba sobre \(\Iset\).
+La fórmula \eqref{eq:Tpar} es una constante heurística propuesta para un problema sobre un conjunto multiplicativo delgado. No es una consecuencia automática del teorema original de Bateman--Horn, porque el parámetro \(n\) no recorre todos los enteros. El lema~\ref{lem:ft-inerte} demuestra la distribución local que se utiliza en la heurística. La criba del teorema~\ref{thm:criba-semigrupo} alcanza una cota inferior para casi primos. Falta un argumento que aísle las salidas primas.
 \end{warningbox}
 
 \begin{conjecture}[Transmutación prima parabólica]
@@ -1972,7 +1972,7 @@ La desviación relativa \(100\bigl(Q(X)/\mathfrak T_{\mathrm{par}}-1\bigr)\) val
 Por tanto, la tabla constituye evidencia a favor de la escala \(X/(\log X)^{3/2}\), pero todavía es una prueba débil del valor exacto de la constante.
 
 % ============================================================
-\chapter{Qué es realmente valioso investigar}
+\chapter{Distribución de las salidas y problemas abiertos}
 % ============================================================
 
 \section{Separación entre lo clásico y lo potencialmente original}
@@ -1996,24 +1996,12 @@ Rigidez \(\Lam(R)=I(R)\Lam(S(R))\)&Consecuencia elemental de la inercia gaussian
 Constante \(\mathfrak C_{\mathrm{par}}\)&Combinación de valores clásicos con resto por hipérbola&Resultado publicable solo si se acompaña de contexto, errores o generalizaciones\\
 Transformación \(T(n)\)&Norma gaussiana clásica&Base conceptual de la transmutación\\
 Conjetura \eqref{eq:transmutation-conjecture}&No demostrada; heurística híbrida&Dirección genuina de investigación\\
-Ley de Erdős--Kac sobre \(T(n)\), \(n\in\Iset\)&No establecida aquí; requiere literatura especializada&Objetivo doctoral potencial\\
+Ley de Erdős--Kac sobre \(T(n)\), \(n\in\Iset\)&Teorema~\ref{thm:ek-inerte} por distribución en progresiones&Incluye factores con multiplicidad\\
 Generalización a campos cuadráticos&Programa abierto&La dirección con mayor posibilidad de profundidad estructural\\
 \bottomrule
 \end{longtable}
 
-\section{El mejor mensaje científico}
-
-No sería correcto afirmar que durante siglos los matemáticos consideraron a los primos inertes ``malos''. La teoría algebraica de números reconoce desde hace mucho que inercia, escisión y ramificación son comportamientos complementarios.
-
-La afirmación defendible es más precisa:
-
-\begin{insightbox}
-En los problemas de representación como suma de dos cuadrados, los primos inertes aparecen como obstrucciones. En los espectros parabólicos normalizados, esa misma obstrucción se convierte en un principio de conservación: los factores inertes no ramifican el espectro, sino que lo dilatan exactamente. En las normas primitivas \(T(n)\), la inercia excluye divisores y genera una ventaja local para la primalidad.
-\end{insightbox}
-
-Esta dualidad \emph{obstrucción--rigidez} es el relato conceptual más fuerte.
-
-\section{Problemas de investigación ordenados por dificultad}
+\section{Complejidad y salidas casi primas}
 
 La proposición~\ref{prop:resto-momentos} mejora el exponente $2/3$ de la prueba elemental a un resto de escala $\sqrt X$ por una potencia de logaritmo. Queda abierta en este manuscrito la determinación del verdadero orden de las fluctuaciones.
 
@@ -2061,15 +2049,197 @@ Tomamos $z=X^{23/100}$. La criba lineal inferior de Rosser--Iwaniec \cite{OperaC
 \end{proof}
 Los dos teoremas dejan abierta la infinitud de salidas que son ellas mismas primas y el equivalente con la constante propuesta en \eqref{eq:transmutation-conjecture}.
 
-\begin{conjecture}[Erdős--Kac inerte--escindido]
-Al escoger uniformemente \(n\in\Iset\cap[1,X]\), la variable
-\[
- \frac{\omega(T(n))-\log\log X}{\sqrt{\log\log X}}
-\]
-converge en distribución hacia una normal estándar, posiblemente con correcciones en la media y la varianza que deben calcularse a partir de las densidades locales.
-\end{conjecture}
+\section{Distribución de los factores en todo el semigrupo inerte}
+\label{sec:ley-inerte}
+En la edición anterior se propuso una ley de Erdős--Kac para las salidas
+$T(n)=(n^2+1)/2$. El punto que faltaba era controlar, de manera agregada,
+los errores al contar entradas en las clases $n^2\equiv-1\bmod d$.
+El teorema 1.8 de Fouvry y Tenenbaum \cite{FT} proporciona ese control.
+Escribimos $\omega(m)$ para el número de primos distintos que dividen a
+$m$ y $\Omega(m)$ para el conteo con multiplicidad; ambos valen cero en $1$.
 
-Esta formulación es deliberadamente cautelosa: antes de fijar exactamente la media y la varianza es necesario estudiar las correlaciones locales sobre el semigrupo delgado.
+\begin{lemma}[Distribución en módulos escindidos]\label{lem:ft-inerte}
+Sea $I(X)=\#(\Iset\cap[1,X])$ y sea $N_d(X)$ el número de esas entradas
+para las que $d\mid T(n)$. Para todo entero $d$ cuyos factores primos son
+$1\bmod4$, definamos
+\[
+ \rho(d)=2^{\omega(d)},\qquad
+ g(d)=\frac{\rho(d)}{\varphi(d)},\qquad
+ r_d=N_d(X)-I(X)g(d).
+\]
+Para cada $A>0$ y cada $\theta<1/2$ positiva,
+\begin{equation}
+ \sum_{\substack{d\le X^\theta\\p\mid d\Rightarrow p\equiv1(4)}}
+ \frac{|r_d|}{\rho(d)}\ll_{A,\theta}\frac{X}{(\log X)^A}.
+ \label{eq:ft-inerte}
+\end{equation}
+La misma estimación sin el divisor $\rho(d)$ se cumple para esos módulos.
+\end{lemma}
+\begin{proof}
+La función multiplicativa $h(n)=\mathbf1_{\Iset}(n)$ pertenece a la
+clase $\mathcal F(4,1)$ de la definición 1.1 de \cite{FT}. Está acotada
+por la función divisor $\tau_1=1$, y en los primos impares es constante
+en cada clase reducida módulo cuatro. Para los intervalos de la definición
+sirve la sucesión $2,4,8,\ldots$. Si $d$ sólo contiene primos escindidos,
+$(d,4)=1$ y toda entrada inerte es coprima con $d$. Así, el término
+de referencia para una clase reducida es exactamente $I(X)/\varphi(d)$.
+Cada clase reducida tiene un representante coprimo con $4d$ (elegirlo
+impar). Por (1.16) y el teorema 1.8 de los autores, el máximo $E_d$ del
+error absoluto sobre tales clases satisface
+\[
+ \sum_{d\le X^\theta}^{*}E_d\ll_{A,\theta} X/(\log X)^A .
+\]
+El asterisco restringe a módulos escindidos. En efecto, para $X$
+suficientemente grande $X^\theta\le\sqrt X/(\log X)^B$ con el $B$
+del teorema. En cada potencia $p^j$ de un primo escindido hay dos raíces
+de $u^2=-1$: las dos raíces módulo $p$ se levantan de manera única
+porque $2u$ es invertible. El teorema chino del resto da $\rho(d)$
+raíces y $|r_d|\le\rho(d)E_d$. Esto prueba \eqref{eq:ft-inerte}.
+
+Para absorber el número de raíces, la cuenta trivial de una clase y
+$d/\varphi(d)\ll\log(2d)$ dan $E_d\ll X\log(2X)/d$ en este rango.
+El producto de Euler de $\sum_{d\le X}4^{\omega(d)}/d$ queda acotado
+por $\prod_{p\le X}(1+4/(p-1))\ll(\log(2X))^4$. Cauchy--Schwarz da
+\[
+ \sum_d^{*}\rho(d) E_d
+ \le \Big(\sum_d^{*} E_d\Big)^{1/2}
+      \Big(\sum_d^{*}4^{\omega(d)} E_d\Big)^{1/2}.
+\]
+Todas las sumas de esta línea se truncan en $X^\theta$. El primer factor
+admite cualquier ahorro logarítmico y el cuadrado del segundo es
+$O(X(\log(2X))^5)$. Esto prueba la última afirmación.
+\end{proof}
+
+\begin{theorem}[Ley normal de las salidas]\label{thm:ek-inerte}
+Elijamos $n$ uniformemente en $\Iset\cap[1,X]$ y pongamos $L=\log\log X$.
+Para $\nu=\omega$ y para $\nu=\Omega$ se cumple, para todo $t\in\mathbb R$,
+\[
+ \lim_{X\to\infty}
+ \Pr\left(\frac{\nu(T(n))-L}{\sqrt L}\le t\right)
+ =\frac1{\sqrt{2\pi}}\int_{-\infty}^t e^{-u^2/2}\,\dd u .
+\]
+Además $\mathbb E\omega(T(n))=L+O(1)$,
+$\operatorname{Var}(\omega(T(n)))=L+O(\sqrt L)$ y
+$\mathbb E(\Omega(T(n))-\omega(T(n)))=O(1)$.
+\end{theorem}
+\begin{proof}
+Usamos el método de momentos de la criba; véase Granville y Soundararajan
+\cite{GS}. Fijemos un entero $k\ge1$, tomemos $y=X^{1/(8k)}$ y
+escribamos $W=\sum_{p\le y,\ p\equiv1(4)}\mathbf1_{p\mid T(n)}$.
+Compárese con $W^*=\sum_{p\le y,\ p\equiv1(4)} J_p$ para indicadores
+independientes de probabilidades $\beta_p=2/(p-1)$. Para cada
+$j\le2k$, el momento factorial de orden $j$ suma sobre los productos
+de $j$ primos distintos y cuenta cada producto $j!$ veces.
+En el modelo independiente la probabilidad conjunta es $\prod_{p\mid d}\beta_p=g(d)$.
+En el modelo aritmético la diferencia es $r_d/I(X)$.
+Como $d\le y^{2k}=X^{1/4}$, el lema y
+$I(X)\asymp X/\sqrt{\log X}$ acotan la diferencia entre ambos momentos
+factoriales por $O_{k,A}((\log X)^{-A})$ para cualquier $A>0$.
+La misma cota vale para los momentos ordinarios hasta ese orden, mediante
+la identidad entre potencias y factoriales descendentes.
+
+Por Mertens en la progresión $1\bmod4$ y por $\sum_p\beta_p^2<\infty$,
+\[
+ \mu_y=\mathbb E W^*=\log\log y+O(1)=L+O_k(1),\qquad
+ v_y=\operatorname{Var}(W^*)=\mu_y+O(1).
+\]
+La comparación de momentos sigue siendo válida después de centrar en
+$\mu_y$: el desarrollo binomial introduce a lo sumo potencias fijas de
+$1+L$. Para ver el límite normal de los momentos del modelo independiente,
+la cumulante de orden $j$ de una Bernoulli de parámetro $\beta$ es el
+coeficiente de $t^j/j!$ en $\log(1+\beta(e^t-1))$, y es $O_j(\beta)$.
+Las cumulantes se suman por independencia. Tras centrar y normalizar por
+$\sqrt{v_y}$, las dos primeras son cero y uno; cada una de orden $j\ge3$
+es $O_j(L^{1-j/2})$. La identidad entre momentos y cumulantes da los
+momentos gaussianos hasta cualquier orden fijo. El mismo límite vale
+para $(W-L)/\sqrt L$ en todos los momentos hasta $2k$.
+
+Como $T(n)\le X^2$, tiene a lo sumo $16k$ factores primos mayores que
+$y$, aun contando repeticiones. Para $n=1$ el conteo es cero.
+Así $|\omega(T(n))-W|\le16k$. En escala $\sqrt L$ la diferencia es
+$O_k(1/\sqrt L)$. Al expandir la potencia de orden $k$, los momentos
+absolutos inferiores están acotados por el momento par de orden $2k$.
+Se obtiene para el conteo completo el momento gaussiano de orden $k$.
+Como $k$ era arbitrario y la normal está determinada por sus momentos,
+queda probada la primera ley. Tomando un corte con $k=1$ se obtiene
+$\mathbb E\omega=L+O(1)$. Asimismo $\operatorname{Var}(W)=v_y+o(1)$;
+al añadir una variable acotada su covarianza cuesta $O(\sqrt L)$.
+
+Para las repeticiones fijemos ahora $y=X^{1/16}$, $Q=X^{1/4}$.
+Las contribuciones con $p>y$ suman a lo sumo $32$. Para $p\le y$ se
+cuenta una repetición por cada potencia $p^j\mid T(n)$ con $j\ge2$.
+Las potencias $p^j\le Q$ tienen contribución esperada total
+\[
+ \le \sum_{p\equiv1(4)} \sum_{j\ge2}\frac{2}{\varphi(p^j)}+o(1)
+ =\sum_{p\equiv1(4)}\frac{2}{(p-1)^2}+o(1)=O(1)
+\]
+por el lema (los módulos son distintos). Si aparece una potencia mayor
+que $Q$ con $p\le y$, también divide a $T(n)$ la mayor potencia
+$p^b\le Q$, y $p^b>Q/y$. Contando sus dos clases de raíces aun entre
+todos los enteros hasta $X$, la probabilidad de ese suceso para algún
+$p\le y$ es $O(y(Xy/Q+1)/I(X))=O(X^{-1/8}\sqrt{\log X})$.
+La contribución posible en ese suceso es $O(\log X)$, luego su esperanza
+es $o(1)$. Se obtiene $\mathbb E(\Omega-\omega)=O(1)$. Por Markov,
+$(\Omega-\omega)/\sqrt L$ tiende a cero en probabilidad, y la segunda
+ley resulta de la primera.
+\end{proof}
+
+\subsection{Cuántas salidas evitan todos los primos pequeños}
+\begin{theorem}\label{thm:criba-semigrupo}
+Sea $z=X^{23/100}$ y escribamos $P^-(m)$ para el menor divisor primo,
+con $P^-(1)=+\infty$. Para $X$ suficientemente grande,
+\[
+ \#\{n\le X:n\in\Iset,\ P^-(T(n))\ge z\}
+ \asymp\frac{X}{(\log X)^{3/2}}.
+\]
+Cada salida de este conjunto tiene a lo sumo ocho factores primos con
+multiplicidad. Por tanto hay al menos ese orden de magnitud de salidas
+con $\Omega(T(n))\le8$ al recorrer todo el semigrupo.
+\end{theorem}
+\begin{proof}
+En la criba lineal de dimensión uno \cite{OperaCribro}, la masa es ahora
+$I(X)$. Para módulos libres de cuadrados el lema da el término principal
+$I(X)g(d)$ y una suma de errores $O_A(X/(\log X)^A)$ hasta
+$D=X^{49/100}$. El producto $V(z)$, su dimensión y el parámetro
+$s=\log D/\log z=49/23>2$ son los comprobados en la prueba del
+teorema~\ref{thm:ocho-factores}. Las cribas inferior y superior dan cotas
+$(f(s)+o(1))I(X)V(z)$ y $(F(s)+o(1))I(X)V(z)$, respectivamente.
+Aquí $f(s)>0$, $F(s)<\infty$, $V(z)\asymp1/\log z$ y el error anterior
+es despreciable frente a $I(X)V(z)$. Finalmente $z^9>X^2\ge T(n)$.
+La inyectividad de $T$ en los enteros positivos permite contar salidas.
+\end{proof}
+El teorema anterior sobre entradas primas conserva la condición
+$q\equiv3\bmod4$ y la cota inferior $X/(\log X)^2$. Al permitir todas
+las entradas de $\Iset$ se obtiene la cota mayor del teorema
+\ref{thm:criba-semigrupo}. La ley normal describe fluctuaciones centrales.
+La frecuencia exacta de $\Omega=1$ y la constante de
+\eqref{eq:transmutation-conjecture} siguen abiertas.
+
+\subsection{Comprobaciones independientes y alcance numérico}
+Se factorizó $T(n)$ por sus dos clases de raíces para cada primo
+escindido hasta la raíz de la mayor salida. Después de dividir todas
+sus potencias, cualquier resto mayor que uno es primo. La última
+columna usa el corte $X^{23/100}$ y cuenta también $T(1)=1$.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$X$ & $I(X)$ & Media de $\omega$ & Media de $\Omega$ & Primas & Sin factor $<z$\\
+\midrule
+$10^3$ & 201 & 2.09453 & 2.23881 & 41 & 201\\
+$10^4$ & 1680 & 2.40893 & 2.56548 & 258 & 837\\
+$10^5$ & 14902 & 2.63622 & 2.79191 & 1661 & 6213\\
+$10^6$ & 135124 & 2.83236 & 2.98826 & 12146 & 49333\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para todas las 6000 entradas impares menores que 12000 se cotejan la
+pertenencia al semigrupo y, para las elegibles, los factores de la salida
+con factorización directa. Los primeros seis momentos del número de
+divisores entre $5,13,17$ se comparan con los de los indicadores
+independientes enumerando las unidades módulo $5\cdot13\cdot17$.
+La tabla permite reproducir los conteos finitos. La normalidad asintótica
+depende de la estimación de distribución \eqref{eq:ft-inerte}.
+
 
 \section{Generalización a otros campos cuadráticos}
 
@@ -2119,29 +2289,15 @@ Esta observación sugiere una familia de programas:
 \]
 El caso gaussiano \(d=1\) es el laboratorio más sencillo, no el único.
 
-\section{Nivel académico realista}
+\section{Alcance de la criba}
+Los productos locales de un número fijo de condiciones de divisibilidad
+son rigurosos. La ley normal describe el centro de la distribución y la
+criba inferior proporciona salidas con pocos factores. La infinitud
+de salidas primas en el semigrupo y la constante de su frecuencia
+siguen pendientes. También queda por determinar el orden óptimo del
+resto en la suma de complejidades y por desarrollar el espectro para
+otras formas cuadráticas.
 
-\begin{table}[H]
-\centering
-\caption{Posibles alcances académicos.}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{3cm}X}
-\toprule
-Nivel&Resultado razonable\\
-\midrule
-Pregrado&Geometría completa de \(T_k\), espectro \(\Lam(R)\), fórmula exacta, rigidez inerte, algoritmos y experimentos reproducibles.\\
-Maestría&Serie de Dirichlet, constante \(\mathfrak C_{\mathrm{par}}\), términos de error, distribución en progresiones y generalizaciones a otras formas cuadráticas.\\
-Doctorado&Criba sobre \(\Iset\), casi primos, teoremas de distribución para \(T(n)\), ley de Erdős--Kac y constantes híbridas rigurosas.\\
-Frontera abierta&Asintótica completa \eqref{eq:transmutation-conjecture} o infinitud de salidas primas.\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\begin{rigorousbox}
-La cota superior controla el orden máximo del conteo. La criba inferior produce casi primos sobre entradas que ya son primas. Para deducir la constante conjetural se necesitaría además un término principal para la primalidad exacta.
-\end{rigorousbox}
-
-% ============================================================
-\appendix
 \chapter{Verificación computacional}
 El programa de la edición revisada \texttt{verificar\_rigidez.py} comprueba el
 máximo común divisor y el mínimo denominador para todos los radios de 1 a
@@ -2597,17 +2753,15 @@ De esa elección surgieron, de manera encadenada:
 \item una constante heurística \(\mathfrak T_{\mathrm{par}}\) y una conjetura de frontera.
 \end{enumerate}
 
-La idea central puede resumirse así:
-\[
- \boxed{
- \text{la inercia es obstrucción para representar,}
- \quad
- \text{pero conservación para escalar y excluir divisores.}}
-\]
+Para las salidas de entradas inertes, el teorema~\ref{thm:ek-inerte}
+resuelve la pregunta de distribución central formulada en la edición
+anterior. Los teoremas~\ref{thm:ocho-factores} y \ref{thm:criba-semigrupo}
+dan cotas inferiores con dos poblaciones diferentes de entradas. Estos
+resultados utilizan distribución en progresiones y criba lineal. La
+prioridad bibliográfica de la formulación específica para $T(\Iset)$
+requiere cotejo independiente. La conjetura sobre la primalidad exacta
+conserva el estatus indicado en \eqref{eq:transmutation-conjecture}.
 
-El trabajo matemático más prometedor a continuación no consiste en proclamar una revolución histórica, sino en demostrar mejores términos de error, desarrollar una teoría de criba sobre \(\Iset\), estudiar casi primos y generalizar el mecanismo a otros campos cuadráticos. Si esos pasos producen teoremas nuevos, entonces la narrativa geométrica habrá servido como algo más que inspiración: habrá creado una estructura útil para investigar.
-
-% ============================================================
 \begin{thebibliography}{99}
 
 \bibitem{AletheiaFukshanskyGarcia}
@@ -2616,6 +2770,14 @@ S. L. Aletheia-Zomlefer, L. Fukshansky y S. R. Garcia,
 Expositiones Mathematicae 38 (2020), 430--479.
 \href{https://doi.org/10.1016/j.exmath.2019.04.005}{doi:10.1016/j.exmath.2019.04.005}.
 
+\bibitem{FT} É. Fouvry y G. Tenenbaum,
+\emph{Multiplicative functions in large arithmetic progressions and applications},
+Trans. Amer. Math. Soc. 375 (2022), 245--299, definición 1.1, ecuación (1.16)
+y teorema 1.8. \href{https://doi.org/10.1090/tran/8442}{Artículo}.
+\bibitem{GS} A. Granville y K. Soundararajan,
+\emph{Sieving and the Erd\H{o}s--Kac theorem}, en \emph{Equidistribution in Number Theory,
+An Introduction}, NATO Science Series II 237 (2007), 15--27.
+\href{https://dms.umontreal.ca/~andrew/PDF/ErdosKac.pdf}{Texto de los autores}.
 \bibitem{Bombieri65} E. Bombieri, \emph{On the large sieve}, Mathematika 12 (1965), 201--225. \url{https://doi.org/10.1112/S0025579300005313}.
 \bibitem{IvicMom} A. Ivi\'c, \emph{The Riemann Zeta-Function}, capítulo 5, estimación clásica del cuarto momento. \href{https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/86/6d/866d1cf0-a942-4f8a-9d30-7cb3b03e1b1c/i_ivic-66.pdf}{Texto del capítulo}.
 \bibitem{MVHilbert} H. L. Montgomery y R. C. Vaughan, \emph{Hilbert's inequality}, J. London Math. Soc. 8 (1974), 73--82.

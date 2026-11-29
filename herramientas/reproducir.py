@@ -100,6 +100,7 @@ def main():
         run(PROJECTS / "inert-rigidity/revision", "verificar_rigidez.py", "--completo")
         run(PROJECTS / "inert-rigidity/revision", "verificar_criba_parabolica.py")
         run(PROJECTS / "inert-rigidity/revision", "verificar_normas.py")
+        run(PROJECTS / "inert-rigidity/revision", "verificar_ley_inerte.py")
         run(PROJECTS / "geometry-of-means/revision", "verificar_medias.py")
         run(PROJECTS / "geometry-of-means/revision", "verificar_momentos.py")
         run(PROJECTS / "polar-tower-of-means/revision", "verificar_torre.py")
